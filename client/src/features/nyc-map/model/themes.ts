@@ -92,6 +92,8 @@ export interface LiveTheme extends ThemeBase {
   status: 'live';
   title: string;
   description: string;
+  /** What the theme calls its places, in the plural, as in "6 duck spots". */
+  placeNoun: string;
   updatedAt: string;
   font: ThemeFont;
   pattern: ThemePattern;
@@ -164,6 +166,7 @@ export function parseTheme(value: unknown): ThemeResult {
 
   const title = text('title', 70);
   const description = text('description', 160);
+  const placeNoun = text('place_noun', 30);
   const updatedAt = text('updated_at', 10);
   if (updatedAt && !ISO_DATE.test(updatedAt)) problems.push('updated_at must be YYYY-MM-DD');
   const font = value.font;
@@ -184,6 +187,7 @@ export function parseTheme(value: unknown): ThemeResult {
       status: 'live',
       title,
       description,
+      placeNoun,
       updatedAt,
       font: font as ThemeFont,
       pattern: pattern as ThemePattern,

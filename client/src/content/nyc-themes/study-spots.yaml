@@ -7,6 +7,7 @@ name: Study spots
 line: Libraries and cafes for working together
 title: Study spots in NYC for groups
 description: Libraries and cafes in New York City where friends can study or work together, on one map. Pick a spot and plan the session in Where2Meet.
+place_noun: study spots
 updated_at: 2026-11-28
 font: hand
 pattern: grid

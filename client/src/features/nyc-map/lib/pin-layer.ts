@@ -1,5 +1,8 @@
 export interface PinLayer {
-  /** The element pins render into. Each pin carries `data-lat` and `data-lng`. */
+  /**
+   * The element pins render into. Each pin carries `data-lat` and `data-lng`, and
+   * optionally `data-dx` and `data-dy`, a pixel offset from that spot.
+   */
   container: HTMLDivElement;
   /** Moves every pin to its place, after pins are added or removed. */
   redraw: () => void;
@@ -31,7 +34,10 @@ export function createPinLayer(maps: typeof google.maps, map: google.maps.Map): 
         const point = projection.fromLatLngToDivPixel(
           new maps.LatLng(Number(pin.dataset.lat), Number(pin.dataset.lng))
         );
-        if (point) pin.style.transform = `translate(${point.x}px, ${point.y}px)`;
+        if (!point) continue;
+        const x = point.x + Number(pin.dataset.dx ?? 0);
+        const y = point.y + Number(pin.dataset.dy ?? 0);
+        pin.style.transform = `translate(${x}px, ${y}px)`;
       }
     }
 
