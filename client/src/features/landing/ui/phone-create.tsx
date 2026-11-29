@@ -106,6 +106,8 @@ const messages = defineMessages({
 const WORD_SIZES = [84, 72, 62, 54, 46, 38, 32, 26];
 const SHORT_SCREEN = 740;
 const TITLE_MAX = 40;
+/** How much the visual viewport shrinks, in px, before we call it an open keyboard. */
+const KEYBOARD_MIN = 120;
 
 function useTicker(running: boolean, locale: 'en' | 'zh') {
   const [ticker, setTicker] = useState<Ticker>({ index: 0, count: 0, deleting: false });
@@ -280,6 +282,21 @@ export function PhoneCreate() {
     if (isMainlandChinaTimeZone(browserTimeZone())) setMapProvider('amap');
   }, []);
 
+  // iOS can put the keyboard away without blurring the field, which leaves the tray hidden.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!focused || !viewport) return;
+    let keyboardShown = false;
+    const onResize = () => {
+      const keyboardOpen = window.innerHeight - viewport.height > KEYBOARD_MIN;
+      if (keyboardOpen) keyboardShown = true;
+      else if (keyboardShown) inputRef.current?.blur();
+    };
+    onResize();
+    viewport.addEventListener('resize', onResize);
+    return () => viewport.removeEventListener('resize', onResize);
+  }, [focused]);
+
   const start = async () => {
     if (!trimmed) {
       setShake(true);
@@ -415,7 +432,11 @@ export function PhoneCreate() {
                     enterKeyHint="done"
                     style={trimmed ? { fontSize: nameSize } : undefined}
                     onFocus={() => setFocused(true)}
-                    onBlur={() => setFocused(false)}
+                    onBlur={() => {
+                      setFocused(false);
+                      // Safari scrolls the page to keep the field above the keyboard and leaves it there.
+                      window.scrollTo(0, 0);
+                    }}
                     onChange={(event) => setTitle(event.target.value)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter') event.currentTarget.blur();
