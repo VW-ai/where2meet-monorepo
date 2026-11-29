@@ -76,6 +76,12 @@ describe('eventJsonLd', () => {
       location: {
         '@type': 'Place',
         name: 'Kimmel Center',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'New York',
+          addressRegion: 'NY',
+          addressCountry: 'US',
+        },
         geo: { '@type': 'GeoCoordinates', latitude: 40.7298, longitude: -73.9973 },
       },
     });

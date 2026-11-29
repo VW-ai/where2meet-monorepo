@@ -40,6 +40,13 @@ export function eventJsonLd(pin: EventPin): WithContext<Event> {
     location: {
       '@type': 'Place',
       name: pin.venueName ?? 'New York, NY',
+      // Google's Event results need an address; every event on these maps is in the city.
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'New York',
+        addressRegion: 'NY',
+        addressCountry: 'US',
+      },
       geo: { '@type': 'GeoCoordinates', latitude: pin.lat, longitude: pin.lng },
     },
   };
