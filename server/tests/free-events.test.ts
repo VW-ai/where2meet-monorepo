@@ -28,7 +28,8 @@ describe("GET /api/free-events", () => {
     kind: string,
     startsAt: Date,
     endsAt: Date | null,
-    status = "live"
+    status = "live",
+    audience = "public"
   ) {
     await server.db.freeEvent.create({
       data: {
@@ -40,6 +41,7 @@ describe("GET /api/free-events", () => {
         kind,
         url: `https://example.org/${sourceId}`,
         status,
+        audience,
         lat: 40.7,
         lng: -73.9,
       },
@@ -62,10 +64,17 @@ describe("GET /api/free-events", () => {
     await seed("food-ended", "free-food", at(-26), at(-24));
     await seed("food-hidden", "free-food", at(3), at(4), "hidden");
     await seed("food-no-end", "free-food", at(48), null);
+    await seed("food-students-only", "free-food", at(5), at(6), "live", "affiliates");
   });
 
   it("returns live events that have not ended, soonest first", async () => {
-    expect(await titles()).toEqual(["food-now", "hack-today", "talk-tomorrow", "food-no-end"]);
+    expect(await titles()).toEqual([
+      "food-now",
+      "hack-today",
+      "food-students-only",
+      "talk-tomorrow",
+      "food-no-end",
+    ]);
   });
 
   it("filters by kind", async () => {
@@ -78,11 +87,27 @@ describe("GET /api/free-events", () => {
     expect(await titles(`?from=${from}&to=${to}`)).toEqual(["hack-today", "talk-tomorrow"]);
   });
 
+  it("serves students-only events too, and filters by audience when asked", async () => {
+    expect(await titles("?kind=free-food")).toEqual([
+      "food-now",
+      "food-students-only",
+      "food-no-end",
+    ]);
+    expect(await titles("?kind=free-food&audience=public")).toEqual(["food-now", "food-no-end"]);
+    expect(await titles("?kind=free-food&audience=affiliates")).toEqual(["food-students-only"]);
+    expect(await titles("?kind=free-food&audience=all")).toEqual([
+      "food-now",
+      "food-students-only",
+      "food-no-end",
+    ]);
+  });
+
   it("serves the fields a map pin needs", async () => {
     const response = await server.inject({ method: "GET", url: "/api/free-events?kind=hackathon" });
     const events = (response.json() as { events: { source: string }[] }).events;
     expect(events.find((e) => e.source === SOURCE)).toMatchObject({
       kind: "hackathon",
+      audience: "public",
       lat: 40.7,
       lng: -73.9,
       url: "https://example.org/hack-today",
@@ -90,7 +115,7 @@ describe("GET /api/free-events", () => {
     });
   });
 
-  it.each(["?kind=party", "?from=soon", "?from=2026-12-02&to=2026-12-01"])(
+  it.each(["?kind=party", "?audience=students", "?from=soon", "?from=2026-12-02&to=2026-12-01"])(
     "rejects %s",
     async (query) => {
       const response = await server.inject({ method: "GET", url: `/api/free-events${query}` });

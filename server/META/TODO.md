@@ -200,6 +200,8 @@ This tracker serves as a log of what we need to do in the next iteration of deve
 
 ### Free NYC Events
 - [x] Server: `free_event` table, NYC Parks adapter, daily job, `GET /api/free-events`
+- [x] Server: NYU events feed as a second free food source, `audience` column and filter
+- [ ] Client (P4): the /nyc food map shows affiliates-only events with an "NYU only" badge and a note that an NYU ID may be needed to enter
 - [ ] Create the Railway cron service from `railway.cron.toml` (Victor)
 - [ ] Find a hackathon source whose terms allow showing its events; MLH's do not
 - [ ] Alert when a source ingests zero rows two days in a row
