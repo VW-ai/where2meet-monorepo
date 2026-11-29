@@ -1161,7 +1161,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pp-strip-run,
-  .pp-breath {
+  .pp-breath,
+  .pp-draft-input[data-empty] input {
     animation: none;
   }
 }
@@ -1172,7 +1173,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--pp-paper);
+  /* The landing backdrop behind it is the same light map the desktop home page shows. */
+  background: transparent;
 }
 .pp-create-top {
   position: relative;
@@ -1193,7 +1195,7 @@
 .pp-create-line h1 {
   flex: 1;
   min-width: 0;
-  color: #fff;
+  color: var(--pp-ink);
   font-size: 14px;
   font-weight: 600;
   line-height: 18px;
@@ -1205,11 +1207,13 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.18);
-  color: #fff;
+  background: #fff;
+  box-shadow: 0 3px 16px rgb(23 37 45 / 0.15);
+  color: var(--pp-ink);
 }
 .pp-create-account[data-signed-in] {
   background: none;
+  box-shadow: none;
 }
 .pp-create-logo {
   flex: none;
@@ -1217,6 +1221,13 @@
   place-items: center;
   width: 44px;
   height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 16px rgb(23 37 45 / 0.15);
+}
+.pp-create-logo img {
+  width: 34px;
+  height: 34px;
 }
 .pp-create-word {
   position: relative;
@@ -1227,19 +1238,17 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  color: #fff;
+  color: var(--pp-ink);
   font-family: var(--pp-anton);
   letter-spacing: 1px;
   line-height: 1.505;
   text-align: center;
-  text-shadow: 0 4px 18px rgb(0 0 0 / 0.25);
   text-transform: uppercase;
   text-wrap: balance;
   transition: opacity 0.2s;
 }
 .pp-create-word[data-idea] {
-  color: rgb(255 255 255 / 0.5);
-  text-shadow: none;
+  color: rgb(188 57 66 / 0.45);
 }
 .pp-create-word[data-idea]::after {
   content: '';
@@ -1247,7 +1256,7 @@
   width: 3px;
   height: 0.9em;
   margin-left: 4px;
-  background: rgb(255 255 255 / 0.7);
+  background: var(--pp-brand);
 }
 .pp-draft {
   position: relative;
@@ -1255,7 +1264,7 @@
   overflow: hidden;
   border-radius: 22px;
   background: var(--pp-paper);
-  box-shadow: 0 12px 30px rgb(0 0 0 / 0.22);
+  box-shadow: 0 8px 28px rgb(23 37 45 / 0.14);
 }
 .pp-draft-name {
   padding: 10px 18px 8px;
@@ -1283,12 +1292,12 @@
 }
 .pp-draft-input[data-empty] {
   justify-content: center;
-  border: 1.5px dashed var(--pp-brand);
   border-radius: 14px;
   background: var(--pp-brand-wash);
-  animation: pp-breathe-soft 2s ease-in-out infinite;
 }
+/* The placeholder breathes, not the outline, so the dashes keep their 3:1 contrast. */
 .pp-draft-input[data-empty] input {
+  animation: pp-breathe-soft 2s ease-in-out infinite;
   padding: 0 14px;
   font-size: 26px;
   text-align: center;
@@ -1344,16 +1353,29 @@
 .pp-tray {
   flex: none;
   padding: 8px 16px calc(var(--pp-safe-bottom-v) + 8px);
-  background: var(--pp-paper);
+}
+.pp-dash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pp-dash rect {
+  fill: none;
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
 }
 .pp-when-card {
+  position: relative;
   width: 100%;
   height: 72px;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 0 14px 0 12px;
-  border: 2px solid var(--pp-brand);
+  border: 2px solid transparent;
   border-radius: 20px;
   background: #fff;
   text-align: left;

@@ -2,7 +2,7 @@
 
 import '@fontsource/anton/400.css';
 import '@/features/meeting/ui/mobile/phone-plan.css';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { CalendarDays, Pencil, UserRound } from 'lucide-react';
@@ -224,6 +224,7 @@ function Tray({
           <b>{when ? whenLine(when, now, locale) : '\u00a0'}</b>
         </span>
         <span className="pp-when-change">{t.change}</span>
+        <GradientDash radius={20} />
       </button>
       <Cta disabled={!named || busy} onClick={onStart}>
         {named ? t.start : t.nameFirst}
@@ -245,6 +246,24 @@ function Tray({
         {t.open}
       </button>
     </div>
+  );
+}
+
+/** A dashed outline in the brand gradient, marking the two things to fill in. */
+function GradientDash({ radius }: { radius: number }) {
+  const id = `pp-dash-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  return (
+    <svg className="pp-dash" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e11d48" />
+          <stop offset="0.5" stopColor="#d9480f" />
+          <stop offset="1" stopColor="#c026d3" />
+        </linearGradient>
+      </defs>
+      {/* The stroke is centered on the edge and the svg clips its outer half, leaving 2px inside. */}
+      <rect width="100%" height="100%" rx={radius} stroke={`url(#${id})`} />
+    </svg>
   );
 }
 
@@ -371,7 +390,6 @@ export function PhoneCreate() {
       <section className="pp-create-home" lang={locale === 'zh' ? 'zh-CN' : 'en'}>
         <div className="pp-create">
           <div className="pp-create-top">
-            <span className="pp-hatch" />
             <div className="pp-create-line">
               <span className="pp-create-logo">
                 <Image
@@ -391,11 +409,7 @@ export function PhoneCreate() {
                 data-signed-in={isAuthenticated || undefined}
                 aria-label={t.account}
               >
-                {isAuthenticated ? (
-                  <UserAvatar onRed />
-                ) : (
-                  <UserRound size={21} aria-hidden="true" />
-                )}
+                {isAuthenticated ? <UserAvatar /> : <UserRound size={21} aria-hidden="true" />}
               </a>
             </div>
             <button
@@ -442,7 +456,7 @@ export function PhoneCreate() {
                       if (event.key === 'Enter') event.currentTarget.blur();
                     }}
                   />
-                  {trimmed && <Pencil size={16} aria-hidden="true" />}
+                  {trimmed ? <Pencil size={16} aria-hidden="true" /> : <GradientDash radius={14} />}
                 </label>
               </div>
               {!focused && !shortPick && <Marquee code="W2M-DRAFT" />}
