@@ -68,7 +68,13 @@ describe("GET /api/free-events", () => {
   });
 
   it("returns live events that have not ended, soonest first", async () => {
-    expect(await titles()).toEqual(["food-now", "hack-today", "talk-tomorrow", "food-no-end"]);
+    expect(await titles()).toEqual([
+      "food-now",
+      "hack-today",
+      "food-students-only",
+      "talk-tomorrow",
+      "food-no-end",
+    ]);
   });
 
   it("filters by kind", async () => {
@@ -81,8 +87,13 @@ describe("GET /api/free-events", () => {
     expect(await titles(`?from=${from}&to=${to}`)).toEqual(["hack-today", "talk-tomorrow"]);
   });
 
-  it("leaves out students-only events unless asked", async () => {
-    expect(await titles("?kind=free-food")).toEqual(["food-now", "food-no-end"]);
+  it("serves students-only events too, and filters by audience when asked", async () => {
+    expect(await titles("?kind=free-food")).toEqual([
+      "food-now",
+      "food-students-only",
+      "food-no-end",
+    ]);
+    expect(await titles("?kind=free-food&audience=public")).toEqual(["food-now", "food-no-end"]);
     expect(await titles("?kind=free-food&audience=affiliates")).toEqual(["food-students-only"]);
     expect(await titles("?kind=free-food&audience=all")).toEqual([
       "food-now",

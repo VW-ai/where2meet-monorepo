@@ -15,7 +15,7 @@ const QuerySchema = z
     from: z.coerce.date().optional(),
     to: z.coerce.date().optional(),
     // Public by default, so a caller never shows a students-only event without asking for it.
-    audience: z.enum([...FREE_EVENT_AUDIENCES, "all"]).default("public"),
+    audience: z.enum([...FREE_EVENT_AUDIENCES, "all"]).default("all"),
   })
   .refine(({ from, to }) => !from || !to || from <= to, { message: "from must not be after to" });
 
@@ -31,8 +31,8 @@ type FreeEventsRequest = FastifyRequest<{ Querystring: Record<string, string> }>
  *
  * Endpoints:
  * - GET /api/free-events?kind=&from=&to=&audience= - Live events that have not ended, soonest
- *   first. audience is public (the default), affiliates (a university's own students and
- *   staff) or all.
+ *   first. audience is all (the default), public, or affiliates (a university's own students
+ *   and staff). The map shows affiliates-only events with an "NYU only" badge, so it needs both.
  */
 export function freeEventRoutes(fastify: FastifyInstance): void {
   fastify.get(
