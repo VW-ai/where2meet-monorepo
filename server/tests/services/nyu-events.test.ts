@@ -80,6 +80,12 @@ describe("NYU events mapping", () => {
     expect(mapNyuEvents([priced]).rows).toEqual([]);
   });
 
+  it("drops an entity past the last code point instead of failing the row", () => {
+    const pizza = { ...rowById(412366), title: "Pizza &#551761563680271; Party" };
+
+    expect(mapNyuEvents([pizza]).rows[0]?.title).toBe("Pizza Party");
+  });
+
   it("stores a repeated instance once per fetch", () => {
     const pizza = rowById(412366);
 

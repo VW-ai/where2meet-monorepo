@@ -1047,4 +1047,4 @@ The one source is NYC Parks Public Events, Upcoming 14 Days (NYC Open Data `w3wp
 `free_event.audience` (migration `20261129120000_add_free_event_audience`) is `public` or `affiliates`. NYU rows are public only when tagged or described "open to the public", and a note such as "NYU ID required" overrides the tag. `GET /api/free-events` takes `audience=public|affiliates|all` and defaults to `public`, so existing callers see no students-only events. Parks rows are public. Shared helpers moved to `src/services/free-events/shared.ts`.
 
 #### Test Summary
-- New: `tests/services/nyu-events.test.ts` (10), `tests/migrations/add-free-event-audience.test.ts` (3); `tests/free-events.test.ts` gained the audience filter cases.
+- New: `tests/services/nyu-events.test.ts` (11), `tests/migrations/add-free-event-audience.test.ts` (3); `tests/free-events.test.ts` gained the audience filter cases.
