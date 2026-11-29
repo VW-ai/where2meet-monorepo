@@ -26,6 +26,7 @@ async function upsertRow(db: PrismaClient, source: string, row: FreeEventRow): P
     lat: row.lat,
     lng: row.lng,
     kind: row.kind,
+    audience: row.audience,
     url: row.url,
   };
   await db.freeEvent.upsert({
