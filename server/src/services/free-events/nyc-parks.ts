@@ -184,6 +184,8 @@ export function mapParksEvents(raw: unknown): SourceFetchResult {
       lat: point?.lat ?? null,
       lng: point?.lng ?? null,
       kind,
+      // Parks events are held in public parks and open to anyone.
+      audience: "public",
       url: row.link.url.replace(/^http:\/\//, "https://"),
       cancelled: CANCELLED.test(title),
     });
