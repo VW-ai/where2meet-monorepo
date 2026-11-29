@@ -9,6 +9,7 @@
  */
 
 import { z } from "zod";
+import { decodeEntities, isInNyc, PRICE } from "./shared.js";
 import type { FreeEventKind, FreeEventRow, FreeEventSource, SourceFetchResult } from "./types.js";
 
 export const NYC_PARKS_SOURCE = "nyc-parks";
@@ -32,7 +33,6 @@ const ParksRowSchema = z.object({
 });
 type ParksRow = z.infer<typeof ParksRowSchema>;
 
-const PRICE = /\$\s?\d/;
 const CANCELLED = /^\s*cancell?ed\b/i;
 const HACKATHON = /\bhackathon\b/i;
 const TALK_TITLE = /\b(talk|lecture)s?\b/i;
@@ -43,30 +43,6 @@ const FOOD_TITLE = /\b(hot cocoa|hot chocolate|pizza|potluck|pancakes?|bbq)\b/i;
 const FOOD_GIVEN = /\b(served|provided|complimentary|free|enjoy|included)\b/i;
 /** Food the visitor brings, donates or buys is not free food. */
 const FOOD_NOT_GIVEN = /\b(bring|donat\w*|scraps|vendors?|sold|purchase)\b/i;
-
-/** NYC's five boroughs fit inside this box; a coordinate outside it is a typo. */
-const NYC_BOUNDS = { minLat: 40.4, maxLat: 41.0, minLng: -74.3, maxLng: -73.6 };
-
-const ENTITIES: Record<string, string> = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-};
-
-function decodeEntities(text: string): string {
-  return text.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (match, code: string) => {
-    if (code.startsWith("#x") || code.startsWith("#X")) {
-      return String.fromCodePoint(parseInt(code.slice(2), 16));
-    }
-    if (code.startsWith("#")) {
-      return String.fromCodePoint(parseInt(code.slice(1), 10));
-    }
-    return ENTITIES[code.toLowerCase()] ?? match;
-  });
-}
 
 const nyFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
@@ -125,12 +101,7 @@ function parseCoordinates(text: string | undefined): { lat: number; lng: number 
   if (lat === undefined || lng === undefined || !Number.isFinite(lat) || !Number.isFinite(lng)) {
     return null;
   }
-  const inNyc =
-    lat >= NYC_BOUNDS.minLat &&
-    lat <= NYC_BOUNDS.maxLat &&
-    lng >= NYC_BOUNDS.minLng &&
-    lng <= NYC_BOUNDS.maxLng;
-  return inNyc ? { lat, lng } : null;
+  return isInNyc(lat, lng) ? { lat, lng } : null;
 }
 
 /** Events in a community garden or office have no park name, only a location. */
