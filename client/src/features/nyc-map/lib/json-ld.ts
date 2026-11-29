@@ -1,5 +1,6 @@
-import type { ItemList, WithContext } from 'schema-dts';
+import type { Event, ItemList, WithContext } from 'schema-dts';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
+import type { EventPin } from '../model/events';
 import { mapsUrl, themePath, type LiveTheme } from '../model/themes';
 
 /** The theme's places as a list search engines read, each linked to its Google Maps page. */
@@ -21,5 +22,25 @@ export function themeItemList(theme: LiveTheme): WithContext<ItemList> {
         hasMap: mapsUrl(place),
       },
     })),
+  };
+}
+
+/** One free event as a schema.org Event, for the List drawer of an event theme. */
+export function eventJsonLd(pin: EventPin): WithContext<Event> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: pin.title,
+    startDate: pin.startsAt,
+    ...(pin.endsAt ? { endDate: pin.endsAt } : {}),
+    url: pin.url,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+    isAccessibleForFree: true,
+    location: {
+      '@type': 'Place',
+      name: pin.venueName ?? 'New York, NY',
+      geo: { '@type': 'GeoCoordinates', latitude: pin.lat, longitude: pin.lng },
+    },
   };
 }
