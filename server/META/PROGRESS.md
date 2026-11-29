@@ -1028,3 +1028,23 @@ Copied meeting links were `where2meet.org/meet/evt_<13-digit timestamp>_<16 rand
 
 #### Test Summary
 - New: `tests/auth-google.test.ts` (7 cases) with a local RS256 key.
+
+## 2026-11-28
+
+### Free NYC events ingest
+
+A one-shot job, `src/jobs/ingest-free-events.ts`, copies free NYC events into the new `free_event` table, upserting on (source, source_id) so a rerun stores each event once. A row set to `hidden` stays hidden on later runs; a listing marked cancelled hides its row. `GET /api/free-events?kind=&from=&to=` lists live events that have not ended, rate limited to 60 a minute. `railway.cron.toml` runs the job daily at 11:00 UTC as its own Railway service.
+
+The one source is NYC Parks Public Events, Upcoming 14 Days (NYC Open Data `w3wp-dpdi`). It has no price or food field, so the adapter keeps a row only when its description has no `$` price, and calls it `free-food` when a sentence says food is served or provided, or `free-talk` when its category is Talks. MLH's season list was left out: its terms allow only personal, non-commercial use of the site and its content.
+
+#### Test Summary
+- New: `tests/services/free-events.test.ts` (10), `tests/free-events.test.ts` (7), `tests/migrations/add-free-events.test.ts` (4), one case in `tests/rate-limits.test.ts`.
+
+### NYU events as a second free food source
+
+`src/services/free-events/nyu-events.ts` reads NYU's public LiveWhale feed (events.nyu.edu, today through 14 days ahead in New York, every page via `links.next`) and keeps only `free-food` rows: tagged Free Food, or a sentence pairs a food word with served/provided/free and has no bring/donate/drive/sold. It leaves out online and all-day rows, points outside the NYC box, rows without a point that name another NYU campus, and priced rows not tagged Free. A cancelled row is kept with `cancelled` so a stored instance gets hidden. Each repeat of an event is its own row (`<id>-<start epoch>`). The job runs it after Parks; `FREE_EVENTS_NYU_URL_BASE` overrides the feed for drills.
+
+`free_event.audience` (migration `20261129120000_add_free_event_audience`) is `public` or `affiliates`. NYU rows are public only when tagged or described "open to the public", and a note such as "NYU ID required" overrides the tag. `GET /api/free-events` takes `audience=public|affiliates|all` and defaults to `all`, since Victor chose to show NYU-only events on the map with an "NYU only" badge. Each item carries `audience` for that badge. Parks rows are public. Shared helpers moved to `src/services/free-events/shared.ts`.
+
+#### Test Summary
+- New: `tests/services/nyu-events.test.ts` (11), `tests/migrations/add-free-event-audience.test.ts` (3); `tests/free-events.test.ts` gained the audience filter cases.

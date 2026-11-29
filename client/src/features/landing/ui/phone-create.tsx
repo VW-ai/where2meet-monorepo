@@ -2,7 +2,7 @@
 
 import '@fontsource/anton/400.css';
 import '@/features/meeting/ui/mobile/phone-plan.css';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { CalendarDays, Pencil, UserRound } from 'lucide-react';
@@ -33,6 +33,8 @@ import {
   Marquee,
   useFittedWord,
 } from '@/features/meeting/ui/mobile/phone-parts';
+import { readPlanSeed, type PlanSeed } from '@/features/landing/model/plan-seed';
+import { voteForSeedPlace } from '@/features/landing/model/seed-vote';
 import { analyticsEvents } from '@/lib/analytics/events';
 import { usePortalStore } from '@/features/portal/model/portal-store';
 import {
@@ -104,6 +106,8 @@ const messages = defineMessages({
 const WORD_SIZES = [84, 72, 62, 54, 46, 38, 32, 26];
 const SHORT_SCREEN = 740;
 const TITLE_MAX = 40;
+/** How much the visual viewport shrinks, in px, before we call it an open keyboard. */
+const KEYBOARD_MIN = 120;
 
 function useTicker(running: boolean, locale: 'en' | 'zh') {
   const [ticker, setTicker] = useState<Ticker>({ index: 0, count: 0, deleting: false });
@@ -220,6 +224,7 @@ function Tray({
           <b>{when ? whenLine(when, now, locale) : '\u00a0'}</b>
         </span>
         <span className="pp-when-change">{t.change}</span>
+        <GradientDash radius={20} />
       </button>
       <Cta disabled={!named || busy} onClick={onStart}>
         {named ? t.start : t.nameFirst}
@@ -244,6 +249,24 @@ function Tray({
   );
 }
 
+/** A dashed outline in the brand gradient, marking the two things to fill in. */
+function GradientDash({ radius }: { radius: number }) {
+  const id = `pp-dash-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  return (
+    <svg className="pp-dash" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e11d48" />
+          <stop offset="0.5" stopColor="#d9480f" />
+          <stop offset="1" stopColor="#c026d3" />
+        </linearGradient>
+      </defs>
+      {/* The stroke is centered on the edge and the svg clips its outer half, leaving 2px inside. */}
+      <rect width="100%" height="100%" rx={radius} stroke={`url(#${id})`} />
+    </svg>
+  );
+}
+
 /** The first screen on a phone: the invitation you are about to send, as in the app. */
 export function PhoneCreate() {
   const router = useRouter();
@@ -258,6 +281,7 @@ export function PhoneCreate() {
   const [shake, setShake] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [seed, setSeed] = useState<PlanSeed>({});
   const inputRef = useRef<HTMLInputElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
   const trimmed = title.trim();
@@ -269,10 +293,28 @@ export function PhoneCreate() {
 
   useEffect(() => {
     const now = new Date();
+    const next = readPlanSeed(new URLSearchParams(window.location.search), now);
+    setSeed(next);
     setToday(now);
-    setWhen(defaultMeetingDate(now));
+    setWhen(next.time ? new Date(next.time) : defaultMeetingDate(now));
+    if (next.title) setTitle(next.title.slice(0, TITLE_MAX));
     if (isMainlandChinaTimeZone(browserTimeZone())) setMapProvider('amap');
   }, []);
+
+  // iOS can put the keyboard away without blurring the field, which leaves the tray hidden.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!focused || !viewport) return;
+    let keyboardShown = false;
+    const onResize = () => {
+      const keyboardOpen = window.innerHeight - viewport.height > KEYBOARD_MIN;
+      if (keyboardOpen) keyboardShown = true;
+      else if (keyboardShown) inputRef.current?.blur();
+    };
+    onResize();
+    viewport.addEventListener('resize', onResize);
+    return () => viewport.removeEventListener('resize', onResize);
+  }, [focused]);
 
   const start = async () => {
     if (!trimmed) {
@@ -290,6 +332,7 @@ export function PhoneCreate() {
       .start(
         logo ? { left: logo.left, top: logo.top, width: logo.width, height: logo.height } : null
       );
+    let seededPlace: boolean | undefined;
     try {
       const event = await eventClient.create({
         title: trimmed,
@@ -317,8 +360,16 @@ export function PhoneCreate() {
             .claimEvent({ eventId: event.id, participantToken: event.participantToken })
             .catch((failure) => console.error('Could not claim the event:', failure));
         }
+        if (seed.placeId) {
+          seededPlace = await voteForSeedPlace(
+            event.id,
+            event.organizerParticipantId,
+            event.participantToken,
+            seed.placeId
+          );
+        }
       }
-      analyticsEvents.createEvent(event.id);
+      analyticsEvents.createEvent(event.id, { src: seed.src, seededPlace });
       usePortalStore.getState().created(event.id, false);
       router.push(`/meet/${event.id}`);
     } catch (failure) {
@@ -339,7 +390,6 @@ export function PhoneCreate() {
       <section className="pp-create-home" lang={locale === 'zh' ? 'zh-CN' : 'en'}>
         <div className="pp-create">
           <div className="pp-create-top">
-            <span className="pp-hatch" />
             <div className="pp-create-line">
               <span className="pp-create-logo">
                 <Image
@@ -359,11 +409,7 @@ export function PhoneCreate() {
                 data-signed-in={isAuthenticated || undefined}
                 aria-label={t.account}
               >
-                {isAuthenticated ? (
-                  <UserAvatar onRed />
-                ) : (
-                  <UserRound size={21} aria-hidden="true" />
-                )}
+                {isAuthenticated ? <UserAvatar /> : <UserRound size={21} aria-hidden="true" />}
               </a>
             </div>
             <button
@@ -400,13 +446,17 @@ export function PhoneCreate() {
                     enterKeyHint="done"
                     style={trimmed ? { fontSize: nameSize } : undefined}
                     onFocus={() => setFocused(true)}
-                    onBlur={() => setFocused(false)}
+                    onBlur={() => {
+                      setFocused(false);
+                      // Safari scrolls the page to keep the field above the keyboard and leaves it there.
+                      window.scrollTo(0, 0);
+                    }}
                     onChange={(event) => setTitle(event.target.value)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter') event.currentTarget.blur();
                     }}
                   />
-                  {trimmed && <Pencil size={16} aria-hidden="true" />}
+                  {trimmed ? <Pencil size={16} aria-hidden="true" /> : <GradientDash radius={14} />}
                 </label>
               </div>
               {!focused && !shortPick && <Marquee code="W2M-DRAFT" />}
