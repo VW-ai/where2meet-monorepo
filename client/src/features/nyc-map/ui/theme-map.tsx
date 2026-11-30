@@ -15,7 +15,9 @@ import {
 import { mapStyle } from '../lib/map-style';
 import { createPinLayer, type PinLayer } from '../lib/pin-layer';
 import { fetchLocations } from '../lib/place-locations';
-import { NYC_PATH, themePath, type LiveTheme, type ThemePlace } from '../model/themes';
+import { hasEnded, inRange, type EventFeed, type EventPin, type EventRange } from '../model/events';
+import { NYC_PATH, themePath, type LiveTheme } from '../model/themes';
+import { EventListSheet, EventSheet, NYU_BADGE } from './event-sheet';
 import { ICON_VIEWBOX, ThemeIcon } from './icons';
 import { ListSheet, PlaceSheet } from './place-sheet';
 import { gridBackground, themeStyle } from './theme-style';
@@ -25,6 +27,7 @@ const PIN_HEIGHT = 44;
 const DESKTOP = '(min-width: 768px)';
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 const MAX_ZOOM = 18;
+const EVENT_MAX_FIT_ZOOM = 15;
 
 type Locations = ReadonlyMap<string, google.maps.LatLngLiteral>;
 type MapState =
@@ -33,30 +36,93 @@ type MapState =
   | { status: 'failed' };
 /** Pins fanned out on a ring around the spot they share. */
 type Spread = { center: google.maps.LatLngLiteral; ids: readonly string[] };
+/** One pin: a curated place, keyed by its place ID, or an event, keyed by its own ID. */
+type Spot = { id: string; label: string; nyuOnly: boolean };
 
-/** A full-screen NYC map in the theme's style, with its pins, card and list. */
+const RANGES: readonly { value: EventRange; label: string }[] = [
+  { value: 'today', label: 'Today' },
+  { value: 'week', label: 'This week' },
+];
+const NO_PINS: readonly EventPin[] = [];
+
+/**
+ * A full-screen NYC map in the theme's style, with its pins, card and list. An event
+ * theme passes `feed`, and its pins are this week's live events instead of places.
+ */
 export function ThemeMap({
   theme,
   themes,
+  feed = null,
 }: {
   theme: LiveTheme;
   themes: readonly { slug: string; name: string }[];
+  feed?: EventFeed | null;
 }) {
   const mapRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const [state, setState] = useState<MapState>({ status: 'loading' });
-  const [locations, setLocations] = useState<Locations | null>(null);
+  const [placeLocations, setPlaceLocations] = useState<Locations | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
   const [zoom, setZoom] = useState<number | null>(null);
   const [spread, setSpread] = useState<Spread | null>(null);
   // The place whose pin or bubble takes focus once a bubble's zoom settles.
   const focusAfterZoom = useRef<string | null>(null);
-  const selected = theme.places.find((place) => place.placeId === selectedId) ?? null;
+  // The view the map last fit, so a clock tick does not move it again.
+  const fitted = useRef<string | null>(null);
+
+  // Events hydrate with the server's clock, then follow the visitor's, so one that ends
+  // while the page is open leaves the map.
+  const [now, setNow] = useState(() => new Date(feed?.now ?? 0));
+  const [range, setRange] = useState<EventRange>('week');
+  const hasFeed = feed !== null;
+  useEffect(() => {
+    if (!hasFeed) return;
+    const tick = () => setNow(new Date());
+    tick();
+    const timer = setInterval(tick, 60_000);
+    return () => clearInterval(timer);
+  }, [hasFeed]);
+  const feedPins = feed?.status === 'ok' ? feed.pins : NO_PINS;
+  const weekPins = useMemo(
+    () =>
+      inRange(
+        feedPins.filter((pin) => !hasEnded(pin, now)),
+        'week',
+        now
+      ),
+    [feedPins, now]
+  );
+  const rangePins = useMemo(
+    () => (range === 'week' ? weekPins : inRange(weekPins, range, now)),
+    [weekPins, range, now]
+  );
+  // A failed feed or an empty week shows a message instead of a map.
+  const mapless = hasFeed && (feed.status === 'failed' || weekPins.length === 0);
+
+  const spots = useMemo(
+    (): Spot[] =>
+      hasFeed
+        ? rangePins.map((pin) => ({ id: pin.id, label: pin.title, nyuOnly: pin.nyuOnly }))
+        : theme.places.map((place) => ({
+            id: place.placeId,
+            label: place.label,
+            nyuOnly: false,
+          })),
+    [hasFeed, rangePins, theme]
+  );
+  const eventLocations = useMemo(
+    () => new Map(rangePins.map((pin) => [pin.id, { lat: pin.lat, lng: pin.lng }])),
+    [rangePins]
+  );
+  const locations = hasFeed ? eventLocations : placeLocations;
+  const selectedPlace = theme.places.find((place) => place.placeId === selectedId) ?? null;
+  const selectedEvent = rangePins.find((pin) => pin.id === selectedId) ?? null;
+  const selected = selectedPlace ?? selectedEvent;
 
   useEffect(() => {
     const element = mapRef.current;
-    if (!element) return;
+    if (!element || mapless) return;
     let active = true;
     let cleanup = () => {};
     loadGoogleMaps()
@@ -95,13 +161,12 @@ export function ThemeMap({
           layer.remove();
         };
         setState({ status: 'ready', maps, map, layer });
+        if (hasFeed) return;
         return fetchLocations(
           maps,
           theme.places.map((place) => place.placeId)
         ).then((found) => {
-          if (!active) return;
-          setLocations(found);
-          map.fitBounds(boundsOf(maps, found.values()), mapPadding(headerRef.current));
+          if (active) setPlaceLocations(found);
         });
       })
       .catch((error) => {
@@ -111,23 +176,40 @@ export function ThemeMap({
     return () => {
       active = false;
       cleanup();
+      fitted.current = null;
       setZoom(null);
       setSpread(null);
     };
-  }, [theme]);
+  }, [theme, hasFeed, mapless]);
+
+  // Fit the pins once they are known, and again when the range changes.
+  useEffect(() => {
+    if (state.status !== 'ready' || !locations?.size) return;
+    const view = hasFeed ? range : 'places';
+    if (fitted.current === view) return;
+    fitted.current = view;
+    const { maps, map } = state;
+    map.fitBounds(boundsOf(maps, locations.values()), mapPadding(headerRef.current));
+    // Events often share a campus block, and street level hides where that block is.
+    if (hasFeed) {
+      maps.event.addListenerOnce(map, 'idle', () => {
+        if ((map.getZoom() ?? 0) > EVENT_MAX_FIT_ZOOM) map.setZoom(EVENT_MAX_FIT_ZOOM);
+      });
+    }
+  }, [state, locations, hasFeed, range]);
 
   const shown = useMemo(
-    () => (locations ? theme.places.filter((place) => locations.has(place.placeId)) : []),
-    [locations, theme]
+    () => (locations ? spots.filter((spot) => locations.has(spot.id)) : []),
+    [locations, spots]
   );
 
   // The open pin and fanned-out pins stay single, so clustering skips them.
   const markers = useMemo(() => {
     if (!locations || zoom === null) return [];
-    const loose = shown.flatMap((place): GeoPoint[] =>
-      place.placeId === selectedId || spread?.ids.includes(place.placeId)
+    const loose = shown.flatMap((spot): GeoPoint[] =>
+      spot.id === selectedId || spread?.ids.includes(spot.id)
         ? []
-        : [{ id: place.placeId, ...locations.get(place.placeId)! }]
+        : [{ id: spot.id, ...locations.get(spot.id)! }]
     );
     return clusterPoints(loose, zoom);
   }, [locations, shown, zoom, selectedId, spread]);
@@ -158,10 +240,10 @@ export function ThemeMap({
   }, []);
 
   const select = useCallback(
-    (place: ThemePlace) => {
-      setSelectedId(place.placeId);
+    (id: string) => {
+      setSelectedId(id);
       setListOpen(false);
-      const location = locations?.get(place.placeId);
+      const location = locations?.get(id);
       if (state.status !== 'ready' || !location) return;
       state.map.panTo(location);
       // On a phone the card covers the lower half, so the pin moves up into the free part.
@@ -187,23 +269,26 @@ export function ThemeMap({
     [state]
   );
 
-  const placeById = useMemo(
-    () => new Map(theme.places.map((place) => [place.placeId, place])),
-    [theme]
-  );
+  const spotById = useMemo(() => new Map(spots.map((spot) => [spot.id, spot])), [spots]);
   const pinProps = { theme, onSelect: select };
+  const chooseRange = (next: EventRange) => {
+    setRange(next);
+    setSpread(null);
+  };
 
   return (
     <div
       className="fixed inset-0 overflow-hidden text-[var(--ink)]"
       style={{ ...themeStyle(theme), backgroundColor: theme.palette.land }}
     >
-      <div
-        ref={mapRef}
-        className="absolute inset-0"
-        aria-label={`Map of ${theme.title}`}
-        role="region"
-      />
+      {!mapless && (
+        <div
+          ref={mapRef}
+          className="absolute inset-0"
+          aria-label={`Map of ${theme.title}`}
+          role="region"
+        />
+      )}
       {theme.pattern === 'grid' && (
         <div
           aria-hidden="true"
@@ -221,7 +306,7 @@ export function ThemeMap({
                 <Pin
                   key={marker.point.id}
                   {...pinProps}
-                  place={placeById.get(marker.point.id)!}
+                  spot={spotById.get(marker.point.id)!}
                   location={marker.point}
                   index={index}
                   selected={marker.point.id === selectedId}
@@ -246,7 +331,7 @@ export function ThemeMap({
                   <Pin
                     key={id}
                     {...pinProps}
-                    place={placeById.get(id)!}
+                    spot={spotById.get(id)!}
                     location={spread.center}
                     offset={offset}
                     index={index}
@@ -258,7 +343,7 @@ export function ThemeMap({
               <Pin
                 key={selectedId}
                 {...pinProps}
-                place={placeById.get(selectedId)!}
+                spot={spotById.get(selectedId)!}
                 location={locations.get(selectedId)!}
                 index={0}
                 selected
@@ -294,6 +379,25 @@ export function ThemeMap({
               {theme.title}
             </h1>
             <p className="mt-0.5 text-[13px] leading-snug text-[var(--muted)]">{theme.line}</p>
+            {hasFeed && !mapless && (
+              <div
+                role="group"
+                aria-label="When"
+                className="mt-2 inline-flex rounded-full bg-[var(--soft)] p-[3px]"
+              >
+                {RANGES.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={range === value}
+                    onClick={() => chooseRange(value)}
+                    className={`cursor-pointer rounded-full px-3 py-1 text-[13px] font-semibold transition-colors ${range === value ? 'bg-[var(--ink)] text-white' : 'text-[var(--ink)]'} ${markerFocus}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
         <nav
@@ -319,7 +423,20 @@ export function ThemeMap({
         </nav>
       </header>
 
-      {state.status === 'failed' && (
+      {hasFeed && (mapless || rangePins.length === 0) && (
+        <p
+          role="status"
+          className="absolute left-1/2 top-1/2 z-10 w-[min(22rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-4 text-center text-[15px] leading-snug shadow-[0_4px_16px_rgba(20,30,40,0.14)]"
+        >
+          {feed.status === 'failed'
+            ? 'Events could not load. Try again in a few minutes.'
+            : weekPins.length === 0
+              ? `No ${theme.placeNoun} are listed this week. Check back soon.`
+              : `No ${theme.placeNoun} are left today. This week has ${weekPins.length}.`}
+        </p>
+      )}
+
+      {state.status === 'failed' && !hasFeed && (
         <p
           role="status"
           className="absolute left-1/2 top-1/2 z-10 w-[min(22rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-4 text-center text-sm shadow-[0_4px_16px_rgba(20,30,40,0.14)]"
@@ -328,25 +445,44 @@ export function ThemeMap({
         </p>
       )}
 
-      {!selected && !listOpen && (
+      {!selected && !listOpen && spots.length > 0 && (
         <button
           type="button"
           onClick={() => setListOpen(true)}
           className="absolute bottom-[max(20px,env(safe-area-inset-bottom))] left-1/2 z-20 inline-flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(20,30,40,0.3)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <List size={17} aria-hidden="true" />
-          List · {theme.places.length} places
+          List · {spots.length} {hasFeed ? (spots.length === 1 ? 'event' : 'events') : 'places'}
         </button>
       )}
 
-      <ListSheet
-        theme={theme}
-        open={listOpen}
-        onClose={() => setListOpen(false)}
-        onSelect={select}
-      />
-      {selected && (
-        <PlaceSheet theme={theme} place={selected} onClose={() => setSelectedId(null)} />
+      {hasFeed ? (
+        <EventListSheet
+          theme={theme}
+          pins={rangePins}
+          now={now}
+          open={listOpen}
+          onClose={() => setListOpen(false)}
+          onSelect={select}
+        />
+      ) : (
+        <ListSheet
+          theme={theme}
+          open={listOpen}
+          onClose={() => setListOpen(false)}
+          onSelect={(place) => select(place.placeId)}
+        />
+      )}
+      {selectedPlace && (
+        <PlaceSheet theme={theme} place={selectedPlace} onClose={() => setSelectedId(null)} />
+      )}
+      {selectedEvent && (
+        <EventSheet
+          theme={theme}
+          pin={selectedEvent}
+          now={now}
+          onClose={() => setSelectedId(null)}
+        />
       )}
     </div>
   );
@@ -370,7 +506,7 @@ const markerFocus =
 
 function Pin({
   theme,
-  place,
+  spot,
   location,
   offset,
   index,
@@ -378,13 +514,13 @@ function Pin({
   onSelect,
 }: {
   theme: LiveTheme;
-  place: ThemePlace;
+  spot: Spot;
   location: google.maps.LatLngLiteral;
   /** Pixels from `location`, for a pin fanned out from a shared spot. */
   offset?: { dx: number; dy: number };
   index: number;
   selected: boolean;
-  onSelect: (place: ThemePlace) => void;
+  onSelect: (id: string) => void;
 }) {
   const { width, height } = ICON_VIEWBOX[theme.marker];
   const shown = useShown();
@@ -400,10 +536,10 @@ function Pin({
     >
       <button
         type="button"
-        data-place-ids={place.placeId}
-        aria-label={place.label}
+        data-place-ids={spot.id}
+        aria-label={spot.nyuOnly ? `${spot.label}, NYU only` : spot.label}
         aria-pressed={selected}
-        onClick={() => onSelect(place)}
+        onClick={() => onSelect(spot.id)}
         className={`absolute bottom-0 block -translate-x-1/2 cursor-pointer origin-bottom border-0 bg-transparent p-0 transition-[transform,opacity] duration-300 [transition-timing-function:cubic-bezier(.23,1,.32,1)] hover:scale-110 focus-visible:rounded-lg aria-pressed:scale-[1.3] ${markerFocus}`}
         style={{
           width: (PIN_HEIGHT * width) / height,
@@ -418,6 +554,14 @@ function Pin({
           detail={theme.palette.pinDetail}
           className="h-full w-full drop-shadow-[0_3px_4px_rgba(20,30,40,0.3)]"
         />
+        {spot.nyuOnly && (
+          <span
+            aria-hidden="true"
+            className={`absolute -right-2.5 -top-1.5 rounded-full border-2 border-white px-1 text-[9px] font-bold leading-[13px] ${NYU_BADGE}`}
+          >
+            NYU
+          </span>
+        )}
       </button>
     </div>
   );

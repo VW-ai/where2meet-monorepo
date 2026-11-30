@@ -1,8 +1,31 @@
-# Shows a Coming soon tile on /nyc until the event feed gives this theme a map.
+# An event theme on /nyc. Its pins are live free-food events from GET /api/free-events,
+# not curated places, so it lists none.
 slug: free-food
-status: soon
+status: live
 order: 5
 name: Free food
-line: Events with free food this week
+line: Events that serve free food
+title: Free food in NYC this week
+description: Events in New York City that serve free food, today and this week, on one map. Pick one and plan to go with friends in Where2Meet.
+place_noun: free food events
+updated_at: 2026-11-29
+font: sans
 marker: pizza
 art: pizza
+events: free-food
+palette:
+  land: '#fbf4e8'
+  built: '#f3e9d8'
+  water: '#cfe0e3'
+  park: '#e2ead0'
+  road: '#fffaf1'
+  label: '#7a5e4c'
+  ink: '#3a2219'
+  muted: '#7a5e4c'
+  soft: '#fde8d2'
+  accent: '#c8412b'
+  accentInk: '#ffffff'
+  pin: '#f4b83f'
+  pinDetail: '#c8412b'
+  tile: '#c8412b'
+  tileInk: '#fff6ea'
