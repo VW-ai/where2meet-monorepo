@@ -11,7 +11,7 @@ const files = readdirSync(DIR).filter((name) => name.endsWith('.yaml'));
 const raw = (name: string) => parseYaml(readFileSync(path.join(DIR, name), 'utf8'));
 
 describe('theme files', () => {
-  it('include the three map themes and the two Coming soon tiles', () => {
+  it('include the four map themes and the hackathon Coming soon tile', () => {
     expect(files.sort()).toEqual([
       'ducks.yaml',
       'free-food.yaml',
@@ -35,7 +35,9 @@ describe('theme files', () => {
 
   const live = files
     .map((name) => parseTheme(raw(name)))
-    .flatMap((result) => (result.ok && result.theme.status === 'live' ? [result.theme] : []));
+    .flatMap((result) =>
+      result.ok && result.theme.status === 'live' && !result.theme.events ? [result.theme] : []
+    );
 
   it.each(live.map((theme) => [theme.slug, theme] as const))(
     '%s has 10 to 15 places, each once, with IDs the plan link keeps',
@@ -71,6 +73,13 @@ describe('parseTheme', () => {
   it('rejects an icon that does not exist', () => {
     expect(parseTheme({ ...ducks(), marker: 'unicorn' }).ok).toBe(false);
     expect(ICON_NAMES).not.toContain('unicorn');
+  });
+
+  it('rejects an event theme that also lists places', () => {
+    const result = parseTheme({ ...ducks(), events: 'free-food' });
+    expect(!result.ok && result.problems.join()).toMatch(/lists no places/);
+    const { places: _places, ...noPlaces } = ducks();
+    expect(parseTheme({ ...noPlaces, events: 'free-food' }).ok).toBe(true);
   });
 
   it('accepts a Coming soon tile with no map fields', () => {

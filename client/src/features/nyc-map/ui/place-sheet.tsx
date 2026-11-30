@@ -9,7 +9,7 @@ import { planHref } from '@/features/landing/model/plan-seed';
 import { directionsUrl, themeSource, type LiveTheme, type ThemePlace } from '../model/themes';
 import { ThemeIcon } from './icons';
 
-const focusRing =
+export const focusRing =
   'focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]';
 
 /** Google's details by place ID, kept for the visit so reopening a card shows them at once. */
@@ -19,7 +19,7 @@ const details = new Map<string, PlaceSummary | null>();
  * Direction A: on a phone the sheet slides up from the bottom; on a desktop it floats
  * at the bottom left. It never covers the whole map.
  */
-function Sheet({
+export function Sheet({
   label,
   onClose,
   children,

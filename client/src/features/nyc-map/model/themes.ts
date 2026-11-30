@@ -1,4 +1,5 @@
 import { readPlanSeed } from '@/features/landing/model/plan-seed';
+import { EVENT_KINDS, type EventKind } from './events';
 
 export const NYC_PATH = '/nyc';
 
@@ -99,7 +100,10 @@ export interface LiveTheme extends ThemeBase {
   pattern: ThemePattern;
   palette: Palette;
   aside: ThemeAside | null;
+  /** Curated places. Empty for an event theme, whose pins come from the event feed. */
   places: readonly ThemePlace[];
+  /** The kind of free event this theme maps, or null for a theme of curated places. */
+  events: EventKind | null;
 }
 
 /** A tile that says Coming soon until its events exist. */
@@ -177,7 +181,12 @@ export function parseTheme(value: unknown): ThemeResult {
     problems.push(`pattern must be one of ${PATTERNS.join(', ')}`);
   const palette = readPalette(value.palette, problems);
   const aside = readAside(value.aside, problems);
-  const places = readPlaces(value.places, problems);
+  const events = value.events ?? null;
+  if (events !== null && !(EVENT_KINDS as readonly unknown[]).includes(events))
+    problems.push(`events must be one of ${EVENT_KINDS.join(', ')}`);
+  const places = events === null ? readPlaces(value.places, problems) : [];
+  if (events !== null && value.places !== undefined)
+    problems.push('an event theme takes its pins from the event feed, so it lists no places');
 
   if (problems.length) return { ok: false, problems };
   return {
@@ -194,6 +203,7 @@ export function parseTheme(value: unknown): ThemeResult {
       palette,
       aside,
       places,
+      events: events as EventKind | null,
     },
   };
 }

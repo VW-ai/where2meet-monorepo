@@ -7,20 +7,39 @@ import { gridBackground } from './theme-style';
 const tileBase =
   'relative flex min-h-[150px] flex-col justify-between gap-3 overflow-hidden rounded-[22px] p-4 sm:min-h-[200px] sm:p-5';
 
-/** One tile per theme. Live themes link to their map; the rest say Coming soon. */
-export function ThemeTiles({ themes }: { themes: readonly Theme[] }) {
+/**
+ * One tile per theme. Live themes link to their map; the rest say Coming soon. An event
+ * theme's count is this week's events, or null when the feed could not load.
+ */
+export function ThemeTiles({
+  themes,
+  eventCounts = {},
+}: {
+  themes: readonly Theme[];
+  eventCounts?: Readonly<Record<string, number | null>>;
+}) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
       {themes.map((theme) => (
         <li key={theme.slug}>
-          {theme.status === 'live' ? <LiveTile theme={theme} /> : <SoonTile theme={theme} />}
+          {theme.status === 'live' ? (
+            <LiveTile theme={theme} count={countLine(theme, eventCounts[theme.slug])} />
+          ) : (
+            <SoonTile theme={theme} />
+          )}
         </li>
       ))}
     </ul>
   );
 }
 
-function LiveTile({ theme }: { theme: LiveTheme }) {
+function countLine(theme: LiveTheme, events: number | null | undefined): string | null {
+  if (!theme.events) return `${theme.places.length} places`;
+  if (events == null) return null;
+  return events === 0 ? 'Nothing this week' : `${events} this week`;
+}
+
+function LiveTile({ theme, count }: { theme: LiveTheme; count: string | null }) {
   const { palette } = theme;
   return (
     <Link
@@ -44,7 +63,7 @@ function LiveTile({ theme }: { theme: LiveTheme }) {
       <span className="relative max-w-[62%] text-[13px] leading-snug">
         {/* Phone tiles are narrow, so the name, the art and the count carry them. */}
         <span className="hidden opacity-85 sm:block">{theme.line}</span>
-        <span className="block font-semibold sm:mt-1">{theme.places.length} places</span>
+        {count && <span className="block font-semibold sm:mt-1">{count}</span>}
       </span>
       <ThemeIcon
         name={theme.marker}
