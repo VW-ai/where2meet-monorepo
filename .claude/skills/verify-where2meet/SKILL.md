@@ -38,7 +38,9 @@ Ports default to API 3000, client 3001, Postgres 5434 and Redis 6380. Shift them
 
 ### Maps key
 
-When `doppler` is installed and signed in, `up.sh` reads `GOOGLE_MAPS_WEB_API_KEY` from Doppler project `where2meet-ios`, config `prd`, and passes it to the API and client as process environment only. No script prints it or writes it to disk. Without Doppler, or with `W2M_DOPPLER=0`, the stack runs with no key. The map and address search then fail. Blog-post and city-page do not need the key. No run has checked create-event without it. A Doppler login can be scoped to a directory. A checkout under `/tmp` got no key on Victor's Mac, and `up.sh` said so.
+When `doppler` is installed and signed in, `up.sh` reads `GOOGLE_MAPS_WEB_API_KEY` from Doppler project `where2meet-ios`, config `prd`, and passes it to the API and client as process environment only. No script prints it or writes it to disk. Without Doppler, or with `W2M_DOPPLER=0`, the stack runs with no key. The map and address search then fail. Blog-post and city-page do not need the key. No run has checked create-event without it. Blog place cards and /nyc map pins do not call Google by default. `up.sh` sets `NEXT_PUBLIC_PLACES_STUB=1`, so cards show made-up names such as `Test place 1a2B` with a rating and no photo, and pins land at made-up spots around Midtown. Each real card or pin is a billed Place Details call per page view, and test runs once made 300 of them in an hour. Run with `W2M_LIVE_PLACES=1` only when the change is about the live Google data, and load as few pages as the check needs. Address search, venue search and routes still call Google.
+
+A Doppler login can be scoped to a directory. A checkout under `/tmp` got no key on Victor's Mac, and `up.sh` said so.
 
 ### A second instance
 

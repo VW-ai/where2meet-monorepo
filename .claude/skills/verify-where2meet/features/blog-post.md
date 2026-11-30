@@ -25,5 +25,5 @@ Preconditions:
 
 ## Gotchas
 
-- Card photos, ratings and addresses load in the browser from Google Maps. On localhost they stayed gray placeholders at network idle with the Doppler key. The cause is not checked. Judge the cards by their names and text.
+- Card names, ratings and addresses are made up by default (`Test place …`), with no photo, so a run costs nothing. Real Google data needs `W2M_LIVE_PLACES=1` on `up.sh`, and each card is then a billed Place Details call.
 - `up.sh` runs `npm run blog-photos`, which downloads cover photos from Wikimedia. Without network access it fails, and `up.sh` stops.

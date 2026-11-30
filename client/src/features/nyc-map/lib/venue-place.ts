@@ -1,3 +1,4 @@
+import { PLACES_STUBBED } from '@/shared/lib/google-maps/places-stub';
 import type { EventPin } from '../model/events';
 import { isPlaceId } from '../model/themes';
 
@@ -17,7 +18,7 @@ export async function findVenuePlace(
   pin: EventPin
 ): Promise<string | null> {
   if (pin.placeId) return pin.placeId;
-  if (!pin.venueName) return null;
+  if (!pin.venueName || PLACES_STUBBED) return null;
   if (found.has(pin.id)) return found.get(pin.id)!;
   let id: string | null = null;
   try {
