@@ -29,11 +29,11 @@ describe('publishVenue', () => {
     voteForVenue.mockReset().mockResolvedValue(undefined);
     publish.mockReset().mockResolvedValue(PUBLISHED);
     useVotingStore.setState({ voteForVenue, hasVotedFor: () => false });
-    useUIStore.setState({ activeView: 'participant' });
+    useUIStore.setState({ activeView: 'participant', isShareModalOpen: false });
     useMeetingStore.setState({ currentEvent: null });
   });
 
-  it('likes the venue, publishes it, and shows the venue list', async () => {
+  it('likes the venue, publishes it, and opens the invitation card', async () => {
     await publishVenue('event-1', VENUE, 'token');
 
     expect(voteForVenue).toHaveBeenCalledWith('event-1', 'venue-1', {
@@ -49,6 +49,7 @@ describe('publishVenue', () => {
     expect(publish).toHaveBeenCalledWith('event-1', 'venue-1', 'token');
     expect(useMeetingStore.getState().currentEvent).toBe(PUBLISHED);
     expect(useUIStore.getState().activeView).toBe('venue');
+    expect(useUIStore.getState().isShareModalOpen).toBe(true);
   });
 
   it('does not vote twice', async () => {
@@ -71,6 +72,7 @@ describe('publishVenue', () => {
     await expect(publishVenue('event-1', VENUE, 'token')).rejects.toThrow();
     expect(useMeetingStore.getState().currentEvent).toBeNull();
     expect(useUIStore.getState().activeView).toBe('participant');
+    expect(useUIStore.getState().isShareModalOpen).toBe(false);
   });
 });
 

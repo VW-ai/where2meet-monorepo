@@ -58,6 +58,8 @@ export async function publishVenue(eventId: string, venue: Venue, organizerToken
   useMeetingStore.getState().setCurrentEvent(updatedEvent);
   // Show the published venue in the liked venues section
   useUIStore.getState().setActiveView('venue');
+  // Picking is for telling the group, so the invitation card opens straight away
+  useUIStore.getState().openShareModal();
 }
 
 export async function unpublishVenue(eventId: string, organizerToken: string) {
