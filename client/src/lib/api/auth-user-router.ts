@@ -37,7 +37,10 @@ function shouldMockDomain(domain: 'auth' | 'users' | 'events' | 'venues'): boole
 /**
  * Proxy request to real backend
  */
-async function proxyToBackend(request: NextRequest, endpoint: string): Promise<NextResponse> {
+export async function proxyToBackend(
+  request: NextRequest,
+  endpoint: string
+): Promise<NextResponse> {
   try {
     const method = request.method;
     const url = `${BACKEND_URL}${endpoint}`;

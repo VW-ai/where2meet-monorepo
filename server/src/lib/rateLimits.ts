@@ -25,4 +25,9 @@ export const RATE_LIMITS = {
    * A map page asks once per view or switch, so 60 a minute leaves room for a shared Wi-Fi.
    */
   freeEvents: { rateLimit: { max: 60, timeWindow: "1 minute" } },
+  /**
+   * Place suggestions for the /nyc maps. Each one asks Google for the place's details, and a
+   * signed-in account is also capped per day, so this only stops a script cycling accounts.
+   */
+  suggestions: { rateLimit: { max: 20, timeWindow: "1 hour" } },
 } as const;
