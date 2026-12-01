@@ -22,6 +22,13 @@ export const PARTNER_NAMES: Record<Partner, string> = {
   amazon: 'Amazon',
 };
 
+const VIATOR_PID = 'P00335248';
+
+/** Where2Meet's Viator tracked link to New York City, tagged with the post that sent the click. */
+function viator(post: string): string {
+  return `https://www.viator.com/New-York-City/d687?pid=${VIATOR_PID}&mcid=42383&medium=link&campaign=${post}`;
+}
+
 const OFFERS: Record<string, readonly Offer[]> = {
   'basketball-courts-near-me-free-indoor-nyc': [
     {
@@ -54,7 +61,7 @@ const OFFERS: Record<string, readonly Offer[]> = {
       title: 'Evening tours and cruises in New York',
       blurb: 'A sunset cruise or a night tour when you want to plan something the day of.',
       target: 'https://www.viator.com/New-York-City/d687',
-      href: null,
+      href: viator('how-to-pick-a-date-spot'),
     },
   ],
   'how-to-pick-a-restaurant-for-a-group-dinner': [
@@ -79,7 +86,7 @@ const OFFERS: Record<string, readonly Offer[]> = {
       title: 'Group activities in New York',
       blurb: 'Cruises, tastings and tours that take a whole party.',
       target: 'https://www.viator.com/New-York-City/d687',
-      href: null,
+      href: viator('where-to-celebrate-birthday-new-york'),
     },
   ],
 };
