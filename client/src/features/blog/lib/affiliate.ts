@@ -29,6 +29,14 @@ function viator(post: string): string {
   return `https://www.viator.com/New-York-City/d687?pid=${VIATOR_PID}&mcid=42383&medium=link&campaign=${post}`;
 }
 
+const GETYOURGUIDE_PARTNER_ID = 'Q0K8MNV';
+const GETYOURGUIDE_FOOD = 'https://www.getyourguide.com/new-york-city-l59/food-drinks-tc103/';
+
+/** Where2Meet's GetYourGuide tracked link to `page`, in the form its link builder makes. */
+function getYourGuide(page: string, post: string): string {
+  return `${page}?partner_id=${GETYOURGUIDE_PARTNER_ID}&utm_medium=online_publisher&cmp=${post}`;
+}
+
 const OFFERS: Record<string, readonly Offer[]> = {
   'basketball-courts-near-me-free-indoor-nyc': [
     {
@@ -67,10 +75,10 @@ const OFFERS: Record<string, readonly Offer[]> = {
   'how-to-pick-a-restaurant-for-a-group-dinner': [
     {
       partner: 'getyourguide',
-      title: 'Food tours in Lower Manhattan',
+      title: 'Food tours in New York',
       blurb: 'A guided tasting walk works when the group cannot agree on one restaurant.',
-      target: 'https://www.getyourguide.com/new-york-city-l59/',
-      href: null,
+      target: GETYOURGUIDE_FOOD,
+      href: getYourGuide(GETYOURGUIDE_FOOD, 'how-to-pick-a-restaurant-for-a-group-dinner'),
     },
   ],
   'where-to-celebrate-birthday-new-york': [
