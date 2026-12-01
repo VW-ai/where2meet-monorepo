@@ -170,9 +170,10 @@ model User {
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
-  identities UserIdentity[]
-  sessions   UserSession[]
-  userEvents UserEvent[]
+  identities            UserIdentity[]
+  sessions              UserSession[]
+  userEvents            UserEvent[]
+  themePlaceSubmissions ThemePlaceSubmission[]
 
   @@index([email])
   @@map("user")
@@ -258,4 +259,26 @@ model FreeEvent {
   @@unique([source, sourceId])
   @@index([kind, startsAt])
   @@map("free_event")
+}
+
+// A place a signed-in visitor suggests for a /nyc theme map. It shows on the map only
+// after an admin approves it. Coordinates are never stored (Google's terms), only the ID.
+model ThemePlaceSubmission {
+  id         String    @id @default(uuid()) @db.Uuid
+  themeSlug  String    @map("theme_slug") @db.VarChar(40)
+  placeId    String    @map("place_id") @db.VarChar(255)
+  label      String    @db.VarChar(100)
+  note       String    @db.VarChar(280)
+  status     String    @default("pending") @db.VarChar(10) // 'pending' | 'approved' | 'rejected'
+  userId     String    @map("user_id") @db.VarChar(64)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  reviewedAt DateTime? @map("reviewed_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([themeSlug, placeId])
+  @@index([themeSlug, status])
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@map("theme_place_submission")
 }
