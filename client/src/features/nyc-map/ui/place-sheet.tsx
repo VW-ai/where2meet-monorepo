@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { MapPin, Navigation, Star, X } from 'lucide-react';
+import { MapPin, Navigation, Star, Users, X } from 'lucide-react';
 import { fetchPlaces } from '@/features/blog/lib/google-places';
 import { formatRating, type Credit, type PlaceSummary } from '@/features/blog/lib/places';
 import { planHref } from '@/features/landing/model/plan-seed';
-import { directionsUrl, themeSource, type LiveTheme, type ThemePlace } from '../model/themes';
+import type { MapPlace } from '../model/community';
+import { directionsUrl, themeSource, type LiveTheme } from '../model/themes';
 import { ThemeIcon } from './icons';
 
 export const focusRing =
@@ -62,7 +63,7 @@ export function PlaceSheet({
   onClose,
 }: {
   theme: LiveTheme;
-  place: ThemePlace;
+  place: MapPlace;
   onClose: () => void;
 }) {
   const [summary, setSummary] = useState<PlaceSummary | null | 'loading'>(
@@ -122,6 +123,7 @@ export function PlaceSheet({
           )}
         </div>
         <p className="text-[15px] leading-relaxed">{place.note}</p>
+        {place.community && <VisitorPick />}
         <Link
           href={planHref({ title: place.label, placeId: place.placeId, src: themeSource(theme) })}
           className={`mt-1 inline-flex min-h-12 items-center justify-center rounded-[14px] bg-[var(--accent)] px-4 text-center text-[15px] font-semibold text-[var(--accent-ink)] transition-[filter] hover:brightness-95 ${focusRing}`}
@@ -140,6 +142,16 @@ export function PlaceSheet({
         </a>
       </div>
     </Sheet>
+  );
+}
+
+/** Says the place and note came from a visitor, not from us. */
+function VisitorPick() {
+  return (
+    <p className="-mt-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)]">
+      <Users size={14} aria-hidden="true" />
+      Suggested by a visitor
+    </p>
   );
 }
 
@@ -197,20 +209,22 @@ function PhotoCredits({ credits }: { credits: Credit[] }) {
  */
 export function ListSheet({
   theme,
+  places,
   open,
   onClose,
   onSelect,
 }: {
   theme: LiveTheme;
+  places: readonly MapPlace[];
   open: boolean;
   onClose: () => void;
-  onSelect: (place: ThemePlace) => void;
+  onSelect: (place: MapPlace) => void;
 }) {
   const list = (
     <div className="px-2 pb-4 pt-3 md:pt-4">
-      <h2 className="px-3 pb-1 pr-12 text-[17px] font-bold">{theme.places.length} places</h2>
+      <h2 className="px-3 pb-1 pr-12 text-[17px] font-bold">{places.length} places</h2>
       <ul className="grid gap-0.5">
-        {theme.places.map((place) => (
+        {places.map((place) => (
           <li key={place.placeId}>
             <button
               type="button"
@@ -226,6 +240,9 @@ export function ListSheet({
               <span className="min-w-0">
                 <span className="block text-[15px] font-semibold leading-snug">{place.label}</span>
                 <span className="line-clamp-2 block text-[13px] leading-snug text-[var(--muted)]">
+                  {place.community && (
+                    <span className="font-semibold text-[var(--ink)]">Visitor pick · </span>
+                  )}
                   {place.note}
                 </span>
               </span>

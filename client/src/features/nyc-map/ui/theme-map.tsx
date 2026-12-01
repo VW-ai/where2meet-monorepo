@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { List } from 'lucide-react';
+import { List, Plus, Users } from 'lucide-react';
 import { loadGoogleMaps } from '@/shared/lib/google-maps/loader';
 import {
   clusterPoints,
@@ -15,11 +15,13 @@ import {
 import { mapStyle } from '../lib/map-style';
 import { createPinLayer, type PinLayer } from '../lib/pin-layer';
 import { fetchLocations } from '../lib/place-locations';
+import type { MapPlace } from '../model/community';
 import { hasEnded, inRange, type EventFeed, type EventPin, type EventRange } from '../model/events';
 import { NYC_PATH, themePath, type LiveTheme } from '../model/themes';
 import { EventListSheet, EventSheet, NYU_BADGE } from './event-sheet';
 import { ICON_VIEWBOX, ThemeIcon } from './icons';
 import { ListSheet, PlaceSheet } from './place-sheet';
+import { SuggestSheet } from './suggest-sheet';
 import { gridBackground, themeStyle } from './theme-style';
 
 const NYC_CENTER = { lat: 40.73, lng: -73.95 };
@@ -37,25 +39,29 @@ type MapState =
 /** Pins fanned out on a ring around the spot they share. */
 type Spread = { center: google.maps.LatLngLiteral; ids: readonly string[] };
 /** One pin: a curated place, keyed by its place ID, or an event, keyed by its own ID. */
-type Spot = { id: string; label: string; nyuOnly: boolean };
+type Spot = { id: string; label: string; nyuOnly: boolean; community: boolean };
 
 const RANGES: readonly { value: EventRange; label: string }[] = [
   { value: 'today', label: 'Today' },
   { value: 'week', label: 'This week' },
 ];
 const NO_PINS: readonly EventPin[] = [];
+const NO_PLACES: readonly MapPlace[] = [];
 
 /**
  * A full-screen NYC map in the theme's style, with its pins, card and list. An event
- * theme passes `feed`, and its pins are this week's live events instead of places.
+ * theme passes `feed`, and its pins are this week's live events instead of places. A place
+ * theme passes `places`: ours, then the visitor suggestions an admin approved.
  */
 export function ThemeMap({
   theme,
   themes,
+  places = NO_PLACES,
   feed = null,
 }: {
   theme: LiveTheme;
   themes: readonly { slug: string; name: string }[];
+  places?: readonly MapPlace[];
   feed?: EventFeed | null;
 }) {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -64,6 +70,7 @@ export function ThemeMap({
   const [placeLocations, setPlaceLocations] = useState<Locations | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const [zoom, setZoom] = useState<number | null>(null);
   const [spread, setSpread] = useState<Spread | null>(null);
   // The place whose pin or bubble takes focus once a bubble's zoom settles.
@@ -103,20 +110,26 @@ export function ThemeMap({
   const spots = useMemo(
     (): Spot[] =>
       hasFeed
-        ? rangePins.map((pin) => ({ id: pin.id, label: pin.title, nyuOnly: pin.nyuOnly }))
-        : theme.places.map((place) => ({
+        ? rangePins.map((pin) => ({
+            id: pin.id,
+            label: pin.title,
+            nyuOnly: pin.nyuOnly,
+            community: false,
+          }))
+        : places.map((place) => ({
             id: place.placeId,
             label: place.label,
             nyuOnly: false,
+            community: place.community,
           })),
-    [hasFeed, rangePins, theme]
+    [hasFeed, rangePins, places]
   );
   const eventLocations = useMemo(
     () => new Map(rangePins.map((pin) => [pin.id, { lat: pin.lat, lng: pin.lng }])),
     [rangePins]
   );
   const locations = hasFeed ? eventLocations : placeLocations;
-  const selectedPlace = theme.places.find((place) => place.placeId === selectedId) ?? null;
+  const selectedPlace = places.find((place) => place.placeId === selectedId) ?? null;
   const selectedEvent = rangePins.find((pin) => pin.id === selectedId) ?? null;
   const selected = selectedPlace ?? selectedEvent;
 
@@ -164,7 +177,7 @@ export function ThemeMap({
         if (hasFeed) return;
         return fetchLocations(
           maps,
-          theme.places.map((place) => place.placeId)
+          places.map((place) => place.placeId)
         ).then((found) => {
           if (active) setPlaceLocations(found);
         });
@@ -180,7 +193,7 @@ export function ThemeMap({
       setZoom(null);
       setSpread(null);
     };
-  }, [theme, hasFeed, mapless]);
+  }, [theme, places, hasFeed, mapless]);
 
   // Fit the pins once they are known, and again when the range changes.
   useEffect(() => {
@@ -234,6 +247,7 @@ export function ThemeMap({
       if (event.key !== 'Escape') return;
       setSelectedId(null);
       setListOpen(false);
+      setSuggestOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -445,15 +459,29 @@ export function ThemeMap({
         </p>
       )}
 
-      {!selected && !listOpen && spots.length > 0 && (
-        <button
-          type="button"
-          onClick={() => setListOpen(true)}
-          className="absolute bottom-[max(20px,env(safe-area-inset-bottom))] left-1/2 z-20 inline-flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(20,30,40,0.3)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        >
-          <List size={17} aria-hidden="true" />
-          List · {spots.length} {hasFeed ? (spots.length === 1 ? 'event' : 'events') : 'places'}
-        </button>
+      {!selected && !listOpen && !suggestOpen && (spots.length > 0 || !hasFeed) && (
+        <div className="absolute bottom-[max(20px,env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 gap-2">
+          {spots.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setListOpen(true)}
+              className={`${floating} bg-[var(--ink)] text-white`}
+            >
+              <List size={17} aria-hidden="true" />
+              List · {spots.length} {hasFeed ? (spots.length === 1 ? 'event' : 'events') : 'places'}
+            </button>
+          )}
+          {!hasFeed && (
+            <button
+              type="button"
+              onClick={() => setSuggestOpen(true)}
+              className={`${floating} bg-white text-[var(--ink)]`}
+            >
+              <Plus size={17} aria-hidden="true" />
+              Suggest a place
+            </button>
+          )}
+        </div>
       )}
 
       {hasFeed ? (
@@ -468,6 +496,7 @@ export function ThemeMap({
       ) : (
         <ListSheet
           theme={theme}
+          places={places}
           open={listOpen}
           onClose={() => setListOpen(false)}
           onSelect={(place) => select(place.placeId)}
@@ -475,6 +504,9 @@ export function ThemeMap({
       )}
       {selectedPlace && (
         <PlaceSheet theme={theme} place={selectedPlace} onClose={() => setSelectedId(null)} />
+      )}
+      {suggestOpen && (
+        <SuggestSheet theme={theme} places={places} onClose={() => setSuggestOpen(false)} />
       )}
       {selectedEvent && (
         <EventSheet
@@ -487,6 +519,9 @@ export function ThemeMap({
     </div>
   );
 }
+
+const floating =
+  'inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[15px] font-semibold shadow-[0_8px_20px_rgba(20,30,40,0.3)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
 
 const chip =
   'inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold shadow-[0_2px_8px_rgba(20,30,40,0.12)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
@@ -537,7 +572,13 @@ function Pin({
       <button
         type="button"
         data-place-ids={spot.id}
-        aria-label={spot.nyuOnly ? `${spot.label}, NYU only` : spot.label}
+        aria-label={
+          spot.nyuOnly
+            ? `${spot.label}, NYU only`
+            : spot.community
+              ? `${spot.label}, suggested by a visitor`
+              : spot.label
+        }
         aria-pressed={selected}
         onClick={() => onSelect(spot.id)}
         className={`absolute bottom-0 block -translate-x-1/2 cursor-pointer origin-bottom border-0 bg-transparent p-0 transition-[transform,opacity] duration-300 [transition-timing-function:cubic-bezier(.23,1,.32,1)] hover:scale-110 focus-visible:rounded-lg aria-pressed:scale-[1.3] ${markerFocus}`}
@@ -560,6 +601,14 @@ function Pin({
             className={`absolute -right-2.5 -top-1.5 rounded-full border-2 border-white px-1 text-[9px] font-bold leading-[13px] ${NYU_BADGE}`}
           >
             NYU
+          </span>
+        )}
+        {spot.community && (
+          <span
+            aria-hidden="true"
+            className="absolute -right-2 -top-1.5 grid h-[18px] w-[18px] place-items-center rounded-full border-2 border-white bg-[var(--ink)] text-white"
+          >
+            <Users size={9} strokeWidth={3} />
           </span>
         )}
       </button>
