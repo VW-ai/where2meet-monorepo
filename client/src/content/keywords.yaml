@@ -114,6 +114,9 @@
 - phrase: places for a family reunion
   occasion: family-reunion
   note: For reunion picks within a walk of one station, for Chicago's first family-reunion post, added 2026-11-28
+- phrase: family reunion restaurants
+  occasion: family-reunion
+  note: A list search for restaurants that seat a reunion's meals, added 2026-12-01 for San Francisco's first family-reunion post, in Union Square
 - phrase: class reunion venue
   occasion: class-reunion
 - phrase: where to hold a class reunion
