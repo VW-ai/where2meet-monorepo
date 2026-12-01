@@ -46,6 +46,8 @@ export const metadata: Metadata = {
   // },
 };
 
+const IMPACT_SITE_VERIFICATION = '89a3f5ec-35c7-410c-b45d-385c56ffa7b7';
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -63,6 +65,10 @@ export default function RootLayout({
   return (
     // The home page's opening sets data-intro on <html> before React hydrates.
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Impact (Fever's affiliate network) checks this tag, in this exact form, to verify the site. */}
+        <meta name="impact-site-verification" {...{ value: IMPACT_SITE_VERIFICATION }} />
+      </head>
       <body>
         {gaId && <GoogleAnalytics gaId={gaId} />}
         <SessionReplayScope />
