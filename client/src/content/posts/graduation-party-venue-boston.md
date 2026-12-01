@@ -1,6 +1,6 @@
 ---
-title: Graduation party venue ideas in Boston
-description: Eight picks for a lunch after commencement, a family dinner or a booked room, plus how to choose a graduation party venue when relatives fly into Logan.
+title: Graduation party venue rentals in Boston
+description: Seven rooms to rent in seven neighborhoods, from a Roxbury hall at $150 an hour to a Seaport beer hall, and what to ask a graduation party venue first.
 main_keyword: graduation party venue
 occasion: graduation-celebration
 time: null
@@ -10,32 +10,29 @@ budget: null
 city: boston
 town: null
 published_at: 2026-10-31
-updated_at: 2026-10-31
+updated_at: 2026-12-01
 places:
-  - place_id: ChIJMU7XDK5744kRpfx70sxEFEI
-    label: Rochambeau
-    note: Opening at 10 a.m. every day, this French restaurant on Boylston Street can seat the family right after a morning ceremony. It has event space, takes reservations and is expensive. Hynes Convention Center on the Green Line is about a 4-minute walk.
-  - place_id: ChIJBacLCHhw44kR-8yON3ajFas
-    label: 75 on Liberty Wharf
-    note: Families with relatives arriving from Logan can sit down here on the Seaport waterfront without crossing downtown. It takes reservations, suits groups and is moderately priced, opening at 10:30 a.m. on Saturday and 10 a.m. on Sunday. World Trade Center on the Silver Line is about a 6-minute walk.
-  - place_id: ChIJZ7s5k8x744kRIY0GX_xBoo0
-    label: Contessa Boston
-    note: Save this rooftop Italian restaurant for the splurge dinner, since it's very expensive and takes reservations for groups. On weekends it serves from 7 a.m. to 2:30 p.m., then again from 5 p.m. Arlington on the Green Line is about a 2-minute walk.
-  - place_id: ChIJrSFKORR644kR7Rnj3V5W4cE
-    label: MIDA
-    note: Pick this South End Italian restaurant when the family wants a reserved table at a moderate price. It opens at 10:30 a.m. on Saturday and Sunday, so a late brunch works too. Massachusetts Avenue on the Orange Line is about a 7-minute walk.
   - place_id: ChIJB939tp9w44kRdP9bWAyXKY4
     label: Hampshire House
-    note: Book this event venue on Beacon Street, across from the Public Garden, when grandparents, cousins and the graduate's friends all need one room. Ask for its open dates before you send invitations. Arlington on the Green Line is about an 8-minute walk.
-  - place_id: ChIJH9CZLYRw44kRB96v85hlWMo
-    label: 'State Room: A Longwood Venue'
-    note: Reserve this event space on the 33rd floor of 60 State Street for a full guest list that needs its own room. It keeps no regular opening hours, so contact the venue for a date. State station, on the Orange and Blue lines, is about a 2-minute walk.
-  - place_id: ChIJqXorrjx344kReViQcZKKldc
-    label: Upstairs at Bow
-    note: For a graduate whose friends live in Somerville or Cambridge, this event room above Bow Market keeps the party off the downtown T. It books by date, so reach out early. Union Square, the end of the Green Line D branch, is about a 10-minute walk.
-  - place_id: ChIJVyWAIfFx44kRCRdrX9pSCdM
-    label: Fete
-    note: Graduates who want to keep going after the family dinner can move to this Caribbean restaurant, open until 2 a.m. Wednesday to Sunday. It takes reservations and suits groups, but it's closed Monday and Tuesday. Downtown Crossing, on the Red and Orange lines, is about a 4-minute walk.
+    note: Grandparents who can't manage stairs get a wheelchair lift at the door and two elevators inside this Beacon Street house. Its second floor seats 85 for a plated meal or holds 200 for a reception, catering is in-house, and a social event gets four hours. Arlington station is about an 8-minute walk.
+  - place_id: ChIJy8-ipZ1644kRfvgwPIiLvsA
+    label: Harpoon Brewery & Beer Hall
+    note: For a crowd that wants a brewery instead of a plated dinner, this Seaport hall rents a semi-private Beer Room for 70 or half or all of the Beer Hall for up to 300. Food comes from its own kitchen, and event inquiries need at least three weeks' notice. Design Center on the Silver Line SL2 is about a 6-minute walk.
+  - place_id: ChIJB3DC0s1744kRMr_wVugLYL0
+    label: Southie Event Spaces
+    note: Three rooms of different sizes share this West Broadway building, the Lithuanian Club, so a guest list that grows can move up a floor. The Baltic Room takes up to 75, and the Amber Room seats 130. It has an elevator, and Broadway on the Red Line is about a 12-minute walk.
+  - place_id: ChIJGajkXzt744kR5Cj9j-FI8C4
+    label: La SALA Boston
+    note: Rent this open-floor hall by the hour when the budget is tight, from $150 an hour with a two-hour minimum. A small kitchenette serves a caterer, the entrance is at street level, and a 50 percent deposit holds the date. Nubian station is about a 2-minute walk.
+  - place_id: ChIJz2210k9644kRB7kfHVqJVkU
+    label: Dorchester Brewing Company
+    note: Relatives who drive in can park free in the 100-plus spaces next door, held for events Thursday to Sunday. The brewery books groups of 25 to 420, M&M BBQ inside the taproom caters, and a cake needs approval ahead. JFK/UMass on the Red Line is about a 15-minute walk.
+  - place_id: ChIJC-HTrSx444kR-l-_kuo1HRg
+    label: Garage B Events at The Speedway
+    note: Families driving in from the western suburbs can seat 180 for dinner in this room on Soldiers Field Road, or fit 240 at most. There's no kitchen, so you hire a caterer, and the rental includes 12 hours for setup, the party and breakdown. Boston Landing commuter rail station is about an 18-minute walk.
+  - place_id: ChIJlbK9_spw44kR8zCGxylv7uw
+    label: Warehouse XI - Boston Event Space
+    note: Book this Union Square warehouse when the graduate's friends from Cambridge and Somerville fill half the list. It holds up to 150 and rents for the whole day, 8 a.m. to 11:45 p.m., with the whole venue to yourselves. Union Square, the end of the Green Line D branch, is about a 6-minute walk.
 images:
   - file_name: hampshire-house-beacon-street-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cheers_Beacon_Hill_-_Bull_%26_Finch_Pub_%2854953358762%29.jpg/1280px-Cheers_Beacon_Hill_-_Bull_%26_Finch_Pub_%2854953358762%29.jpg
@@ -47,14 +44,14 @@ images:
     author: ajay_suresh
     license: CC BY 4.0
     cropped: false
-  - file_name: sixty-state-street-tower-boston.jpg
-    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Sixty_State_Street%2C_Boston_MA.jpg/1280px-Sixty_State_Street%2C_Boston_MA.jpg
-    page_url: https://commons.wikimedia.org/wiki/File:Sixty_State_Street,_Boston_MA.jpg
+  - file_name: nubian-station-bus-canopy-roxbury.jpg
+    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Dudley_Square_MBTA_station.jpg/1280px-Dudley_Square_MBTA_station.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Dudley_Square_MBTA_station.jpg
     width: 1280
-    height: 1707
-    alt: The 60 State Street tower in Downtown Boston, seen from below
-    caption: 60 State Street, home of the State Room, about a 2-minute walk from State station
-    author: John Phelan
+    height: 808
+    alt: The green metal roof and copper cupolas of the bus station at Nubian Square in Roxbury, with a bus under the canopy
+    caption: Nubian station in Roxbury, then named Dudley Square, in June 2011
+    author: Tim Pierce
     license: CC BY 3.0
     cropped: false
   - file_name: union-square-somerville-autumn.jpg
@@ -63,72 +60,72 @@ images:
     width: 1280
     height: 853
     alt: A sidewalk and bike lane through Union Square in Somerville under yellow autumn trees, with low brick buildings ahead
-    caption: Union Square in Somerville, near Bow Market and the Green Line D branch
+    caption: Union Square in Somerville, a few minutes on foot from Warehouse XI and the Green Line D branch
     author: 4300streetcar
     license: CC BY 4.0
     cropped: false
 ---
 
-A good graduation party venue in Boston is one you can book for the right hour, close to the station your guests already use. For a morning ceremony that means a reserved lunch, and for a big family it means a room of your own. Grandparents are flying into Logan, the graduate's friends live in Somerville, and everyone wants to celebrate the same afternoon.
+A graduation party venue in Boston is a room you rent by date for the whole guest list, in the part of town your guests can reach. Choose the neighborhood first and the room second, because a Seaport beer hall and a Roxbury hall rented by the hour solve different problems. The list has passed 40 names, and the graduate wants friends there too.
 
-This post lists eight places, then covers lunch or dinner, when to book a private room, and which stations suit which guests. It's part of our guide to [Boston](/blog/boston).
+This post lists seven rooms, then covers which area suits your guests, what to ask before you sign and how the date changes the price. It's part of our guide to [Boston](/blog/boston).
 
-## Which graduation party venue in Boston fits your group?
+## Which graduation party venue in Boston fits your guest list?
 
-Match the place to the meal and the head count. Five are restaurants that take reservations, and three are event spaces you book by date.
+Start with the head count and whether you want the food handled for you. Every room here books by inquiry, not by table reservation.
 
 :::places
 
-Hours, price levels and reservation details on these cards come from Google Maps as of October 2026. Each walk time starts at the MBTA station the note names.
+The addresses and walk times on these cards come from Google Maps as of December 2026, walking from the MBTA stop each note names. Capacities, prices and catering rules come from each venue's own website.
 
-## Should the party be lunch after the ceremony or dinner that night?
+## Which part of Boston should host the party?
 
-Choose lunch when the ceremony ends before noon and relatives drive home the same day. Choose dinner when the graduate wants friends there too.
+Put the room near the guests who travel farthest or move slowest. That's usually the grandparents, not the graduate.
 
-On weekends, Contessa, Rochambeau, 75 on Liberty Wharf and MIDA all serve before 11 a.m. That gives you a table soon after a morning ceremony. Book for the time the ceremony ends plus the trip over, not for the time it ends. Gowns, photos and finding parents in a crowd all take longer than planned.
+- **Relatives flying into Logan.** The Silver Line SL1 runs from the airport terminals to World Trade Center, about a 12-minute walk from Harpoon.
+- **Relatives who drive.** Dorchester Brewing has free event parking Thursday to Sunday, and Garage B sells extra guest parking on those days if you ask ahead. Hampshire House offers discounted validations at the Boston Common Garage, about a quarter mile away.
+- **Friends in Cambridge and Somerville.** The Green Line reaches Union Square for Warehouse XI, and the Red Line reaches Broadway and JFK/UMass for South Boston and Dorchester.
+- **Family in Roxbury or Mattapan.** La SALA is next to [Nubian station](https://www.mbta.com/stops/place-nubn), where the Silver Line and many bus routes meet.
 
-A dinner gives you more room to choose. Contessa, MIDA and 75 on Liberty Wharf serve until at least 10 p.m. every night, so a 6 p.m. booking leaves time for toasts.
+![](nubian-station-bus-canopy-roxbury.jpg)
 
-## When does a graduation party need a private room?
+## What should you ask a venue before you book?
 
-Book an event space once the guest list is longer than one table. Ask each venue for its capacity and minimum spend before you send a single invitation.
+Ask four things: the seated count, who cooks, what the price covers and how many hours you get.
 
-- **Hampshire House** suits a family party on the Beacon Hill side of the Public Garden.
-- **The State Room** suits a downtown reception a short walk from the Orange and Blue lines.
-- **Upstairs at Bow** suits a party for friends who live north of the river.
+- **Seated or standing.** Hampshire House's second floor holds 200 for a reception but seats 85 for a meal.
+- **Who cooks.** Hampshire House and Harpoon cater in-house, and Harpoon doesn't allow outside food. Garage B has no kitchen and charges a fee for a caterer off its list.
+- **What the price covers.** La SALA and Warehouse XI publish their rates. Hampshire House sets a food and beverage minimum that changes with the date and time.
+- **How long you get.** Hampshire House gives a social event four hours. Garage B's rental covers 12 hours, setup and cleanup included.
 
-These three book by date. Settle the venue first, then set the party's day around what it has open. If the guest list fits a big table after all, see our [restaurant for a big group in Boston](/blog/boston/restaurant-big-group-boston).
+If the guest list turns out to fit a long table after all, see our [restaurant for a big group in Boston](/blog/boston/restaurant-big-group-boston).
 
-![](sixty-state-street-tower-boston.jpg)
+## When should you hold the graduation party?
 
-## Which station works for relatives and friends?
+Hold it the weekend after commencement, or on a weeknight, if the ceremony weekend is taken. Rooms rent by date, so let the venue set the day.
 
-Start from where the oldest guests arrive. They're the ones who should transfer least.
+May is peak season at several rooms. From May to October, Warehouse XI charges $7,500 for a Saturday and $2,500 for a Monday to Wednesday, so a party on the Wednesday after a Saturday ceremony costs a third as much. Garage B also prices May to December higher than January to April.
 
-- **From Logan Airport.** The Blue Line runs from Airport station to State. The Silver Line SL1 runs from the terminals to World Trade Center and South Station.
-- **From the suburbs.** Commuter rail trains stop at South Station, Back Bay and North Station.
-- **From Cambridge and Somerville.** The Red Line reaches Downtown Crossing, and the Green Line D branch runs from Union Square.
-
-If the graduates head out after dinner, check the MBTA's [subway guide](https://www.mbta.com/guides/subway-guide). It says to reach a downtown transfer station by 1:30 a.m. on Friday and Saturday to make the last connections.
+Send inquiries as soon as the school posts its date. If the party runs late, check the MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) for the last trains home.
 
 ![](union-square-somerville-autumn.jpg)
 
-Planning a family gathering that isn't tied to a ceremony? See [where to have a family reunion in Boston](/blog/boston/where-to-have-family-reunion-boston). For the same occasion in New York, see [where to celebrate graduation in downtown NYC](/blog/new-york/lower-manhattan/where-to-celebrate-graduation-lower-manhattan).
+For the same occasion in New York, see [where to celebrate graduation in downtown NYC](/blog/new-york/lower-manhattan/where-to-celebrate-graduation-lower-manhattan).
 
 ## How to do it in Where2Meet
 
-Send one [Where2Meet](/) link to the family chat and to the graduate's friends, and nobody needs an account to open it. The graduate adds the campus, and a parent adds the hotel or Logan Airport for relatives who are flying in. Compare a lunch spot near campus with a dinner room downtown by transit time, let everyone vote, and the parent hosting makes the final pick.
+Before you call any venue, send one [Where2Meet](/) link to the family and the graduate's friends, and have each person add the station or neighborhood they'll leave from. Compare driving and transit times to two rooms on opposite sides of town, such as Warehouse XI and Dorchester Brewing. Everyone votes, and the host who signs the rental contract picks the room.
 
 ## Common questions
 
-### How far ahead should you book a graduation party venue in Boston?
+### How much does a graduation party venue cost in Boston?
 
-Book as soon as the ceremony date is set. Other graduates' families want the same weekend, and event spaces book by date.
+La SALA starts at $150 an hour with a two-hour minimum. Warehouse XI runs from $2,500 to $7,500 for a full day. Hampshire House doesn't publish prices, so ask for its food and beverage minimum on your date.
 
-### Is there a moderately priced place for a graduation dinner in Boston?
+### Can you bring your own food to a graduation party venue?
 
-MIDA and 75 on Liberty Wharf are both moderately priced and take reservations. Rochambeau is expensive, and Contessa is very expensive.
+Harpoon doesn't allow outside food, and Dorchester Brewing allows it only by arrangement with its events manager. Garage B expects you to hire a caterer and charges a fee for one off its list.
 
-### Where can graduates go after the family dinner?
+### How many guests need a rented room instead of a restaurant?
 
-Fete is the late pick in this list, a short walk from the Red and Orange lines. Plan the trip home around the last T connections.
+Rent a room once the list is longer than one restaurant table. The smallest rooms here, Harpoon's Beer Room and Southie Event Spaces' Baltic Room, hold 70 and 75.
