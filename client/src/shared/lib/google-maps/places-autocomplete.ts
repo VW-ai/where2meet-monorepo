@@ -34,6 +34,8 @@ export async function searchPlacesAutocomplete(
     types?: string[];
     location?: google.maps.LatLng | google.maps.LatLngLiteral;
     radius?: number;
+    /** Only places inside this box come back, unlike `location`, which only ranks them. */
+    restriction?: google.maps.LatLngBoundsLiteral;
   }
 ): Promise<PlacePrediction[]> {
   if (!query || query.length < 2) {
@@ -46,7 +48,9 @@ export async function searchPlacesAutocomplete(
   const { suggestions } = await maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
     input: query,
     includedPrimaryTypes: options?.types,
-    locationBias: location && radius ? { center: location, radius } : undefined,
+    locationBias:
+      !options?.restriction && location && radius ? { center: location, radius } : undefined,
+    locationRestriction: options?.restriction,
   });
 
   return suggestions.flatMap(({ placePrediction }) =>

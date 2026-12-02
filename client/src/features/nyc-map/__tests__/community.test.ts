@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mergePlaces } from '../model/community';
+import { inNycAddress, mergePlaces } from '../model/community';
 
 const OURS = {
   placeId: 'ChIJuw6oHVZZwokRzYyh9VP9irE',
@@ -37,5 +37,16 @@ describe('mergePlaces', () => {
       ]
     );
     expect(merged.map((place) => place.label)).toEqual([OURS.label]);
+  });
+});
+
+describe('inNycAddress', () => {
+  it('keeps New York results and drops New Jersey ones', () => {
+    expect(inNycAddress('Brooklyn, NY, USA')).toBe(true);
+    expect(inNycAddress('Mercer Street, New York, NY, USA')).toBe(true);
+    expect(inNycAddress('New York, NY 10003, USA')).toBe(true);
+    expect(inNycAddress('Main Street, Chatham, NJ, USA')).toBe(false);
+    expect(inNycAddress('Jersey City, NJ, USA')).toBe(false);
+    expect(inNycAddress('Newark, NJ 07102')).toBe(false);
   });
 });

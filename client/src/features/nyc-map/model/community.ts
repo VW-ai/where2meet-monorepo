@@ -5,6 +5,17 @@ export interface MapPlace extends ThemePlace {
   community: boolean;
 }
 
+/**
+ * A box around the five boroughs, as the API checks. Searches stay inside it, though it
+ * also covers Jersey City and Newark, so `inNycAddress` drops those.
+ */
+export const NYC_BOUNDS = { south: 40.49, north: 40.92, west: -74.26, east: -73.7 };
+
+/** True for a search result's second line in New York State, as "Brooklyn, NY, USA". */
+export function inNycAddress(secondaryText: string): boolean {
+  return /(^|,\s*)(NY|New York)(,|\s+\d{5}|$)/.test(secondaryText.trim());
+}
+
 /** The longest note a visitor can write, as the API enforces. */
 export const NOTE_MAX = 280;
 

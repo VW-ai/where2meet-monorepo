@@ -9,12 +9,10 @@ import {
   searchPlacesAutocomplete,
   type PlacePrediction,
 } from '@/shared/lib/google-maps/places-autocomplete';
-import { NOTE_MAX, type MapPlace } from '../model/community';
+import { inNycAddress, NOTE_MAX, NYC_BOUNDS, type MapPlace } from '../model/community';
 import { themePath, type LiveTheme } from '../model/themes';
 import { focusRing, Sheet } from './place-sheet';
 
-const NYC_CENTER = { lat: 40.73, lng: -73.95 };
-const SEARCH_RADIUS_METERS = 30_000;
 /** Each keystroke would be a billed Google request, so the search waits for a pause. */
 const SEARCH_DELAY_MS = 300;
 
@@ -87,6 +85,8 @@ function SuggestForm({
 }) {
   const [query, setQuery] = useState('');
   const [predictions, setPredictions] = useState<PlacePrediction[]>([]);
+  // The query whose search found nothing in New York City, so the sheet can say so.
+  const [emptyQuery, setEmptyQuery] = useState<string | null>(null);
   const [chosen, setChosen] = useState<Chosen | null>(null);
   const [note, setNote] = useState('');
   const [sending, setSending] = useState<Sending>({ status: 'editing', error: null });
@@ -100,9 +100,13 @@ function SuggestForm({
     }
     let active = true;
     const timer = setTimeout(() => {
-      searchPlacesAutocomplete(query, { location: NYC_CENTER, radius: SEARCH_RADIUS_METERS })
+      searchPlacesAutocomplete(query, { restriction: NYC_BOUNDS })
         .then((found) => {
-          if (active) setPredictions(found.slice(0, 5));
+          // The API refuses a place outside the five boroughs, so the search never offers one.
+          const inNyc = found.filter((prediction) => inNycAddress(prediction.secondary_text));
+          if (!active) return;
+          setPredictions(inNyc.slice(0, 5));
+          setEmptyQuery(inNyc.length === 0 ? query : null);
         })
         .catch((error: unknown) => {
           console.error('[nyc-map] Place search failed:', error);
@@ -207,6 +211,11 @@ function SuggestForm({
               </li>
             ))}
           </ul>
+        )}
+        {!chosen && emptyQuery === query && (
+          <p className="text-[13px] text-[var(--muted)]">
+            No places in New York City match. This map only takes spots in the five boroughs.
+          </p>
         )}
         {listed && (
           <p className="text-[13px] text-[var(--muted)]">That place is already on this map.</p>
