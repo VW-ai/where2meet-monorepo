@@ -1,5 +1,5 @@
 /**
- * POST /api/dive/answers - A player's answer to today's NYC Deep Dive question.
+ * POST /api/dive/answers - A player's answer to one NYC Deep Dive round.
  * It goes through here so the API rate limits by the visitor's IP, not Vercel's.
  */
 

@@ -1,11 +1,9 @@
 import { MUTED, renderShareCard } from '@/lib/og/share-card';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
-import { loadTodayQuestion } from '@/features/nyc-dive/lib/today';
 
 export const alt = 'NYC Deep Dive: name a New York City place few others will';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const revalidate = 3600;
 
 const NAVY = '#16324a';
 const BANDS = ['#d6edf2', '#a8d5e2', '#6fb3c9', '#3b84a1', '#1d5470'];
@@ -70,8 +68,7 @@ function GaugeCard() {
   );
 }
 
-export default async function DiveOpengraphImage() {
-  const question = await loadTodayQuestion();
+export default function DiveOpengraphImage() {
   return renderShareCard({
     card: <GaugeCard />,
     text: (
@@ -89,7 +86,7 @@ export default async function DiveOpengraphImage() {
             textWrap: 'balance',
           }}
         >
-          {question?.prompt ?? 'Name a New York City place few others will.'}
+          Seven questions a day. Name NYC places few others will.
         </div>
         <div style={{ marginTop: 20, fontSize: 28, lineHeight: 1.35, color: MUTED }}>
           The fewer people who pick it, the deeper you dive.

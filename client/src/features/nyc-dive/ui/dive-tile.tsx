@@ -26,7 +26,7 @@ export function DiveTile() {
           NYC Deep Dive
         </span>
         <span className="mt-1.5 block text-[14px] leading-snug text-white/80">
-          A daily question. Name a place few others will.
+          Seven questions a day. Name places few others will.
         </span>
       </span>
       <ChevronRight

@@ -1,12 +1,34 @@
 import type { PlacePrediction } from './places-autocomplete';
 
 const STUB_PLACES: readonly PlacePrediction[] = [
-  ['stub_peter_luger_steak_house', 'Peter Luger Steak House', 'Broadway, Brooklyn, NY, USA'],
-  ['stub_keens_steakhouse_midtown', 'Keens Steakhouse', 'West 36th Street, New York, NY, USA'],
-  ['stub_old_homestead_steakhouse', 'Old Homestead Steakhouse', '9th Avenue, New York, NY, USA'],
-  ['stub_ridgewood_chop_house_queens', 'Ridgewood Chop House', 'Myrtle Avenue, Ridgewood, NY, USA'],
-  ['stub_joes_pizza_carmine_street', "Joe's Pizza", 'Carmine Street, New York, NY, USA'],
-  ['stub_hoboken_chop_house_nj', 'Hoboken Chop House', 'Washington Street, Hoboken, NJ, USA'],
+  ['stub_peter_luger_steak_house', 'Peter Luger Steak House', '178 Broadway, Brooklyn, NY, USA'],
+  ['stub_keens_steakhouse_midtown', 'Keens Steakhouse', '72 W 36th St, New York, NY, USA'],
+  ['stub_old_homestead_steakhouse', 'Old Homestead Steakhouse', '56 9th Ave, New York, NY, USA'],
+  [
+    'stub_ridgewood_chop_house_queens',
+    'Ridgewood Chop House',
+    '60-12 Myrtle Ave, Ridgewood, NY, USA',
+  ],
+  ['stub_joes_pizza_carmine_street', "Joe's Pizza", '7 Carmine St, New York, NY, USA'],
+  ['stub_di_fara_pizza_midwood', 'Di Fara Pizza', '1424 Avenue J, Brooklyn, NY, USA'],
+  ['stub_grimaldis_pizzeria_dumbo', "Grimaldi's Pizzeria", '1 Front St, Brooklyn, NY, USA'],
+  [
+    'stub_denninos_pizzeria_staten_island',
+    "Denino's Pizzeria",
+    '524 Port Richmond Ave, Staten Island, NY, USA',
+  ],
+  ['stub_zero_otto_nove_bronx', 'Zero Otto Nove', '2357 Arthur Ave, Bronx, NY, USA'],
+  ['stub_joes_shanghai_flushing', "Joe's Shanghai", '136-21 37th Ave, Flushing, NY, USA'],
+  ['stub_ippudo_east_village', 'Ippudo NY', '65 4th Ave, New York, NY, USA'],
+  ['stub_ess_a_bagel_midtown', 'Ess-a-Bagel', '831 3rd Ave, New York, NY, USA'],
+  ['stub_devocion_williamsburg', 'Devoción', '69 Grand St, Brooklyn, NY, USA'],
+  [
+    'stub_little_canal_coffee_queens',
+    'Little Canal Coffee',
+    '10-34 47th Rd, Long Island City, NY, USA',
+  ],
+  ['stub_moma_midtown', 'The Museum of Modern Art', '11 W 53rd St, New York, NY, USA'],
+  ['stub_yonkers_chop_house', 'Yonkers Chop House', '1 Larkin Plaza, Yonkers, NY, USA'],
 ].map(([place_id, main_text, secondary_text]) => ({
   place_id,
   main_text,

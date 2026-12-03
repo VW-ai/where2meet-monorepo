@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 
 const BANDS = ['#d6edf2', '#a8d5e2', '#6fb3c9', '#3b84a1', '#1d5470'];
-const TICKS = [0, 20, 40, 60, 80, 100];
 const DIVE_MS = 1800;
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -32,8 +31,13 @@ function useDiveCount(target: number): number {
   return shown;
 }
 
-export function DepthGauge({ depth }: { depth: number | null }) {
-  const target = depth ?? 0;
+function ticks(max: number): number[] {
+  const step = max <= 100 ? 20 : 100;
+  return Array.from({ length: Math.floor(max / step) + 1 }, (_, index) => index * step);
+}
+
+export function DepthGauge({ depth, max = 100 }: { depth: number | null; max?: number }) {
+  const target = ((depth ?? 0) / max) * 100;
   const [sunk, setSunk] = useState(false);
   useEffect(() => {
     const frame = requestAnimationFrame(() => setSunk(true));
@@ -57,9 +61,13 @@ export function DepthGauge({ depth }: { depth: number | null }) {
           <div className="absolute left-1/2 top-0 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-[#16324a] shadow-[0_2px_8px_rgba(22,50,74,0.35)]" />
         </div>
       </div>
-      <div className="relative h-[260px] w-7 text-[11px] tabular-nums text-[#5b6169] sm:h-[300px]">
-        {TICKS.map((tick) => (
-          <span key={tick} className="absolute left-0 -translate-y-1/2" style={{ top: `${tick}%` }}>
+      <div className="relative h-[260px] w-8 text-[11px] tabular-nums text-[#5b6169] sm:h-[300px]">
+        {ticks(max).map((tick) => (
+          <span
+            key={tick}
+            className="absolute left-0 -translate-y-1/2"
+            style={{ top: `${(tick / max) * 100}%` }}
+          >
             {tick === 0 ? '0 m' : tick}
           </span>
         ))}
