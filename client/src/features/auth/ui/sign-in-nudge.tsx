@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuthStore } from '@/features/auth/model/auth-store';
-import { NUDGE_ACTIVE_SECONDS, useSignInNudge } from '@/features/auth/model/sign-in-nudge';
+import { useSignInNudge } from '@/features/auth/model/sign-in-nudge';
 import {
   GoogleSignInButton,
   isGoogleSignInEnabled,
@@ -52,24 +52,9 @@ export function SignInNudge({ eventId }: { eventId: string }) {
   const signedOut = isAuthInitialized && !isAuthenticated;
   const pageBusy = tutorialActive || modalOpen || portalRunning;
 
-  // With no key action, ask once after 30 seconds the tab was actually in view
-  useEffect(() => {
-    if (!signedOut) return;
-    let seconds = 0;
-    const timer = setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
-      seconds += 1;
-      if (seconds >= NUDGE_ACTIVE_SECONDS) {
-        clearInterval(timer);
-        useSignInNudge.getState().request('time');
-      }
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [signedOut]);
-
   useEffect(() => {
     if (phase.status !== 'pending' || !signedOut || pageBusy) return;
-    const timer = setTimeout(show, phase.trigger === 'time' ? 0 : AFTER_ACTION_MS);
+    const timer = setTimeout(show, AFTER_ACTION_MS);
     return () => clearTimeout(timer);
   }, [phase, signedOut, pageBusy, show]);
 

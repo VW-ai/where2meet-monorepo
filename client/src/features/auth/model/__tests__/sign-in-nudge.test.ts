@@ -22,7 +22,7 @@ describe('sign-in nudge', () => {
 
   it('shows once per visit for the first trigger, and a dismiss snoozes it for a week', () => {
     requestSignInNudge('vote');
-    requestSignInNudge('time');
+    requestSignInNudge('pick');
     store().show();
     expect(store().phase).toEqual({ status: 'open', trigger: 'vote' });
 
@@ -33,7 +33,7 @@ describe('sign-in nudge', () => {
 
     // Next visit, still snoozed
     useSignInNudge.setState({ phase: { status: 'idle' } });
-    requestSignInNudge('join');
+    requestSignInNudge('pick');
     expect(store().phase).toEqual({ status: 'idle' });
   });
 });

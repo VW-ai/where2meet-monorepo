@@ -1,10 +1,9 @@
 import { create } from 'zustand';
 import { trackEvent } from '@/lib/analytics/events';
 
-// What asked for the "save this plan" prompt on a meeting page
-export type NudgeTrigger = 'join' | 'location' | 'vote' | 'time';
-
-export const NUDGE_ACTIVE_SECONDS = 30;
+// What asked for the "save this plan" prompt: a moment that shows the plan is worth keeping,
+// liking a place or the organizer picking one. Joining or adding a start comes too early.
+export type NudgeTrigger = 'vote' | 'pick';
 const SNOOZE_KEY = 'w2m-sign-in-nudge-snoozed-until';
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 
