@@ -79,7 +79,6 @@ function answerView(round: Round, mine: DiveAnswer, picks: number, validTotal: n
   };
 }
 
-/** A player's answers and depths for a set of rounds, in three queries however many rounds. */
 async function progress(
   db: PrismaClient,
   rounds: readonly Round[],

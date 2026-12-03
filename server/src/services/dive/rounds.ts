@@ -28,7 +28,6 @@ function daysSinceLaunch(date: string): number {
   return Math.max(0, Math.round((Date.parse(date) - Date.parse(LAUNCH_DATE)) / DAY_MS));
 }
 
-/** Day d takes the bank's next seven questions, so consecutive days never share one. */
 export function dailyQuestions(day: number): Question[] {
   return Array.from(
     { length: QUESTIONS_PER_DIVE },
@@ -64,7 +63,6 @@ export function roundById(id: string): Round | null {
   return dailyDive(date).rounds.find((round) => round.id === id) ?? null;
 }
 
-/** Packs stay open; a daily round takes answers only on its own New York day. */
 export function isOpen(round: Round, today: string): boolean {
   return round.context.kind === "pack" || round.context.date === today;
 }
