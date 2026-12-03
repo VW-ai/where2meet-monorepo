@@ -42,7 +42,7 @@ When `doppler` is installed and signed in, `up.sh` reads `GOOGLE_MAPS_WEB_API_KE
 
 ### Stubbed places
 
-`W2M_PLACES_STUB=1 .claude/skills/verify-where2meet/scripts/up.sh` skips Doppler. The API answers place lookups, and the client's place search, from one fixed list of places, kept in `server/src/lib/places/stub.ts` and `client/src/shared/lib/google-maps/places-stub.ts`: three steakhouses with over 1,000 Google reviews, one with 64, a pizza place, and a steakhouse in Hoboken. NYC Deep Dive needs it to run without a Maps key.
+`W2M_PLACES_STUB=1 .claude/skills/verify-where2meet/scripts/up.sh` skips Doppler. The API answers place lookups, and the client's place search, from one fixed list of places, kept in `server/src/lib/places/stub.ts` and `client/src/shared/lib/google-maps/places-stub.ts`: fifteen places across the five boroughs, with ratings, review counts and types chosen so every NYC Deep Dive condition can pass or miss, plus a steakhouse in Hoboken for the area check. NYC Deep Dive needs it to run without a Maps key.
 
 ### A second instance
 

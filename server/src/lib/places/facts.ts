@@ -5,19 +5,21 @@
  */
 
 import { config } from "../config.js";
+import { boroughOf } from "../geo/nyc.js";
 import { cacheFacts, getCachedFacts } from "./cache.js";
 import { withRetry } from "./client.js";
 import { PlaceNotFoundError, PlacesApiError } from "./errors.js";
 import { stubFacts } from "./stub.js";
 import type { PlaceFacts } from "./types.js";
 
-const FIELD_MASK = "id,displayName,types,userRatingCount,location,formattedAddress";
+const FIELD_MASK = "id,displayName,types,userRatingCount,rating,location,formattedAddress";
 
 interface NewPlace {
   id: string;
   displayName?: { text: string };
   types?: string[];
   userRatingCount?: number;
+  rating?: number;
   location?: { latitude: number; longitude: number };
   formattedAddress?: string;
 }
@@ -38,13 +40,16 @@ async function fetchFacts(placeId: string): Promise<PlaceFacts> {
   }
   const place = (await response.json()) as NewPlace;
   if (!place.location) throw new PlaceNotFoundError(placeId);
+  const address = place.formattedAddress ?? "";
   return {
     placeId: place.id,
     name: place.displayName?.text ?? "",
     types: place.types ?? [],
     reviewCount: place.userRatingCount ?? 0,
+    rating: place.rating ?? null,
     location: { lat: place.location.latitude, lng: place.location.longitude },
-    address: place.formattedAddress ?? "",
+    address,
+    borough: boroughOf(address),
   };
 }
 

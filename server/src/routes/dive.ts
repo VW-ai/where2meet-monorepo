@@ -1,106 +1,179 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import type { Prisma, PrismaClient } from "@prisma/client";
+import type { DiveAnswer, PrismaClient } from "@prisma/client";
 import { z } from "zod";
 import { getPlaceFacts, PlaceNotFoundError } from "../lib/places/index.js";
 import { RATE_LIMITS } from "../lib/rateLimits.js";
-import { diveDepth, judge, type MissReason, type Verdict } from "../services/dive/game.js";
-import { newYorkDate, roundById, roundOn, type Round } from "../services/dive/questions.js";
+import { judge, MISS_REASONS, roundDepth, type MissReason } from "../services/dive/game.js";
+import { packBySlug, PACKS } from "../services/dive/packs.js";
+import {
+  dailyDive,
+  isOpen,
+  newYorkDate,
+  packRounds,
+  roundById,
+  type Round,
+} from "../services/dive/rounds.js";
 import { ConflictError, NotFoundError, ValidationError } from "../types/errors.js";
 
-const TOP_PICKS = 5;
+const MAX_PROGRESS_ROUNDS = 10;
 
+const ROUND_ID = z.string().max(60);
 const PLACE_ID = z
   .string()
   .min(1)
   .max(255)
   .regex(/^[A-Za-z0-9_-]+$/);
-const AnswerSchema = z.object({
-  questionId: z.string().max(60),
-  playerId: z.uuid(),
-  placeId: PLACE_ID,
+const AnswerSchema = z.object({ roundId: ROUND_ID, playerId: z.uuid(), placeId: PLACE_ID });
+const ProgressQuerySchema = z.object({
+  player: z.uuid(),
+  rounds: z
+    .string()
+    .transform((ids) => ids.split(","))
+    .pipe(z.array(ROUND_ID).min(1).max(MAX_PROGRESS_ROUNDS)),
 });
-const ResultsParamsSchema = z.object({ questionId: z.string().max(60) });
-const ResultsQuerySchema = z.object({ player: z.uuid() });
+const PackParamsSchema = z.object({ slug: z.string().max(60) });
 
 type AnswerView =
   | { status: "valid"; placeId: string; name: string; picks: number; depth: number }
-  | { status: "miss"; reason: MissReason; placeId: string; name: string; reviewCount: number };
+  | {
+      status: "miss";
+      reason: MissReason;
+      placeId: string;
+      name: string;
+      reviewCount: number;
+      rating: number | null;
+      borough: string | null;
+    };
 
-function questionView({ id, date, question }: Round) {
-  const { prompt, placeNoun, topic, minReviews } = question;
-  return { id, date, prompt, placeNoun, topic, minReviews };
+interface RoundProgress {
+  roundId: string;
+  validTotal: number;
+  answer: AnswerView | null;
 }
 
-function storedVerdict(verdict: Verdict): string {
-  return verdict.kind === "valid" ? "valid" : verdict.reason;
+function roundView({ id, question }: Round) {
+  const { slug, prompt, placeNoun, conditions } = question;
+  return { id, slug, prompt, placeNoun, conditions };
 }
 
-async function recordFirstAnswer(
+function missReason(verdict: string): MissReason {
+  const reason = MISS_REASONS.find((candidate) => candidate === verdict);
+  if (!reason) throw new Error(`Unknown dive verdict ${verdict}`);
+  return reason;
+}
+
+function answerView(round: Round, mine: DiveAnswer, picks: number, validTotal: number): AnswerView {
+  const { placeId, label: name, reviewCount } = mine;
+  if (mine.verdict === "valid") {
+    const depth = roundDepth(round.question, { picks, validTotal, reviewCount });
+    return { status: "valid", placeId, name, picks, depth };
+  }
+  return {
+    status: "miss",
+    reason: missReason(mine.verdict),
+    placeId,
+    name,
+    reviewCount,
+    rating: mine.rating,
+    borough: mine.borough,
+  };
+}
+
+/** A player's answers and depths for a set of rounds, in three queries however many rounds. */
+async function progress(
   db: PrismaClient,
-  answer: Prisma.DiveAnswerCreateManyInput
-): Promise<void> {
-  await db.diveAnswer.createMany({ data: answer, skipDuplicates: true });
-}
-
-async function results(db: PrismaClient, round: Round, playerId: string) {
-  const where = { questionId: round.id, verdict: "valid" };
-  const [validTotal, mine] = await Promise.all([
-    db.diveAnswer.count({ where }),
-    db.diveAnswer.findUnique({
-      where: { questionId_playerId: { questionId: round.id, playerId } },
+  rounds: readonly Round[],
+  playerId: string
+): Promise<RoundProgress[]> {
+  const roundIds = rounds.map((round) => round.id);
+  const [mine, totals] = await Promise.all([
+    db.diveAnswer.findMany({ where: { roundId: { in: roundIds }, playerId } }),
+    db.diveAnswer.groupBy({
+      by: ["roundId"],
+      where: { roundId: { in: roundIds }, verdict: "valid" },
+      _count: { _all: true },
     }),
   ]);
-  if (!mine) return { question: questionView(round), validTotal, answer: null, top: [] };
+  const valid = mine.filter((answer) => answer.verdict === "valid");
+  const samePicks =
+    valid.length === 0
+      ? []
+      : await db.diveAnswer.groupBy({
+          by: ["roundId", "placeId"],
+          where: {
+            verdict: "valid",
+            OR: valid.map(({ roundId, placeId }) => ({ roundId, placeId })),
+          },
+          _count: { _all: true },
+        });
 
-  let answer: AnswerView;
-  if (mine.verdict === "valid") {
-    const picks = await db.diveAnswer.count({ where: { ...where, placeId: mine.placeId } });
-    const depth = diveDepth({
-      picks,
-      validTotal,
-      reviewCount: mine.reviewCount,
-      minReviews: round.question.minReviews,
-    });
-    answer = { status: "valid", placeId: mine.placeId, name: mine.label, picks, depth };
-  } else {
-    answer = {
-      status: "miss",
-      reason: mine.verdict as MissReason,
-      placeId: mine.placeId,
-      name: mine.label,
-      reviewCount: mine.reviewCount,
-    };
-  }
-  const groups = await db.diveAnswer.groupBy({
-    by: ["placeId", "label"],
-    where,
-    _count: { _all: true },
-    orderBy: { _count: { placeId: "desc" } },
-    take: TOP_PICKS,
+  return rounds.map((round) => {
+    const validTotal = totals.find((total) => total.roundId === round.id)?._count._all ?? 0;
+    const answer = mine.find((candidate) => candidate.roundId === round.id);
+    if (!answer) return { roundId: round.id, validTotal, answer: null };
+    const picks =
+      samePicks.find((group) => group.roundId === round.id && group.placeId === answer.placeId)
+        ?._count._all ?? 0;
+    return { roundId: round.id, validTotal, answer: answerView(round, answer, picks, validTotal) };
   });
-  const top = groups.map((group) => ({
-    placeId: group.placeId,
-    name: group.label,
-    picks: group._count._all,
-  }));
-  return { question: questionView(round), validTotal, answer, top };
+}
+
+async function placeFacts(placeId: string) {
+  try {
+    return await getPlaceFacts(placeId);
+  } catch (error) {
+    if (error instanceof PlaceNotFoundError) throw new ValidationError("That place was not found");
+    throw error;
+  }
 }
 
 /**
  * Registers the game routes.
  *
  * Endpoints:
- * - GET /api/dive/today - Today's question in New York
- * - POST /api/dive/answers - A player's one answer to today's question
- * - GET /api/dive/:questionId/results?player= - The round's results for that player
+ * - GET /api/dive/today - Today's dive in New York: its number and seven rounds
+ * - GET /api/dive/packs - Every themed pack
+ * - GET /api/dive/packs/:slug - One pack and its rounds
+ * - POST /api/dive/answers - A player's one answer to an open round
+ * - GET /api/dive/progress?player=&rounds= - That player's answers and depths for those rounds
  */
 export function diveRoutes(fastify: FastifyInstance): void {
   fastify.get(
     "/api/dive/today",
     { config: RATE_LIMITS.freeEvents },
     async (_request: FastifyRequest, reply: FastifyReply) => {
-      const round = roundOn(newYorkDate(new Date()));
-      return reply.header("Cache-Control", "public, max-age=60").send(questionView(round));
+      const { number, date, rounds } = dailyDive(newYorkDate(new Date()));
+      return reply
+        .header("Cache-Control", "public, max-age=60")
+        .send({ number, date, rounds: rounds.map(roundView) });
+    }
+  );
+
+  fastify.get(
+    "/api/dive/packs",
+    { config: RATE_LIMITS.freeEvents },
+    async (_request: FastifyRequest, reply: FastifyReply) => {
+      const packs = PACKS.map(({ slug, title, blurb, questions }) => ({
+        slug,
+        title,
+        blurb,
+        size: questions.length,
+      }));
+      return reply.header("Cache-Control", "public, max-age=300").send({ packs });
+    }
+  );
+
+  fastify.get(
+    "/api/dive/packs/:slug",
+    { config: RATE_LIMITS.freeEvents },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const params = PackParamsSchema.safeParse(request.params);
+      const pack = params.success ? packBySlug(params.data.slug) : null;
+      if (!pack) throw new NotFoundError("Pack");
+      const { slug, title, blurb } = pack;
+      return reply
+        .header("Cache-Control", "public, max-age=300")
+        .send({ slug, title, blurb, rounds: packRounds(pack).map(roundView) });
     }
   );
 
@@ -110,38 +183,37 @@ export function diveRoutes(fastify: FastifyInstance): void {
     async (request: FastifyRequest, reply: FastifyReply) => {
       const parsed = AnswerSchema.safeParse(request.body);
       if (!parsed.success) {
-        throw new ValidationError("questionId, a player UUID and a Google placeId are required");
+        throw new ValidationError("A round ID, a player UUID and a Google placeId are required");
       }
-      const { questionId, playerId, placeId } = parsed.data;
-      const round = roundOn(newYorkDate(new Date()));
-      if (round.id !== questionId) {
-        throw new ConflictError("That question has closed. Today's question is a new one.");
+      const { roundId, playerId, placeId } = parsed.data;
+      const round = roundById(roundId);
+      if (!round) throw new NotFoundError("Round");
+      if (!isOpen(round, newYorkDate(new Date()))) {
+        throw new ConflictError("That dive has closed. Today's dive is a new one.");
       }
 
       const existing = await fastify.db.diveAnswer.findUnique({
-        where: { questionId_playerId: { questionId, playerId } },
+        where: { roundId_playerId: { roundId, playerId } },
         select: { id: true },
       });
       if (!existing) {
-        let place;
-        try {
-          place = await getPlaceFacts(placeId);
-        } catch (error) {
-          if (error instanceof PlaceNotFoundError) {
-            throw new ValidationError("That place was not found");
-          }
-          throw error;
-        }
-        await recordFirstAnswer(fastify.db, {
-          questionId,
-          playerId,
-          placeId,
-          label: place.name.slice(0, 100),
-          reviewCount: place.reviewCount,
-          verdict: storedVerdict(judge(round.question, place)),
+        const place = await placeFacts(placeId);
+        const verdict = judge(round.question, place);
+        await fastify.db.diveAnswer.createMany({
+          data: {
+            roundId,
+            playerId,
+            placeId,
+            label: place.name.slice(0, 100),
+            reviewCount: place.reviewCount,
+            rating: place.rating,
+            borough: place.borough,
+            verdict: verdict.kind === "valid" ? "valid" : verdict.reason,
+          },
+          skipDuplicates: true,
         });
       }
-      const body = await results(fastify.db, round, playerId);
+      const [body] = await progress(fastify.db, [round], playerId);
       return reply
         .status(existing ? 200 : 201)
         .header("Cache-Control", "no-store")
@@ -150,18 +222,19 @@ export function diveRoutes(fastify: FastifyInstance): void {
   );
 
   fastify.get(
-    "/api/dive/:questionId/results",
+    "/api/dive/progress",
     { config: RATE_LIMITS.freeEvents },
     async (request: FastifyRequest, reply: FastifyReply) => {
-      const params = ResultsParamsSchema.safeParse(request.params);
-      const query = ResultsQuerySchema.safeParse(request.query);
-      if (!params.success || !query.success) {
-        throw new ValidationError("A question ID and a player UUID are required");
+      const query = ProgressQuerySchema.safeParse(request.query);
+      if (!query.success) {
+        throw new ValidationError(
+          `A player UUID and up to ${String(MAX_PROGRESS_ROUNDS)} round IDs are required`
+        );
       }
-      const round = roundById(params.data.questionId);
-      if (!round) throw new NotFoundError("Question");
-      const body = await results(fastify.db, round, query.data.player);
-      return reply.header("Cache-Control", "no-store").send(body);
+      const rounds = query.data.rounds.map(roundById);
+      if (rounds.some((round) => round === null)) throw new NotFoundError("Round");
+      const body = await progress(fastify.db, rounds as Round[], query.data.player);
+      return reply.header("Cache-Control", "no-store").send({ rounds: body });
     }
   );
 }

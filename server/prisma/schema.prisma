@@ -285,15 +285,17 @@ model ThemePlaceSubmission {
 
 model DiveAnswer {
   id          String   @id @default(uuid()) @db.Uuid
-  questionId  String   @map("question_id") @db.VarChar(60)
+  roundId     String   @map("round_id") @db.VarChar(60)
   playerId    String   @map("player_id") @db.Uuid
   placeId     String   @map("place_id") @db.VarChar(255)
   label       String   @db.VarChar(100)
   reviewCount Int      @map("review_count")
+  rating      Float?
+  borough     String?  @db.VarChar(20)
   verdict     String   @db.VarChar(10)
   createdAt   DateTime @default(now()) @map("created_at")
 
-  @@unique([questionId, playerId])
-  @@index([questionId, verdict, placeId])
+  @@unique([roundId, playerId])
+  @@index([roundId, verdict, placeId])
   @@map("dive_answer")
 }
