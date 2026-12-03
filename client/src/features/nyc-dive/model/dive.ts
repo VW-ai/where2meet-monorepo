@@ -2,7 +2,8 @@ import { planHref } from '@/features/landing/model/plan-seed';
 
 export const DIVE_PATH = '/nyc/dive';
 export const PACKS_PATH = `${DIVE_PATH}/packs`;
-export const ROUND_MAX_DEPTH = 100;
+export const ROUND_MAX_BLOCKS = 100;
+export const GAME_NAME = 'Off the Map';
 const SHARE_HOST = 'where2meet.org';
 
 export const packPath = (slug: string) => `${PACKS_PATH}/${slug}`;
@@ -39,7 +40,7 @@ const MISS_REASONS = ['area', 'type', 'borough', 'reviews', 'rating'] as const;
 export type MissReason = (typeof MISS_REASONS)[number];
 
 export type DiveAnswer =
-  | { status: 'valid'; placeId: string; name: string; picks: number; depth: number }
+  | { status: 'valid'; placeId: string; name: string; picks: number; blocks: number }
   | {
       status: 'miss';
       reason: MissReason;
@@ -123,7 +124,7 @@ function parseAnswer(value: unknown): DiveAnswer | null {
   if (!isObject(value) || !isString(value.placeId) || !isString(value.name)) return null;
   const { placeId, name } = value;
   if (value.status === 'valid' && isNumber(value.picks) && isNumber(value.depth)) {
-    return { status: 'valid', placeId, name, picks: value.picks, depth: value.depth };
+    return { status: 'valid', placeId, name, picks: value.picks, blocks: value.depth };
   }
   const reason = oneOf(MISS_REASONS, value.reason);
   if (value.status === 'miss' && reason && isNumber(value.reviewCount)) {
@@ -148,7 +149,7 @@ export function parseRoundResult(value: unknown): RoundResult | null {
 
 export function parseProgress(body: unknown): RoundResult[] {
   if (!isObject(body) || !Array.isArray(body.rounds)) {
-    throw new Error('Your dive did not load. Try again.');
+    throw new Error('Your walk did not load. Try again.');
   }
   return body.rounds.flatMap((round) => parseRoundResult(round) ?? []);
 }
@@ -181,21 +182,31 @@ export function missLine(
   }
 }
 
-export function depthOf(answer: DiveAnswer): number {
-  return answer.status === 'valid' ? answer.depth : 0;
+export function blocksOf(answer: DiveAnswer): number {
+  return answer.status === 'valid' ? answer.blocks : 0;
 }
 
-export function totalDepth(results: readonly RoundResult[]): number {
-  return results.reduce((sum, result) => sum + depthOf(result.answer), 0);
+export function totalBlocks(results: readonly RoundResult[]): number {
+  return results.reduce((sum, result) => sum + blocksOf(result.answer), 0);
 }
 
-const DEPTH_SQUARES = ['🟩', '🟦', '🟪', '⬛'];
-const SQUARE_BAND = ROUND_MAX_DEPTH / DEPTH_SQUARES.length;
+export const TIERS = [
+  { name: 'Main drag', color: '#e9a69e', tile: '🟨' },
+  { name: 'Side street', color: '#dd8279', tile: '🟧' },
+  { name: 'Back alley', color: '#c9534b', tile: '🟥' },
+  { name: 'Off the map', color: '#a8323b', tile: '🐾' },
+] as const;
+export type Tier = (typeof TIERS)[number];
 
-export function depthSquare(answer: DiveAnswer): string {
-  if (answer.status === 'miss') return '⬜';
-  const band = Math.min(DEPTH_SQUARES.length - 1, Math.floor(answer.depth / SQUARE_BAND));
-  return DEPTH_SQUARES[band] ?? '⬛';
+export function tierOf(blocks: number): Tier {
+  const band = Math.floor((blocks / ROUND_MAX_BLOCKS) * TIERS.length);
+  return TIERS[Math.max(0, Math.min(TIERS.length - 1, band))] ?? TIERS[0];
+}
+
+const MISS_TILE = '⬜';
+
+export function shareTile(answer: DiveAnswer): string {
+  return answer.status === 'miss' ? MISS_TILE : tierOf(answer.blocks).tile;
 }
 
 export function divePath(dive: Dive): string {
@@ -203,12 +214,12 @@ export function divePath(dive: Dive): string {
 }
 
 export function diveName(dive: Dive): string {
-  return dive.kind === 'daily' ? `NYC Deep Dive #${dive.number}` : `NYC Deep Dive: ${dive.title}`;
+  return dive.kind === 'daily' ? `${GAME_NAME} #${dive.number}` : `${GAME_NAME}: ${dive.title}`;
 }
 
 export function shareText(dive: Dive, results: readonly RoundResult[]): string {
-  const grid = results.map((result) => depthSquare(result.answer)).join('');
-  return `${diveName(dive)} 🤿 ${totalDepth(results)} m\n${grid}\n${SHARE_HOST}${divePath(dive)}`;
+  const tiles = results.map((result) => shareTile(result.answer)).join('');
+  return `${diveName(dive)} · ${totalBlocks(results)} blocks\n${tiles}\n${SHARE_HOST}${divePath(dive)}`;
 }
 
 export function meetupHref(answer: DiveAnswer): string {

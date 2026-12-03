@@ -388,9 +388,3 @@ input[type='time']::-webkit-calendar-picker-indicator:hover {
     transform: none;
   }
 }
-
-@keyframes dive-bob {
-  50% {
-    transform: translateY(5px);
-  }
-}
