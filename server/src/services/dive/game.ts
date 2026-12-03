@@ -71,8 +71,11 @@ export function diveDepth({
   return Math.round(100 * (weight * crowd + (1 - weight) * reviewPrior(reviewCount, minReviews)));
 }
 
-/** Questions with no review floor still need one for the review prior. */
-const DEFAULT_REVIEW_FLOOR = 50;
+/**
+ * Questions with no review floor still need one for the review prior. At 50, every place
+ * past 1,000 reviews scored 0 m for the first players; 200 keeps a 2,000-review pick near 23 m.
+ */
+const DEFAULT_REVIEW_FLOOR = 200;
 
 export function roundDepth(
   question: Question,
