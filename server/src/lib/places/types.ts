@@ -50,6 +50,15 @@ export interface PlaceDetails extends PlaceResult {
   openingHours: string[] | null;
 }
 
+export interface PlaceFacts {
+  placeId: string;
+  name: string;
+  types: string[];
+  reviewCount: number;
+  location: GeoPoint;
+  address: string;
+}
+
 // ============================================================================
 // Google API Response Types (internal)
 // ============================================================================

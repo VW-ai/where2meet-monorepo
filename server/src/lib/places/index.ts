@@ -6,7 +6,7 @@
  */
 
 // Types
-export type { GeoPoint, PlaceResult, PlaceDetails, VenueCategory } from "./types.js";
+export type { GeoPoint, PlaceResult, PlaceDetails, PlaceFacts, VenueCategory } from "./types.js";
 export { CATEGORY_TO_PLACE_TYPE } from "./types.js";
 
 // Errors
@@ -19,6 +19,8 @@ export {
   getPlaceDetails,
   isPlacesConfigured,
 } from "./search.js";
+
+export { getPlaceFacts } from "./facts.js";
 
 // Photos
 export { photoProxyUrl, publicPhotoUrl, resolvePlacePhoto, PHOTO_WIDTH } from "./photo.js";

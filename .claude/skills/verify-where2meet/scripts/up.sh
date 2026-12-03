@@ -57,7 +57,10 @@ echo "up: generating the Prisma client and applying migrations"
   >"$LOGS/prisma-$API_PORT.log" 2>&1 || fail "prisma failed, see $LOGS/prisma-$API_PORT.log"
 
 secrets=()
-if [ "${W2M_DOPPLER:-1}" = 1 ] && command -v doppler >/dev/null &&
+stub="${W2M_PLACES_STUB:-0}"
+if [ "$stub" = 1 ]; then
+  echo "up: places come from the stub list (W2M_PLACES_STUB=1), not Google"
+elif [ "${W2M_DOPPLER:-1}" = 1 ] && command -v doppler >/dev/null &&
   doppler run --project where2meet-ios --config prd -- sh -c 'test -n "$GOOGLE_MAPS_WEB_API_KEY"' >/dev/null 2>&1; then
   secrets=(doppler run --project where2meet-ios --config prd --)
   echo "maps" > "$RUN/maps"
@@ -79,7 +82,7 @@ start() {
 
 echo "up: starting the API on $API_PORT"
 start server "$REPO/server" env PORT="$API_PORT" HOST=0.0.0.0 NODE_ENV=development \
-  CORS_ORIGINS="$WEB_URL" DATABASE_URL="$DATABASE_URL" REDIS_URL="$REDIS_URL" \
+  CORS_ORIGINS="$WEB_URL" DATABASE_URL="$DATABASE_URL" REDIS_URL="$REDIS_URL" PLACES_STUB="$stub" \
   ${secrets[@]+"${secrets[@]}"} \
   sh -c 'GOOGLE_MAPS_API_KEY="${GOOGLE_MAPS_WEB_API_KEY:-}" exec node_modules/.bin/tsx src/index.ts'
 

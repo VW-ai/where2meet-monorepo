@@ -5,12 +5,13 @@
 
 import { config } from "../config.js";
 import { placesRedis as redis } from "./redis.js";
-import type { PlaceResult, PlaceDetails, GeoPoint } from "./types.js";
+import type { PlaceResult, PlaceDetails, PlaceFacts, GeoPoint } from "./types.js";
 import { describeError } from "../log-redaction.js";
 
 /** Cache key prefixes */
 const PLACES_SEARCH_CACHE_PREFIX = "places:search:";
 const PLACES_DETAILS_CACHE_PREFIX = "places:details:";
+const PLACES_FACTS_CACHE_PREFIX = "places:facts:";
 
 /**
  * Places caching is optional. Skip reconnecting Redis and bound each operation
@@ -123,6 +124,33 @@ export async function cacheDetails(placeId: string, details: PlaceDetails): Prom
       redis.set(
         getDetailsCacheKey(placeId),
         JSON.stringify(details),
+        "EX",
+        config.PLACES_DETAILS_CACHE_TTL_SECONDS
+      )
+    );
+  } catch (error) {
+    console.warn("[Places] Cache write error:", describeError(error));
+  }
+}
+
+export async function getCachedFacts(placeId: string): Promise<PlaceFacts | null> {
+  try {
+    const cached = await withCacheDeadline(() => redis.get(PLACES_FACTS_CACHE_PREFIX + placeId));
+    if (cached) {
+      return JSON.parse(cached) as PlaceFacts;
+    }
+  } catch (error) {
+    console.warn("[Places] Cache read error:", describeError(error));
+  }
+  return null;
+}
+
+export async function cacheFacts(facts: PlaceFacts): Promise<void> {
+  try {
+    await withCacheDeadline(() =>
+      redis.set(
+        PLACES_FACTS_CACHE_PREFIX + facts.placeId,
+        JSON.stringify(facts),
         "EX",
         config.PLACES_DETAILS_CACHE_TTL_SECONDS
       )

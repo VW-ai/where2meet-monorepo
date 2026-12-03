@@ -282,3 +282,18 @@ model ThemePlaceSubmission {
   @@index([userId, createdAt])
   @@map("theme_place_submission")
 }
+
+model DiveAnswer {
+  id          String   @id @default(uuid()) @db.Uuid
+  questionId  String   @map("question_id") @db.VarChar(60)
+  playerId    String   @map("player_id") @db.Uuid
+  placeId     String   @map("place_id") @db.VarChar(255)
+  label       String   @db.VarChar(100)
+  reviewCount Int      @map("review_count")
+  verdict     String   @db.VarChar(10)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@unique([questionId, playerId])
+  @@index([questionId, verdict, placeId])
+  @@map("dive_answer")
+}

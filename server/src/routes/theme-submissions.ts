@@ -8,7 +8,8 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { createRequireSession } from "../hooks/sessionAuth.js";
 import { config } from "../lib/config.js";
-import { getPlaceDetails, PlaceNotFoundError, type GeoPoint } from "../lib/places/index.js";
+import { inNyc } from "../lib/geo/nyc.js";
+import { getPlaceDetails, PlaceNotFoundError } from "../lib/places/index.js";
 import { RATE_LIMITS } from "../lib/rateLimits.js";
 import {
   ConflictError,
@@ -17,12 +18,6 @@ import {
   ValidationError,
 } from "../types/errors.js";
 
-/**
- * A box around the five boroughs. It also covers Jersey City and Newark, so a place must
- * have a New York State address too.
- */
-const NYC_BOUNDS = { south: 40.49, north: 40.92, west: -74.26, east: -73.7 };
-const NY_ADDRESS = /,\s*NY\s+\d{5}\b/;
 /** A real visitor suggests a few places; more than this a day is a script. */
 const DAILY_LIMIT = 5;
 const DAY_MS = 86_400_000;
@@ -47,16 +42,6 @@ const SuggestSchema = z.object({
 const ListQuerySchema = z.object({ theme: SLUG });
 const ReviewSchema = z.object({ decision: z.enum(["approved", "rejected"]) });
 const ReviewParamsSchema = z.object({ id: z.uuid() });
-
-function inNyc({ lat, lng }: GeoPoint, address: string): boolean {
-  return (
-    NY_ADDRESS.test(address) &&
-    lat >= NYC_BOUNDS.south &&
-    lat <= NYC_BOUNDS.north &&
-    lng >= NYC_BOUNDS.west &&
-    lng <= NYC_BOUNDS.east
-  );
-}
 
 /** The signed-in account, which `requireSession` attached before the handler runs. */
 function sessionUser(request: FastifyRequest) {
