@@ -1,8 +1,10 @@
 import type { Venue } from '@/entities';
+import { requestSignInNudge } from '@/features/auth/model/sign-in-nudge';
 import { eventClient } from '@/features/meeting/api';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useVotingStore } from '@/features/voting/model/voting-store';
+import { analyticsEvents } from '@/lib/analytics/events';
 import { APIError } from '@/lib/api/client';
 import { defineMessages, type Locale } from '@/shared/lib/locale';
 
@@ -56,10 +58,13 @@ export async function publishVenue(eventId: string, venue: Venue, organizerToken
 
   const updatedEvent = await eventClient.publish(eventId, venue.id, organizerToken);
   useMeetingStore.getState().setCurrentEvent(updatedEvent);
+  analyticsEvents.publishMeeting(eventId, venue.id);
   // Show the published venue in the liked venues section
   useUIStore.getState().setActiveView('venue');
   // Picking is for telling the group, so the invitation card opens straight away
   useUIStore.getState().openShareModal();
+  // Waits for the card to close: the prompt never covers an open modal
+  requestSignInNudge('pick');
 }
 
 export async function unpublishVenue(eventId: string, organizerToken: string) {
