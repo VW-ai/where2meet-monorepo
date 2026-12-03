@@ -58,7 +58,7 @@ async function pickFutureTime(page) {
   const dialog = page.getByRole('dialog', { name: 'Choose a date and time' });
   await dialog.getByRole('button', { name: 'Go to the Next Month' }).click();
   await dialog.getByRole('gridcell').getByRole('button').and(page.locator(':not([disabled])')).first().click();
-  await dialog.getByRole('button', { name: '18:00', exact: true }).click();
+  await dialog.getByRole('button', { name: '6:00 PM', exact: true }).click();
   await page.keyboard.press('Escape');
 }
 
