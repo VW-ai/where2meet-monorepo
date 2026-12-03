@@ -145,13 +145,13 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     address: "11 W 53rd St, New York, NY 10019, USA",
   },
   {
-    placeId: "stub_hoboken_chop_house_nj",
-    name: "Hoboken Chop House",
+    placeId: "stub_yonkers_chop_house",
+    name: "Yonkers Chop House",
     types: STEAK,
     reviewCount: 1830,
     rating: 4.3,
-    location: { lat: 40.7439, lng: -74.0291 },
-    address: "300 Washington St, Hoboken, NJ 07030, USA",
+    location: { lat: 40.9312, lng: -73.8988 },
+    address: "1 Larkin Plaza, Yonkers, NY 10701, USA",
   },
 ];
 
