@@ -3,6 +3,8 @@
  * @module lib/places/types
  */
 
+import type { Borough } from "../geo/nyc.js";
+
 /** Supported venue categories mapped to Google Place types */
 export const CATEGORY_TO_PLACE_TYPE = {
   cafe: "cafe",
@@ -55,8 +57,10 @@ export interface PlaceFacts {
   name: string;
   types: string[];
   reviewCount: number;
+  rating: number | null;
   location: GeoPoint;
   address: string;
+  borough: Borough | null;
 }
 
 // ============================================================================
