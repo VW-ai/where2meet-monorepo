@@ -5,6 +5,7 @@
  */
 
 import { loadGoogleMaps } from './loader';
+import { PLACES_STUB, searchStubPlaces } from './places-stub';
 
 export interface PlacePrediction {
   place_id: string;
@@ -41,6 +42,7 @@ export async function searchPlacesAutocomplete(
   if (!query || query.length < 2) {
     return [];
   }
+  if (PLACES_STUB) return searchStubPlaces(query);
 
   const maps = await loadGoogleMaps();
   const location = options?.location;

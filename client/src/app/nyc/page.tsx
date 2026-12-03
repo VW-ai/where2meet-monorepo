@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { DiveTile } from '@/features/nyc-dive/ui/dive-tile';
 import { NYC_PATH } from '@/features/nyc-map/model/themes';
 import { loadEventFeed, weekCount } from '@/features/nyc-map/lib/free-events';
 import { loadThemes } from '@/features/nyc-map/lib/source';
@@ -42,6 +43,7 @@ export default async function NycPage() {
           Pick a theme, open its map, and start a plan from any pin.
         </p>
         <ThemeTiles themes={themes} eventCounts={eventCounts} />
+        <DiveTile />
       </main>
     </div>
   );
