@@ -15,7 +15,6 @@ export interface Question {
   conditions: Conditions;
 }
 
-/** The daily dive walks this list in order, seven a day, so neighbors differ in kind. */
 export const BANK = [
   {
     slug: "steakhouses",
