@@ -46,6 +46,8 @@ import {
 } from '@/shared/lib/i18n';
 import { isMainlandChinaTimeZone } from '@/shared/lib/map-provider';
 import { browserTimeZone } from '@/shared/lib/meeting-times';
+import { invitationPath } from '@/shared/lib/meeting-link';
+import { RecentPlans } from '@/features/meeting/ui/recent-plans';
 import type { MapProvider } from '@/shared/types/map';
 
 const messages = defineMessages({
@@ -72,6 +74,8 @@ const messages = defineMessages({
     other: 'Other',
     done: 'Done',
     open: 'Open an invitation',
+    openPrompt: 'Paste the invitation link you were sent',
+    notALink: 'That isn’t an invitation link. Paste the whole link from the message.',
     failed: "We couldn't create your meeting. Check your connection and try again.",
     account: 'Your account',
   },
@@ -98,6 +102,8 @@ const messages = defineMessages({
     other: '其他',
     done: '完成',
     open: '打开一份邀请',
+    openPrompt: '粘贴你收到的邀请链接',
+    notALink: '这不是邀请链接。请把消息里的完整链接粘贴进来。',
     failed: '没能创建见面。请检查网络后重试。',
     account: '你的账户',
   },
@@ -154,6 +160,7 @@ function Tray({
   const locale = useLocale();
   const now = new Date();
   const router = useRouter();
+  const [badLink, setBadLink] = useState(false);
 
   if (picking && when) {
     const isToday = isSameDay(when, now);
@@ -229,18 +236,21 @@ function Tray({
       <Cta disabled={!named || busy} onClick={onStart}>
         {named ? t.start : t.nameFirst}
       </Cta>
-      {error && (
+      {(error || badLink) && (
         <p role="alert" className="pp-tray-error">
-          {error}
+          {error ?? t.notALink}
         </p>
       )}
+      <RecentPlans limit={2} className="pt-3" />
       <button
         type="button"
         className="pp-tray-link"
         onClick={() => {
-          const link = window.prompt(t.open);
-          const id = link?.trim().split('/').filter(Boolean).pop();
-          if (id) router.push(`/meet/${id}`);
+          const link = window.prompt(t.openPrompt);
+          if (!link?.trim()) return;
+          const path = invitationPath(link);
+          setBadLink(!path);
+          if (path) router.push(path);
         }}
       >
         {t.open}
