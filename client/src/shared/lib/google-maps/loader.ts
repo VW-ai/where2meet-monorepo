@@ -39,7 +39,7 @@ async function loadGoogleMapsScript(): Promise<void> {
 
     // Create and inject script
     const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places,geometry&v=weekly`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=geometry&v=weekly`;
     script.async = true;
     script.defer = true;
 
@@ -79,6 +79,17 @@ export async function loadGoogleMaps(): Promise<typeof google.maps> {
     console.error('[Google Maps] Failed to load:', error);
     throw new Error('Failed to load Google Maps API');
   }
+}
+
+/**
+ * Google Maps with the Places library. Places is three quarters of the Maps download
+ * (about 300 KB of 405 KB compressed), and the meeting map doesn't need it to draw,
+ * so it loads only when something asks for a place.
+ */
+export async function loadGooglePlaces(): Promise<typeof google.maps> {
+  const maps = await loadGoogleMaps();
+  await maps.importLibrary('places');
+  return maps;
 }
 
 /**

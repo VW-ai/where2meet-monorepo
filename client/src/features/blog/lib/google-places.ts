@@ -1,4 +1,4 @@
-import { loadGoogleMaps } from '@/shared/lib/google-maps/loader';
+import { loadGooglePlaces } from '@/shared/lib/google-maps/loader';
 import { shortAddress, type PlaceSummary } from './places';
 
 const PHOTO_MAX_WIDTH = 640;
@@ -17,7 +17,7 @@ const CARD_FIELDS = [
 ];
 
 export async function fetchPlaces(ids: readonly string[]): Promise<Map<string, PlaceSummary>> {
-  const { places } = await loadGoogleMaps();
+  const { places } = await loadGooglePlaces();
   const found = await Promise.all(
     ids.map(async (id) => {
       try {
