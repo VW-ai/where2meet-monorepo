@@ -164,10 +164,6 @@ export function panelMode(
   return state.section === 'people' ? 'roster' : 'places';
 }
 
-export function currentPanelMode(): PanelMode {
-  return panelMode(flow.getState(), useMeetingStore.getState().currentEvent);
-}
-
 export function usePanelMode(): PanelMode {
   const section = flow((state) => state.section);
   const draft = flow((state) => state.draft);
