@@ -8,12 +8,13 @@
 import type { PrismaClient, Participant, TravelMode } from "@prisma/client";
 import { createLogger } from "../lib/logger.js";
 import { CLAIMABLE_WHERE } from "../utils/claimable.js";
+import { assignColor } from "../utils/colors.js";
 
 const logger = createLogger("ParticipantRepository");
 
 /**
  * Data for creating a new participant in the database.
- * Coordinates come from geocoding service, color from assignment logic.
+ * Coordinates come from geocoding service. The repository picks the color.
  * Note: Location fields are nullable for organizer participants.
  */
 export interface CreateParticipantData {
@@ -23,7 +24,6 @@ export interface CreateParticipantData {
   formattedAddress: string | null;
   lat: number | null;
   lng: number | null;
-  color: string;
   tokenHash?: string;
   isOrganizer?: boolean;
   travelMode?: TravelMode;
@@ -49,26 +49,36 @@ export class ParticipantRepository {
   constructor(private readonly db: PrismaClient) {}
 
   /**
-   * Creates a new participant in the database.
-   * @param data - Participant data including geocoded coordinates and assigned color
+   * Creates a new participant with the first color nobody in the event uses.
+   * @param data - Participant data including geocoded coordinates
    * @returns Created participant
    */
   async create(data: CreateParticipantData): Promise<Participant> {
     logger.debug({ eventId: data.eventId, name: data.name }, "Creating participant");
 
-    return this.db.participant.create({
-      data: {
-        eventId: data.eventId,
-        name: data.name,
-        address: data.address,
-        formattedAddress: data.formattedAddress,
-        lat: data.lat,
-        lng: data.lng,
-        color: data.color,
-        tokenHash: data.tokenHash,
-        isOrganizer: data.isOrganizer ?? false,
-        travelMode: data.travelMode,
-      },
+    return this.db.$transaction(async (tx) => {
+      // Joins to one event take turns here, so two of them never read the same free color.
+      // NO KEY UPDATE leaves votes, whose foreign key only takes KEY SHARE, unblocked.
+      await tx.$queryRaw`SELECT id FROM event WHERE id = ${data.eventId} FOR NO KEY UPDATE`;
+      const used = await tx.participant.findMany({
+        where: { eventId: data.eventId },
+        select: { color: true },
+      });
+
+      return tx.participant.create({
+        data: {
+          eventId: data.eventId,
+          name: data.name,
+          address: data.address,
+          formattedAddress: data.formattedAddress,
+          lat: data.lat,
+          lng: data.lng,
+          color: assignColor(used.map((p) => p.color)),
+          tokenHash: data.tokenHash,
+          isOrganizer: data.isOrganizer ?? false,
+          travelMode: data.travelMode,
+        },
+      });
     });
   }
 
@@ -93,20 +103,6 @@ export class ParticipantRepository {
       where: { eventId },
       orderBy: { createdAt: "asc" },
     });
-  }
-
-  /**
-   * Gets colors already used by participants in an event.
-   * Used for color assignment to avoid duplicates.
-   * @param eventId - Event ID
-   * @returns Array of color strings currently in use
-   */
-  async getUsedColors(eventId: string): Promise<string[]> {
-    const participants = await this.db.participant.findMany({
-      where: { eventId },
-      select: { color: true },
-    });
-    return participants.map((p) => p.color);
   }
 
   /**

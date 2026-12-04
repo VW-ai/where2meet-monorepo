@@ -2,7 +2,7 @@
  * Participant service module.
  *
  * Contains business logic for participant operations including
- * geocoding and color assignment.
+ * geocoding.
  * @module services/participant
  */
 
@@ -27,7 +27,6 @@ import {
 } from "../types/errors.js";
 import { AddressNotFoundError, GeocodingApiError } from "../lib/maps.js";
 import { providerFor } from "../lib/providers/index.js";
-import { assignColor } from "../utils/colors.js";
 import { createLogger } from "../lib/logger.js";
 import { generateParticipantToken, verifyToken, hashToken } from "../utils/token.js";
 import { isClaimable } from "../utils/claimable.js";
@@ -142,10 +141,6 @@ export class ParticipantService {
       input.address
     );
 
-    // Assign color
-    const usedColors = await this.participantRepo.getUsedColors(eventId);
-    const color = assignColor(usedColors);
-
     // Generate token if requested (for self-registration)
     let tokenHash: string | undefined;
     let participantToken: string | undefined;
@@ -163,13 +158,17 @@ export class ParticipantService {
       formattedAddress,
       lat,
       lng,
-      color,
       tokenHash,
       travelMode: input.travelMode,
     });
 
     logger.info(
-      { eventId, participantId: participant.id, color, hasToken: !!participantToken },
+      {
+        eventId,
+        participantId: participant.id,
+        color: participant.color,
+        hasToken: !!participantToken,
+      },
       "Participant added"
     );
 
