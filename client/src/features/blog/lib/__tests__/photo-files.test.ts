@@ -1,5 +1,6 @@
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import fc from 'fast-check';
 import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -286,5 +287,64 @@ describe('writePhotoFiles', () => {
     await advanceThroughRetries();
     await failure;
     expect(fetchMock.mock.calls).toHaveLength(3);
+  });
+
+  it('#57: a photo is written iff an ok answer comes within 3 tries before any non-transient answer', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout'] });
+    type Outcome = { kind: 'throw' } | { kind: 'status'; status: number };
+    const transient = (o: Outcome) => o.kind === 'throw' || o.status === 429 || o.status >= 500;
+    const outcome: fc.Arbitrary<Outcome> = fc.oneof(
+      fc.constant({ kind: 'throw' as const }),
+      fc.constantFrom(200, 404, 429).map((status) => ({ kind: 'status' as const, status })),
+      fc.integer({ min: 500, max: 599 }).map((status) => ({ kind: 'status' as const, status })),
+      fc
+        .integer({ min: 400, max: 499 })
+        .filter((status) => status !== 404 && status !== 429)
+        .map((status) => ({ kind: 'status' as const, status }))
+    );
+
+    await fc.assert(
+      fc.asyncProperty(fc.array(outcome, { minLength: 3, maxLength: 3 }), async (outcomes) => {
+        let expectedAttempts = 3;
+        let expectWritten = false;
+        for (const [index, o] of outcomes.entries()) {
+          if (o.kind === 'status' && o.status === 200) {
+            [expectedAttempts, expectWritten] = [index + 1, true];
+            break;
+          }
+          if (!transient(o)) {
+            expectedAttempts = index + 1;
+            break;
+          }
+        }
+
+        root = await mkdtemp(path.join(tmpdir(), 'blog-photos-'));
+        fetchMock.mockReset();
+        for (const o of outcomes) {
+          if (o.kind === 'throw') fetchMock.mockRejectedValueOnce(new TypeError('fetch failed'));
+          else if (o.status === 200) fetchMock.mockResolvedValueOnce(jpegResponse());
+          else fetchMock.mockResolvedValueOnce(new Response('no', { status: o.status }));
+        }
+
+        let settled = false;
+        const result = writePhotoFiles(skylineOnly(), root).then(
+          () => true,
+          () => false
+        );
+        void result.then(() => (settled = true));
+        while (!settled) {
+          await vi.waitFor(() => expect(settled || vi.getTimerCount() > 0).toBe(true), {
+            interval: 1,
+          });
+          if (!settled) await vi.advanceTimersByTimeAsync(4000);
+        }
+
+        expect([await result, fetchMock.mock.calls.length]).toEqual([
+          expectWritten,
+          expectedAttempts,
+        ]);
+        await rm(root, { recursive: true, force: true });
+      })
+    );
   });
 });
