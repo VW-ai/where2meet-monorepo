@@ -78,5 +78,3 @@ export type UpdateParticipantInput = z.infer<typeof UpdateParticipantSchema>;
 export const ParticipantIdSchema = z.object({
   participantId: z.uuid("Invalid participant ID format"),
 });
-
-export type ParticipantIdParam = z.infer<typeof ParticipantIdSchema>;

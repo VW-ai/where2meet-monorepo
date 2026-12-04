@@ -122,19 +122,6 @@ export function PlaceFactsSkeleton() {
   );
 }
 
-export function SkeletonCard() {
-  return (
-    <li aria-hidden="true" className={`${shimmer} ${cardItem}`}>
-      <div className="aspect-[4/3] bg-[#e6e9ed]" />
-      <div className="space-y-2 p-3.5">
-        <div className="h-4 w-3/4 rounded-full bg-[#e6e9ed]" />
-        <div className="h-3 w-1/2 rounded-full bg-[#eef1f4]" />
-        <div className="h-3 w-2/3 rounded-full bg-[#eef1f4]" />
-      </div>
-    </li>
-  );
-}
-
 /** The credits Google requires under its places: third-party data providers and Google Maps. */
 export function PlacesCredits({ providers }: { providers: Credit[] }) {
   return (
