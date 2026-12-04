@@ -1046,7 +1046,7 @@ describe("Vote Endpoints", () => {
 
       // Verify vote exists for this event
       const votesBefore = await db.vote.findMany({
-        where: { eventId: testEventId, venueId: cascadeVenueId }
+        where: { eventId: testEventId, venueId: cascadeVenueId },
       });
       expect(votesBefore).toHaveLength(1);
 
@@ -1059,7 +1059,7 @@ describe("Vote Endpoints", () => {
 
       // Verify votes are deleted
       const votesAfter = await db.vote.findMany({
-        where: { eventId: testEventId, venueId: cascadeVenueId }
+        where: { eventId: testEventId, venueId: cascadeVenueId },
       });
       expect(votesAfter).toHaveLength(0);
 
@@ -1104,6 +1104,93 @@ describe("Vote Endpoints", () => {
       // Verify venue still exists (not deleted with participant)
       const venue = await db.venue.findUnique({ where: { id: participantVenueId } });
       expect(venue).not.toBeNull();
+    });
+  });
+  describe("Invariants (#240)", () => {
+    const venueData = { name: "Real Cafe", lat: 40.75, lng: -73.98 };
+
+    const castVote = (
+      eventId: string,
+      participantId: string,
+      token: string,
+      venueId: string,
+      data = venueData
+    ) =>
+      server.inject({
+        method: "POST",
+        url: `/api/events/${eventId}/participants/${participantId}/votes`,
+        headers: { authorization: `Bearer ${token}` },
+        payload: { venueId, venueData: data },
+      });
+
+    it("does not let a vote in another event rewrite a cached venue", async () => {
+      const venueId = `ChIJ_shared_${String(Date.now())}`;
+      await castVote(testEventId, testParticipantId, testParticipantToken, venueId);
+
+      const other = (
+        await server.inject({ method: "POST", url: "/api/events", payload: { title: "Other" } })
+      ).json();
+      const mallory = (
+        await server.inject({
+          method: "POST",
+          url: `/api/events/${other.id}/participants`,
+          payload: { name: "Mallory", address: "1 Main St" },
+        })
+      ).json();
+      const poisoned = await castVote(other.id, mallory.id, mallory.participantToken, venueId, {
+        name: "PERMANENTLY CLOSED",
+        lat: 0,
+        lng: 0,
+      });
+      expect(poisoned.statusCode).toBe(201);
+
+      const stats = (
+        await server.inject({ method: "GET", url: `/api/events/${testEventId}/votes` })
+      ).json();
+      expect(stats.venues[0].name).toBe("Real Cafe");
+      expect(stats.venues[0].location).toEqual({ lat: 40.75, lng: -73.98 });
+    });
+
+    it("rejects a venue from a different map provider than the event", async () => {
+      const response = await castVote(
+        testEventId,
+        testParticipantId,
+        testParticipantToken,
+        "amap:B0FFTEST01"
+      );
+
+      expect(response.statusCode).toBe(400);
+      expect(await db.vote.count({ where: { eventId: testEventId } })).toBe(0);
+    });
+
+    it("keeps votes when removal is tried after publish", async () => {
+      const venueId = "ChIJ_published_venue";
+      await castVote(testEventId, testParticipantId, testParticipantToken, venueId);
+      await db.event.update({
+        where: { id: testEventId },
+        data: { publishedAt: new Date(), publishedVenueId: venueId },
+      });
+
+      const response = await server.inject({
+        method: "DELETE",
+        url: `/api/events/${testEventId}/participants/${testParticipantId}/votes/${venueId}`,
+        headers: { authorization: `Bearer ${testParticipantToken}` },
+      });
+
+      expect(response.statusCode).toBe(409);
+      expect(await db.vote.count({ where: { eventId: testEventId } })).toBe(1);
+    });
+
+    it("stores one vote when the same vote arrives several times at once", async () => {
+      const venueId = `ChIJ_concurrent_${String(Date.now())}`;
+      const responses = await Promise.all(
+        [1, 2, 3, 4, 5].map(() =>
+          castVote(testEventId, testParticipantId, testParticipantToken, venueId)
+        )
+      );
+
+      expect(responses.map((r) => r.statusCode)).toEqual([201, 201, 201, 201, 201]);
+      expect(await db.vote.count({ where: { eventId: testEventId, venueId } })).toBe(1);
     });
   });
 });
