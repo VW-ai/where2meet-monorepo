@@ -22,7 +22,7 @@ import {
   ExternalServiceError,
 } from "../types/errors.js";
 import { PlacesApiError } from "../lib/places/index.js";
-import { providerForVenueId } from "../lib/providers/index.js";
+import { assertVenueFromProvider, providerForVenueId } from "../lib/providers/index.js";
 import { createVenueRepository, type VenueRepository } from "../repositories/venue.js";
 import { createLogger } from "../lib/logger.js";
 import { generateParticipantToken } from "../utils/token.js";
@@ -182,7 +182,7 @@ export class EventService {
    * @returns Updated event with publishedVenueId and publishedAt
    * @throws EventNotFoundError if event doesn't exist
    * @throws EventAlreadyPublishedError if event is already published
-   * @throws ValidationError if venue ID is invalid
+   * @throws ValidationError if venue ID is invalid or from another provider than the event
    * @throws ExternalServiceError if Google Places API fails
    */
   async publishEvent(eventId: string, venueId: string): Promise<EventWithParticipants> {
@@ -197,7 +197,7 @@ export class EventService {
       throw new EventAlreadyPublishedError();
     }
 
-    // Validate venue with the provider that issued its ID
+    assertVenueFromProvider(venueId, event.mapProvider);
     const provider = providerForVenueId(venueId);
     try {
       const details = await provider.getDetails(venueId);
