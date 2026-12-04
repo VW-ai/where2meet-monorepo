@@ -155,10 +155,11 @@ export class ParticipantRepository {
    * @returns Updated participant
    */
   async unclaim(id: string): Promise<Participant> {
-    const [, , participant] = await this.db.$transaction([
+    // The row update comes first: its lock makes an in-flight castVote wait and then fail the token check.
+    const [participant] = await this.db.$transaction([
+      this.db.participant.update({ where: { id }, data: { tokenHash: null } }),
       this.db.vote.deleteMany({ where: { participantId: id } }),
       this.db.userEvent.updateMany({ where: { participantId: id }, data: { participantId: null } }),
-      this.db.participant.update({ where: { id }, data: { tokenHash: null } }),
     ]);
     return participant;
   }
