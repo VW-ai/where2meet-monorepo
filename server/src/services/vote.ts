@@ -10,11 +10,7 @@ import type { PrismaClient, Vote } from "@prisma/client";
 import { createEventRepository, type EventRepository } from "../repositories/event.js";
 import { createVoteRepository, type VoteRepository, type VoteStats } from "../repositories/vote.js";
 import type { VenueData } from "../repositories/venue.js";
-import {
-  EventNotFoundError,
-  ParticipantNotFoundError,
-  EventAlreadyPublishedError,
-} from "../types/errors.js";
+import { EventNotFoundError, ForbiddenError, EventAlreadyPublishedError } from "../types/errors.js";
 import { createLogger } from "../lib/logger.js";
 import { assertVenueFromProvider } from "../lib/providers/index.js";
 
@@ -45,17 +41,19 @@ export class VoteService {
    * @param participantId - Participant ID
    * @param venueId - Google Place ID, or "amap:<POI id>"
    * @param venueData - Venue data the client got from the provider
+   * @param tokenHash - Hash of the token the caller authenticated with
    * @returns Created or existing vote
    * @throws EventNotFoundError if event doesn't exist
    * @throws EventAlreadyPublishedError if event is published
    * @throws ValidationError if the venue comes from another provider than the event
-   * @throws ParticipantNotFoundError if participant not in event
+   * @throws ForbiddenError if the participant no longer holds that token
    */
   async castVote(
     eventId: string,
     participantId: string,
     venueId: string,
-    venueData: VenueData
+    venueData: VenueData,
+    tokenHash: string
   ): Promise<Vote> {
     logger.info({ eventId, participantId, venueId }, "Casting vote");
 
@@ -72,12 +70,14 @@ export class VoteService {
       }
       assertVenueFromProvider(venueId, event.mapProvider);
 
-      const participant = await tx.participant.findFirst({
-        where: { id: participantId, eventId },
-        select: { id: true },
-      });
-      if (!participant) {
-        throw new ParticipantNotFoundError(participantId);
+      // FOR SHARE waits for an unclaim or account deletion that is rewriting this row,
+      // then rechecks the token, so a vote that passed auth before either can't land.
+      const holders = await tx.$queryRaw<{ id: string }[]>`
+        SELECT id FROM participant
+        WHERE id = ${participantId}::uuid AND event_id = ${eventId} AND token_hash = ${tokenHash}
+        FOR SHARE`;
+      if (holders.length === 0) {
+        throw new ForbiddenError("Invalid token");
       }
 
       await tx.venue.createMany({ data: [{ ...venueData, id: venueId }], skipDuplicates: true });
