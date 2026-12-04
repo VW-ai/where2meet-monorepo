@@ -3,6 +3,9 @@ import { EventService } from "../../src/services/event.js";
 import type { PrismaClient } from "@prisma/client";
 import { generateEventId } from "../../src/utils/id.js";
 import { hashToken } from "../../src/utils/token.js";
+import { calculateMEC, haversineDistance } from "../../src/utils/mec.js";
+import { Decimal } from "@prisma/client/runtime/library";
+import fc from "fast-check";
 
 /** Test event ID in semantic format */
 const TEST_EVENT_ID = "evt_1702000000000_abcdefghijklmnop";
@@ -335,6 +338,48 @@ describe("EventService", () => {
       });
 
       expect(mockPrisma.event.delete).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("getMEC", () => {
+    // Number(null) is 0, so an unlocated person once became a phantom point at (0,0)
+    it("fe14c45: the circle comes only from people with a location, never from (0,0)", async () => {
+      const located = fc.record({
+        lat: fc.double({ min: 40.5, max: 40.9, noNaN: true }),
+        lng: fc.double({ min: -74.2, max: -73.7, noNaN: true }),
+      });
+      const person = fc.option(located, { nil: null });
+
+      await fc.assert(
+        fc.asyncProperty(fc.array(person, { minLength: 1, maxLength: 8 }), async (people) => {
+          const participants = people.map((loc, i) => ({
+            id: `p${String(i)}`,
+            lat: loc ? new Decimal(loc.lat) : null,
+            lng: loc ? new Decimal(loc.lng) : null,
+          }));
+          vi.mocked(mockPrisma.event.findUnique).mockResolvedValue({
+            id: TEST_EVENT_ID,
+            participants,
+          } as never);
+
+          const result = await service.getMEC(TEST_EVENT_ID);
+
+          const points = people
+            .filter((loc): loc is { lat: number; lng: number } => loc !== null)
+            .map((loc) => ({
+              lat: Number(new Decimal(loc.lat)),
+              lng: Number(new Decimal(loc.lng)),
+            }));
+          if (points.length === 0) {
+            expect(result).toBeNull();
+            return;
+          }
+          const expected = calculateMEC(points);
+          expect(result).not.toBeNull();
+          expect(haversineDistance(result!.center, expected!.center)).toBeLessThan(1);
+          expect(Math.abs(result!.radiusMeters - expected!.radiusMeters)).toBeLessThan(1);
+        })
+      );
     });
   });
 
