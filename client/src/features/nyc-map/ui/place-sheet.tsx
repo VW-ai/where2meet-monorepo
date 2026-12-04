@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { MapPin, Navigation, Star, Users, X } from 'lucide-react';
+import { MapPin, Navigation, Users, X } from 'lucide-react';
 import { fetchPlaces } from '@/features/blog/lib/google-places';
-import { formatRating, type Credit, type PlaceSummary } from '@/features/blog/lib/places';
+import { type Credit, type PlaceSummary } from '@/features/blog/lib/places';
 import { planHref } from '@/features/landing/model/plan-seed';
 import type { MapPlace } from '../model/community';
 import { directionsUrl, themeSource, type LiveTheme } from '../model/themes';
@@ -107,13 +107,6 @@ export function PlaceSheet({
           </h2>
           {facts ? (
             <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] leading-5 text-[var(--muted)]">
-              {facts.rating && (
-                <span className="inline-flex items-center gap-1 font-medium text-[var(--ink)]">
-                  <Star size={13} aria-hidden="true" className="fill-[#e8a13a] text-[#e8a13a]" />
-                  <span className="sr-only">Rated </span>
-                  {formatRating(facts.rating)}
-                </span>
-              )}
               {facts.address && <span className="truncate">{facts.address}</span>}
             </p>
           ) : (
