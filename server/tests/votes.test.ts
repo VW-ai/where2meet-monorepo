@@ -164,7 +164,7 @@ describe("Vote Endpoints", () => {
     });
 
     it("should persist venue to global table when voting", async () => {
-      const venueId = "ChIJN1t_tDeuEmsRUsoyG83frY4";
+      const venueId = `ChIJ_new_venue_${String(Date.now())}`;
 
       // Vote to trigger venue creation
       await server.inject({
