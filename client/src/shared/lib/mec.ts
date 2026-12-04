@@ -207,14 +207,3 @@ export function calculateSearchRadius(
   const suggestedRadius = mec.radius * multiplier;
   return Math.max(minRadius, Math.min(maxRadius, suggestedRadius));
 }
-
-/**
- * Get the center point for venue search based on participants
- *
- * @param locations Array of participant locations
- * @returns The center of the MEC
- */
-export function getSearchCenter(locations: Location[]): Location {
-  const mec = calculateMEC(locations);
-  return mec.center;
-}
