@@ -729,8 +729,9 @@ describe("Vote Endpoints", () => {
   });
 
   describe("GET /api/events/:id/votes", () => {
-    const venue1Id = "ChIJN1t_tDeuEmsRUsoyG83frY4";
-    const venue2Id = "ChIJOwg_06VPwokRYv534QaPC8g";
+    // Fresh IDs: a vote no longer rewrites a venue that earlier tests stored with other data.
+    const venue1Id = `ChIJ_stats_1_${String(Date.now())}`;
+    const venue2Id = `ChIJ_stats_2_${String(Date.now())}`;
 
     const mockVenue1Data = {
       name: "Cozy Cafe",
