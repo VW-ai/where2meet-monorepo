@@ -7,12 +7,6 @@ export interface Location {
   lng: number;
 }
 
-export interface GeocodeResult {
-  address: string; // Formatted address
-  location: Location;
-  placeId?: string;
-}
-
 export type TravelMode = 'driving' | 'walking' | 'transit' | 'bicycling';
 
 /**
@@ -20,13 +14,6 @@ export type TravelMode = 'driving' | 'walking' | 'transit' | 'bicycling';
  * because Google Maps is blocked there. Fixed when the event is created.
  */
 export type MapProvider = 'google' | 'amap';
-
-export interface Route {
-  participantId: string;
-  distance: Distance;
-  duration: Duration;
-  polyline?: string; // Encoded polyline
-}
 
 export interface Distance {
   text: string; // e.g., "5.2 km"
@@ -36,16 +23,4 @@ export interface Distance {
 export interface Duration {
   text: string; // e.g., "15 mins"
   value: number; // In seconds
-}
-
-export interface Circle {
-  center: Location;
-  radius: number; // In meters
-}
-
-export interface MapBounds {
-  north: number;
-  south: number;
-  east: number;
-  west: number;
 }

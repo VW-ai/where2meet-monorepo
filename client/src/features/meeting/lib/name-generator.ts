@@ -83,29 +83,3 @@ const ANIMALS_ZH = ['熊猫', '小猫', '狐狸', '兔子', '企鹅', '柴犬', 
 function pick(words: readonly string[]): string {
   return words[Math.floor(Math.random() * words.length)];
 }
-
-/**
- * Generates multiple unique random names
- * @param count Number of unique names to generate
- * @returns Array of unique random names
- */
-export function generateUniqueNames(count: number): string[] {
-  const names = new Set<string>();
-  let attempts = 0;
-  const maxAttempts = count * 10; // Prevent infinite loop
-
-  while (names.size < count && attempts < maxAttempts) {
-    names.add(generateRandomName());
-    attempts++;
-  }
-
-  return Array.from(names);
-}
-
-/**
- * Get all possible name combinations count
- * @returns Total possible unique names
- */
-export function getTotalPossibleNames(): number {
-  return ADJECTIVES.length * ANIMALS.length;
-}
