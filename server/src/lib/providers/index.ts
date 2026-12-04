@@ -11,6 +11,7 @@ import type { MapProvider } from "@prisma/client";
 import { amapProvider, isAmapVenueId } from "./amap.js";
 import { googleProvider } from "./google.js";
 import type { MapProviderClient } from "./types.js";
+import { ValidationError } from "../../types/errors.js";
 
 export type { MapProviderClient } from "./types.js";
 
@@ -28,4 +29,17 @@ export function providerFor(provider: MapProvider): MapProviderClient {
  */
 export function providerForVenueId(venueId: string): MapProviderClient {
   return isAmapVenueId(venueId) ? amapProvider : googleProvider;
+}
+
+/**
+ * Refuses a venue that another provider issued. An event's venues, votes and
+ * map all belong to the provider fixed at its creation.
+ * @param venueId - Google Place ID or "amap:<POI id>"
+ * @param provider - Provider stored on the event
+ * @throws ValidationError if the venue comes from another provider
+ */
+export function assertVenueFromProvider(venueId: string, provider: MapProvider): void {
+  if (providerForVenueId(venueId).name !== provider) {
+    throw new ValidationError(`Venue ${venueId} is not from this event's map provider`);
+  }
 }

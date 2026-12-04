@@ -16,6 +16,7 @@ import {
   EventAlreadyPublishedError,
 } from "../types/errors.js";
 import { createLogger } from "../lib/logger.js";
+import { assertVenueFromProvider } from "../lib/providers/index.js";
 
 const logger = createLogger("VoteService");
 
@@ -35,22 +36,20 @@ export class VoteService {
   }
 
   /**
-   * Casts a vote for a venue in an event.
+   * Casts a vote for a venue in an event. Casting the same vote again returns the stored one.
    *
-   * CRITICAL: This operation is wrapped in a Prisma transaction to ensure atomicity.
-   * Transaction steps:
-   * 1. Verify event exists and is not published
-   * 2. Verify participant belongs to the event
-   * 3. Upsert venue to global table (with 5-day refresh logic)
-   * 4. Insert vote record (handles P2002 for idempotency)
+   * The venue table is shared by every event, so venue data sent with a vote only
+   * fills a row nobody has stored yet. Existing rows change only through the
+   * server's own provider fetches.
    * @param eventId - Event ID
    * @param participantId - Participant ID
-   * @param venueId - Venue ID (Google Place ID)
-   * @param venueData - Venue data from Google Places API
+   * @param venueId - Google Place ID, or "amap:<POI id>"
+   * @param venueData - Venue data the client got from the provider
    * @returns Created or existing vote
    * @throws EventNotFoundError if event doesn't exist
-   * @throws ParticipantNotFoundError if participant not in event
    * @throws EventAlreadyPublishedError if event is published
+   * @throws ValidationError if the venue comes from another provider than the event
+   * @throws ParticipantNotFoundError if participant not in event
    */
   async castVote(
     eventId: string,
@@ -58,100 +57,39 @@ export class VoteService {
     venueId: string,
     venueData: VenueData
   ): Promise<Vote> {
-    logger.info({ eventId, participantId, venueId }, "Casting vote (transaction start)");
+    logger.info({ eventId, participantId, venueId }, "Casting vote");
 
     return await this.db.$transaction(async (tx) => {
-      // Step 1: Verify event exists and is not published (lightweight query)
       const event = await tx.event.findUnique({
         where: { id: eventId },
-        select: { id: true, publishedAt: true },
+        select: { publishedAt: true, mapProvider: true },
       });
-
       if (!event) {
-        logger.warn({ eventId }, "Event not found");
         throw new EventNotFoundError(eventId);
       }
-
       if (event.publishedAt) {
-        logger.warn({ eventId, publishedAt: event.publishedAt }, "Event already published");
         throw new EventAlreadyPublishedError();
       }
+      assertVenueFromProvider(venueId, event.mapProvider);
 
-      // Step 2: Verify participant belongs to event (lightweight query)
       const participant = await tx.participant.findFirst({
         where: { id: participantId, eventId },
         select: { id: true },
       });
-
       if (!participant) {
-        logger.warn({ eventId, participantId }, "Participant not found in event");
         throw new ParticipantNotFoundError(participantId);
       }
 
-      // Step 3: Upsert venue to global table (with 5-day refresh check)
-      // This ensures venue data is available for vote statistics queries
-      await tx.venue.upsert({
-        where: { id: venueId },
-        update: {
-          name: venueData.name,
-          address: venueData.address,
-          lat: venueData.lat,
-          lng: venueData.lng,
-          category: venueData.category,
-          rating: venueData.rating,
-          priceLevel: venueData.priceLevel,
-          photoUrl: venueData.photoUrl,
-          updatedAt: new Date(),
-        },
-        create: {
-          id: venueId,
-          name: venueData.name,
-          address: venueData.address,
-          lat: venueData.lat,
-          lng: venueData.lng,
-          category: venueData.category,
-          rating: venueData.rating,
-          priceLevel: venueData.priceLevel,
-          photoUrl: venueData.photoUrl,
-        },
+      await tx.venue.createMany({ data: [{ ...venueData, id: venueId }], skipDuplicates: true });
+
+      // ON CONFLICT DO NOTHING makes concurrent identical votes converge on one row.
+      await tx.vote.createMany({
+        data: [{ eventId, participantId, venueId }],
+        skipDuplicates: true,
       });
-
-      // Step 4: Check for existing vote first (idempotent behavior)
-      // PostgreSQL aborts transaction on unique constraint violation,
-      // so we check first to avoid the error entirely.
-      const existingVote = await tx.vote.findUnique({
-        where: {
-          eventId_participantId_venueId: {
-            eventId,
-            participantId,
-            venueId,
-          },
-        },
+      return tx.vote.findUniqueOrThrow({
+        where: { eventId_participantId_venueId: { eventId, participantId, venueId } },
       });
-
-      if (existingVote) {
-        logger.info(
-          { eventId, participantId, venueId, voteId: existingVote.id },
-          "Vote already exists (idempotent return)"
-        );
-        return existingVote;
-      }
-
-      // Create new vote
-      const vote = await tx.vote.create({
-        data: {
-          eventId,
-          participantId,
-          venueId,
-        },
-      });
-
-      logger.info(
-        { eventId, participantId, venueId, voteId: vote.id },
-        "Vote created successfully"
-      );
-
-      return vote;
     });
   }
 
@@ -160,11 +98,19 @@ export class VoteService {
    * Uses deleteMany for idempotency (no error if vote doesn't exist).
    * @param eventId - Event ID
    * @param participantId - Participant ID
-   * @param venueId - Venue ID (Google Place ID)
+   * @param venueId - Venue ID
    * @returns true if vote was deleted, false if it didn't exist
+   * @throws EventNotFoundError if event doesn't exist
+   * @throws EventAlreadyPublishedError if event is published
    */
   async removeVote(eventId: string, participantId: string, venueId: string): Promise<boolean> {
-    logger.info({ eventId, participantId, venueId }, "Removing vote");
+    const status = await this.eventRepository.getStatus(eventId);
+    if (!status) {
+      throw new EventNotFoundError(eventId);
+    }
+    if (status.publishedAt) {
+      throw new EventAlreadyPublishedError();
+    }
 
     const count = await this.voteRepository.deleteByEventParticipantVenue(
       eventId,
@@ -172,11 +118,9 @@ export class VoteService {
       venueId
     );
 
-    const deleted = count > 0;
+    logger.info({ eventId, participantId, venueId, deleted: count > 0 }, "Vote removal completed");
 
-    logger.info({ eventId, participantId, venueId, deleted }, "Vote removal completed");
-
-    return deleted;
+    return count > 0;
   }
 
   /**
