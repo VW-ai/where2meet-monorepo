@@ -1,11 +1,10 @@
 /**
- * User Identities API Route
- * GET /api/users/me/identities - Get all identities for current user
+ * GET /api/users/me/identities - The signed-in user's linked sign-in methods
  */
 
-import { NextRequest } from 'next/server';
-import { handleGetIdentities } from '@/features/user/api/handlers/identities';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export async function GET(request: NextRequest) {
-  return handleGetIdentities(request);
+export function GET(request: NextRequest) {
+  return proxyToBackend(request, '/api/users/me/identities');
 }

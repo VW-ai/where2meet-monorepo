@@ -1,8 +1,10 @@
 /**
- * Claim Event API Route
- * POST /api/users/me/events/claim - Link anonymous event to user account
+ * POST /api/users/me/events/claim - Attach a plan to the signed-in user
  */
 
-import { handleClaimEvent } from '@/features/user/api/handlers/claim-event';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleClaimEvent as POST };
+export function POST(request: NextRequest) {
+  return proxyToBackend(request, '/api/users/me/events/claim');
+}
