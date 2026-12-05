@@ -1,38 +1,11 @@
 /**
- * Auth & User API Router
- * Automatically routes requests to mock or real backend based on environment configuration
+ * Forwards a same-site API request, with its cookies, to the backend API.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
 import { forwardedClientHeaders } from '@/lib/api/forwarded-client';
 
-// Read configuration from environment variables
-const MOCK_MODE = process.env.NEXT_PUBLIC_MOCK_MODE || 'off';
-const MOCK_DOMAINS = process.env.NEXT_PUBLIC_MOCK_DOMAINS || '';
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:3000';
-
-/**
- * Check if a specific domain should use mock
- */
-function shouldMockDomain(domain: 'auth' | 'users' | 'events' | 'venues'): boolean {
-  // If mock mode is off, never mock
-  if (MOCK_MODE === 'off') {
-    return false;
-  }
-
-  // If mock mode is full, always mock
-  if (MOCK_MODE === 'full') {
-    return true;
-  }
-
-  // If mock mode is partial, check if domain is in the list
-  if (MOCK_MODE === 'partial') {
-    const domains = MOCK_DOMAINS.split(',').map((d) => d.trim());
-    return domains.includes(domain);
-  }
-
-  return false;
-}
 
 /**
  * Proxy request to real backend
@@ -141,37 +114,4 @@ export async function proxyToBackend(
       { status: 502 }
     );
   }
-}
-
-/**
- * Route auth or user request to appropriate handler
- */
-export async function routeAuthUserRequest(
-  request: NextRequest,
-  domain: 'auth' | 'users',
-  endpoint: string,
-  mockHandler: (request: NextRequest) => Promise<NextResponse>
-): Promise<NextResponse> {
-  const useMock = shouldMockDomain(domain);
-
-  if (useMock) {
-    console.warn(`[Auth Router] Using MOCK for ${domain}${endpoint}`);
-    return mockHandler(request);
-  } else {
-    console.warn(`[Auth Router] Using REAL BACKEND for ${domain}${endpoint}`);
-    return proxyToBackend(request, `/api/${domain}${endpoint}`);
-  }
-}
-
-/**
- * Export configuration check functions for debugging
- */
-export function getRouterConfig() {
-  return {
-    mockMode: MOCK_MODE,
-    mockDomains: MOCK_DOMAINS,
-    backendUrl: BACKEND_URL,
-    authUseMock: shouldMockDomain('auth'),
-    usersUseMock: shouldMockDomain('users'),
-  };
 }

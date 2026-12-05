@@ -31,6 +31,8 @@ const messages = defineMessages({
     howYouGo: 'How you get there',
     howTheyGo: (name: string) => `How ${name} gets there`,
     noRoute: 'No route',
+    noRouteHint: (place: string) =>
+      `Maps found no way from ${place}. A street address with a house number usually works.`,
     checking: '…',
     modeFrom: (label: string, place: string) => `${label} · ${place}`,
     compareYours: 'Compare your ways there',
@@ -53,6 +55,7 @@ const messages = defineMessages({
     howYouGo: '我怎么过去',
     howTheyGo: (name: string) => `${name}怎么过去`,
     noRoute: '暂无路线',
+    noRouteHint: (place: string) => `地图找不到从「${place}」出发的路线。换成带门牌号的地址通常就好了。`,
     checking: '…',
     modeFrom: (label: string, place: string) => `${label} · ${place}`,
     compareYours: '比较一下怎么过去',
@@ -193,18 +196,28 @@ export function ModePicker({ person }: { person: Participant }) {
   const lookupOf = useModeLookups(person);
   const myId = useAuthStore((state) => state.organizerParticipantId || state.currentParticipantId);
 
+  // A start Maps can't route from, like a street's midpoint inside a park, needs a better address
+  const stranded = lookupOf(person.travelMode)?.status === 'none' && person.address;
+
   return (
-    <ModeGrid
-      value={person.travelMode}
-      onChange={(mode) => void changeMode(person, mode)}
-      label={person.id === myId ? t.howYouGo : t.howTheyGo(person.name)}
-      detailOf={(mode, modeLabel) => {
-        const lookup = lookupOf(mode);
-        if (lookup?.status === 'found') return formatTripTime(lookup.route.durationSeconds, locale);
-        if (lookup?.status === 'none') return t.noRoute;
-        return lookup?.status === 'loading' ? t.checking : modeLabel;
-      }}
-    />
+    <>
+      <ModeGrid
+        value={person.travelMode}
+        onChange={(mode) => void changeMode(person, mode)}
+        label={person.id === myId ? t.howYouGo : t.howTheyGo(person.name)}
+        detailOf={(mode, modeLabel) => {
+          const lookup = lookupOf(mode);
+          if (lookup?.status === 'found') return formatTripTime(lookup.route.durationSeconds, locale);
+          if (lookup?.status === 'none') return t.noRoute;
+          return lookup?.status === 'loading' ? t.checking : modeLabel;
+        }}
+      />
+      {stranded && (
+        <p role="status" className="mt-1.5 text-xs leading-snug text-v2-coral-deep">
+          {t.noRouteHint(person.address ?? '')}
+        </p>
+      )}
+    </>
   );
 }
 

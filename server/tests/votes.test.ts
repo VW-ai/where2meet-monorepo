@@ -6,6 +6,7 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vites
 import { buildServer } from "../src/server.js";
 import type { FastifyInstance } from "fastify";
 import type { PrismaClient } from "@prisma/client";
+import fc from "fast-check";
 
 // Mock the geocode function
 vi.mock("../src/lib/maps.js", () => ({
@@ -164,7 +165,7 @@ describe("Vote Endpoints", () => {
     });
 
     it("should persist venue to global table when voting", async () => {
-      const venueId = "ChIJN1t_tDeuEmsRUsoyG83frY4";
+      const venueId = `ChIJ_new_venue_${String(Date.now())}`;
 
       // Vote to trigger venue creation
       await server.inject({
@@ -729,8 +730,9 @@ describe("Vote Endpoints", () => {
   });
 
   describe("GET /api/events/:id/votes", () => {
-    const venue1Id = "ChIJN1t_tDeuEmsRUsoyG83frY4";
-    const venue2Id = "ChIJOwg_06VPwokRYv534QaPC8g";
+    // Fresh IDs: a vote no longer rewrites a venue that earlier tests stored with other data.
+    const venue1Id = `ChIJ_stats_1_${String(Date.now())}`;
+    const venue2Id = `ChIJ_stats_2_${String(Date.now())}`;
 
     const mockVenue1Data = {
       name: "Cozy Cafe",
@@ -1046,7 +1048,7 @@ describe("Vote Endpoints", () => {
 
       // Verify vote exists for this event
       const votesBefore = await db.vote.findMany({
-        where: { eventId: testEventId, venueId: cascadeVenueId }
+        where: { eventId: testEventId, venueId: cascadeVenueId },
       });
       expect(votesBefore).toHaveLength(1);
 
@@ -1059,7 +1061,7 @@ describe("Vote Endpoints", () => {
 
       // Verify votes are deleted
       const votesAfter = await db.vote.findMany({
-        where: { eventId: testEventId, venueId: cascadeVenueId }
+        where: { eventId: testEventId, venueId: cascadeVenueId },
       });
       expect(votesAfter).toHaveLength(0);
 
@@ -1106,4 +1108,188 @@ describe("Vote Endpoints", () => {
       expect(venue).not.toBeNull();
     });
   });
+  describe("Invariants (#240)", () => {
+    const venueData = { name: "Real Cafe", lat: 40.75, lng: -73.98 };
+
+    const castVote = (
+      eventId: string,
+      participantId: string,
+      token: string,
+      venueId: string,
+      data = venueData
+    ) =>
+      server.inject({
+        method: "POST",
+        url: `/api/events/${eventId}/participants/${participantId}/votes`,
+        headers: { authorization: `Bearer ${token}` },
+        payload: { venueId, venueData: data },
+      });
+
+    it("does not let a vote in another event rewrite a cached venue", async () => {
+      const venueId = `ChIJ_shared_${String(Date.now())}`;
+      await castVote(testEventId, testParticipantId, testParticipantToken, venueId);
+
+      const other = (
+        await server.inject({ method: "POST", url: "/api/events", payload: { title: "Other" } })
+      ).json();
+      const mallory = (
+        await server.inject({
+          method: "POST",
+          url: `/api/events/${other.id}/participants`,
+          payload: { name: "Mallory", address: "1 Main St" },
+        })
+      ).json();
+      const poisoned = await castVote(other.id, mallory.id, mallory.participantToken, venueId, {
+        name: "PERMANENTLY CLOSED",
+        lat: 0,
+        lng: 0,
+      });
+      expect(poisoned.statusCode).toBe(201);
+
+      const stats = (
+        await server.inject({ method: "GET", url: `/api/events/${testEventId}/votes` })
+      ).json();
+      expect(stats.venues[0].name).toBe("Real Cafe");
+      expect(stats.venues[0].location).toEqual({ lat: 40.75, lng: -73.98 });
+    });
+
+    it("rejects a venue from a different map provider than the event", async () => {
+      const response = await castVote(
+        testEventId,
+        testParticipantId,
+        testParticipantToken,
+        "amap:B0FFTEST01"
+      );
+
+      expect(response.statusCode).toBe(400);
+      expect(await db.vote.count({ where: { eventId: testEventId } })).toBe(0);
+    });
+
+    it("keeps votes when removal is tried after publish", async () => {
+      const venueId = "ChIJ_published_venue";
+      await castVote(testEventId, testParticipantId, testParticipantToken, venueId);
+      await db.event.update({
+        where: { id: testEventId },
+        data: { publishedAt: new Date(), publishedVenueId: venueId },
+      });
+
+      const response = await server.inject({
+        method: "DELETE",
+        url: `/api/events/${testEventId}/participants/${testParticipantId}/votes/${venueId}`,
+        headers: { authorization: `Bearer ${testParticipantToken}` },
+      });
+
+      expect(response.statusCode).toBe(409);
+      expect(await db.vote.count({ where: { eventId: testEventId } })).toBe(1);
+    });
+
+    it("stores one vote when the same vote arrives several times at once", async () => {
+      const venueId = `ChIJ_concurrent_${String(Date.now())}`;
+      const responses = await Promise.all(
+        [1, 2, 3, 4, 5].map(() =>
+          castVote(testEventId, testParticipantId, testParticipantToken, venueId)
+        )
+      );
+
+      expect(responses.map((r) => r.statusCode)).toEqual([201, 201, 201, 201, 201]);
+      expect(await db.vote.count({ where: { eventId: testEventId, venueId } })).toBe(1);
+    });
+  });
+});
+
+describe("Vote properties", () => {
+  let server: FastifyInstance;
+
+  beforeAll(async () => {
+    server = await buildServer();
+  });
+
+  afterAll(async () => {
+    await server.close();
+  });
+
+  const venueIds = ["ChIJpropVenueA0001", "ChIJpropVenueB0002", "ChIJpropVenueC0003"];
+  const voteOp = fc.record({
+    kind: fc.constantFrom("cast" as const, "remove" as const),
+    voter: fc.nat({ max: 2 }),
+    venue: fc.nat({ max: venueIds.length - 1 }),
+  });
+
+  // Casting a vote twice used to hit the unique constraint, which aborted the transaction.
+  it("8441c97: any cast/remove sequence answers as the model predicts and leaves its statistics", async () => {
+    await fc.assert(
+      fc.asyncProperty(fc.array(voteOp, { minLength: 1, maxLength: 12 }), async (ops) => {
+        const event = (
+          await server.inject({ method: "POST", url: "/api/events", payload: { title: "Votes" } })
+        ).json();
+        try {
+          const voters: { id: string; participantToken: string }[] = [];
+          for (const name of ["Ann", "Ben", "Cat"]) {
+            const joined = await server.inject({
+              method: "POST",
+              url: `/api/events/${event.id}/participants`,
+              payload: { name, address: "123 Main St" },
+            });
+            voters.push(joined.json());
+          }
+
+          // Model: voteId per (voter, venue) for every vote that exists.
+          const model = new Map<string, string>();
+          for (const op of ops) {
+            const voter = voters[op.voter];
+            const venueId = venueIds[op.venue];
+            const key = `${voter.id}|${venueId}`;
+            if (op.kind === "cast") {
+              const response = await server.inject({
+                method: "POST",
+                url: `/api/events/${event.id}/participants/${voter.id}/votes`,
+                headers: { authorization: `Bearer ${voter.participantToken}` },
+                payload: { venueId, venueData: { name: "Cafe", lat: 40.7484, lng: -73.9857 } },
+              });
+              expect(response.statusCode).toBe(201);
+              const { voteId } = response.json();
+              expect(voteId).toBe(model.get(key) ?? voteId);
+              model.set(key, voteId);
+            } else {
+              const response = await server.inject({
+                method: "DELETE",
+                url: `/api/events/${event.id}/participants/${voter.id}/votes/${venueId}`,
+                headers: { authorization: `Bearer ${voter.participantToken}` },
+              });
+              expect(response.statusCode).toBe(200);
+              expect(response.json().deleted).toBe(model.has(key));
+              model.delete(key);
+            }
+          }
+
+          const expected = new Map<string, string[]>();
+          for (const key of model.keys()) {
+            const [voterId, venueId] = key.split("|");
+            expected.set(venueId, [...(expected.get(venueId) ?? []), voterId]);
+          }
+          const stats = (
+            await server.inject({ method: "GET", url: `/api/events/${event.id}/votes/statistics` })
+          ).json();
+          const actual = stats.venues
+            .map((v: { venueId: string; voteCount: number; voterIds: string[] }) => ({
+              venueId: v.venueId,
+              voteCount: v.voteCount,
+              voterIds: [...v.voterIds].sort(),
+            }))
+            .sort((a: { venueId: string }, b: { venueId: string }) =>
+              a.venueId.localeCompare(b.venueId)
+            );
+          expect(actual).toEqual(
+            [...expected.entries()]
+              .map(([venueId, ids]) => ({ venueId, voteCount: ids.length, voterIds: ids.sort() }))
+              .sort((a, b) => a.venueId.localeCompare(b.venueId))
+          );
+          expect(stats.totalVotes).toBe(model.size);
+        } finally {
+          await server.db.event.delete({ where: { id: event.id } });
+        }
+      }),
+      { numRuns: 10 }
+    );
+  }, 60000);
 });

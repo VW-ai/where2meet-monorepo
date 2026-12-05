@@ -30,9 +30,6 @@ yarn-error.log*
 .env*.local
 .env.local
 
-# Mock server data
-.mock-data
-
 # Vercel
 .vercel
 

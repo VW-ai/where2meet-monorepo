@@ -4,7 +4,7 @@
  * Provides autocomplete suggestions for addresses and venues
  */
 
-import { loadGoogleMaps } from './loader';
+import { loadGooglePlaces } from './loader';
 import { PLACES_STUB, searchStubPlaces } from './places-stub';
 
 export interface PlacePrediction {
@@ -46,7 +46,7 @@ export async function searchPlacesAutocomplete(
   }
   if (PLACES_STUB) return searchStubPlaces(query, options?.includedRegionCodes);
 
-  const maps = await loadGoogleMaps();
+  const maps = await loadGooglePlaces();
   const location = options?.location;
   const radius = options?.radius;
   const { suggestions } = await maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({

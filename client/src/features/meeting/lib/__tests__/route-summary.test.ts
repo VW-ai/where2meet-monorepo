@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { formatTripTime, slowestRoute, tripClaim, tripOf, type Trip } from '../route-summary';
 
@@ -96,5 +97,39 @@ describe('formatTripTime', () => {
 
   it('never says a trip takes zero minutes', () => {
     expect(formatTripTime(10, 'en')).toBe('1 min');
+  });
+});
+
+describe('tripClaim properties', () => {
+  it('#138: claims only the trips that were found, out of everyone, and nothing while one is pending', () => {
+    const trip: fc.Arbitrary<Trip<{ participantId: string; durationSeconds: number }>> = fc.oneof(
+      fc
+        .record({
+          participantId: fc.uuid(),
+          durationSeconds: fc.integer({ min: 1, max: 6 * 3600 }),
+        })
+        .map((route) => ({ status: 'found' as const, route })),
+      fc.constantFrom(
+        { status: 'none' as const },
+        { status: 'failed' as const },
+        { status: 'pending' as const },
+        { status: 'no-start' as const }
+      )
+    );
+    fc.assert(
+      fc.property(fc.array(trip, { maxLength: 8 }), (trips) => {
+        const claim = tripClaim(trips);
+        const routes = trips.flatMap((t) => (t.status === 'found' ? [t.route] : []));
+        if (trips.some((t) => t.status === 'pending') || routes.length === 0) {
+          expect(claim).toBeNull();
+          return;
+        }
+        expect(claim).toMatchObject({ reached: routes.length, total: trips.length });
+        expect(routes).toContain(claim?.slowest);
+        expect(claim?.slowest.durationSeconds).toBe(
+          Math.max(...routes.map((r) => r.durationSeconds))
+        );
+      })
+    );
   });
 });

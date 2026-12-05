@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { createSSEParser, type SSEMessage } from '@/shared/lib/sse-parser';
 
 const encoder = new TextEncoder();
@@ -109,5 +110,80 @@ describe('createSSEParser', () => {
     expect(parse(['event: vote:changed\n\ndata: {}\n\n'])).toEqual([
       { event: 'message', data: '{}', id: '' },
     ]);
+  });
+});
+
+// A value on one line: no line break, any script, emoji included.
+const lineText = fc
+  .string({ unit: 'grapheme', maxLength: 12 })
+  .map((text) => text.replace(/[\r\n]/g, ''));
+const lineEnd = fc.constantFrom('\n', '\r\n', '\r');
+
+const sentMessage = fc.record({
+  comments: fc.array(lineText, { maxLength: 2 }),
+  event: fc.option(lineText.filter((name) => name !== '')),
+  id: fc.option(lineText.map((id) => id.replace(/\0/g, ''))),
+  retry: fc.boolean(),
+  data: fc.array(lineText, { minLength: 1, maxLength: 3 }),
+});
+
+type Sent = { lines: string[]; ends: string[] };
+
+/** The stream's text, each line with its own line end. */
+function encodeStream(messages: Sent[]): string {
+  let text = '';
+  let previousEnd = '';
+  for (const { lines, ends } of messages) {
+    lines.forEach((line, i) => {
+      // "\r" then an empty "\n" line would read as one CRLF, so that blank line takes CRLF instead.
+      const end = previousEnd === '\r' && line === '' && ends[i] === '\n' ? '\r\n' : ends[i];
+      text += line + end;
+      previousEnd = end;
+    });
+  }
+  return text;
+}
+
+describe('createSSEParser properties', () => {
+  it('#75: any split of a stream into reads yields the messages the server sent', () => {
+    fc.assert(
+      fc.property(
+        fc.array(fc.tuple(sentMessage, fc.array(lineEnd, { minLength: 9, maxLength: 9 })), {
+          minLength: 1,
+          maxLength: 4,
+        }),
+        fc.array(fc.nat(), { maxLength: 8 }),
+        (sent, cuts) => {
+          const expected: SSEMessage[] = [];
+          let lastId = '';
+          const stream: Sent[] = sent.map(([message, ends]) => {
+            if (message.id !== null) lastId = message.id;
+            expected.push({
+              event: message.event ?? 'message',
+              data: message.data.join('\n'),
+              id: lastId,
+            });
+            const lines = [
+              ...message.comments.map((comment) => `:${comment}`),
+              ...(message.event === null ? [] : [`event: ${message.event}`]),
+              ...(message.id === null ? [] : [`id: ${message.id}`]),
+              ...(message.retry ? ['retry: 3000'] : []),
+              ...message.data.map((line) => `data: ${line}`),
+              '',
+            ];
+            return { lines, ends };
+          });
+          const bytes = encoder.encode(encodeStream(stream));
+          const at = [...new Set(cuts.map((cut) => cut % (bytes.length + 1)))].sort(
+            (a, b) => a - b
+          );
+          const chunks = [0, ...at].map((start, i) =>
+            bytes.subarray(start, [...at, bytes.length][i])
+          );
+
+          expect(parse(chunks)).toEqual(expected);
+        }
+      )
+    );
   });
 });

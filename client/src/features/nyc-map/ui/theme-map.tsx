@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { List, Plus, Users } from 'lucide-react';
-import { loadGoogleMaps } from '@/shared/lib/google-maps/loader';
+import { loadGooglePlaces } from '@/shared/lib/google-maps/loader';
 import {
   clusterPoints,
   fitCamera,
@@ -138,7 +138,7 @@ export function ThemeMap({
     if (!element || mapless) return;
     let active = true;
     let cleanup = () => {};
-    loadGoogleMaps()
+    loadGooglePlaces()
       .then((maps) => {
         if (!active) return;
         const map = new maps.Map(element, {

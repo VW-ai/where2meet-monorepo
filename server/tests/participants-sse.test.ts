@@ -8,6 +8,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vitest";
 import { buildServer } from "../src/server.js";
 import type { FastifyInstance } from "fastify";
+import fc from "fast-check";
 import type {
   ParticipantAddedPayload,
   ParticipantUpdatedPayload,
@@ -400,6 +401,97 @@ describe("Participant SSE Broadcasting", () => {
         ],
       ]);
     });
+  });
+
+  describe("DELETE /api/events/:id/participants/:participantId - vote snapshot property", () => {
+    const venueIds = ["ChIJpropSseVenueA01", "ChIJpropSseVenueB02", "ChIJpropSseVenueC03"];
+    type Snapshot = { venues: { venueId: string; voteCount: number; voterIds: string[] }[] };
+    const normalize = (snapshot: Snapshot | undefined) =>
+      snapshot?.venues
+        .map((v) => ({
+          venueId: v.venueId,
+          voteCount: v.voteCount,
+          voterIds: [...v.voterIds].sort(),
+        }))
+        .sort((a, b) => a.venueId.localeCompare(b.venueId));
+
+    it("#80: after any participant is removed, the last vote snapshot drops exactly their votes", async () => {
+      const scenario = fc.integer({ min: 2, max: 4 }).chain((voterCount) =>
+        fc.record({
+          voterCount: fc.constant(voterCount),
+          votes: fc.uniqueArray(
+            fc.tuple(fc.nat({ max: voterCount - 1 }), fc.nat({ max: venueIds.length - 1 })),
+            { minLength: 1, maxLength: 8, selector: ([voter, venue]) => `${voter}|${venue}` }
+          ),
+          removed: fc.nat({ max: voterCount - 1 }),
+        })
+      );
+
+      await fc.assert(
+        fc.asyncProperty(scenario, async ({ voterCount, votes, removed }) => {
+          const event = (
+            await server.inject({ method: "POST", url: "/api/events", payload: { title: "Snap" } })
+          ).json();
+          try {
+            const voters: { id: string; participantToken: string }[] = [];
+            for (let i = 0; i < voterCount; i++) {
+              const joined = await server.inject({
+                method: "POST",
+                url: `/api/events/${event.id}/participants`,
+                payload: { name: `Voter ${i}`, address: "123 Main St" },
+              });
+              voters.push(joined.json());
+            }
+            const snapshots = () =>
+              broadcastMock.mock.calls
+                .map(([call]) => call)
+                .filter((call) => call.eventId === event.id && call.type === "vote:statistics");
+            for (const [voter, venue] of votes) {
+              await server.inject({
+                method: "POST",
+                url: `/api/events/${event.id}/participants/${voters[voter].id}/votes`,
+                headers: { authorization: `Bearer ${voters[voter].participantToken}` },
+                payload: {
+                  venueId: venueIds[venue],
+                  venueData: { name: "Cafe", lat: 40.7484, lng: -73.9857 },
+                },
+              });
+            }
+            await vi.waitFor(() => expect(snapshots()).toHaveLength(votes.length));
+
+            const response = await server.inject({
+              method: "DELETE",
+              url: `/api/events/${event.id}/participants/${voters[removed].id}`,
+              headers: { authorization: `Bearer ${event.participantToken}` },
+            });
+            expect(response.statusCode).toBe(200);
+
+            const expected = new Map<string, string[]>();
+            for (const [voter, venue] of votes) {
+              if (voter === removed) continue;
+              expected.set(venueIds[venue], [
+                ...(expected.get(venueIds[venue]) ?? []),
+                voters[voter].id,
+              ]);
+            }
+            await vi.waitFor(() =>
+              expect(normalize(snapshots().at(-1)?.payload)).toEqual(
+                [...expected.entries()]
+                  .map(([venueId, ids]) => ({
+                    venueId,
+                    voteCount: ids.length,
+                    voterIds: ids.sort(),
+                  }))
+                  .sort((a, b) => a.venueId.localeCompare(b.venueId))
+              )
+            );
+          } finally {
+            await server.db.event.delete({ where: { id: event.id } });
+          }
+        }),
+        { numRuns: 10 }
+      );
+    }, 60000);
   });
 
   describe("DELETE /api/events/:id/participants/:participantId - participant:removed broadcast", () => {

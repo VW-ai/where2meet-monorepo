@@ -17,14 +17,25 @@ const messages = defineMessages({
     dialog: 'Choose a date and time',
     chosen: "PPP 'at' p",
     dayHeading: 'EEEE, d',
+    slot: 'p',
   },
   zh: {
     placeholder: '选择日期和时间',
     dialog: '选择日期和时间',
     chosen: 'PPP p',
     dayHeading: 'M月d日 EEEE',
+    slot: 'HH:mm',
   },
 });
+
+const DEFAULT_TIME = '19:00';
+
+function atTime(day: Date, time: string): Date {
+  const [hours, minutes] = time.split(':').map(Number);
+  const combined = new Date(day);
+  combined.setHours(hours, minutes, 0, 0);
+  return combined;
+}
 
 interface AppointmentPickerProps {
   date: Date | undefined;
@@ -45,6 +56,7 @@ export function AppointmentPicker({
   const t = messages[locale];
   const dateLocale = DATE_FNS_LOCALES[locale];
   const today = new Date();
+  const [open, setOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date>(date || today);
   const [selectedTime, setSelectedTime] = useState<string | null>(
     date ? format(date, 'HH:mm') : null
@@ -64,32 +76,26 @@ export function AppointmentPicker({
     []
   );
 
+  // A day counts as soon as it is picked, at the time already chosen or 7 PM, so the field fills
+  // in right away. People tapped a day again and again when nothing seemed to happen.
   const handleDateSelect = (newDate: Date | undefined) => {
-    if (newDate) {
-      setSelectedDate(newDate);
-      setSelectedTime(null);
-      // Don't notify parent until time is also selected
-    }
+    if (!newDate) return;
+    const time = selectedTime ?? DEFAULT_TIME;
+    setSelectedDate(newDate);
+    setSelectedTime(time);
+    onDateTimeChange(atTime(newDate, time));
   };
 
   const handleTimeSelect = (time: string) => {
     setSelectedTime(time);
-
-    // Combine date and time
-    const [hours, minutes] = time.split(':').map(Number);
-    const combined = new Date(selectedDate);
-    combined.setHours(hours);
-    combined.setMinutes(minutes);
-    combined.setSeconds(0);
-    combined.setMilliseconds(0);
-
-    onDateTimeChange(combined);
+    onDateTimeChange(atTime(selectedDate, time));
+    setOpen(false);
   };
 
   return (
     <div className={cn('w-full', className)}>
       {label && <label className="block text-sm font-semibold text-gray-700 mb-2">{label}</label>}
-      <Popover>
+      <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
@@ -137,7 +143,7 @@ export function AppointmentPicker({
                             ref={selectedTime === timeSlot ? revealSelected : undefined}
                             onClick={() => handleTimeSelect(timeSlot)}
                           >
-                            {timeSlot}
+                            {format(atTime(selectedDate, timeSlot), t.slot, { locale: dateLocale })}
                           </Button>
                         ))}
                       </div>

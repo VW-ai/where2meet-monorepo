@@ -2,6 +2,8 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { buildServer } from "../src/server.js";
 import { prisma } from "../src/lib/prisma.js";
 import type { FastifyInstance } from "fastify";
+import fc from "fast-check";
+import { randomUUID } from "node:crypto";
 
 // Mock Geocoding API for participant creation
 vi.mock("../src/lib/maps.js", () => ({
@@ -138,7 +140,9 @@ describe("User Endpoints", () => {
         where: { id: organizerParticipantId },
         data: { name: "Real Name", address: "Home", formattedAddress: "Home", lat: 1, lng: 2 },
       });
-      await prisma.meetingVisit.create({ data: { eventId, participantId: organizerParticipantId } });
+      await prisma.meetingVisit.create({
+        data: { eventId, participantId: organizerParticipantId },
+      });
       await prisma.venueSearch.create({
         data: { eventId, participantId: organizerParticipantId, query: "cafe", resultCount: 1 },
       });
@@ -177,6 +181,26 @@ describe("User Endpoints", () => {
       expect(
         await prisma.participant.findUnique({ where: { id: organizerParticipantId } })
       ).not.toBeNull();
+    });
+
+    it("should drop a guest's votes, so whoever claims the row gets none (#240)", async () => {
+      const { sessionToken } = await registerUser(`voter-${Date.now()}@example.com`);
+      const { eventId } = await createEvent();
+      const guest = await join(eventId, "Guest");
+      await server.inject({
+        method: "POST",
+        url: `/api/events/${eventId}/participants/${guest.id}/votes`,
+        headers: { authorization: `Bearer ${guest.participantToken}` },
+        payload: {
+          venueId: "ChIJ_deleted_guest_vote",
+          venueData: { name: "Cafe", lat: 1, lng: 2 },
+        },
+      });
+      await claim(sessionToken, eventId, guest.participantToken);
+
+      await deleteAccount(sessionToken);
+
+      expect(await prisma.vote.count({ where: { participantId: guest.id } })).toBe(0);
     });
   });
 
@@ -579,5 +603,80 @@ describe("User Endpoints", () => {
 
       expect(response.statusCode).toBe(401);
     });
+  });
+
+  describe("POST /api/users/me/events/claim - property", () => {
+    const step = fc.constantFrom(
+      "claimNew" as const,
+      "claimOrganizer" as const,
+      "deleteClaimed" as const
+    );
+
+    // The upsert kept the old link, so a re-claim after the participant was deleted left it empty.
+    it("b34e177: after any claim/delete/re-claim steps the event link points at the latest claimed participant", async () => {
+      const { user, sessionToken } = await registerUser(`claim-prop-${randomUUID()}@example.com`);
+      try {
+        await fc.assert(
+          fc.asyncProperty(fc.array(step, { minLength: 1, maxLength: 5 }), async (steps) => {
+            const { eventId, participantToken, organizerParticipantId } = await createEvent();
+            try {
+              const link = async () => {
+                const response = await server.inject({
+                  method: "GET",
+                  url: "/api/users/me/events",
+                  cookies: { session_token: sessionToken },
+                });
+                const found = response
+                  .json()
+                  .events.find((e: { event: { id: string } }) => e.event.id === eventId);
+                return found && { participantId: found.participantId, role: found.role };
+              };
+              let expected: { participantId: string | null; role: string } | undefined;
+              for (const s of steps) {
+                if (s === "deleteClaimed") {
+                  if (!expected?.participantId || expected.role === "organizer") continue;
+                  const response = await server.inject({
+                    method: "DELETE",
+                    url: `/api/events/${eventId}/participants/${expected.participantId}`,
+                    headers: { authorization: `Bearer ${participantToken}` },
+                  });
+                  expect(response.statusCode).toBe(200);
+                  expected = { ...expected, participantId: null };
+                } else {
+                  let claimed = { id: organizerParticipantId, participantToken };
+                  if (s === "claimNew") {
+                    const joined = await server.inject({
+                      method: "POST",
+                      url: `/api/events/${eventId}/participants`,
+                      payload: { name: "Me", address: "1 Main St" },
+                    });
+                    claimed = joined.json();
+                  }
+                  const response = await server.inject({
+                    method: "POST",
+                    url: "/api/users/me/events/claim",
+                    cookies: { session_token: sessionToken },
+                    payload: { eventId, participantToken: claimed.participantToken },
+                  });
+                  expect(response.statusCode).toBe(201);
+                  expected = {
+                    participantId: claimed.id,
+                    role: s === "claimOrganizer" ? "organizer" : "participant",
+                  };
+                  const { participantId, role } = response.json().userEvent;
+                  expect({ participantId, role }).toEqual(expected);
+                }
+                expect(await link()).toEqual(expected);
+              }
+            } finally {
+              await prisma.event.delete({ where: { id: eventId } });
+            }
+          }),
+          { numRuns: 12 }
+        );
+      } finally {
+        await prisma.user.delete({ where: { id: user.id } });
+      }
+    }, 60000);
   });
 });

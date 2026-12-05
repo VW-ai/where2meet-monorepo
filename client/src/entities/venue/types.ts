@@ -35,30 +35,6 @@ export interface Venue {
   isSaved?: boolean;
 }
 
-/**
- * Legacy Venue type for client-side operations (mock data, etc.)
- * @deprecated Use Venue with types[] instead
- */
-export interface LegacyVenue {
-  id: string;
-  name: string;
-  address: string;
-  location: Location;
-  category: VenueCategory;
-  rating?: number;
-  priceLevel?: number;
-  photoUrl?: string;
-  photos?: string[];
-  openNow?: boolean;
-  openingHours?: string[];
-  phoneNumber?: string;
-  website?: string;
-  description?: string;
-  votes?: VenueVote[];
-  voteCount?: number;
-  isSaved?: boolean;
-}
-
 export type VenueCategory =
   | 'cafe'
   | 'restaurant'
@@ -69,33 +45,6 @@ export type VenueCategory =
   | 'library'
   | 'shopping'
   | 'things_to_do';
-
-export const VENUE_CATEGORIES: VenueCategory[] = [
-  'cafe',
-  'restaurant',
-  'bar',
-  'gym',
-  'park',
-  'museum',
-  'library',
-  'shopping',
-  'things_to_do',
-];
-
-/**
- * Map our categories to Google Places types
- */
-export const CATEGORY_TO_GOOGLE_TYPE: Record<VenueCategory, string> = {
-  cafe: 'cafe',
-  restaurant: 'restaurant',
-  bar: 'bar',
-  gym: 'gym',
-  park: 'park',
-  museum: 'museum',
-  library: 'library',
-  shopping: 'shopping_mall',
-  things_to_do: 'tourist_attraction',
-};
 
 /**
  * Map Google Places types to our categories for display

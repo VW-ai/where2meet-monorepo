@@ -18,6 +18,7 @@ import { SignInNudge } from '@/features/auth/ui/sign-in-nudge';
 import { InviteLanding } from '@/features/meeting/ui/invite-landing';
 import { TutorialProvider } from '@/features/tutorial/ui';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
+import { rememberPlan } from '@/features/meeting/model/recent-plans';
 import { useParticipantStore } from '@/features/meeting/model/participant-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useAuthStore } from '@/features/auth/model/auth-store';
@@ -148,6 +149,7 @@ export default function MeetPage() {
         setEventError(null);
         const event = await eventClient.get(eventId);
         setCurrentEvent(event);
+        rememberPlan(event);
       } catch (error) {
         console.error('Failed to load event:', error);
         setEventError(error instanceof Error ? error.message : 'Failed to load event');
