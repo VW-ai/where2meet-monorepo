@@ -58,7 +58,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: client/.next/cache/blog-photos
-          key: blog-photos-
+          key: blog-photos-none
           restore-keys: blog-photos-
 
       - name: Build production bundle
