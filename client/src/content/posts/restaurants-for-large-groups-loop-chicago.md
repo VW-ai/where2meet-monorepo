@@ -117,7 +117,7 @@ Book for at least two hours before curtain, since a big table takes longer to or
 
 ![](marshall-field-clock-state-washington-chicago.jpg)
 
-For group dinners in other cities, see [group dinner restaurants in Downtown Boston](/blog/boston/downtown/group-dinner-restaurants-downtown-boston) and [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay). If the same team needs a daytime room across the river, try [places for a team meeting in River North](/blog/chicago/river-north/places-for-team-meeting-river-north).
+For group dinners in other cities, see [restaurants for a big group in Boston](/blog/boston/restaurant-big-group-boston) and [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay). If the same team needs a daytime room across the river, try [places for a team meeting in River North](/blog/chicago/river-north/places-for-team-meeting-river-north).
 
 ## How to do it in Where2Meet
 

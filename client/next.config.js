@@ -35,6 +35,57 @@ const MOVED_POSTS = [
   ['how-to-plan-a-weekend-hangout-with-friends', 'upper-west-side'],
 ];
 
+/**
+ * Boston posts merged on 2026-12-05 because they split the same searches with a post that stayed.
+ * Each one redirects from /blog/<from> to the kept post for the same occasion.
+ */
+const MERGED_POSTS = [
+  [
+    'boston/downtown/team-meeting-spots-downtown-boston',
+    'boston/where-to-meet-team-meeting-boston',
+  ],
+  [
+    'boston/downtown/places-to-have-baby-shower-downtown-boston',
+    'boston/where-to-have-baby-shower-boston',
+  ],
+  ['boston/back-bay/baby-shower-venue-back-bay', 'boston/where-to-have-baby-shower-boston'],
+  ['boston/back-bay/family-reunion-venue-back-bay', 'boston/where-to-have-family-reunion-boston'],
+  [
+    'boston/downtown/family-reunion-ideas-downtown-boston',
+    'boston/where-to-have-family-reunion-boston',
+  ],
+  ['boston/downtown/date-night-spots-downtown-boston', 'boston/date-spot-ideas-boston'],
+  [
+    'boston/downtown/group-dinner-restaurants-downtown-boston',
+    'boston/restaurant-big-group-boston',
+  ],
+  [
+    'boston/downtown/places-to-hang-out-downtown-boston',
+    'boston/where-to-hang-out-with-friends-boston',
+  ],
+  ['boston/back-bay/class-reunion-venue-back-bay', 'boston/where-to-hold-class-reunion-boston'],
+  [
+    'boston/downtown/class-reunion-ideas-downtown-boston',
+    'boston/where-to-hold-class-reunion-boston',
+  ],
+  ['boston/back-bay/graduation-dinner-back-bay', 'boston/graduation-party-venue-boston'],
+  [
+    'boston/downtown/graduation-celebration-ideas-downtown-boston',
+    'boston/graduation-party-venue-boston',
+  ],
+  ['boston/back-bay/book-club-meeting-place-back-bay', 'boston/where-to-host-book-club-boston'],
+  ['boston/back-bay/game-night-spots-back-bay', 'boston/board-game-bar-boston'],
+  ['boston/where-to-watch-the-game-boston', 'boston/back-bay/watch-party-bar-back-bay'],
+  [
+    'boston/networking-event-venue-boston',
+    'boston/back-bay/where-to-host-networking-event-back-bay',
+  ],
+  [
+    'boston/back-bay/team-meeting-venue-back-bay',
+    'boston/back-bay/where-to-host-networking-event-back-bay',
+  ],
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -112,6 +163,13 @@ const nextConfig = {
         ['', '/cover.png'].map((suffix) => ({
           source: `/blog/${slug}${suffix}`,
           destination: `/blog/new-york/${town}/${slug}${suffix}`,
+          permanent: true,
+        }))
+      ),
+      ...MERGED_POSTS.flatMap(([from, to]) =>
+        ['', '/cover.png'].map((suffix) => ({
+          source: `/blog/${from}${suffix}`,
+          destination: `/blog/${to}${suffix}`,
           permanent: true,
         }))
       ),

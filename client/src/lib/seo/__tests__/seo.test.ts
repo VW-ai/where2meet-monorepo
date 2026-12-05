@@ -475,7 +475,7 @@ describe('next.config redirects and headers', () => {
 
   it('moves the four original posts and their covers to their New York towns for good', async () => {
     const redirects = await nextConfig.redirects();
-    expect(redirects.filter(({ source }) => source.startsWith('/blog/'))).toEqual([
+    expect(redirects.filter(({ source }) => source.startsWith('/blog/how-to-'))).toEqual([
       {
         source: '/blog/how-to-choose-a-team-meeting-location',
         destination: '/blog/new-york/midtown/how-to-choose-a-team-meeting-location',
