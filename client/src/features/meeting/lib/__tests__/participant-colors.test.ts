@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -76,5 +77,26 @@ describe('personColor', () => {
     expect(personColor('lime')).toBe(getHexColor('lime'));
     useUiVersionStore.setState({ version: 'v2' });
     expect(personColor('lime')).toBe(getMutedHexColor('lime'));
+  });
+});
+
+describe('getHexColor properties', () => {
+  const palette = readFileSync(
+    path.join(__dirname, '../../../../../../server/src/utils/colors.ts'),
+    'utf8'
+  );
+  const serverNames = [
+    ...palette
+      .slice(palette.indexOf('PARTICIPANT_COLORS'), palette.indexOf('] as const'))
+      .matchAll(/"([a-z]+)"/g),
+  ].map(([, name]) => name);
+
+  it('#42: every server palette name has its own #RRGGBB', () => {
+    fc.assert(
+      fc.property(fc.constantFrom(...serverNames), fc.constantFrom(...serverNames), (a, b) => {
+        expect(getHexColor(a)).toMatch(/^#[0-9A-F]{6}$/i);
+        expect(getHexColor(a) === getHexColor(b)).toBe(a === b);
+      })
+    );
   });
 });
