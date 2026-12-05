@@ -2,7 +2,7 @@
  * API-related type definitions
  */
 
-import { Location, MapProvider, TravelMode, Route } from './map';
+import { Location, MapProvider } from './map';
 import { Venue, VenueCategory } from '@/entities/venue/types';
 
 // ============================================================================
@@ -28,16 +28,6 @@ export interface VenueSearchResponse {
   venues: Venue[];
   totalResults: number;
   searchCenter: Location; // MEC center of all participants
-}
-
-export interface DirectionsRequest {
-  origins: Location[];
-  destination: Location;
-  travelMode: TravelMode;
-}
-
-export interface DirectionsResponse {
-  routes: Route[];
 }
 
 // ============================================================================
@@ -68,14 +58,6 @@ export interface CastVoteRequest {
 export interface CastVoteResponse {
   success: true;
   voteId: string;
-}
-
-/**
- * Request to remove a vote for a venue
- * Note: participantId and venueId are now in the URL path
- */
-export interface RemoveVoteRequest {
-  // Empty - all data is in URL path
 }
 
 /**
@@ -111,50 +93,7 @@ export interface VoteStatisticsResponse {
 }
 
 // ============================================================================
-// API Error Types
-// ============================================================================
-
-export interface APIError {
-  code: string;
-  message: string;
-  details?: Record<string, unknown>;
-}
-
-// ============================================================================
 // UI State Types
 // ============================================================================
 
 export type ActiveSection = 'participants' | 'venues';
-
-export interface AnalyticsData {
-  participantId: string;
-  participantName: string;
-  distance: { text: string; value: number };
-  duration: { text: string; value: number };
-  color: string;
-}
-
-// ============================================================================
-// Directions API Types (Milestone 6)
-// ============================================================================
-
-/**
- * Route information returned by the backend directions API
- */
-export interface BackendDirectionsRoute {
-  participantId: string;
-  distance: { text: string; value: number };
-  duration: { text: string; value: number };
-  polyline: string;
-  travelMode: TravelMode;
-}
-
-/**
- * Response from GET /api/events/:id/venues/:venueId/directions
- */
-export interface BackendDirectionsResponse {
-  venueId: string;
-  /** The override the request asked for, null when each person used their own mode */
-  travelMode: TravelMode | null;
-  routes: BackendDirectionsRoute[];
-}
