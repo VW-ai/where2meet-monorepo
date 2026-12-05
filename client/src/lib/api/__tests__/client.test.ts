@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { APIError, apiErrorFromResponse, backendCall } from '@/lib/api/client';
 
@@ -69,5 +70,31 @@ describe('backendCall errors', () => {
 
     const error = await backendCall('/api/events/evt_1').catch((e) => e);
     expect(error).toMatchObject({ status: 0, code: 'NETWORK_ERROR' });
+  });
+});
+
+describe('apiErrorFromResponse properties', () => {
+  it('#8: reads the nested { error: { code, message } } body, and any body gives a string code and message', () => {
+    const nested = fc
+      .record({ code: fc.string({ minLength: 1 }), message: fc.string({ minLength: 1 }) })
+      .map((error) => ({ error, body: { error } as unknown }));
+    const anyJson = fc.jsonValue().map((body) => ({ error: null, body: body as unknown }));
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 400, max: 599 }),
+        fc.oneof(nested, anyJson),
+        (status, { error, body }) => {
+          const result = apiErrorFromResponse(status, body);
+          expect(result).toBeInstanceOf(APIError);
+          expect(result.status).toBe(status);
+          if (error) {
+            expect([result.code, result.message]).toEqual([error.code, error.message]);
+          } else {
+            expect(typeof result.code === 'string' && result.code.length > 0).toBe(true);
+            expect(typeof result.message === 'string' && result.message.length > 0).toBe(true);
+          }
+        }
+      )
+    );
   });
 });
