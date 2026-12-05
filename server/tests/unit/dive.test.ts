@@ -1,10 +1,17 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { continentOf } from "../../src/lib/geo/countries.js";
 import { boroughOf } from "../../src/lib/geo/nyc.js";
 import { regionOf } from "../../src/lib/places/facts.js";
 import type { PlaceFacts } from "../../src/lib/places/index.js";
 import { inArea, type Area } from "../../src/services/dive/area.js";
-import { diveDepth, judge, judgeCountry, roundDepth } from "../../src/services/dive/game.js";
+import {
+  diveDepth,
+  judge,
+  judgeCountry,
+  MISS_REASONS,
+  roundDepth,
+} from "../../src/services/dive/game.js";
 import {
   BANK,
   type CountryQuestion,
@@ -239,5 +246,22 @@ describe("dailyQuestions", () => {
       expect(new Set(today).size).toBe(7);
       expect(today.filter((slug) => yesterday.has(slug))).toEqual([]);
     }
+  });
+});
+
+describe("dive_answer verdict check", () => {
+  it("lets the database store every verdict the judge can give", () => {
+    const migrations = new URL("../../prisma/migrations/", import.meta.url);
+    const latest = readdirSync(migrations)
+      .filter((name) => /^\d+_/.test(name))
+      .sort()
+      .map((name) => readFileSync(new URL(`${name}/migration.sql`, migrations), "utf8"))
+      .filter((sql) => sql.includes('ADD CONSTRAINT "dive_answer_verdict_check"'))
+      .at(-1);
+    const allowed = /CHECK \("verdict" IN \(([^)]*)\)\)/.exec(latest ?? "")?.[1] ?? "";
+    expect(allowed.match(/'[a-z]+'/g)?.map((value) => value.slice(1, -1))).toEqual([
+      "valid",
+      ...MISS_REASONS,
+    ]);
   });
 });
