@@ -22,21 +22,24 @@ import { WORLD_BANK } from "../../src/services/dive/world.js";
 
 describe("diveDepth", () => {
   const minReviews = 1000;
+  const depth = (picks: number, validTotal: number, reviewCount: number) =>
+    diveDepth({ picks, validTotal, reviewCount, minReviews });
 
-  it("leans on the review count while one player has answered", () => {
-    expect(diveDepth({ picks: 1, validTotal: 1, reviewCount: 1000, minReviews })).toBe(97);
-    expect(diveDepth({ picks: 1, validTotal: 1, reviewCount: 20_000, minReviews })).toBe(0);
+  it("scores a lone first pick from the review count alone", () => {
+    expect(depth(1, 1, 1000)).toBe(100);
+    expect(depth(1, 1, 20_000)).toBe(0);
   });
 
-  it("dives shallower the more players named the same place", () => {
-    const crowded = diveDepth({ picks: 150, validTotal: 300, reviewCount: 1000, minReviews });
-    const rare = diveDepth({ picks: 3, validTotal: 300, reviewCount: 1000, minReviews });
-    expect(crowded).toBe(55);
-    expect(rare).toBe(99);
+  // Bug: with crowd weight n/(n+30), 7 of 8 players on one obscure place still dove 73 blocks.
+  it("dives shallow once most of a handful of players named the same place", () => {
+    expect(depth(5, 5, 1000)).toBeLessThanOrEqual(25);
+    expect(depth(7, 8, 1000)).toBeLessThan(20);
+    expect(depth(10, 11, 1000)).toBeLessThan(20);
   });
 
-  it("dives deep for the only pick of a famous place once the crowd is large", () => {
-    expect(diveDepth({ picks: 1, validTotal: 300, reviewCount: 20_000, minReviews })).toBe(91);
+  // Bug: the same prior kept a unique pick of a famous place shallow until hundreds had played.
+  it("dives deep for the only pick of a famous place among ten players", () => {
+    expect(depth(1, 10, 20_000)).toBeGreaterThanOrEqual(85);
   });
 });
 
@@ -221,7 +224,8 @@ describe("country answers", () => {
   it("scores a country on picks alone, with no review count to read as rare", () => {
     const depth = (picks: number, validTotal: number) =>
       roundDepth(sakuraCountries, { picks, validTotal, reviewCount: 0 });
-    expect(depth(1, 1)).toBe(48);
+    expect(depth(1, 1)).toBe(50);
+    expect(depth(7, 8)).toBeLessThan(20);
     expect(depth(3, 300)).toBeGreaterThan(depth(150, 300));
   });
 });
