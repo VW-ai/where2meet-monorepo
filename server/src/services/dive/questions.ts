@@ -12,6 +12,8 @@ interface QuestionBase {
   slug: string;
   prompt: string;
   placeNoun: string;
+  /** A sourced fact shown once the player has answered. */
+  funFact?: string;
 }
 
 /** The player names a Google place, judged on its facts. */
@@ -31,7 +33,7 @@ export interface CountryQuestion extends QuestionBase {
 
 export type Question = PlaceQuestion | CountryQuestion;
 
-export const BANK = [
+export const NYC_BANK = [
   {
     slug: "steakhouses",
     prompt: "Name an NYC steakhouse with at least 1,000 Google reviews.",
@@ -367,8 +369,8 @@ export const BANK = [
   },
 ] as const satisfies readonly Question[];
 
-export type QuestionSlug = (typeof BANK)[number]["slug"];
+export type QuestionSlug = (typeof NYC_BANK)[number]["slug"];
 
 export const QUESTIONS = Object.fromEntries(
-  BANK.map((question) => [question.slug, question])
+  NYC_BANK.map((question) => [question.slug, question])
 ) as Record<QuestionSlug, Question>;

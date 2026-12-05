@@ -59,6 +59,9 @@ export function countryName(countryCode: string): string {
   }
 }
 
+/** Every code {@link continentOf} knows, which is every code a country answer may name. */
+export const COUNTRY_CODES: readonly string[] = [...CONTINENT_BY_CODE.keys()];
+
 export function isCountryCode(code: string): boolean {
   return CONTINENT_BY_CODE.has(code);
 }

@@ -233,6 +233,30 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     locality: "Ao Nang",
     adminArea: "Krabi",
   },
+  {
+    placeId: "stub_louvre_paris",
+    name: "Louvre Museum",
+    types: ["art_museum", "museum", ...SIGHT],
+    reviewCount: 312000,
+    rating: 4.7,
+    location: { lat: 48.86061, lng: 2.33764 },
+    address: "75001 Paris, France",
+    country: { code: "FR", name: "France" },
+    locality: "Paris",
+    adminArea: "Île-de-France",
+  },
+  {
+    placeId: "stub_neuschwanstein_castle",
+    name: "Neuschwanstein Castle",
+    types: ["castle", ...SIGHT],
+    reviewCount: 98500,
+    rating: 4.6,
+    location: { lat: 47.55576, lng: 10.74978 },
+    address: "Neuschwansteinstraße 20, 87645 Schwangau, Germany",
+    country: { code: "DE", name: "Germany" },
+    locality: "Schwangau",
+    adminArea: "Bavaria",
+  },
 ];
 
 export function stubFacts(placeId: string): PlaceFacts {

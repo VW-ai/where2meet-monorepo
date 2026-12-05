@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { continentOf } from "../../src/lib/geo/countries.js";
+import { continentOf, isCountryCode } from "../../src/lib/geo/countries.js";
 import { boroughOf } from "../../src/lib/geo/nyc.js";
 import { regionOf } from "../../src/lib/places/facts.js";
 import type { PlaceFacts } from "../../src/lib/places/index.js";
@@ -13,11 +13,12 @@ import {
   roundDepth,
 } from "../../src/services/dive/game.js";
 import {
-  BANK,
+  NYC_BANK,
   type CountryQuestion,
   type PlaceQuestion,
 } from "../../src/services/dive/questions.js";
-import { dailyQuestions } from "../../src/services/dive/rounds.js";
+import { dailyQuestions, roundById } from "../../src/services/dive/rounds.js";
+import { WORLD_BANK } from "../../src/services/dive/world.js";
 
 describe("diveDepth", () => {
   const minReviews = 1000;
@@ -98,7 +99,7 @@ describe("judge", () => {
       locality: "Yonkers",
       borough: null,
     };
-    for (const question of BANK) {
+    for (const question of NYC_BANK) {
       expect(judge(question, { ...yonkers, types: [question.googlePlaceType] })).toMatchObject({
         kind: "miss",
         reason: "area",
@@ -239,13 +240,37 @@ describe("boroughOf", () => {
 });
 
 describe("dailyQuestions", () => {
-  it("gives seven different questions a day and none from the day before", () => {
+  it.each([
+    ["world", WORLD_BANK],
+    ["New York", NYC_BANK],
+  ])("gives seven different %s questions a day and none from the day before", (_, bank) => {
     for (let day = 0; day < 400; day += 1) {
-      const today = dailyQuestions(day).map((question) => question.slug);
-      const yesterday = new Set(day > 0 ? dailyQuestions(day - 1).map((q) => q.slug) : []);
+      const today = dailyQuestions(bank, day).map((question) => question.slug);
+      const yesterday = new Set(day > 0 ? dailyQuestions(bank, day - 1).map((q) => q.slug) : []);
       expect(new Set(today).size).toBe(7);
       expect(today.filter((slug) => yesterday.has(slug))).toEqual([]);
     }
+  });
+});
+
+describe("roundById", () => {
+  it("keeps New York round ids stored before the world walk on the same questions", () => {
+    expect(roundById("2026-12-04-steakhouses")?.question.slug).toBe("steakhouses");
+    expect(roundById("2026-12-05-big-bars")?.question.slug).toBe("big-bars");
+    expect(roundById("world-2026-12-05-world-icons")?.question.slug).toBe("world-icons");
+    expect(roundById("2026-12-05-world-icons")).toBeNull();
+  });
+});
+
+describe("world bank", () => {
+  it("names only country codes a player can answer with", () => {
+    const codes = WORLD_BANK.flatMap((question) => {
+      if (question.answerKind === "country") return question.countries;
+      const { area } = question;
+      if (area.kind === "city") return [area.countryCode];
+      return "codes" in area ? area.codes : [];
+    });
+    expect(codes.filter((code) => !isCountryCode(code))).toEqual([]);
   });
 });
 
