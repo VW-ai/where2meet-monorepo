@@ -18,10 +18,20 @@ export interface Conditions {
   borough?: Borough;
 }
 
+/** Where a round's answer must be, as the API's area. Country codes are ISO alpha-2. */
+export type Area =
+  | { kind: 'nyc' }
+  | { kind: 'city'; name: string; countryCode: string }
+  | { kind: 'country'; codes: string[] }
+  | { kind: 'continent'; continents: string[] }
+  | { kind: 'excludeCountries'; codes: string[] }
+  | { kind: 'world' };
+
 export interface DiveRound {
   id: string;
   prompt: string;
   placeNoun: string;
+  area: Area;
   conditions: Conditions;
 }
 
@@ -79,12 +89,46 @@ function parseConditions(value: unknown): Conditions | null {
   ) as Conditions;
 }
 
+const NYC: Area = { kind: 'nyc' };
+const isStrings = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every(isString);
+
+const WORLD: Area = { kind: 'world' };
+
+/**
+ * The area only scopes the place search, and the API judges every answer, so an area this
+ * client cannot read searches the whole world. An API from before areas sends none, and every
+ * round then was in New York.
+ */
+function parseArea(value: unknown): Area {
+  if (value === undefined) return NYC;
+  if (!isObject(value)) return WORLD;
+  switch (value.kind) {
+    case 'nyc':
+      return NYC;
+    case 'city':
+      return isString(value.name) && isString(value.countryCode)
+        ? { kind: 'city', name: value.name, countryCode: value.countryCode }
+        : WORLD;
+    case 'country':
+    case 'excludeCountries':
+      return isStrings(value.codes) ? { kind: value.kind, codes: value.codes } : WORLD;
+    case 'continent':
+      return isStrings(value.continents)
+        ? { kind: 'continent', continents: value.continents }
+        : WORLD;
+    default:
+      return WORLD;
+  }
+}
+
 function parseRound(value: unknown): DiveRound | null {
   if (!isObject(value)) return null;
   const { id, prompt, placeNoun } = value;
+  const area = parseArea(value.area);
   const conditions = parseConditions(value.conditions);
   if (!isString(id) || !isString(prompt) || !isString(placeNoun) || !conditions) return null;
-  return { id, prompt, placeNoun, conditions };
+  return { id, prompt, placeNoun, area, conditions };
 }
 
 function parseRounds(value: unknown): DiveRound[] | null {

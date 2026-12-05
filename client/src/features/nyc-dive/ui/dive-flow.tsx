@@ -225,6 +225,7 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
                   {!revealing && currentRound && (
                     <AnswerDock
                       key={currentRound.id}
+                      area={currentRound.area}
                       sending={sending?.roundId === currentRound.id && sending.busy}
                       error={sending?.roundId === currentRound.id ? sending.error : null}
                       onAnswer={(placeId) => void answer(currentRound, placeId)}

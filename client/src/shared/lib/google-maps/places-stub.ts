@@ -1,6 +1,8 @@
 import type { PlacePrediction } from './places-autocomplete';
 
-const STUB_PLACES: readonly PlacePrediction[] = [
+type StubPlace = PlacePrediction & { region: string };
+
+const STUB_PLACES: readonly StubPlace[] = [
   ['stub_peter_luger_steak_house', 'Peter Luger Steak House', '178 Broadway, Brooklyn, NY, USA'],
   ['stub_keens_steakhouse_midtown', 'Keens Steakhouse', '72 W 36th St, New York, NY, USA'],
   ['stub_old_homestead_steakhouse', 'Old Homestead Steakhouse', '56 9th Ave, New York, NY, USA'],
@@ -29,8 +31,24 @@ const STUB_PLACES: readonly PlacePrediction[] = [
   ],
   ['stub_moma_midtown', 'The Museum of Modern Art', '11 W 53rd St, New York, NY, USA'],
   ['stub_yonkers_chop_house', 'Yonkers Chop House', '1 Larkin Plaza, Yonkers, NY, USA'],
-].map(([place_id, main_text, secondary_text]) => ({
+  ['stub_eiffel_tower_paris', 'Eiffel Tower', 'Av. Gustave Eiffel, Paris, France', 'fr'],
+  ['stub_fushimi_inari_kyoto', 'Fushimi Inari Taisha', 'Fushimi Ward, Kyoto, Japan', 'jp'],
+  [
+    'stub_christ_the_redeemer_rio',
+    'Christ the Redeemer',
+    'Parque Nacional da Tijuca, Rio de Janeiro, Brazil',
+    'br',
+  ],
+  [
+    'stub_museo_antropologia_cdmx',
+    'Museo Nacional de Antropología',
+    'Chapultepec, Ciudad de México, CDMX, Mexico',
+    'mx',
+  ],
+  ['stub_railay_beach_krabi', 'Railay Beach', 'Ao Nang, Krabi, Thailand', 'th'],
+].map(([place_id, main_text, secondary_text, region = 'us']) => ({
   place_id,
+  region,
   main_text,
   secondary_text,
   description: `${main_text}, ${secondary_text}`,
@@ -39,9 +57,12 @@ const STUB_PLACES: readonly PlacePrediction[] = [
 
 export const PLACES_STUB = process.env.NEXT_PUBLIC_PLACES_STUB === '1';
 
-export function searchStubPlaces(query: string): PlacePrediction[] {
+export function searchStubPlaces(query: string, regionCodes?: string[]): PlacePrediction[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return STUB_PLACES.filter((place) =>
-    words.every((word) => place.description.toLowerCase().includes(word))
-  );
+  const regions = regionCodes?.map((code) => code.toLowerCase());
+  return STUB_PLACES.filter(
+    (place) =>
+      (!regions || regions.includes(place.region)) &&
+      words.every((word) => place.description.toLowerCase().includes(word))
+  ).map(({ region: _region, ...prediction }) => prediction);
 }

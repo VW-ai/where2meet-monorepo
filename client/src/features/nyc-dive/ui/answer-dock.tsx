@@ -3,11 +3,12 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Search } from 'lucide-react';
-import { inNycAddress, NYC_BOUNDS } from '@/features/nyc-map/model/community';
 import {
   searchPlacesAutocomplete,
   type PlacePrediction,
 } from '@/shared/lib/google-maps/places-autocomplete';
+import type { Area } from '../model/dive';
+import { searchScope } from '../model/search-scope';
 import { focusRing } from './dive-page';
 import { EASE_OUT } from './street';
 
@@ -15,10 +16,12 @@ const SEARCH_DELAY_MS = 300;
 const PRESS = { scale: 0.97 };
 
 export function AnswerDock({
+  area,
   sending,
   error,
   onAnswer,
 }: {
+  area: Area;
   sending: boolean;
   error: string | null;
   onAnswer: (placeId: string) => void;
@@ -39,12 +42,13 @@ export function AnswerDock({
     }
     let active = true;
     const timer = setTimeout(() => {
-      searchPlacesAutocomplete(query, { restriction: NYC_BOUNDS })
+      const { keep, ...scope } = searchScope(area);
+      searchPlacesAutocomplete(query, scope)
         .then((found) => {
-          const inNyc = found.filter((prediction) => inNycAddress(prediction.secondary_text));
+          const inArea = found.filter(keep);
           if (!active) return;
-          setPredictions(inNyc.slice(0, 5));
-          setEmptyQuery(inNyc.length === 0 ? query : null);
+          setPredictions(inArea.slice(0, 5));
+          setEmptyQuery(inArea.length === 0 ? query : null);
         })
         .catch((searchError: unknown) => {
           console.error('[nyc-dive] Place search failed:', searchError);
@@ -55,7 +59,7 @@ export function AnswerDock({
       active = false;
       clearTimeout(timer);
     };
-  }, [query, chosen]);
+  }, [query, chosen, area]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
