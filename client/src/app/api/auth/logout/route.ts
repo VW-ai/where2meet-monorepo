@@ -1,8 +1,10 @@
 /**
- * Logout API Route
- * POST /api/auth/logout - Invalidate session and clear cookie
+ * POST /api/auth/logout - End the session
  */
 
-import { handleLogout } from '@/features/auth/api/handlers/logout';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleLogout as POST };
+export function POST(request: NextRequest) {
+  return proxyToBackend(request, '/api/auth/logout');
+}

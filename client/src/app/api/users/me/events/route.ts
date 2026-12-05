@@ -1,8 +1,10 @@
 /**
- * User Events API Route
- * GET /api/users/me/events - Get all events for current user
+ * GET /api/users/me/events - The signed-in user's plans
  */
 
-import { handleGetUserEvents } from '@/features/user/api/handlers/events';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleGetUserEvents as GET };
+export function GET(request: NextRequest) {
+  return proxyToBackend(request, '/api/users/me/events');
+}

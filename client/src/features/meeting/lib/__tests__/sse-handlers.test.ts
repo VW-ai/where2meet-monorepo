@@ -1,4 +1,5 @@
-import { handleSSEEvent } from '@/features/meeting/lib/sse-handlers';
+import fc from 'fast-check';
+import { handleSSEEvent, handleSSEMessage } from '@/features/meeting/lib/sse-handlers';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import type { Event } from '@/entities/event/types';
 import type { EventUpdatedPayload, SSEEventData } from '@/shared/types/sse';
@@ -88,5 +89,68 @@ describe('event:updated', () => {
   it('ignores an update for another meeting', () => {
     handleSSEEvent(eventUpdated({ id: 'evt_2', title: 'Someone else' }));
     expect(useMeetingStore.getState().currentEvent?.title).toBe('Friday dinner');
+  });
+});
+
+// The saved event as the server broadcasts it (server/src/types/sse.ts), for this meeting or another.
+const isoTime = fc
+  .date({ min: new Date('2020-01-01'), max: new Date('2035-01-01'), noInvalidDate: true })
+  .map((date) => date.toISOString());
+const savedEvent = (published: boolean) =>
+  fc.record({
+    id: fc.constantFrom('evt_1', 'evt_2'),
+    title: fc.string({ minLength: 1, maxLength: 40 }),
+    meetingTime: fc.option(isoTime),
+    meetingTimeZone: fc.option(fc.constantFrom('America/New_York', 'Asia/Shanghai', 'UTC')),
+    publishedAt: published ? isoTime : fc.option(isoTime),
+    publishedVenueId: published
+      ? fc.string({ minLength: 1 })
+      : fc.option(fc.string({ minLength: 1 })),
+  });
+
+function receive(type: string, payload: unknown) {
+  handleSSEMessage({ event: type, data: JSON.stringify(payload), id: '' }, 'evt_1');
+}
+
+describe('server-shaped payloads, any content', () => {
+  it('#73: event:updated shows the saved fields, keeps updatedAt, and ignores other meetings', () => {
+    fc.assert(
+      fc.property(savedEvent(false), (event) => {
+        useMeetingStore.getState().setCurrentEvent({ ...EVENT });
+        receive('event:updated', { event });
+        const current = useMeetingStore.getState().currentEvent;
+        if (event.id !== EVENT.id) {
+          expect(current).toEqual(EVENT);
+          return;
+        }
+        expect(current).toEqual({
+          ...EVENT,
+          title: event.title,
+          meetingTime: event.meetingTime,
+          meetingTimeZone: event.meetingTimeZone,
+          publishedAt: event.publishedAt,
+          publishedVenueId: event.publishedVenueId,
+        });
+      })
+    );
+  });
+
+  it('2fac959: event:published reads the nested event and ignores other meetings', () => {
+    const venue = { id: 'venue_1', name: 'Joe’s Pizza', address: null, lat: 40.73, lng: -73.99 };
+    fc.assert(
+      fc.property(savedEvent(true), (event) => {
+        useMeetingStore.getState().setCurrentEvent({ ...EVENT });
+        receive('event:published', { event, venue });
+        const current = useMeetingStore.getState().currentEvent;
+        if (event.id !== EVENT.id) {
+          expect(current).toEqual(EVENT);
+          return;
+        }
+        expect([current?.publishedAt, current?.publishedVenueId]).toEqual([
+          event.publishedAt,
+          event.publishedVenueId,
+        ]);
+      })
+    );
   });
 });
