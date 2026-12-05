@@ -4,7 +4,7 @@
  * Provides autocomplete suggestions for addresses and venues
  */
 
-import { loadGoogleMaps } from './loader';
+import { loadGooglePlaces } from './loader';
 
 export interface PlacePrediction {
   place_id: string;
@@ -42,7 +42,7 @@ export async function searchPlacesAutocomplete(
     return [];
   }
 
-  const maps = await loadGoogleMaps();
+  const maps = await loadGooglePlaces();
   const location = options?.location;
   const radius = options?.radius;
   const { suggestions } = await maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({

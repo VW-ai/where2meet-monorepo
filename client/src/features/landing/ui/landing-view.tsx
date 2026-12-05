@@ -27,6 +27,7 @@ import { useUiVersion } from '@/features/meeting/model/ui-version-store';
 import { NycEntry } from './nyc-entry';
 import { PhoneCreate } from './phone-create';
 import { SiteFooter } from './site-footer';
+import { RecentPlans } from '@/features/meeting/ui/recent-plans';
 import { LANGUAGE_TAGS, LocaleProvider, defineMessages, localeFor } from '@/shared/lib/i18n';
 
 const messages = defineMessages({
@@ -358,6 +359,8 @@ export function LandingView({ children }: { children: ReactNode }) {
             <StoryPreview />
           </div>
         </div>
+
+        <RecentPlans className="mt-6 lg:max-w-md" />
 
         <NycEntry />
 

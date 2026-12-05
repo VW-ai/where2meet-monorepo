@@ -6,7 +6,6 @@
  */
 
 export const LOGO_WIDTH = 1024;
-export const LOGO_HEIGHT = 840;
 
 /** Head and ears, including the hat's bottom band. */
 export const CAT_HEAD =

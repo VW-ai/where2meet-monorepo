@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Participant, Venue } from '@/entities';
-import { sidebarVenues, stepVenue, topLikedVenueId, venueLikes } from '../venue-list';
+import {
+  agreedVenueId,
+  sidebarVenues,
+  stepVenue,
+  topLikedVenueId,
+  venueLikes,
+} from '../venue-list';
 
 const venue = (id: string, voteCount?: number) => ({ id, voteCount }) as Venue;
 const person = (id: string) => ({ id, name: id }) as Participant;
@@ -78,5 +84,19 @@ describe('venueLikes', () => {
   it('counts someone once they claim their row', () => {
     const mom = { ...person('mom'), claimable: false };
     expect(venueLikes([], [...people, mom], null).total).toBe(5);
+  });
+});
+
+describe('agreedVenueId', () => {
+  const people = [person('sam'), person('maya'), person('jun')];
+
+  it('finds the place everyone liked, and waits while anyone is still out', () => {
+    const stats = { cafe: { voterIds: ['sam', 'maya', 'jun'] }, bar: { voterIds: ['sam'] } };
+    expect(agreedVenueId(stats, people)).toBe('cafe');
+    expect(agreedVenueId({ cafe: { voterIds: ['sam', 'maya'] } }, people)).toBeNull();
+  });
+
+  it('needs two people who can like, so one person alone never counts as everyone', () => {
+    expect(agreedVenueId({ cafe: { voterIds: ['sam'] } }, [person('sam')])).toBeNull();
   });
 });

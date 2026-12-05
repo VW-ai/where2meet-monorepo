@@ -127,9 +127,6 @@ export const publicApiUrl = (
     : `http://localhost:${String(config.PORT)}`)
 ).replace(/\/+$/, "");
 
-/** True when NODE_ENV is "development" */
-export const isDevelopment = config.NODE_ENV === "development";
-
 /** True when NODE_ENV is "production" */
 export const isProduction = config.NODE_ENV === "production";
 

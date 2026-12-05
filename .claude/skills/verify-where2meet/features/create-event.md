@@ -20,7 +20,7 @@ Preconditions:
 
 - Doctor exits 0.
 
-- **Desktop.** Run `node .claude/skills/verify-where2meet/scripts/drive.mjs create-event`. The flow fills textbox `Occasion`, opens button `Pick a date and time`, chooses `Go to the Next Month`, the first enabled day and `18:00`, fills textbox `Your name`, and chooses `Create Meeting`. The URL becomes `/meet/evt_<id>` and the document title starts with the event title.
+- **Desktop.** Run `node .claude/skills/verify-where2meet/scripts/drive.mjs create-event`. The flow fills textbox `Occasion`, opens button `Pick a date and time`, chooses `Go to the Next Month`, the first enabled day and `6:00 PM`, fills textbox `Your name`, and chooses `Create Meeting`. The URL becomes `/meet/evt_<id>` and the document title starts with the event title.
 - **Phone.** Run `node .claude/skills/verify-where2meet/scripts/drive.mjs create-event --phone`. The flow fills textbox `Event name`, presses Enter to close the keyboard, and chooses `Start planning`.
 - **Invite link.** Both runs choose the banner button `Share event` (desktop) or `Share` (phone) and read the text that ends in `/m/<code>`. `result.json` holds it as `invite`.
 - **Proof.** Run `.claude/skills/verify-where2meet/scripts/sql.sh "select id, title, meeting_time from event order by created_at desc limit 1"`. The row has the `title` and `eventId` from `result.json`.

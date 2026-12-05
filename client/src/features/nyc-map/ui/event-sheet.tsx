@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { StructuredData } from '@/components/seo/structured-data';
 import { planHref } from '@/features/landing/model/plan-seed';
-import { loadGoogleMaps } from '@/shared/lib/google-maps/loader';
+import { loadGooglePlaces } from '@/shared/lib/google-maps/loader';
 import { eventJsonLd } from '../lib/json-ld';
 import { findVenuePlace } from '../lib/venue-place';
 import { formatWhen, sourceName, type EventPin } from '../model/events';
@@ -45,7 +45,7 @@ export function EventSheet({
     headingRef.current?.focus({ preventScroll: true });
     setPlaceId(pin.placeId);
     let active = true;
-    loadGoogleMaps()
+    loadGooglePlaces()
       .then((maps) => findVenuePlace(maps, pin))
       .then((id) => active && setPlaceId(id))
       .catch(() => {});
