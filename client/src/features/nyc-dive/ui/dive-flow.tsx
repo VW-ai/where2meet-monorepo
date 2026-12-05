@@ -25,7 +25,7 @@ import { AnswerDock } from './answer-dock';
 import { Hud } from './hud';
 import { Reveal } from './reveal';
 import { STAMP_SPOT, START, spotOf, trailTo, EASE_OUT } from './street';
-import { StreetStrip, type Trail } from './street-strip';
+import { StreetStrip, type Mark, type Trail } from './street-strip';
 import { Summary } from './summary';
 
 const FAILED = 'That answer did not count. Try again.';
@@ -40,16 +40,26 @@ interface Sending {
   busy: boolean;
 }
 
-function trailOf(segment: number, result: RoundResult, live: boolean): Trail | null {
+function trailOf(result: RoundResult): Trail | null {
   if (result.answer.status !== 'valid') return null;
   const prints = trailTo(spotOf(result.answer.blocks));
   return {
-    segment,
     color: tierOf(result.answer.blocks).color,
     prints,
     stamp: prints.length === 0 ? STAMP_SPOT : null,
-    live,
   };
+}
+
+function markOf(result: RoundResult): Mark[] {
+  if (result.answer.status !== 'valid') return [];
+  const { blocks } = result.answer;
+  return [
+    {
+      key: result.roundId,
+      spot: blocks === 0 ? STAMP_SPOT : spotOf(blocks),
+      color: tierOf(blocks).color,
+    },
+  ];
 }
 
 export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) {
@@ -128,11 +138,7 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
   const revealedRound = dive.rounds[revealedIndex];
   const done = results !== null && !revealing && current === -1;
 
-  const trails = dive.rounds.flatMap((round, index) => {
-    const result = resultOf(round);
-    const trail = result && trailOf(index, result, result === revealing);
-    return trail ? [trail] : [];
-  });
+  const marks = (results ?? []).filter((result) => result !== revealing).flatMap(markOf);
 
   return (
     <MotionConfig reducedMotion="user" transition={reduce ? INSTANT : undefined}>
@@ -145,7 +151,11 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
       {heading}
       <div className="mt-5">
         {!results ? (
-          <div aria-hidden="true" className="h-[108px] rounded-[22px] bg-[#efe9df]" />
+          <div
+            aria-hidden="true"
+            className="h-[min(300px,34svh)] min-h-[220px] bg-[#f3ede3] sm:h-[360px] min-[1441px]:rounded-[28px]"
+            style={{ width: 'min(100vw, 1440px)', marginLeft: 'calc(50% - min(50vw, 720px))' }}
+          />
         ) : (
           <AnimatePresence mode="wait" initial={false}>
             {done ? (
@@ -165,11 +175,12 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
                 className="pb-[200px] md:pb-0"
               >
                 <StreetStrip
-                  segments={dive.rounds.length}
-                  segment={shownIndex}
+                  home={shownIndex}
                   catX={catX}
-                  trails={trails}
+                  trail={revealing && trailOf(revealing)}
+                  marks={marks}
                   sniffing={revealing?.answer.status === 'miss'}
+                  idleKey={revealing ? `reveal-${revealing.roundId}` : `question-${current}`}
                 />
                 <div className="relative mt-5 overflow-x-clip">
                   <AnimatePresence mode="wait" initial={false}>

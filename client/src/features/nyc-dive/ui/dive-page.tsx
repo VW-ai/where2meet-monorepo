@@ -22,7 +22,7 @@ export function CatLink() {
 
 export function DivePaper({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-svh bg-[#fbf8f3] text-[#21252b]">
+    <div className="min-h-svh overflow-x-clip bg-[#fbf8f3] text-[#21252b]">
       <main className="mx-auto w-full max-w-xl px-4 pb-16 sm:px-6">{children}</main>
     </div>
   );

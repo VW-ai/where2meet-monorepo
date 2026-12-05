@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ACCENT, MUTED, renderShareCard } from '@/lib/og/share-card';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
 import { GAME_NAME, tierOf } from '@/features/nyc-dive/model/dive';
-import { onMap, spotOf, trailTo } from '@/features/nyc-dive/ui/street';
+import { spotOf } from '@/features/nyc-dive/ui/street';
 
 export const alt = `${GAME_NAME}: name a New York City place few others will`;
 export const size = { width: 1200, height: 630 };
@@ -20,9 +20,15 @@ const dataUri = (svg: string | Buffer) =>
 
 function stripSvg() {
   const color = tierOf(SHOWN_BLOCKS).color;
-  const prints = trailTo(spotOf(SHOWN_BLOCKS))
-    .map(({ spot, side }) => {
-      const x = onMap(spot) * 400;
+  const end = spotOf(SHOWN_BLOCKS);
+  const spots = Array.from(
+    { length: Math.floor((end - 0.19) / 0.06) + 1 },
+    (_, i) => 0.145 + i * 0.06
+  );
+  const prints = spots
+    .map((spot, index) => {
+      const side = index % 2 === 0 ? 1 : -1;
+      const x = spot * 400;
       const y = 48 + side * 9;
       return `<g transform="translate(${x - 7} ${y - 7}) rotate(90 7 7) scale(0.58)" fill="${color}" opacity="0.9">${PAW}</g>`;
     })

@@ -1,62 +1,43 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from 'motion/react';
-import catLogo from '@/components/cat/logo.svg';
 import { Paw } from './paw';
 import { prefersReducedMotion } from './choreography';
-import { EASE_PAN, MISS_SPOT, onMap, PAN_SECONDS, PARALLAX, START, type Print } from './street';
+import {
+  FAR_FACTOR,
+  HOME_SECONDS,
+  MISS_SPOT,
+  START,
+  WORLD_H,
+  WORLD_W,
+  EASE_PAN,
+  type Print,
+} from './street';
+import { FarLayer, MidLayer, NearLayer } from './street-scene';
+import { WalkingCat } from './walking-cat';
 
 export interface Trail {
-  segment: number;
   color: string;
   prints: Print[];
   stamp: number | null;
-  live: boolean;
 }
 
-const STEPS_PER_STRIP = 11;
-
-function Streets({ index }: { index: number }) {
-  const shift = ((index * 37) % 21) - 10;
-  const bend = 26 + ((index * 13) % 18);
-  return (
-    <svg
-      viewBox="0 0 400 96"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      className="absolute inset-0 h-full w-full"
-    >
-      <rect width="400" height="96" fill="#efe9df" />
-      <rect width="76" height="96" fill="#e6dfd2" />
-      <g stroke="#fff" fill="none">
-        <path d="M40 0V96" strokeWidth="16" />
-        <path d={`M${122 + shift} 0V96`} strokeWidth="9" />
-        <path d={`M${200 - shift} 0V96`} strokeWidth="7" />
-        <path d={`M${268 + shift} 12V84`} strokeWidth="5" />
-        <path d={`M${326 - shift / 2} 24V72`} strokeWidth="3.5" />
-        <path d="M0 48H240" strokeWidth="16" />
-        <path
-          d={`M236 48C286 48 296 ${bend} 336 ${bend + 4}S386 60 400 52`}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-      </g>
-      <path d="M372 4V92" stroke="#cbbfa9" strokeWidth="1.5" strokeDasharray="4 5" />
-    </svg>
-  );
+export interface Mark {
+  key: string;
+  spot: number;
+  color: string;
 }
 
-function PrintMark({ print, color }: { print: Print; color: string }) {
-  return (
-    <span
-      className="absolute top-1/2 -ml-[7px] -mt-[7px] h-[14px] w-[14px]"
-      style={{ left: `${onMap(print.spot) * 100}%`, translate: `0 ${print.side * 9}px` }}
-    >
-      <Paw color={color} className="h-full w-full rotate-90" />
-    </span>
-  );
+const FEET_Y = 262;
+const CAT_W = 80;
+const CAT_H = 64;
+const LEAD = 0.4;
+const pct = (value: number) => `${value * 100}%`;
+const PRINT_SIZE = pct(13 / WORLD_W);
+
+function printTop(side: number) {
+  return pct((FEET_Y - 6 + side * 5) / WORLD_H);
 }
 
 function LivePrint({
@@ -68,124 +49,159 @@ function LivePrint({
   color: string;
   catX: MotionValue<number>;
 }) {
-  const opacity = useTransform(catX, [print.showAt, print.showAt + 0.015], [0, 0.9]);
-  const scale = useTransform(catX, [print.showAt, print.showAt + 0.03], [1.7, 1]);
+  const opacity = useTransform(catX, [print.showAt, print.showAt + 0.006], [0, 0.85]);
+  const scale = useTransform(catX, [print.showAt, print.showAt + 0.012], [1.7, 1]);
   return (
     <motion.span
-      className="absolute top-1/2 -ml-[7px] -mt-[7px] h-[14px] w-[14px]"
-      style={{ left: `${onMap(print.spot) * 100}%`, y: print.side * 9, opacity, scale }}
+      className="absolute aspect-square -translate-x-1/2 -translate-y-1/2"
+      style={{
+        left: pct(print.spot),
+        top: printTop(print.side),
+        width: PRINT_SIZE,
+        opacity,
+        scale,
+      }}
     >
       <Paw color={color} className="h-full w-full rotate-90" />
     </motion.span>
   );
 }
 
-function TrailMarks({ trail, catX }: { trail: Trail; catX: MotionValue<number> }) {
+function StampMark({
+  spot,
+  color,
+  live,
+  top,
+}: {
+  spot: number;
+  color: string;
+  live: boolean;
+  top: string;
+}) {
   return (
-    <>
-      {trail.prints.map((print) =>
-        trail.live ? (
-          <LivePrint key={print.spot} print={print} color={trail.color} catX={catX} />
-        ) : (
-          <span key={print.spot} className="opacity-90">
-            <PrintMark print={print} color={trail.color} />
-          </span>
-        )
-      )}
-      {trail.stamp !== null && (
-        <span
-          data-stamp={trail.live ? '' : undefined}
-          className="absolute top-1/2 -ml-[8px] -mt-[8px] h-4 w-4"
-          style={{ left: `${onMap(trail.stamp) * 100}%`, opacity: trail.live ? 0 : 0.9 }}
-        >
-          <Paw color={trail.color} className="h-full w-full rotate-90" />
-        </span>
-      )}
-    </>
+    <span
+      data-stamp={live ? '' : undefined}
+      className="absolute aspect-square -translate-x-1/2 -translate-y-1/2"
+      style={{ left: pct(spot), top, width: pct(16 / WORLD_W), opacity: live ? 0 : 0.85 }}
+    >
+      <Paw color={color} className="h-full w-full rotate-90" />
+    </span>
   );
 }
 
 export function StreetStrip({
-  segments,
-  segment,
+  home,
   catX,
-  trails,
+  trail,
+  marks,
   sniffing,
+  idleKey,
 }: {
-  segments: number;
-  segment: number;
+  home: number;
   catX: MotionValue<number>;
-  trails: readonly Trail[];
+  trail: Trail | null;
+  marks: readonly Mark[];
   sniffing: boolean;
+  idleKey: string | null;
 }) {
-  const pan = useMotionValue(segment);
-  const shown = useRef(segment);
-  useEffect(() => {
-    if (shown.current === segment) return;
-    shown.current = segment;
-    const duration = prefersReducedMotion() ? 0 : PAN_SECONDS;
-    animate(pan, segment, { duration, ease: EASE_PAN });
-    animate(catX, START, { duration, ease: EASE_PAN });
-  }, [segment, pan, catX]);
+  const frame = useRef<HTMLDivElement>(null);
+  const view = useMotionValue(WORLD_W);
+  const shown = useRef(home);
 
-  const trackX = useTransform(() => `${-pan.get() * 100 - (catX.get() - START) * PARALLAX * 100}%`);
-  const catLeft = useTransform(catX, (x) => `${x * 100}%`);
-  const phase = useTransform(catX, (x) => (x - START) * STEPS_PER_STRIP * Math.PI);
-  const bobY = useTransform(phase, (p) => -Math.abs(Math.sin(p)) * 3.5);
-  const bobTilt = useTransform(phase, (p) => Math.sin(p) * 5);
+  useEffect(() => {
+    const node = frame.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      const { width, height } = entry.contentRect;
+      if (height > 0) view.set((width / height) * WORLD_H);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [view]);
+
+  useEffect(() => {
+    if (shown.current === home) return;
+    shown.current = home;
+    const duration = prefersReducedMotion() ? 0 : HOME_SECONDS;
+    animate(catX, START, { duration, ease: EASE_PAN });
+  }, [home, catX]);
+
+  const cam = useTransform(() => {
+    const visible = view.get();
+    const wanted = catX.get() * WORLD_W - visible * LEAD;
+    return Math.min(Math.max(wanted, 0), Math.max(0, WORLD_W - visible));
+  });
+  const midX = useTransform(cam, (value) => pct(-value / WORLD_W));
+  const farX = useTransform(cam, (value) => pct((-value * FAR_FACTOR) / WORLD_W));
+  const catLeft = useTransform(catX, pct);
+  const layer = 'absolute left-0 top-0 h-full';
 
   return (
     <div
+      ref={frame}
       data-strip
       aria-hidden="true"
-      className="relative h-[108px] overflow-hidden rounded-[22px] bg-[#efe9df]"
+      className="relative h-[min(300px,34svh)] min-h-[220px] overflow-hidden bg-[#f3ede3] sm:h-[360px] min-[1441px]:rounded-[28px]"
+      style={{ width: 'min(100vw, 1440px)', marginLeft: 'calc(50% - min(50vw, 720px))' }}
     >
-      <motion.div className="absolute inset-0 flex" style={{ x: trackX }}>
-        {Array.from({ length: segments }, (_, index) => (
-          <div key={index} className="relative h-full w-full shrink-0">
-            <Streets index={index} />
-            {trails
-              .filter((trail) => trail.segment === index)
-              .map((trail) => (
-                <TrailMarks key={trail.segment} trail={trail} catX={catX} />
-              ))}
-          </div>
-        ))}
+      <motion.div className={`${layer} aspect-[5/1]`} style={{ x: farX }}>
+        <FarLayer />
       </motion.div>
-      <span className="absolute bottom-2 left-3 text-[12px] font-semibold text-[#6b6457]">
+      <motion.div className={`${layer} aspect-[5/1]`} style={{ x: midX }}>
+        <MidLayer />
+        {marks.map((mark) => (
+          <StampMark
+            key={mark.key}
+            spot={mark.spot}
+            color={mark.color}
+            live={false}
+            top={pct(266 / WORLD_H)}
+          />
+        ))}
+        {trail?.prints.map((print) => (
+          <LivePrint key={print.spot} print={print} color={trail.color} catX={catX} />
+        ))}
+        {trail?.stamp != null && (
+          <StampMark spot={trail.stamp} color={trail.color} live top={printTop(0)} />
+        )}
+        {sniffing && (
+          <span
+            className="absolute h-0 w-0"
+            style={{ left: pct(MISS_SPOT + 40 / WORLD_W), top: pct(222 / WORLD_H) }}
+          >
+            {[0, 1, 2].map((puff) => (
+              <span
+                key={puff}
+                data-puff
+                className="absolute h-2.5 w-2.5 rounded-full bg-[#c9bba3] sm:h-3 sm:w-3"
+                style={{ left: puff * 6, top: -puff * 5, opacity: 0 }}
+              />
+            ))}
+          </span>
+        )}
+        <motion.div
+          className="absolute"
+          style={{
+            left: catLeft,
+            top: pct((FEET_Y - CAT_H * 0.96) / WORLD_H),
+            width: pct(CAT_W / WORLD_W),
+            height: pct(CAT_H / WORLD_H),
+            marginLeft: pct(-CAT_W / 2 / WORLD_W),
+          }}
+        >
+          <WalkingCat x={catX} idleKey={idleKey} className="h-full w-full" />
+        </motion.div>
+      </motion.div>
+      <motion.div className={`${layer} aspect-[6/1]`} style={{ x: midX }}>
+        <NearLayer />
+      </motion.div>
+      <span className="absolute bottom-0.5 left-4 text-[12px] font-semibold text-[#6b6457] sm:bottom-1.5">
         Where everyone goes
       </span>
-      <span className="absolute bottom-2 right-3 text-[12px] font-semibold text-[#6b6457]">
+      <span className="absolute bottom-0.5 right-4 text-[12px] font-semibold text-[#6b6457] sm:bottom-1.5">
         Off the map
       </span>
-      {sniffing && (
-        <span
-          className="absolute top-1/2 h-0 w-0"
-          style={{ left: `calc(${MISS_SPOT * 100}% + 18px)` }}
-        >
-          {[0, 1, 2].map((puff) => (
-            <span
-              key={puff}
-              data-puff
-              className="absolute h-3.5 w-3.5 rounded-full bg-[#c9bba3]"
-              style={{ left: puff * 7, top: -16 - puff * 5, opacity: 0 }}
-            />
-          ))}
-        </span>
-      )}
-      <motion.div className="pointer-events-none absolute inset-0" style={{ x: catLeft }}>
-        <motion.span
-          className="absolute left-0 top-1/2 -ml-5 -mt-5 block h-10 w-10"
-          style={{ y: bobY, rotate: bobTilt }}
-        >
-          <span
-            data-cat-head
-            className="grid h-10 w-10 origin-bottom place-items-center rounded-full bg-white shadow-[0_3px_10px_rgba(23,37,45,0.22)]"
-          >
-            <Image src={catLogo} alt="" width={29} height={29} className="h-[29px] w-[29px]" />
-          </span>
-        </motion.span>
-      </motion.div>
     </div>
   );
 }

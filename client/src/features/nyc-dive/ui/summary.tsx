@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   motion,
@@ -12,7 +11,6 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { Check, MapPin, Share2 } from 'lucide-react';
-import catLogo from '@/components/cat/logo.svg';
 import {
   blocksOf,
   DIVE_PATH,
@@ -29,9 +27,10 @@ import {
 import { useChoreography } from './choreography';
 import { focusRing } from './dive-page';
 import { MISS_INK } from './hud';
-import { Paw } from './paw';
+import { PawShape } from './paw';
 import { primaryButton } from './reveal';
-import { EASE_BACK, EASE_OUT } from './street';
+import { EASE_BACK, EASE_OUT, START } from './street';
+import { WalkingCat } from './walking-cat';
 
 const HIDDEN = { opacity: 0 };
 const LANE_STEP = 0.11;
@@ -73,7 +72,7 @@ function summarySequence(
         ],
         [
           `[data-lane-paw="${index}"]`,
-          { opacity: [0, 1], scale: [1.9, 1], rotate: [-25, 0] },
+          { opacity: [0, 1], y: [-12, 0], scale: [1.3, 1] },
           { duration: 0.3, ease: EASE_BACK, at: 0.1 + index * LANE_STEP + 0.26 },
         ],
       ]
@@ -96,40 +95,150 @@ function summarySequence(
   ];
 }
 
-function Lane({ index, result }: { index: number; result: RoundResult | undefined }) {
-  const answer = result?.answer;
-  const valid = answer?.status === 'valid';
-  const share = valid ? answer.blocks / ROUND_MAX_BLOCKS : 0;
-  const paw = `calc(30px + (100% - 76px) * ${share})`;
+const MAP_W = 360;
+const MAP_L = 22;
+const MAP_R = 318;
+const TOP = 34;
+const ROW = 32;
+const ZONE_NAMES = ['Main drag', 'Side street', 'Back alley', 'Off the map'];
+const ZONE_FILL = ['#ebe3d5', '#efe8dc', '#e9dfd1', '#fffdfa'];
+const AVENUES = [[40, 58, 76, 94], [118, 150], [212], []];
+
+const mapX = (blocks: number) => MAP_L + ((MAP_R - MAP_L) * blocks) / ROUND_MAX_BLOCKS;
+
+function Districts({ height }: { height: number }) {
   return (
-    <li className="relative h-[34px] overflow-hidden rounded-[12px] bg-[#efe9df]">
-      <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[12px] font-bold text-[#6b6457]">
-        {index + 1}
-      </span>
-      {valid && (
-        <span
+    <g>
+      {ZONE_FILL.map((fill, zone) => {
+        const from = zone === 0 ? 0 : mapX(zone * 25);
+        const to = zone === 3 ? MAP_R + 6 : mapX((zone + 1) * 25);
+        return <rect key={fill} x={from} y={0} width={to - from} height={height} fill={fill} />;
+      })}
+      {AVENUES.flat().map((x) => (
+        <path key={x} d={`M${x} ${TOP - 8}V${height}`} stroke="#fffdfa" strokeWidth={4} />
+      ))}
+      <path
+        d={`M${mapX(75) + 4} 0V${height}`}
+        stroke="#cbbfa9"
+        strokeWidth={1.5}
+        strokeDasharray="4 5"
+      />
+      <g fill="none" stroke="#ece4d6" strokeWidth={1.2} strokeDasharray="2 4">
+        <ellipse cx={290} cy={height / 2} rx={22} ry={height / 3} />
+        <ellipse cx={290} cy={height / 2} rx={10} ry={height / 6} />
+      </g>
+      {[
+        [130, 1],
+        [166, 3],
+        [142, 5],
+        [176, 6],
+      ].map(([x, row]) => (
+        <circle key={`${x}-${row}`} cx={x} cy={TOP + (row ?? 0) * ROW} r={5} fill="#c8d0b2" />
+      ))}
+      {ZONE_NAMES.map((name, zone) => (
+        <text
+          key={name}
+          x={
+            (Math.max(0, zone === 0 ? 0 : mapX(zone * 25)) +
+              (zone === 3 ? MAP_R : mapX((zone + 1) * 25))) /
+            2
+          }
+          y={20}
+          textAnchor="middle"
+          fontSize={15}
+          fontWeight={700}
+          fill="#6b6457"
+          style={{ fontFamily: 'var(--font-nyc-hand)' }}
+        >
+          {name}
+        </text>
+      ))}
+    </g>
+  );
+}
+
+function Pin({ x, y, color, label }: { x: number; y: number; color: string; label: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M0 0C-2-4-8-8-8-14A8 8 0 1 1 8-14C8-8 2-4 0 0Z" fill={color} />
+      <text
+        y={-10.5}
+        textAnchor="middle"
+        fontSize={10}
+        fontWeight={700}
+        fill="#fffdfa"
+        style={{ fontFamily: 'var(--font-nyc-rounded)' }}
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function Street({ index, result }: { index: number; result: RoundResult | undefined }) {
+  const answer = result?.answer;
+  const y = TOP + index * ROW + ROW / 2;
+  const valid = answer?.status === 'valid';
+  const end = valid ? mapX(answer.blocks) : MAP_L;
+  return (
+    <g>
+      <path d={`M0 ${y}H${MAP_R + 6}`} stroke="#fffdfa" strokeWidth={7} />
+      {valid && answer.blocks > 0 && (
+        <path
           data-road={index}
-          className="absolute left-[24px] top-1/2 -mt-[3px] h-1.5 origin-left rounded-r-full bg-white"
-          style={{ width: `calc((100% - 76px) * ${share} + 6px)` }}
+          d={`M${MAP_L} ${y}H${end}`}
+          stroke={tierOf(answer.blocks).color}
+          strokeWidth={3}
+          strokeDasharray="1 6"
+          strokeLinecap="round"
+          style={{ transformBox: 'fill-box', transformOrigin: '0% 50%' }}
         />
       )}
       {answer && (
-        <span
+        <g
           data-lane-paw={index}
-          className="absolute top-1/2 -ml-[11px] -mt-[11px] h-[22px] w-[22px]"
-          style={{ left: paw, opacity: 0 }}
+          style={{ opacity: 0, transformBox: 'fill-box', transformOrigin: '50% 100%' }}
         >
           {valid ? (
-            <Paw color={tierOf(answer.blocks).color} className="h-full w-full rotate-90" />
+            <Pin x={end} y={y + 3} color={tierOf(answer.blocks).color} label={index + 1} />
           ) : (
-            <Paw color={MISS_INK} outline className="h-full w-full rotate-90" />
+            <g transform={`translate(${MAP_L - 9} ${y - 9}) rotate(90 9 9) scale(0.75)`}>
+              <rect width={24} height={24} rx={12} fill="#fffdfa" />
+              <PawShape color={MISS_INK} outline />
+            </g>
           )}
-        </span>
+        </g>
       )}
-      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-semibold tabular-nums text-[#6b6457]">
+      <text
+        x={MAP_W - 10}
+        y={y + 4}
+        textAnchor="end"
+        fontSize={12}
+        fontWeight={600}
+        fill="#6b6457"
+        className="tabular-nums"
+      >
         {!answer ? '' : valid ? answer.blocks : 'lost'}
-      </span>
-    </li>
+      </text>
+    </g>
+  );
+}
+
+function WalkMap({ dive, results }: { dive: Dive; results: readonly RoundResult[] }) {
+  const height = TOP + dive.rounds.length * ROW + 10;
+  return (
+    <div className="mt-4 overflow-hidden rounded-[22px] bg-[#fffdfa] shadow-[0_2px_14px_rgba(23,37,45,0.08)]">
+      <svg viewBox={`0 0 ${MAP_W} ${height}`} className="block w-full" aria-hidden="true">
+        <Districts height={height} />
+        {dive.rounds.map((round, index) => (
+          <Street
+            key={round.id}
+            index={index}
+            result={results.find((result) => result.roundId === round.id)}
+          />
+        ))}
+      </svg>
+    </div>
   );
 }
 
@@ -148,6 +257,7 @@ export function Summary({ dive, results }: { dive: Dive; results: readonly Round
   const total = totalBlocks(results);
   const count = useMotionValue(0);
   const shown = useTransform(count, (value) => Math.round(value));
+  const still = useMotionValue(START);
   useChoreography(scope, play, () => summarySequence(total, dive.rounds.length, count), 'summary');
 
   return (
@@ -166,25 +276,14 @@ export function Summary({ dive, results }: { dive: Dive; results: readonly Round
               blocks
             </span>
           </p>
-          <span
-            data-summary-cat
-            className="mb-1 grid h-14 w-14 shrink-0 origin-bottom place-items-center rounded-full bg-white shadow-[0_3px_10px_rgba(23,37,45,0.22)]"
-          >
-            <Image src={catLogo} alt="" width={40} height={40} className="h-10 w-10" />
+          <span data-summary-cat className="mb-1 block h-[58px] w-[72px] shrink-0 origin-bottom">
+            <WalkingCat x={still} idleKey="summary" className="h-full w-full" />
           </span>
         </div>
         <p className="mt-2 text-[14px] text-[#5b6169]">
           of {max} possible.{furthest(results)}
         </p>
-        <ol aria-label="How far each answer went" className="mt-4 grid gap-2">
-          {dive.rounds.map((round, index) => (
-            <Lane
-              key={round.id}
-              index={index}
-              result={results.find((result) => result.roundId === round.id)}
-            />
-          ))}
-        </ol>
+        <WalkMap dive={dive} results={results} />
         <div data-beat="share" style={HIDDEN} className="mt-5">
           <ShareButton text={shareText(dive, results)} />
           <p className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[14px] font-semibold">

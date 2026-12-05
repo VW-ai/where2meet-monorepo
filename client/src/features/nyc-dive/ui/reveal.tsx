@@ -86,10 +86,10 @@ function validSequence(
         ] as AnimationSequence)
       : []),
     [
-      '[data-cat-head]',
+      '[data-cat]',
       blocks === 0
-        ? { y: [0, -12, 0, 0], scaleY: [1, 1.05, 0.88, 1] }
-        : { y: [0, 2, -1, 0], scaleY: [1, 0.86, 1.04, 1] },
+        ? { y: [0, -14, 0, 0], scaleY: [1, 1.05, 0.88, 1] }
+        : { y: [0, 1, -1, 0], scaleY: [1, 0.86, 1.04, 1] },
       { duration: blocks === 0 ? 0.48 : 0.36, ease: 'easeOut', at: blocks === 0 ? 0 : land },
     ],
     [bank, [0, 1], { duration: 0.01, at: land }],
@@ -103,8 +103,8 @@ function missSequence(catX: MotionValue<number>, bank: MotionValue<number>): Ani
     [catX, [START, MISS_SPOT], { duration: 0.55, ease: EASE_STOP, at: 0 }],
     [
       '[data-cat-head]',
-      { rotate: [0, -16, 7, -12, 0], y: [0, 1, 0, 1, 0] },
-      { duration: 0.72, ease: 'easeInOut', at: 0.58 },
+      { rotate: [0, 14, 6, 16, 0], y: [0, 5, 3, 5, 0] },
+      { duration: 0.9, ease: 'easeInOut', at: 0.58 },
     ],
     [
       '[data-puff]',
