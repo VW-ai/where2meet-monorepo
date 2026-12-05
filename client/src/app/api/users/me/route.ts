@@ -1,9 +1,15 @@
 /**
- * User Profile API Routes
- * GET /api/users/me - Get current user profile
- * PATCH /api/users/me - Update user profile
+ * GET /api/users/me - The signed-in user's profile
+ * PATCH /api/users/me - Update it
  */
 
-import { handleGetProfile, handleUpdateProfile } from '@/features/user/api/handlers/profile';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleGetProfile as GET, handleUpdateProfile as PATCH };
+export function GET(request: NextRequest) {
+  return proxyToBackend(request, '/api/users/me');
+}
+
+export function PATCH(request: NextRequest) {
+  return proxyToBackend(request, '/api/users/me');
+}
