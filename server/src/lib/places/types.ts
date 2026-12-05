@@ -3,6 +3,8 @@
  * @module lib/places/types
  */
 
+import type { Borough } from "../geo/nyc.js";
+
 /** Supported venue categories mapped to Google Place types */
 export const CATEGORY_TO_PLACE_TYPE = {
   cafe: "cafe",
@@ -48,6 +50,22 @@ export interface PlaceDetails extends PlaceResult {
   formattedPhoneNumber: string | null;
   website: string | null;
   openingHours: string[] | null;
+}
+
+export interface PlaceFacts {
+  placeId: string;
+  name: string;
+  types: string[];
+  reviewCount: number;
+  rating: number | null;
+  location: GeoPoint;
+  address: string;
+  /** ISO 3166-1 alpha-2, such as "JP", and its English name. */
+  country: { code: string; name: string } | null;
+  locality: string | null;
+  /** The first-level division, such as a US state or a Japanese prefecture. */
+  adminArea: string | null;
+  borough: Borough | null;
 }
 
 // ============================================================================

@@ -40,6 +40,10 @@ Ports default to API 3000, client 3001, Postgres 5434 and Redis 6380. Shift them
 
 When `doppler` is installed and signed in, `up.sh` reads `GOOGLE_MAPS_WEB_API_KEY` from Doppler project `where2meet-ios`, config `prd`, and passes it to the API and client as process environment only. No script prints it or writes it to disk. Without Doppler, or with `W2M_DOPPLER=0`, the stack runs with no key. The map and address search then fail. Blog-post and city-page do not need the key. No run has checked create-event without it. A Doppler login can be scoped to a directory. A checkout under `/tmp` got no key on Victor's Mac, and `up.sh` said so.
 
+### Stubbed places
+
+`W2M_PLACES_STUB=1 .claude/skills/verify-where2meet/scripts/up.sh` skips Doppler and answers place lookups from a fixed list of NYC places in `server/src/lib/places/stub.ts`: fifteen places across the five boroughs, with ratings, review counts and types chosen so every NYC Deep Dive condition can pass or miss, plus a steakhouse in Yonkers, which is outside the five boroughs. NYC Deep Dive needs it to run without a Maps key.
+
 ### A second instance
 
 Next allows one dev server per client directory, so a second instance needs a second checkout. Make a worktree, then shift every port.

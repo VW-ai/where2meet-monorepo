@@ -13,6 +13,7 @@ import {
   cacheDetails,
 } from "./cache.js";
 import { fetchPlacesApi, withRetry, parseGooglePlace, parseGooglePlaceDetails } from "./client.js";
+import { stubDetails } from "./stub.js";
 import type {
   GeoPoint,
   PlaceResult,
@@ -134,6 +135,7 @@ export async function textSearchPlaces(
  * @throws PlacesApiError on API errors
  */
 export async function getPlaceDetails(placeId: string): Promise<PlaceDetails> {
+  if (config.PLACES_STUB) return stubDetails(placeId);
   // Check cache first
   const cached = await getCachedDetails(placeId);
   if (cached) {

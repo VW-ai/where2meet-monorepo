@@ -56,6 +56,10 @@ const envSchema = z.object({
   PLACES_SEARCH_CACHE_TTL_SECONDS: stringToNumber(3600).pipe(z.number().min(0)), // 1 hour
   PLACES_DETAILS_CACHE_TTL_SECONDS: stringToNumber(86400).pipe(z.number().min(0)), // 24 hours
   PLACES_TIMEOUT_MS: stringToNumber(5000).pipe(z.number().min(100).max(30000)),
+  PLACES_STUB: z
+    .enum(["0", "1"])
+    .default("0")
+    .transform((value) => value === "1"),
 
   // Google Directions
   DIRECTIONS_CACHE_TTL_SECONDS: stringToNumber(3600).pipe(z.number().min(0)), // 1 hour
@@ -94,6 +98,9 @@ function loadConfig(): Env {
     console.error("Invalid environment configuration:");
     console.error(JSON.stringify(result.error.issues, null, 2));
     throw new Error("Invalid environment configuration");
+  }
+  if (result.data.PLACES_STUB && result.data.NODE_ENV === "production") {
+    throw new Error("PLACES_STUB cannot run in production");
   }
 
   return result.data;

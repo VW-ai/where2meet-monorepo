@@ -30,4 +30,5 @@ export const RATE_LIMITS = {
    * signed-in account is also capped per day, so this only stops a script cycling accounts.
    */
   suggestions: { rateLimit: { max: 20, timeWindow: "1 hour" } },
+  diveAnswers: { rateLimit: { max: 120, timeWindow: "1 hour" } },
 } as const;
