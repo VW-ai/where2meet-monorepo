@@ -44,7 +44,10 @@ const TEST_PARTICIPANT_ID = "550e8400-e29b-41d4-a716-446655440000";
  * Creates a mock Prisma client for testing.
  */
 function createMockPrisma() {
-  return {
+  const mock = {
+    $queryRaw: vi.fn(),
+    // Interactive transactions run against the same mock.
+    $transaction: vi.fn((fn: (tx: unknown) => unknown) => fn(mock)),
     event: {
       findUnique: vi.fn(),
       count: vi.fn(),
@@ -58,6 +61,7 @@ function createMockPrisma() {
       count: vi.fn(),
     },
   } as unknown as PrismaClient;
+  return mock;
 }
 
 /**
