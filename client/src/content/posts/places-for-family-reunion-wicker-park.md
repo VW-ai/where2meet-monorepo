@@ -134,4 +134,4 @@ The Wicker Park Inn is a bed and breakfast with rooms and apartments. If you nee
 
 ### What if the reunion is in another city?
 
-Read [where to have a family reunion in Boston](/blog/boston/where-to-have-family-reunion-boston) or our [family reunion ideas in Downtown Boston](/blog/boston/downtown/family-reunion-ideas-downtown-boston) for picks there.
+Read [where to have a family reunion in Boston](/blog/boston/where-to-have-family-reunion-boston) for picks there.

@@ -131,7 +131,7 @@ Arrive at one end and leave from the other.
 - **Getting there.** [Symphony](https://www.mbta.com/stops/place-symcl) and [Prudential](https://www.mbta.com/stops/place-prmnl) on the Green Line's E branch are both about 5 minutes from the reflecting pool. B, C and D riders use [Hynes](https://www.mbta.com/stops/place-hymnl), about 7 minutes away.
 - **Getting home.** [Arlington](https://www.mbta.com/stops/place-armnl) has all four Green Line branches. Orange Line riders can walk to [Back Bay station](https://www.mbta.com/stops/place-bbsta) instead.
 
-Check the MBTA's [subway alerts](https://www.mbta.com/alerts/subway) the day before. For a Saturday night out after this, see [places to hang out in Downtown Boston](/blog/boston/downtown/places-to-hang-out-downtown-boston). For planning advice from another city, read our [weekend hangout spots on the Upper West Side](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
+Check the MBTA's [subway alerts](https://www.mbta.com/alerts/subway) the day before. For a Saturday night out after this, see [where to hang out with friends in Boston](/blog/boston/where-to-hang-out-with-friends-boston). For planning advice from another city, read our [weekend hangout spots on the Upper West Side](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
 
 ![](washington-statue-public-garden-arlington-street.jpg)
 

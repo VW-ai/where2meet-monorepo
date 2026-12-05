@@ -110,7 +110,7 @@ Get the minimum spend and the deposit in writing before you hold a date. None of
 3. How much is the deposit, and until when is it refundable?
 4. When is the final headcount due, and do we pay for no-shows?
 
-For other big-party plans here, see [class reunion venue picks in Back Bay](/blog/boston/back-bay/class-reunion-venue-back-bay) and [where to have a graduation dinner in Back Bay](/blog/boston/back-bay/graduation-dinner-back-bay). For another city, see [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner).
+For other big-party plans here, see [where to hold a class reunion in Boston](/blog/boston/where-to-hold-class-reunion-boston) and [graduation party venues in Boston](/blog/boston/graduation-party-venue-boston). For another city, see [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner).
 
 ## How to do it in Where2Meet
 

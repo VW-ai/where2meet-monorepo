@@ -71,7 +71,7 @@ images:
 
 If you're deciding where to host a networking event in Back Bay, book Workbar's event space by Arlington for a night with a speaker, or reserve a bar section near Copley for a mixer. Both stations are on all four Green Line branches, so guests from across the city arrive on one train. You run a professional group or a startup meetup, people RSVP from Cambridge, Brookline and the South End, and you need a room that matches the format.
 
-This post suggests eight places, then covers which station to name in the invite and when to start. It's part of our guide to [Back Bay](/blog/boston/back-bay). For downtown and Fort Point options, see [networking event venue ideas in Boston](/blog/boston/networking-event-venue-boston).
+This post suggests eight places, then covers which station to name in the invite and when to start. It's part of our guide to [Back Bay](/blog/boston/back-bay).
 
 ## Where to host a networking event in Back Bay?
 
@@ -107,7 +107,7 @@ Workbar takes evening events only after 5 p.m. on weekdays, so 6 p.m. leaves tim
 
 ![](trinity-church-copley-square-lawn-back-bay.jpg)
 
-For smaller work plans nearby, see [team meeting venue ideas in Back Bay](/blog/boston/back-bay/team-meeting-venue-back-bay) and [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay).
+For smaller work plans nearby, see [where to meet for a team meeting in Boston](/blog/boston/where-to-meet-team-meeting-boston) and [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay).
 
 ## How to do it in Where2Meet
 
