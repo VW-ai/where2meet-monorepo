@@ -58,7 +58,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: client/.next/cache/blog-photos
-          key: blog-photos-${{ github.run_id }}
+          key: blog-photos-
           restore-keys: blog-photos-
 
       - name: Build production bundle
@@ -69,12 +69,13 @@ jobs:
           NEXT_PUBLIC_APP_URL: http://localhost:3000
 
       # Saved even when the build fails, so photos fetched before a 429 aren't fetched again.
+      # Keyed by content, so a run that fetched nothing saves nothing.
       - name: Save blog photos
         if: always()
         uses: actions/cache/save@v4
         with:
           path: client/.next/cache/blog-photos
-          key: blog-photos-${{ github.run_id }}
+          key: blog-photos-${{ hashFiles('client/.next/cache/blog-photos/*.jpg') }}
 
       - name: Check bundle size
         run: |
