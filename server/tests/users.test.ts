@@ -182,6 +182,26 @@ describe("User Endpoints", () => {
         await prisma.participant.findUnique({ where: { id: organizerParticipantId } })
       ).not.toBeNull();
     });
+
+    it("should drop a guest's votes, so whoever claims the row gets none (#240)", async () => {
+      const { sessionToken } = await registerUser(`voter-${Date.now()}@example.com`);
+      const { eventId } = await createEvent();
+      const guest = await join(eventId, "Guest");
+      await server.inject({
+        method: "POST",
+        url: `/api/events/${eventId}/participants/${guest.id}/votes`,
+        headers: { authorization: `Bearer ${guest.participantToken}` },
+        payload: {
+          venueId: "ChIJ_deleted_guest_vote",
+          venueData: { name: "Cafe", lat: 1, lng: 2 },
+        },
+      });
+      await claim(sessionToken, eventId, guest.participantToken);
+
+      await deleteAccount(sessionToken);
+
+      expect(await prisma.vote.count({ where: { participantId: guest.id } })).toBe(0);
+    });
   });
 
   describe("GET /api/users/me", () => {
