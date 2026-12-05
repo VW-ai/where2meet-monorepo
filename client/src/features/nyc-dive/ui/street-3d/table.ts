@@ -1,7 +1,5 @@
 import * as THREE from 'three';
 import type { MotionValue } from 'motion/react';
-import { MISS_INK } from '../hud';
-import { PAW_PADS } from '../paw';
 import {
   AVENUES,
   EDGE,
@@ -24,7 +22,7 @@ import {
   zoneTo,
   type Lane,
 } from '../walk-map';
-import { blobTexture, disposeTree, flatMaterial, Kit } from './kit';
+import { blobTexture, disposeTree, flatMaterial, Kit, labelTexture, missTexture } from './kit';
 import type { Stage, StageEvents } from './use-stage-canvas';
 
 const UNIT = 100;
@@ -118,51 +116,6 @@ function boardTexture(lanes: readonly Lane[], fonts: Fonts): THREE.CanvasTexture
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
-  return texture;
-}
-
-function labelTexture(text: string, font: string): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 64;
-  canvas.height = 64;
-  const context = canvas.getContext('2d');
-  if (context) {
-    context.fillStyle = PAPER;
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    context.font = `700 40px ${font}`;
-    context.fillText(text, 32, 35);
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
-function missTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 96;
-  canvas.height = 96;
-  const context = canvas.getContext('2d');
-  if (context) {
-    context.scale(4, 4);
-    context.fillStyle = PAPER;
-    context.beginPath();
-    context.arc(12, 12, 12, 0, Math.PI * 2);
-    context.fill();
-    context.translate(12, 12);
-    context.rotate(Math.PI / 2);
-    context.scale(0.75, 0.75);
-    context.translate(-12, -12);
-    context.strokeStyle = MISS_INK;
-    context.lineWidth = 1.6;
-    PAW_PADS.forEach(([x, y, rx, ry]) => {
-      context.beginPath();
-      context.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-      context.stroke();
-    });
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
 

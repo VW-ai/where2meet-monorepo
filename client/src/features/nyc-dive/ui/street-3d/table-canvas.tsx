@@ -4,16 +4,7 @@ import { useState } from 'react';
 import type { MotionValue } from 'motion/react';
 import type { Lane } from '../walk-map';
 import { createTableStage } from './table';
-import { useStageCanvas } from './use-stage-canvas';
-
-function fontsOf(node: HTMLElement) {
-  const style = getComputedStyle(node);
-  return {
-    hand: style.getPropertyValue('--font-nyc-hand').trim() || 'cursive',
-    rounded: style.getPropertyValue('--font-nyc-rounded').trim() || 'sans-serif',
-    body: style.fontFamily || 'sans-serif',
-  };
-}
+import { fontsOf, useStageCanvas } from './use-stage-canvas';
 
 export default function TableCanvas({
   lanes,

@@ -16,6 +16,7 @@ import {
   blocksOf,
   DIVE_PATH,
   isDaily,
+  isWorldRound,
   meetupHref,
   PACKS_PATH,
   ROUND_MAX_BLOCKS,
@@ -35,6 +36,7 @@ import { primaryButton } from './reveal';
 import { useCatPose } from './cat-pose';
 import { EASE_BACK, EASE_OUT } from './street';
 import { useScene3d } from './use-scene-3d';
+import { Pin, WorldBoard } from './world-board';
 import { WalkingCat } from './walking-cat';
 import {
   AVENUES,
@@ -61,6 +63,7 @@ import {
 } from './walk-map';
 
 const Table3d = dynamic(() => import('./street-3d/table-canvas'), { ssr: false });
+const Globe3d = dynamic(() => import('./street-3d/globe-summary-canvas'), { ssr: false });
 
 const HIDDEN = { opacity: 0 };
 
@@ -163,24 +166,6 @@ function Districts({ height }: { height: number }) {
   );
 }
 
-function Pin({ x, y, color, label }: { x: number; y: number; color: string; label: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M0 0C-2-4-8-8-8-14A8 8 0 1 1 8-14C8-8 2-4 0 0Z" fill={color} />
-      <text
-        y={-10.5}
-        textAnchor="middle"
-        fontSize={10}
-        fontWeight={700}
-        fill="#fffdfa"
-        style={{ fontFamily: 'var(--font-nyc-rounded)' }}
-      >
-        {label}
-      </text>
-    </g>
-  );
-}
-
 function Street({ index, result }: { index: number; result: RoundResult | undefined }) {
   const answer = result?.answer;
   const y = laneY(index);
@@ -248,15 +233,17 @@ function WalkMap({
   clock: MotionValue<number>;
 }) {
   const height = mapHeight(dive.rounds.length);
+  const world = dive.rounds.some(isWorldRound);
   const [scene3d, fallBack] = useScene3d();
   const [shown3d, setShown3d] = useState(false);
   const lanes = dive.rounds.map((round) =>
     laneOf(results.find((result) => result.roundId === round.id))
   );
+  const Board3d = world ? Globe3d : Table3d;
   return (
     <div className="relative mt-4 overflow-hidden rounded-[22px] bg-[#fffdfa] shadow-[0_2px_14px_rgba(23,37,45,0.08)]">
       {scene3d && (
-        <Table3d
+        <Board3d
           lanes={lanes}
           clock={clock}
           onShown={() => setShown3d(true)}
@@ -266,20 +253,24 @@ function WalkMap({
           }}
         />
       )}
-      <svg
-        viewBox={`0 0 ${MAP_W} ${height}`}
-        className={`block w-full ${shown3d ? 'invisible' : ''}`}
-        aria-hidden="true"
-      >
-        <Districts height={height} />
-        {dive.rounds.map((round, index) => (
-          <Street
-            key={round.id}
-            index={index}
-            result={results.find((result) => result.roundId === round.id)}
-          />
-        ))}
-      </svg>
+      {world ? (
+        <WorldBoard lanes={lanes} hidden={shown3d} />
+      ) : (
+        <svg
+          viewBox={`0 0 ${MAP_W} ${height}`}
+          className={`block w-full ${shown3d ? 'invisible' : ''}`}
+          aria-hidden="true"
+        >
+          <Districts height={height} />
+          {dive.rounds.map((round, index) => (
+            <Street
+              key={round.id}
+              index={index}
+              result={results.find((result) => result.roundId === round.id)}
+            />
+          ))}
+        </svg>
+      )}
     </div>
   );
 }

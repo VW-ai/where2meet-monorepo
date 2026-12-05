@@ -55,3 +55,13 @@ export function useStageCanvas(
 
   return canvas;
 }
+
+/** The page's fonts, for text drawn into a 3D scene. */
+export function fontsOf(node: HTMLElement) {
+  const style = getComputedStyle(node);
+  return {
+    hand: style.getPropertyValue('--font-nyc-hand').trim() || 'cursive',
+    rounded: style.getPropertyValue('--font-nyc-rounded').trim() || 'sans-serif',
+    body: style.fontFamily || 'sans-serif',
+  };
+}

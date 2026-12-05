@@ -19,8 +19,10 @@ import {
 } from './street';
 import { FarLayer, MidLayer, NearLayer } from './street-scene';
 import { WalkingCat } from './walking-cat';
+import { WorldLayer } from './world-scene';
 
 const Street3d = dynamic(() => import('./street-3d/street-canvas'), { ssr: false });
+const Globe3d = dynamic(() => import('./street-3d/globe-canvas'), { ssr: false });
 
 export interface Trail {
   color: string;
@@ -30,6 +32,7 @@ export interface Trail {
 
 export interface Mark {
   key: string;
+  lane: number;
   spot: number;
   color: string;
 }
@@ -118,15 +121,20 @@ function Puff({ index, sniff }: { index: number; sniff: MotionValue<number> }) {
   );
 }
 
+/** The walk's hero: the NYC street, or the globe for a round anywhere else. */
 export function StreetStrip({
+  world,
   home,
+  lanes,
   pose,
   trail,
   marks,
   sniffing,
   idleKey,
 }: {
+  world: boolean;
   home: number;
+  lanes: number;
   pose: CatPose;
   trail: Trail | null;
   marks: readonly Mark[];
@@ -136,7 +144,9 @@ export function StreetStrip({
   const catX = pose.x;
   const frame = useRef<HTMLDivElement>(null);
   const [scene3d, fallBack] = useScene3d();
-  const [shown3d, setShown3d] = useState(false);
+  const [shownKind, setShownKind] = useState<'world' | 'street' | null>(null);
+  const kind = world ? 'world' : 'street';
+  const shown3d = shownKind === kind;
   const view = useMotionValue(WORLD_W);
   const shown = useRef(home);
 
@@ -177,11 +187,13 @@ export function StreetStrip({
       className="relative h-[min(300px,34svh)] min-h-[220px] overflow-hidden bg-[#f3ede3] sm:h-[360px] min-[1441px]:rounded-[28px]"
       style={{ width: 'min(100vw, 1440px)', marginLeft: 'calc(50% - min(50vw, 720px))' }}
     >
-      <motion.div className={`${layer} aspect-[5/1]`} style={{ x: farX }}>
-        <FarLayer />
-      </motion.div>
+      {!world && (
+        <motion.div className={`${layer} aspect-[5/1]`} style={{ x: farX }}>
+          <FarLayer />
+        </motion.div>
+      )}
       <motion.div className={`${layer} aspect-[5/1]`} style={{ x: midX }}>
-        <MidLayer />
+        {world ? <WorldLayer /> : <MidLayer />}
         {marks.map((mark) => (
           <StampMark key={mark.key} spot={mark.spot} color={mark.color} top={pct(266 / WORLD_H)} />
         ))}
@@ -214,19 +226,39 @@ export function StreetStrip({
           <WalkingCat pose={pose} idleKey={idleKey} className="h-full w-full" />
         </motion.div>
       </motion.div>
-      <motion.div className={`${layer} aspect-[6/1]`} style={{ x: midX }}>
-        <NearLayer />
-      </motion.div>
-      {scene3d && (
-        <Street3d
+      {!world && (
+        <motion.div className={`${layer} aspect-[6/1]`} style={{ x: midX }}>
+          <NearLayer />
+        </motion.div>
+      )}
+      {scene3d && world && (
+        <Globe3d
+          key="globe"
           pose={pose}
           trail={trail}
           marks={marks}
           sniffing={sniffing}
           idleKey={idleKey}
-          onShown={() => setShown3d(true)}
+          lane={home}
+          lanes={lanes}
+          onShown={() => setShownKind(kind)}
           onLost={() => {
-            setShown3d(false);
+            setShownKind(null);
+            fallBack();
+          }}
+        />
+      )}
+      {scene3d && !world && (
+        <Street3d
+          key="street"
+          pose={pose}
+          trail={trail}
+          marks={marks}
+          sniffing={sniffing}
+          idleKey={idleKey}
+          onShown={() => setShownKind(kind)}
+          onLost={() => {
+            setShownKind(null);
             fallBack();
           }}
         />

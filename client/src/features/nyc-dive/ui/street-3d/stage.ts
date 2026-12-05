@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { puffAt, PUFFS, type CatPose } from '../cat-pose';
 import type { Mark, Trail } from '../street-strip';
 import { buildCat } from './cat';
+import { createIdle } from './idle';
 import { disposeTree, flatMaterial, pawShape } from './kit';
 import { buildWorld, COLOR, EDGE_X, OFF_MAP_FROM, WORLD_FROM, WORLD_TO, worldX } from './world';
 
@@ -19,13 +20,6 @@ const STAMP_SCALE = 0.44;
 const POP = 0.012;
 const AWAKE_MS = 900;
 const TURN_BACK_MS = 250;
-const REST_MS = 1600;
-const IDLE_GAP_MS = 3400;
-const IDLE_ROUNDS = 2;
-const BLINK_MS = 220;
-const FLICK_AT_MS = 1100;
-const FLICK_MS = 600;
-const FLICK = [0, 22, -8, 0];
 
 export interface StreetScene {
   trail: Trail | null;
@@ -45,17 +39,6 @@ const smooth = (from: number, to: number, value: number) => {
   const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
   return t * t * (3 - 2 * t);
 };
-
-function flickAt(ms: number): number {
-  const t = (ms - FLICK_AT_MS) / FLICK_MS;
-  if (t <= 0 || t >= 1) return 0;
-  const eased = 0.5 - Math.cos(Math.PI * t) / 2;
-  const at = eased * (FLICK.length - 1);
-  const index = Math.floor(at);
-  const from = FLICK[index] ?? 0;
-  const to = FLICK[index + 1] ?? 0;
-  return from + (to - from) * (at - index);
-}
 
 export function createStreetStage(
   canvas: HTMLCanvasElement,
@@ -124,9 +107,6 @@ export function createStreetStage(
   let heading = 0;
   let lastTime = 0;
   let firstFrame = true;
-  let idleRounds = 0;
-  let idleStart: number | null = null;
-  let idleTimer: ReturnType<typeof setTimeout> | undefined;
   let lost = false;
 
   const pawMatrix = new THREE.Matrix4();
@@ -195,24 +175,6 @@ export function createStreetStage(
     });
   }
 
-  function idleNow(now: number) {
-    if (idleStart === null) return { blink: 0, flick: 0 };
-    const ms = now - idleStart;
-    const blink = ms < BLINK_MS ? 1 - Math.abs((ms / BLINK_MS) * 2 - 1) : 0;
-    return { blink, flick: flickAt(ms) };
-  }
-
-  function scheduleIdle(delay: number) {
-    clearTimeout(idleTimer);
-    if (idleRounds >= IDLE_ROUNDS) return;
-    idleTimer = setTimeout(() => {
-      idleRounds += 1;
-      idleStart = performance.now();
-      wake(FLICK_AT_MS + FLICK_MS + 50);
-      scheduleIdle(IDLE_GAP_MS);
-    }, delay);
-  }
-
   function render(now: number) {
     const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0;
     lastTime = now;
@@ -225,7 +187,7 @@ export function createStreetStage(
     turn += (heading - turn) * Math.min(1, dt * 10);
     lastX = spot;
 
-    const { blink, flick } = idleNow(now);
+    const { blink, flick } = idle.at(now);
     cat.pose({
       x,
       turn,
@@ -270,10 +232,10 @@ export function createStreetStage(
     if (!frame && visible && !lost) frame = requestAnimationFrame(tick);
   }
 
+  const idle = createIdle(wake);
   const onMove = () => {
-    idleStart = null;
+    idle.moved();
     wake();
-    scheduleIdle(REST_MS);
   };
   const unsubscribe = [
     pose.x.on('change', onMove),
@@ -298,11 +260,7 @@ export function createStreetStage(
 
   return {
     setScene(next) {
-      if (next.idleKey !== state.idleKey) {
-        idleRounds = 0;
-        idleStart = null;
-        scheduleIdle(REST_MS);
-      }
+      if (next.idleKey !== state.idleKey) idle.restart();
       state = next;
       wake(60);
     },
@@ -325,7 +283,7 @@ export function createStreetStage(
     },
     dispose() {
       cancelAnimationFrame(frame);
-      clearTimeout(idleTimer);
+      idle.dispose();
       unsubscribe.forEach((stop) => stop());
       document.removeEventListener('visibilitychange', onVisibility);
       canvas.removeEventListener('webglcontextlost', onLost);

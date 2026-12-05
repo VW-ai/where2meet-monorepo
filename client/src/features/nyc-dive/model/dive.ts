@@ -54,6 +54,10 @@ export type Dive =
       rounds: DiveRound[];
     };
 
+/** A round anywhere but New York City, which the walk shows on the globe. */
+export const isWorldRound = (round: DiveRound) =>
+  round.answerKind === 'country' || round.area.kind !== 'nyc';
+
 export interface PackSummary {
   slug: string;
   title: string;

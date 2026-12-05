@@ -12,6 +12,7 @@ import {
 } from 'motion/react';
 import { apiErrorFromResponse } from '@/lib/api/client';
 import {
+  isWorldRound,
   parseProgress,
   parseRoundResult,
   playerId,
@@ -51,12 +52,13 @@ function trailOf(result: RoundResult): Trail | null {
   };
 }
 
-function markOf(result: RoundResult): Mark[] {
+function markOf(result: RoundResult, lane: number): Mark[] {
   if (result.answer.status !== 'valid') return [];
   const { blocks } = result.answer;
   return [
     {
       key: result.roundId,
+      lane,
       spot: blocks === 0 ? STAMP_SPOT : spotOf(blocks),
       color: tierOf(blocks).color,
     },
@@ -141,7 +143,15 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
   const revealedRound = dive.rounds[revealedIndex];
   const done = results !== null && !revealing && current === -1;
 
-  const marks = (results ?? []).filter((result) => result !== revealing).flatMap(markOf);
+  const marks = (results ?? [])
+    .filter((result) => result !== revealing)
+    .flatMap((result) =>
+      markOf(
+        result,
+        dive.rounds.findIndex((round) => round.id === result.roundId)
+      )
+    );
+  const shownRound = dive.rounds[shownIndex];
 
   return (
     <MotionConfig reducedMotion="user" transition={reduce ? INSTANT : undefined}>
@@ -178,7 +188,9 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
                 className="pb-[200px] md:pb-0"
               >
                 <StreetStrip
+                  world={shownRound ? isWorldRound(shownRound) : false}
                   home={shownIndex}
+                  lanes={dive.rounds.length}
                   pose={pose}
                   trail={revealing && trailOf(revealing)}
                   marks={marks}
