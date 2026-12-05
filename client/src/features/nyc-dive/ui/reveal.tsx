@@ -134,7 +134,8 @@ export function Reveal({
   count: MotionValue<number>;
   bank: MotionValue<number>;
 }) {
-  const { answer, validTotal } = result;
+  const { answer, validTotal, funFact } = result;
+  const meetup = meetupHref(answer, round);
   const settled = useChoreography(
     scope,
     play,
@@ -157,11 +158,13 @@ export function Reveal({
       : answer.status === 'miss'
         ? `${answer.name}: lost the scent. ${missLine(answer, round)}`
         : '';
+  const spokenFact = funFact ? ` Fun fact. ${funFact}` : '';
 
   return (
     <section aria-label="Your answer">
       <p className="sr-only" aria-live="polite">
         {spoken}
+        {spokenFact}
       </p>
       <div aria-hidden="true">
         <p className="text-[13px] leading-snug text-[#5b6169]">{round.prompt}</p>
@@ -200,6 +203,16 @@ export function Reveal({
             </p>
           </>
         ) : null}
+        {funFact && (
+          <p
+            data-beat="picks"
+            className="mt-4 rounded-[14px] bg-[#f3ede3] px-3.5 py-3 text-[14px] leading-snug"
+            style={HIDDEN}
+          >
+            <span className="font-semibold">Fun fact. </span>
+            {funFact}
+          </p>
+        )}
       </div>
       <div data-beat="next" className="mt-7 grid gap-1" style={HIDDEN}>
         <button
@@ -212,13 +225,15 @@ export function Reveal({
           {last ? 'See your walk' : 'Next question'}
           <ArrowRight size={17} aria-hidden="true" />
         </button>
-        <Link
-          href={meetupHref(answer)}
-          className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-[14px] font-semibold text-[#bc3942] hover:underline ${focusRing}`}
-        >
-          <MapPin size={17} aria-hidden="true" />
-          Plan a meetup here
-        </Link>
+        {meetup && (
+          <Link
+            href={meetup}
+            className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-[14px] font-semibold text-[#bc3942] hover:underline ${focusRing}`}
+          >
+            <MapPin size={17} aria-hidden="true" />
+            Plan a meetup here
+          </Link>
+        )}
       </div>
     </section>
   );

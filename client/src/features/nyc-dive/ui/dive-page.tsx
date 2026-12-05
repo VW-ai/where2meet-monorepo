@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import catLogo from '@/components/cat/logo.svg';
-import { NYC_PATH } from '@/features/nyc-map/model/themes';
 import { GAME_NAME } from '../model/dive';
 
 export const focusRing =
@@ -12,10 +11,10 @@ export const focusRing =
 export function CatLink() {
   return (
     <Link
-      href={NYC_PATH}
+      href="/"
       className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_3px_16px_rgba(23,37,45,0.12)] ${focusRing}`}
     >
-      <Image src={catLogo} alt="Where2Meet in NYC" width={32} height={32} className="h-8 w-8" />
+      <Image src={catLogo} alt="Where2Meet home" width={32} height={32} className="h-8 w-8" />
     </Link>
   );
 }

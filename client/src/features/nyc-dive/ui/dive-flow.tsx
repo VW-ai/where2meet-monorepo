@@ -100,13 +100,14 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
     };
   }, [dive.rounds]);
 
-  async function answer(round: DiveRound, placeId: string) {
+  async function answer(round: DiveRound, id: string) {
+    const picked = round.answerKind === 'country' ? { countryCode: id } : { placeId: id };
     setSending({ roundId: round.id, error: null, busy: true });
     try {
       const response = await fetch('/api/dive/answers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ roundId: round.id, playerId: playerId(), placeId }),
+        body: JSON.stringify({ roundId: round.id, playerId: playerId(), ...picked }),
       });
       const body: unknown = await response.json().catch(() => ({}));
       if (response.status === 409) throw new Error(CLOSED);
@@ -225,10 +226,10 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
                   {!revealing && currentRound && (
                     <AnswerDock
                       key={currentRound.id}
-                      area={currentRound.area}
+                      round={currentRound}
                       sending={sending?.roundId === currentRound.id && sending.busy}
                       error={sending?.roundId === currentRound.id ? sending.error : null}
-                      onAnswer={(placeId) => void answer(currentRound, placeId)}
+                      onAnswer={(id) => void answer(currentRound, id)}
                     />
                   )}
                 </AnimatePresence>

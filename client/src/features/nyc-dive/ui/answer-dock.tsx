@@ -3,67 +3,116 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Search } from 'lucide-react';
-import {
-  searchPlacesAutocomplete,
-  type PlacePrediction,
-} from '@/shared/lib/google-maps/places-autocomplete';
-import type { Area } from '../model/dive';
+import { searchPlacesAutocomplete } from '@/shared/lib/google-maps/places-autocomplete';
+import { areaCopy } from '../model/area';
+import { searchCountries } from '../model/countries';
+import type { DiveRound } from '../model/dive';
 import { searchScope } from '../model/search-scope';
 import { focusRing } from './dive-page';
 import { EASE_OUT } from './street';
 
 const SEARCH_DELAY_MS = 300;
 const PRESS = { scale: 0.97 };
+const SHOWN = 5;
+
+interface Choice {
+  id: string;
+  name: string;
+  detail: string | null;
+}
+
+interface Finder {
+  find: (query: string) => Promise<Choice[]>;
+  minLength: number;
+  delay: number;
+  placeholder: string;
+  empty: string;
+  pick: string;
+}
+
+/** How a round's answers are found: Google places in its area, or its list of countries. */
+function finderOf(round: DiveRound): Finder {
+  if (round.answerKind === 'country') {
+    return {
+      find: (query) =>
+        Promise.resolve(
+          searchCountries(round.choices, query).map(({ code, name }) => ({
+            id: code,
+            name,
+            detail: null,
+          }))
+        ),
+      minLength: 1,
+      delay: 0,
+      placeholder: 'Search a country',
+      empty: 'No countries match.',
+      pick: 'Pick a country',
+    };
+  }
+  const { keep, ...scope } = searchScope(round.area);
+  return {
+    find: async (query) =>
+      (await searchPlacesAutocomplete(query, scope)).filter(keep).map((prediction) => ({
+        id: prediction.place_id,
+        name: prediction.main_text,
+        detail: prediction.secondary_text,
+      })),
+    minLength: 2,
+    delay: SEARCH_DELAY_MS,
+    ...areaCopy(round.area),
+    pick: 'Pick a place',
+  };
+}
 
 export function AnswerDock({
-  area,
+  round,
   sending,
   error,
   onAnswer,
 }: {
-  area: Area;
+  round: DiveRound;
   sending: boolean;
   error: string | null;
-  onAnswer: (placeId: string) => void;
+  onAnswer: (id: string) => void;
 }) {
+  const [finder] = useState(() => finderOf(round));
   const [query, setQuery] = useState('');
-  const [predictions, setPredictions] = useState<PlacePrediction[]>([]);
+  const [predictions, setPredictions] = useState<Choice[]>([]);
   const [emptyQuery, setEmptyQuery] = useState<string | null>(null);
-  const [chosen, setChosen] = useState<PlacePrediction | null>(null);
+  const [chosen, setChosen] = useState<Choice | null>(null);
   const searchId = useId();
   const reduce = useReducedMotion() ?? false;
   const timed = (seconds: number, delay = 0) =>
     reduce ? { duration: 0 } : { duration: seconds, ease: EASE_OUT, delay };
 
   useEffect(() => {
-    if (chosen || query.trim().length < 2) {
+    if (chosen || query.trim().length < finder.minLength) {
       setPredictions([]);
       return;
     }
     let active = true;
     const timer = setTimeout(() => {
-      const { keep, ...scope } = searchScope(area);
-      searchPlacesAutocomplete(query, scope)
+      finder
+        .find(query)
         .then((found) => {
-          const inArea = found.filter(keep);
           if (!active) return;
-          setPredictions(inArea.slice(0, 5));
-          setEmptyQuery(inArea.length === 0 ? query : null);
+          setPredictions(found.slice(0, SHOWN));
+          setEmptyQuery(found.length === 0 ? query : null);
         })
         .catch((searchError: unknown) => {
-          console.error('[nyc-dive] Place search failed:', searchError);
+          console.error('[nyc-dive] Answer search failed:', searchError);
           if (active) setPredictions([]);
         });
-    }, SEARCH_DELAY_MS);
+    }, finder.delay);
     return () => {
       active = false;
       clearTimeout(timer);
     };
-  }, [query, chosen, area]);
+  }, [query, chosen, finder]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (chosen && !sending) onAnswer(chosen.place_id);
+    if (chosen && !sending) onAnswer(chosen.id);
   }
 
   return (
@@ -79,7 +128,7 @@ export function AnswerDock({
         <AnimatePresence initial={false}>
           {predictions.length > 0 && (
             <motion.ul
-              aria-label="Matching places"
+              aria-label={`Matching ${round.answerKind === 'country' ? 'countries' : 'places'}`}
               initial={{ opacity: 0, scaleY: 0.94, y: 8 }}
               animate={{ opacity: 1, scaleY: 1, y: 0 }}
               exit={{ opacity: 0, scaleY: 0.96, y: 6 }}
@@ -88,7 +137,7 @@ export function AnswerDock({
             >
               {predictions.map((prediction, index) => (
                 <motion.li
-                  key={prediction.place_id}
+                  key={prediction.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={timed(0.22, index * 0.03)}
@@ -104,11 +153,13 @@ export function AnswerDock({
                     className={`w-full cursor-pointer rounded-xl px-3 py-2.5 text-left hover:bg-[#f4f1ec] ${focusRing}`}
                   >
                     <span className="block text-[15px] font-semibold leading-snug">
-                      {prediction.main_text}
+                      {prediction.name}
                     </span>
-                    <span className="block truncate text-[13px] text-[#5b6169]">
-                      {prediction.secondary_text}
-                    </span>
+                    {prediction.detail && (
+                      <span className="block truncate text-[13px] text-[#5b6169]">
+                        {prediction.detail}
+                      </span>
+                    )}
                   </motion.button>
                 </motion.li>
               ))}
@@ -128,17 +179,17 @@ export function AnswerDock({
             id={searchId}
             type="search"
             autoComplete="off"
-            value={chosen ? chosen.main_text : query}
+            value={chosen ? chosen.name : query}
             onChange={(event) => {
               setChosen(null);
               setQuery(event.target.value);
             }}
-            placeholder="Search a place in NYC"
+            placeholder={finder.placeholder}
             className={`h-[52px] w-full rounded-[16px] border border-[#e3ddd2] bg-white pl-10 pr-3 text-[16px] ${focusRing}`}
           />
         </div>
         {!chosen && emptyQuery === query && (
-          <p className="text-[13px] text-[#5b6169]">No places in New York City match.</p>
+          <p className="text-[13px] text-[#5b6169]">{finder.empty}</p>
         )}
         {error && (
           <p role="alert" className="text-[14px] font-medium text-[#b42318]">
@@ -153,7 +204,7 @@ export function AnswerDock({
           transition={timed(0.28)}
           className={`min-h-[52px] cursor-pointer rounded-[16px] bg-[#bc3942] px-4 text-[16px] font-semibold text-white transition-opacity duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
         >
-          {sending ? 'Sniffing…' : chosen ? `Go with ${chosen.main_text}` : 'Pick a place'}
+          {sending ? 'Sniffing…' : chosen ? `Go with ${chosen.name}` : finder.pick}
         </motion.button>
         <p className="text-center text-[13px] text-[#5b6169]">
           One answer per question. No retries.

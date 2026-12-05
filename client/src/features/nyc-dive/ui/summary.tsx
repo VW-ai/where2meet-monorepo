@@ -15,6 +15,7 @@ import { Check, MapPin, Share2 } from 'lucide-react';
 import {
   blocksOf,
   DIVE_PATH,
+  isDaily,
   meetupHref,
   PACKS_PATH,
   ROUND_MAX_BLOCKS,
@@ -23,6 +24,7 @@ import {
   totalBlocks,
   type Dive,
   type DiveAnswer,
+  type DiveRound,
   type RoundResult,
 } from '../model/dive';
 import { useChoreography } from './choreography';
@@ -62,10 +64,14 @@ const Table3d = dynamic(() => import('./street-3d/table-canvas'), { ssr: false }
 
 const HIDDEN = { opacity: 0 };
 
-function shortMiss(answer: Extract<DiveAnswer, { status: 'miss' }>): string {
+function shortMiss(answer: Extract<DiveAnswer, { status: 'miss' }>, round: DiveRound): string {
   switch (answer.reason) {
     case 'area':
-      return 'Outside NYC';
+      return round.answerKind === 'place' && round.area.kind === 'nyc'
+        ? 'Outside NYC'
+        : 'Wrong part of the world';
+    case 'country':
+      return 'Not on the list';
     case 'type':
       return 'Wrong kind of place';
     case 'borough':
@@ -335,7 +341,7 @@ export function Summary({ dive, results }: { dive: Dive; results: readonly Round
             >
               {dive.kind === 'daily' ? 'Themed packs' : 'Today’s walk'}
             </Link>
-            {dive.kind === 'daily' && (
+            {isDaily(dive) && (
               <span className="font-medium text-[#5b6169]">A new walk at midnight</span>
             )}
           </p>
@@ -351,6 +357,7 @@ export function Summary({ dive, results }: { dive: Dive; results: readonly Round
             const result = results.find((candidate) => candidate.roundId === round.id);
             if (!result) return null;
             const { answer } = result;
+            const meetup = meetupHref(answer, round);
             return (
               <li
                 key={round.id}
@@ -371,15 +378,19 @@ export function Summary({ dive, results }: { dive: Dive; results: readonly Round
                 )}
                 <p className="min-w-0 truncate text-[15px] font-semibold">{answer.name}</p>
                 <p className="text-right text-[14px] tabular-nums text-[#5b6169]">
-                  {answer.status === 'valid' ? `${answer.blocks} blocks` : shortMiss(answer)}
+                  {answer.status === 'valid' ? `${answer.blocks} blocks` : shortMiss(answer, round)}
                 </p>
-                <Link
-                  href={meetupHref(answer)}
-                  aria-label={`Plan a meetup at ${answer.name}`}
-                  className={`grid h-9 w-9 place-items-center rounded-full text-[#5b6169] hover:bg-[#f1ece4] ${focusRing}`}
-                >
-                  <MapPin size={18} aria-hidden="true" />
-                </Link>
+                {meetup ? (
+                  <Link
+                    href={meetup}
+                    aria-label={`Plan a meetup at ${answer.name}`}
+                    className={`grid h-9 w-9 place-items-center rounded-full text-[#5b6169] hover:bg-[#f1ece4] ${focusRing}`}
+                  >
+                    <MapPin size={18} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <span aria-hidden="true" className="h-9 w-9" />
+                )}
                 <p className="col-start-2 col-end-5 text-[13px] leading-snug text-[#5b6169]">
                   {round.prompt}
                 </p>

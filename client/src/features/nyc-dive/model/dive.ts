@@ -1,12 +1,16 @@
 import { planHref } from '@/features/landing/model/plan-seed';
 
-export const DIVE_PATH = '/nyc/dive';
+export const DIVE_PATH = '/off-the-map';
 export const PACKS_PATH = `${DIVE_PATH}/packs`;
+export const NYC_DIVE_PATH = '/nyc/dive';
+/** The New York pack lives at /nyc/dive, where New York players already find it. */
+export const NYC_PACK = 'new-york-city';
 export const ROUND_MAX_BLOCKS = 100;
 export const GAME_NAME = 'Off the Map';
 const SHARE_HOST = 'where2meet.org';
 
-export const packPath = (slug: string) => `${PACKS_PATH}/${slug}`;
+export const packPath = (slug: string) =>
+  slug === NYC_PACK ? NYC_DIVE_PATH : `${PACKS_PATH}/${slug}`;
 
 const BOROUGHS = ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'] as const;
 export type Borough = (typeof BOROUGHS)[number];
@@ -27,33 +31,47 @@ export type Area =
   | { kind: 'excludeCountries'; codes: string[] }
   | { kind: 'world' };
 
-export interface DiveRound {
+interface RoundBase {
   id: string;
   prompt: string;
   placeNoun: string;
-  area: Area;
-  conditions: Conditions;
 }
 
+/** A place round names a Google place in its area. A country round picks from its choices. */
+export type DiveRound =
+  | (RoundBase & { answerKind: 'place'; area: Area; conditions: Conditions })
+  | (RoundBase & { answerKind: 'country'; choices: string[] });
+
+/** A pack with a day, such as New York City, is seven new questions each day. */
 export type Dive =
   | { kind: 'daily'; number: number; date: string; rounds: DiveRound[] }
-  | { kind: 'pack'; slug: string; title: string; blurb: string; rounds: DiveRound[] };
+  | {
+      kind: 'pack';
+      slug: string;
+      title: string;
+      blurb: string;
+      day: { number: number; date: string } | null;
+      rounds: DiveRound[];
+    };
 
 export interface PackSummary {
   slug: string;
   title: string;
   blurb: string;
   size: number;
+  daily: boolean;
 }
 
-const MISS_REASONS = ['area', 'type', 'borough', 'reviews', 'rating'] as const;
+const MISS_REASONS = ['area', 'type', 'borough', 'reviews', 'rating', 'country'] as const;
 export type MissReason = (typeof MISS_REASONS)[number];
 
+/** A country answer's placeId is its ISO code, which is no place to meet. */
 export type DiveAnswer =
   | { status: 'valid'; placeId: string; name: string; picks: number; blocks: number }
   | {
       status: 'miss';
       reason: MissReason;
+      need: string;
       placeId: string;
       name: string;
       reviewCount: number;
@@ -65,6 +83,7 @@ export interface RoundResult {
   roundId: string;
   validTotal: number;
   answer: DiveAnswer;
+  funFact: string | null;
 }
 
 type Json = Record<string, unknown>;
@@ -125,10 +144,15 @@ function parseArea(value: unknown): Area {
 function parseRound(value: unknown): DiveRound | null {
   if (!isObject(value)) return null;
   const { id, prompt, placeNoun } = value;
-  const area = parseArea(value.area);
+  if (!isString(id) || !isString(prompt) || !isString(placeNoun)) return null;
+  if (value.answerKind === 'country') {
+    return isStrings(value.choices) && value.choices.length > 0
+      ? { answerKind: 'country', id, prompt, placeNoun, choices: value.choices }
+      : null;
+  }
   const conditions = parseConditions(value.conditions);
-  if (!isString(id) || !isString(prompt) || !isString(placeNoun) || !conditions) return null;
-  return { id, prompt, placeNoun, area, conditions };
+  if (!conditions) return null;
+  return { answerKind: 'place', id, prompt, placeNoun, area: parseArea(value.area), conditions };
 }
 
 function parseRounds(value: unknown): DiveRound[] | null {
@@ -145,10 +169,11 @@ export function parseDailyDive(body: unknown): Dive | null {
 
 export function parsePack(body: unknown): Dive | null {
   if (!isObject(body)) return null;
-  const { slug, title, blurb } = body;
+  const { slug, title, blurb, number, date } = body;
   const rounds = parseRounds(body.rounds);
   if (!isString(slug) || !isString(title) || !isString(blurb) || !rounds) return null;
-  return { kind: 'pack', slug, title, blurb, rounds };
+  const day = isNumber(number) && isString(date) ? { number, date } : null;
+  return { kind: 'pack', slug, title, blurb, day, rounds };
 }
 
 export function parsePacks(body: unknown): PackSummary[] {
@@ -159,7 +184,15 @@ export function parsePacks(body: unknown): PackSummary[] {
     isString(pack.title) &&
     isString(pack.blurb) &&
     isNumber(pack.size)
-      ? [{ slug: pack.slug, title: pack.title, blurb: pack.blurb, size: pack.size }]
+      ? [
+          {
+            slug: pack.slug,
+            title: pack.title,
+            blurb: pack.blurb,
+            size: pack.size,
+            daily: pack.daily === true,
+          },
+        ]
       : []
   );
 }
@@ -175,6 +208,7 @@ function parseAnswer(value: unknown): DiveAnswer | null {
     return {
       status: 'miss',
       reason,
+      need: isString(value.need) ? value.need : '',
       placeId,
       name,
       reviewCount: value.reviewCount,
@@ -188,7 +222,8 @@ function parseAnswer(value: unknown): DiveAnswer | null {
 export function parseRoundResult(value: unknown): RoundResult | null {
   if (!isObject(value) || !isString(value.roundId) || !isNumber(value.validTotal)) return null;
   const answer = parseAnswer(value.answer);
-  return answer && { roundId: value.roundId, validTotal: value.validTotal, answer };
+  const funFact = isString(value.funFact) ? value.funFact : null;
+  return answer && { roundId: value.roundId, validTotal: value.validTotal, answer, funFact };
 }
 
 export function parseProgress(body: unknown): RoundResult[] {
@@ -204,11 +239,15 @@ export function missLine(
   answer: Extract<DiveAnswer, { status: 'miss' }>,
   round: DiveRound
 ): string {
-  const { minReviews, maxReviews, minRating, borough } = round.conditions;
+  const conditions: Conditions = round.answerKind === 'place' ? round.conditions : {};
+  const { minReviews, maxReviews, minRating, borough } = conditions;
   const reviews = `${answer.name} has ${count(answer.reviewCount)} Google reviews.`;
   switch (answer.reason) {
     case 'area':
-      return `${answer.name} isn't in the five boroughs.`;
+    case 'country':
+      return answer.need
+        ? `${answer.name} isn't ${answer.need}.`
+        : `${answer.name} doesn't count here.`;
     case 'type':
       return `Google doesn't list ${answer.name} as a ${round.placeNoun}.`;
     case 'borough':
@@ -258,15 +297,22 @@ export function divePath(dive: Dive): string {
 }
 
 export function diveName(dive: Dive): string {
-  return dive.kind === 'daily' ? `${GAME_NAME} #${dive.number}` : `${GAME_NAME}: ${dive.title}`;
+  if (dive.kind === 'daily') return `${GAME_NAME} #${dive.number}`;
+  return dive.day
+    ? `${GAME_NAME}: ${dive.title} #${dive.day.number}`
+    : `${GAME_NAME}: ${dive.title}`;
 }
+
+/** A daily walk closes at midnight. */
+export const isDaily = (dive: Dive) => dive.kind === 'daily' || dive.day !== null;
 
 export function shareText(dive: Dive, results: readonly RoundResult[]): string {
   const tiles = results.map((result) => shareTile(result.answer)).join('');
   return `${diveName(dive)} · ${totalBlocks(results)} blocks\n${tiles}\n${SHARE_HOST}${divePath(dive)}`;
 }
 
-export function meetupHref(answer: DiveAnswer): string {
+export function meetupHref(answer: DiveAnswer, round: DiveRound): string | null {
+  if (round.answerKind === 'country') return null;
   return planHref({ title: `Meet at ${answer.name}`, placeId: answer.placeId, src: 'nyc-dive' });
 }
 

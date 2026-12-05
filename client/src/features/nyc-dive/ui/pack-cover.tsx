@@ -132,7 +132,28 @@ function Street() {
   );
 }
 
+function Skyline() {
+  return (
+    <>
+      <path
+        d="M8 72V40h16v32zM28 72V28h12v44zM44 72V46h14v26zM86 72V36h14v36zM102 72V50h12v22z"
+        fill="#ddd2c0"
+      />
+      <path d="M62 72V22h18v50z" fill="#c9a28a" />
+      <path d="M66 22v-8h10v8zM70 14V4h2v10z" fill="#a98571" />
+      {[0, 1, 2, 3].map((row) => (
+        <rect key={row} x={66} y={28 + row * 10} width={10} height={4} rx={1} fill="#efe6d8" />
+      ))}
+      <rect x={14} y={62} width={26} height={9} rx={3} fill={LIGHT} />
+      <rect x={20} y={57} width={13} height={6} rx={2} fill={LIGHT} />
+      <circle cx={20} cy={71} r={3} fill={INK} />
+      <circle cx={34} cy={71} r={3} fill={INK} />
+    </>
+  );
+}
+
 const SCENES: Record<string, () => ReactNode> = {
+  'new-york-city': Skyline,
   'coffee-crawl': Coffee,
   'brooklyn-eats': Brooklyn,
   'beyond-manhattan': Boroughs,

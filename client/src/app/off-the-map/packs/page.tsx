@@ -10,8 +10,8 @@ import { createMetadata } from '@/lib/seo/metadata';
 export const revalidate = 300;
 
 export const metadata: Metadata = createMetadata({
-  title: `${GAME_NAME} packs: themed New York City places quizzes`,
-  description: `Themed packs of ${GAME_NAME} questions about coffee, Brooklyn, the outer boroughs, nights out and museums. Name places few others will, any day.`,
+  title: `${GAME_NAME} packs: themed places quizzes`,
+  description: `Themed packs of ${GAME_NAME} questions: seven New York City questions a day, plus packs on NYC coffee, Brooklyn, the outer boroughs, nights out and museums. Name places few others will.`,
   canonical: PACKS_PATH,
   image: { url: `${DIVE_PATH}/opengraph-image`, alt: GAME_NAME },
 });
@@ -22,7 +22,7 @@ export default async function DivePacksPage() {
     <DivePage
       eyebrow={null}
       title="Themed packs"
-      intro="Play any pack, any day. Each one is a short walk through one side of the city."
+      intro="Play any pack, any day. Each one is a short walk through one side of a city."
       link={{ href: DIVE_PATH, label: 'Today’s walk' }}
     >
       {packs.length === 0 ? (
@@ -45,7 +45,7 @@ export default async function DivePacksPage() {
                     {pack.blurb}
                   </span>
                   <span className="mt-2 block text-[13px] font-semibold text-[#bc3942]">
-                    {pack.size} questions
+                    {pack.daily ? `${pack.size} new questions a day` : `${pack.size} questions`}
                   </span>
                 </span>
                 <ChevronRight

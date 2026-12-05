@@ -46,6 +46,13 @@ const STUB_PLACES: readonly StubPlace[] = [
     'mx',
   ],
   ['stub_railay_beach_krabi', 'Railay Beach', 'Ao Nang, Krabi, Thailand', 'th'],
+  ['stub_louvre_paris', 'Louvre Museum', 'Paris, France', 'fr'],
+  [
+    'stub_neuschwanstein_castle',
+    'Neuschwanstein Castle',
+    'Neuschwansteinstraße 20, Schwangau, Germany',
+    'de',
+  ],
 ].map(([place_id, main_text, secondary_text, region = 'us']) => ({
   place_id,
   region,

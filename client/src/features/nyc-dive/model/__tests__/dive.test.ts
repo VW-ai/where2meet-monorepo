@@ -23,7 +23,7 @@ describe('shareText', () => {
     if (!zero || !miss) throw new Error('fixtures did not parse');
 
     expect(shareText(dive, [zero, miss])).toBe(
-      'Off the Map #4 · 0 blocks\n🟨⬜\nwhere2meet.org/nyc/dive'
+      'Off the Map #4 · 0 blocks\n🟨⬜\nwhere2meet.org/off-the-map'
     );
   });
 });

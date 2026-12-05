@@ -2,13 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import catLogo from '@/components/cat/logo.svg';
-import { DIVE_PATH, GAME_NAME } from '../model/dive';
+import { GAME_NAME, NYC_DIVE_PATH } from '../model/dive';
 import { Paw } from './paw';
 
 export function DiveTile() {
   return (
     <Link
-      href={DIVE_PATH}
+      href={NYC_DIVE_PATH}
       className="group mt-3 flex items-center gap-4 overflow-hidden rounded-[22px] bg-[#bc3942] p-4 text-white shadow-[0_2px_12px_rgba(23,37,45,0.1)] transition-[box-shadow,translate] duration-200 [transition-timing-function:cubic-bezier(.23,1,.32,1)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(23,37,45,0.18)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21252b] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:mt-4 sm:p-5"
     >
       <span
@@ -31,7 +31,7 @@ export function DiveTile() {
           {GAME_NAME}
         </span>
         <span className="mt-1.5 block text-[14px] leading-snug text-white/85">
-          Seven questions a day. Name places few others will.
+          Seven NYC questions a day. Name places few others will.
         </span>
       </span>
       <ChevronRight

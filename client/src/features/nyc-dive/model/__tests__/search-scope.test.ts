@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { searchStubPlaces } from '@/shared/lib/google-maps/places-stub';
 import { parseDailyDive } from '../dive';
+import { areaCopy } from '../area';
 import { searchScope } from '../search-scope';
 
 const names = (query: string, regionCodes?: string[]) =>
@@ -13,7 +14,8 @@ describe('searchScope', () => {
       date: '2026-12-04',
       rounds: [{ id: 'r', prompt: 'p', placeNoun: 'steakhouse', conditions: {} }],
     });
-    const scope = searchScope(dive?.rounds[0]?.area ?? { kind: 'world' });
+    const round = dive?.rounds[0];
+    const scope = searchScope(round?.answerKind === 'place' ? round.area : { kind: 'world' });
     expect(scope.restriction).toEqual({ south: 40.49, north: 40.92, west: -74.26, east: -73.7 });
     const kept = (secondary_text: string) =>
       scope.keep({
@@ -37,5 +39,24 @@ describe('searchScope', () => {
     expect(asia.restriction).toBeUndefined();
     expect(asia.includedRegionCodes).toBeUndefined();
     expect(names('a', asia.includedRegionCodes)).toContain('Eiffel Tower');
+  });
+});
+
+describe('areaCopy', () => {
+  it('words the search for the round’s area, not always for New York', () => {
+    expect(areaCopy({ kind: 'nyc' })).toEqual({
+      placeholder: 'Search a place in NYC',
+      empty: 'No places in New York City match.',
+    });
+    expect(areaCopy({ kind: 'continent', continents: ['AS'] }).placeholder).toBe(
+      'Search a place in Asia'
+    );
+    expect(areaCopy({ kind: 'excludeCountries', codes: ['JP'] }).empty).toBe(
+      'No places outside Japan match.'
+    );
+    expect(areaCopy({ kind: 'world' })).toEqual({
+      placeholder: 'Search anywhere',
+      empty: 'No places match.',
+    });
   });
 });
