@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, useAnimate, useTransform, useVelocity, type MotionValue } from 'motion/react';
 import { LOGO_OUTLINE, LOGO_PATH } from './cat-logo-path';
+import type { CatPose } from './cat-pose';
 import { prefersReducedMotion } from './choreography';
 import { WORLD_W } from './street';
 
@@ -12,6 +13,7 @@ const HEAD = 'translate(46 3) scale(0.046) translate(0 92)';
 const IDLE_ROUNDS = 2;
 const REST_MS = 1600;
 const IDLE_GAP_MS = 3400;
+const CAT_H = 80;
 
 const pivot = (x: string, y: string) =>
   ({ transformBox: 'fill-box', transformOrigin: `${x} ${y}` }) as const;
@@ -31,15 +33,18 @@ function Leg({ x, swing }: { x: number; swing: MotionValue<number> }) {
 }
 
 export function WalkingCat({
-  x,
+  pose,
   idleKey,
   className,
 }: {
-  x: MotionValue<number>;
+  pose: CatPose;
   idleKey: string | null;
   className?: string;
 }) {
+  const { x } = pose;
   const [scope, animate] = useAnimate<SVGSVGElement>();
+  const lift = useTransform(pose.lift, (value) => -value * CAT_H);
+  const dip = useTransform(pose.dip, (value) => value * CAT_H);
   const phase = useTransform(x, (value) => (value * WORLD_W * Math.PI) / STRIDE);
   const legA = useTransform(phase, (p) => Math.sin(p) * 26);
   const legB = useTransform(phase, (p) => -Math.sin(p) * 26);
@@ -101,7 +106,7 @@ export function WalkingCat({
         aria-hidden="true"
         style={{ y: bob }}
       >
-        <g data-cat style={pivot('50%', '100%')}>
+        <motion.g style={{ y: lift, scaleY: pose.squash, ...pivot('50%', '100%') }}>
           <motion.g style={{ rotate: sway, ...pivot('100%', '100%') }}>
             <path
               data-tail
@@ -118,7 +123,7 @@ export function WalkingCat({
           <ellipse cx={40} cy={52} rx={27} ry={13} fill={FUR} />
           <Leg x={26} swing={legA} />
           <Leg x={62} swing={legB} />
-          <g data-cat-head style={pivot('35%', '85%')}>
+          <motion.g style={{ rotate: pose.nod, y: dip, ...pivot('35%', '85%') }}>
             <g transform={HEAD}>
               <path d={LOGO_OUTLINE} fill="#fff" />
               <path d={LOGO_PATH} fill={FUR} fillRule="evenodd" />
@@ -141,8 +146,8 @@ export function WalkingCat({
                 style={{ transform: 'scaleY(0)', ...pivot('50%', '0%') }}
               />
             </g>
-          </g>
-        </g>
+          </motion.g>
+        </motion.g>
       </motion.svg>
     </motion.div>
   );

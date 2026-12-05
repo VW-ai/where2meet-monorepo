@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from 'motion/react';
 import { Paw } from './paw';
+import { puffAt, PUFFS, type CatPose } from './cat-pose';
 import { prefersReducedMotion } from './choreography';
+import { useScene3d } from './use-scene-3d';
 import {
   FAR_FACTOR,
   HOME_SECONDS,
@@ -16,6 +19,8 @@ import {
 } from './street';
 import { FarLayer, MidLayer, NearLayer } from './street-scene';
 import { WalkingCat } from './walking-cat';
+
+const Street3d = dynamic(() => import('./street-3d/street-canvas'), { ssr: false });
 
 export interface Trail {
   color: string;
@@ -67,44 +72,71 @@ function LivePrint({
   );
 }
 
-function StampMark({
-  spot,
-  color,
-  live,
-  top,
-}: {
-  spot: number;
-  color: string;
-  live: boolean;
-  top: string;
-}) {
+function StampMark({ spot, color, top }: { spot: number; color: string; top: string }) {
   return (
     <span
-      data-stamp={live ? '' : undefined}
       className="absolute aspect-square -translate-x-1/2 -translate-y-1/2"
-      style={{ left: pct(spot), top, width: pct(16 / WORLD_W), opacity: live ? 0 : 0.85 }}
+      style={{ left: pct(spot), top, width: pct(16 / WORLD_W), opacity: 0.85 }}
     >
       <Paw color={color} className="h-full w-full rotate-90" />
     </span>
   );
 }
 
+function LiveStamp({
+  spot,
+  color,
+  stamp,
+}: {
+  spot: number;
+  color: string;
+  stamp: MotionValue<number>;
+}) {
+  const opacity = useTransform(stamp, (value) => Math.max(0, value) * 0.9);
+  const scale = useTransform(stamp, (value) => 1.9 - 0.9 * value);
+  return (
+    <motion.span
+      className="absolute aspect-square -translate-x-1/2 -translate-y-1/2"
+      style={{ left: pct(spot), top: printTop(0), width: pct(16 / WORLD_W), opacity, scale }}
+    >
+      <Paw color={color} className="h-full w-full rotate-90" />
+    </motion.span>
+  );
+}
+
+function Puff({ index, sniff }: { index: number; sniff: MotionValue<number> }) {
+  const t = useTransform(sniff, (value) => 1 - (1 - puffAt(value, index)) ** 2);
+  const opacity = useTransform(t, [0, 0.5, 1], [0, 0.7, 0]);
+  const scale = useTransform(t, [0, 1], [0.4, 1.6]);
+  const x = useTransform(t, [0, 1], [0, 8]);
+  const y = useTransform(t, [0, 1], [0, -10]);
+  return (
+    <motion.span
+      className="absolute h-2.5 w-2.5 rounded-full bg-[#c9bba3] sm:h-3 sm:w-3"
+      style={{ left: index * 6, top: -index * 5, opacity, scale, x, y }}
+    />
+  );
+}
+
 export function StreetStrip({
   home,
-  catX,
+  pose,
   trail,
   marks,
   sniffing,
   idleKey,
 }: {
   home: number;
-  catX: MotionValue<number>;
+  pose: CatPose;
   trail: Trail | null;
   marks: readonly Mark[];
   sniffing: boolean;
   idleKey: string | null;
 }) {
+  const catX = pose.x;
   const frame = useRef<HTMLDivElement>(null);
+  const [scene3d, fallBack] = useScene3d();
+  const [shown3d, setShown3d] = useState(false);
   const view = useMotionValue(WORLD_W);
   const shown = useRef(home);
 
@@ -135,7 +167,7 @@ export function StreetStrip({
   const midX = useTransform(cam, (value) => pct(-value / WORLD_W));
   const farX = useTransform(cam, (value) => pct((-value * FAR_FACTOR) / WORLD_W));
   const catLeft = useTransform(catX, pct);
-  const layer = 'absolute left-0 top-0 h-full';
+  const layer = `absolute left-0 top-0 h-full ${shown3d ? 'invisible' : ''}`;
 
   return (
     <div
@@ -151,32 +183,21 @@ export function StreetStrip({
       <motion.div className={`${layer} aspect-[5/1]`} style={{ x: midX }}>
         <MidLayer />
         {marks.map((mark) => (
-          <StampMark
-            key={mark.key}
-            spot={mark.spot}
-            color={mark.color}
-            live={false}
-            top={pct(266 / WORLD_H)}
-          />
+          <StampMark key={mark.key} spot={mark.spot} color={mark.color} top={pct(266 / WORLD_H)} />
         ))}
         {trail?.prints.map((print) => (
           <LivePrint key={print.spot} print={print} color={trail.color} catX={catX} />
         ))}
         {trail?.stamp != null && (
-          <StampMark spot={trail.stamp} color={trail.color} live top={printTop(0)} />
+          <LiveStamp spot={trail.stamp} color={trail.color} stamp={pose.stamp} />
         )}
         {sniffing && (
           <span
             className="absolute h-0 w-0"
             style={{ left: pct(MISS_SPOT + 40 / WORLD_W), top: pct(222 / WORLD_H) }}
           >
-            {[0, 1, 2].map((puff) => (
-              <span
-                key={puff}
-                data-puff
-                className="absolute h-2.5 w-2.5 rounded-full bg-[#c9bba3] sm:h-3 sm:w-3"
-                style={{ left: puff * 6, top: -puff * 5, opacity: 0 }}
-              />
+            {Array.from({ length: PUFFS }, (_, index) => (
+              <Puff key={index} index={index} sniff={pose.sniff} />
             ))}
           </span>
         )}
@@ -190,12 +211,26 @@ export function StreetStrip({
             marginLeft: pct(-CAT_W / 2 / WORLD_W),
           }}
         >
-          <WalkingCat x={catX} idleKey={idleKey} className="h-full w-full" />
+          <WalkingCat pose={pose} idleKey={idleKey} className="h-full w-full" />
         </motion.div>
       </motion.div>
       <motion.div className={`${layer} aspect-[6/1]`} style={{ x: midX }}>
         <NearLayer />
       </motion.div>
+      {scene3d && (
+        <Street3d
+          pose={pose}
+          trail={trail}
+          marks={marks}
+          sniffing={sniffing}
+          idleKey={idleKey}
+          onShown={() => setShown3d(true)}
+          onLost={() => {
+            setShown3d(false);
+            fallBack();
+          }}
+        />
+      )}
       <span className="absolute bottom-0.5 left-4 text-[12px] font-semibold text-[#6b6457] sm:bottom-1.5">
         Where everyone goes
       </span>

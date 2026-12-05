@@ -22,9 +22,10 @@ import {
   type RoundResult,
 } from '../model/dive';
 import { AnswerDock } from './answer-dock';
+import { restPose, useCatPose } from './cat-pose';
 import { Hud } from './hud';
 import { Reveal } from './reveal';
-import { STAMP_SPOT, START, spotOf, trailTo, EASE_OUT } from './street';
+import { STAMP_SPOT, spotOf, trailTo, EASE_OUT } from './street';
 import { StreetStrip, type Mark, type Trail } from './street-strip';
 import { Summary } from './summary';
 
@@ -69,7 +70,7 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
   const [sending, setSending] = useState<Sending | null>(null);
   const [scope, play] = useAnimate<HTMLDivElement>();
   const reduce = useReducedMotion() ?? false;
-  const catX = useMotionValue(START);
+  const pose = useCatPose();
   const count = useMotionValue(0);
   const bank = useMotionValue(1);
   useMotionValueEvent(bank, 'change', (value) => {
@@ -114,6 +115,7 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
       if (!result) throw new Error(FAILED);
       bank.jump(0);
       count.jump(0);
+      restPose(pose);
       setBanked(false);
       setResults((previous) => [...(previous ?? []), result]);
       setRevealing(result);
@@ -176,7 +178,7 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
               >
                 <StreetStrip
                   home={shownIndex}
-                  catX={catX}
+                  pose={pose}
                   trail={revealing && trailOf(revealing)}
                   marks={marks}
                   sniffing={revealing?.answer.status === 'miss'}
@@ -199,7 +201,7 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
                           onNext={() => setRevealing(null)}
                           scope={scope}
                           play={play}
-                          catX={catX}
+                          pose={pose}
                           count={count}
                           bank={bank}
                         />

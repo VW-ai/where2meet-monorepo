@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   motion,
@@ -29,11 +30,37 @@ import { focusRing } from './dive-page';
 import { MISS_INK } from './hud';
 import { PawShape } from './paw';
 import { primaryButton } from './reveal';
-import { EASE_BACK, EASE_OUT, START } from './street';
+import { useCatPose } from './cat-pose';
+import { EASE_BACK, EASE_OUT } from './street';
+import { useScene3d } from './use-scene-3d';
 import { WalkingCat } from './walking-cat';
+import {
+  AVENUES,
+  EDGE,
+  laneStart,
+  lanesEnd,
+  laneY,
+  MAP_L,
+  MAP_R,
+  MAP_W,
+  mapHeight,
+  mapX,
+  PARKS,
+  PIN_DELAY,
+  PIN_SECONDS,
+  ROAD_SECONDS,
+  ROW,
+  TOP,
+  ZONE_FILL,
+  ZONE_NAMES,
+  zoneFrom,
+  zoneTo,
+  type Lane,
+} from './walk-map';
+
+const Table3d = dynamic(() => import('./street-3d/table-canvas'), { ssr: false });
 
 const HIDDEN = { opacity: 0 };
-const LANE_STEP = 0.11;
 
 function shortMiss(answer: Extract<DiveAnswer, { status: 'miss' }>): string {
   switch (answer.reason) {
@@ -53,96 +80,69 @@ function shortMiss(answer: Extract<DiveAnswer, { status: 'miss' }>): string {
 function summarySequence(
   total: number,
   lanes: number,
-  count: MotionValue<number>
+  count: MotionValue<number>,
+  clock: MotionValue<number>
 ): AnimationSequence {
-  const lanesEnd = 0.1 + (lanes - 1) * LANE_STEP + 0.56;
+  const end = lanesEnd(lanes);
   return [
-    [
-      count,
-      [0, total],
-      { duration: Math.max(0.6, lanesEnd - 0.15), ease: [0.33, 0, 0.25, 1], at: 0 },
-    ],
+    [clock, [0, end], { duration: end, ease: 'linear', at: 0 }],
+    [count, [0, total], { duration: Math.max(0.6, end - 0.15), ease: [0.33, 0, 0.25, 1], at: 0 }],
     ...Array.from(
       { length: lanes },
       (_, index): AnimationSequence => [
         [
           `[data-road="${index}"]`,
           { scaleX: [0, 1] },
-          { duration: 0.34, ease: EASE_OUT, at: 0.1 + index * LANE_STEP },
+          { duration: ROAD_SECONDS, ease: EASE_OUT, at: laneStart(index) },
         ],
         [
           `[data-lane-paw="${index}"]`,
           { opacity: [0, 1], y: [-12, 0], scale: [1.3, 1] },
-          { duration: 0.3, ease: EASE_BACK, at: 0.1 + index * LANE_STEP + 0.26 },
+          { duration: PIN_SECONDS, ease: EASE_BACK, at: laneStart(index) + PIN_DELAY },
         ],
       ]
     ).flat(),
     [
       '[data-summary-cat]',
       { y: [0, -8, 0], scaleY: [1, 1.05, 0.9, 1] },
-      { duration: 0.42, ease: 'easeOut', at: lanesEnd - 0.2 },
+      { duration: 0.42, ease: 'easeOut', at: end - 0.2 },
     ],
     [
       '[data-beat="share"]',
       { opacity: [0, 1], y: [14, 0] },
-      { duration: 0.42, ease: EASE_BACK, at: lanesEnd },
+      { duration: 0.42, ease: EASE_BACK, at: end },
     ],
     [
       '[data-beat="answers"]',
       { opacity: [0, 1] },
-      { duration: 0.3, ease: 'linear', at: lanesEnd + 0.1 },
+      { duration: 0.3, ease: 'linear', at: end + 0.1 },
     ],
   ];
 }
-
-const MAP_W = 360;
-const MAP_L = 22;
-const MAP_R = 318;
-const TOP = 34;
-const ROW = 32;
-const ZONE_NAMES = ['Main drag', 'Side street', 'Back alley', 'Off the map'];
-const ZONE_FILL = ['#ebe3d5', '#efe8dc', '#e9dfd1', '#fffdfa'];
-const AVENUES = [[40, 58, 76, 94], [118, 150], [212], []];
-
-const mapX = (blocks: number) => MAP_L + ((MAP_R - MAP_L) * blocks) / ROUND_MAX_BLOCKS;
 
 function Districts({ height }: { height: number }) {
   return (
     <g>
       {ZONE_FILL.map((fill, zone) => {
-        const from = zone === 0 ? 0 : mapX(zone * 25);
-        const to = zone === 3 ? MAP_R + 6 : mapX((zone + 1) * 25);
+        const from = zoneFrom(zone);
+        const to = zoneTo(zone);
         return <rect key={fill} x={from} y={0} width={to - from} height={height} fill={fill} />;
       })}
       {AVENUES.flat().map((x) => (
         <path key={x} d={`M${x} ${TOP - 8}V${height}`} stroke="#fffdfa" strokeWidth={4} />
       ))}
-      <path
-        d={`M${mapX(75) + 4} 0V${height}`}
-        stroke="#cbbfa9"
-        strokeWidth={1.5}
-        strokeDasharray="4 5"
-      />
+      <path d={`M${EDGE} 0V${height}`} stroke="#cbbfa9" strokeWidth={1.5} strokeDasharray="4 5" />
       <g fill="none" stroke="#ece4d6" strokeWidth={1.2} strokeDasharray="2 4">
         <ellipse cx={290} cy={height / 2} rx={22} ry={height / 3} />
         <ellipse cx={290} cy={height / 2} rx={10} ry={height / 6} />
       </g>
-      {[
-        [130, 1],
-        [166, 3],
-        [142, 5],
-        [176, 6],
-      ].map(([x, row]) => (
-        <circle key={`${x}-${row}`} cx={x} cy={TOP + (row ?? 0) * ROW} r={5} fill="#c8d0b2" />
+      {PARKS.map(([x, row]) => (
+        <circle key={`${x}-${row}`} cx={x} cy={TOP + row * ROW} r={5} fill="#c8d0b2" />
       ))}
       {ZONE_NAMES.map((name, zone) => (
         <text
           key={name}
-          x={
-            (Math.max(0, zone === 0 ? 0 : mapX(zone * 25)) +
-              (zone === 3 ? MAP_R : mapX((zone + 1) * 25))) /
-            2
-          }
+          x={(zoneFrom(zone) + Math.min(MAP_R, zoneTo(zone))) / 2}
           y={20}
           textAnchor="middle"
           fontSize={15}
@@ -177,7 +177,7 @@ function Pin({ x, y, color, label }: { x: number; y: number; color: string; labe
 
 function Street({ index, result }: { index: number; result: RoundResult | undefined }) {
   const answer = result?.answer;
-  const y = TOP + index * ROW + ROW / 2;
+  const y = laneY(index);
   const valid = answer?.status === 'valid';
   const end = valid ? mapX(answer.blocks) : MAP_L;
   return (
@@ -224,11 +224,47 @@ function Street({ index, result }: { index: number; result: RoundResult | undefi
   );
 }
 
-function WalkMap({ dive, results }: { dive: Dive; results: readonly RoundResult[] }) {
-  const height = TOP + dive.rounds.length * ROW + 10;
+function laneOf(result: RoundResult | undefined): Lane {
+  if (!result) return null;
+  const { answer } = result;
+  return answer.status === 'valid'
+    ? { color: tierOf(answer.blocks).color, blocks: answer.blocks }
+    : { miss: true };
+}
+
+function WalkMap({
+  dive,
+  results,
+  clock,
+}: {
+  dive: Dive;
+  results: readonly RoundResult[];
+  clock: MotionValue<number>;
+}) {
+  const height = mapHeight(dive.rounds.length);
+  const [scene3d, fallBack] = useScene3d();
+  const [shown3d, setShown3d] = useState(false);
+  const lanes = dive.rounds.map((round) =>
+    laneOf(results.find((result) => result.roundId === round.id))
+  );
   return (
-    <div className="mt-4 overflow-hidden rounded-[22px] bg-[#fffdfa] shadow-[0_2px_14px_rgba(23,37,45,0.08)]">
-      <svg viewBox={`0 0 ${MAP_W} ${height}`} className="block w-full" aria-hidden="true">
+    <div className="relative mt-4 overflow-hidden rounded-[22px] bg-[#fffdfa] shadow-[0_2px_14px_rgba(23,37,45,0.08)]">
+      {scene3d && (
+        <Table3d
+          lanes={lanes}
+          clock={clock}
+          onShown={() => setShown3d(true)}
+          onLost={() => {
+            setShown3d(false);
+            fallBack();
+          }}
+        />
+      )}
+      <svg
+        viewBox={`0 0 ${MAP_W} ${height}`}
+        className={`block w-full ${shown3d ? 'invisible' : ''}`}
+        aria-hidden="true"
+      >
         <Districts height={height} />
         {dive.rounds.map((round, index) => (
           <Street
@@ -257,8 +293,14 @@ export function Summary({ dive, results }: { dive: Dive; results: readonly Round
   const total = totalBlocks(results);
   const count = useMotionValue(0);
   const shown = useTransform(count, (value) => Math.round(value));
-  const still = useMotionValue(START);
-  useChoreography(scope, play, () => summarySequence(total, dive.rounds.length, count), 'summary');
+  const still = useCatPose();
+  const clock = useMotionValue(0);
+  useChoreography(
+    scope,
+    play,
+    () => summarySequence(total, dive.rounds.length, count, clock),
+    'summary'
+  );
 
   return (
     <div ref={scope} className="grid gap-7">
@@ -277,13 +319,13 @@ export function Summary({ dive, results }: { dive: Dive; results: readonly Round
             </span>
           </p>
           <span data-summary-cat className="mb-1 block h-[58px] w-[72px] shrink-0 origin-bottom">
-            <WalkingCat x={still} idleKey="summary" className="h-full w-full" />
+            <WalkingCat pose={still} idleKey="summary" className="h-full w-full" />
           </span>
         </div>
         <p className="mt-2 text-[14px] text-[#5b6169]">
           of {max} possible.{furthest(results)}
         </p>
-        <WalkMap dive={dive} results={results} />
+        <WalkMap dive={dive} results={results} clock={clock} />
         <div data-beat="share" style={HIDDEN} className="mt-5">
           <ShareButton text={shareText(dive, results)} />
           <p className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[14px] font-semibold">

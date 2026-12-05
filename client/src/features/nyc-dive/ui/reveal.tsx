@@ -4,7 +4,6 @@ import { useEffect, useRef, type RefObject } from 'react';
 import Link from 'next/link';
 import {
   motion,
-  stagger,
   useTransform,
   type AnimationPlaybackControlsWithThen,
   type AnimationSequence,
@@ -19,6 +18,7 @@ import {
   type DiveRound,
   type RoundResult,
 } from '../model/dive';
+import { SNIFF_SECONDS, type CatPose } from './cat-pose';
 import { useChoreography } from './choreography';
 import { focusRing } from './dive-page';
 import {
@@ -65,7 +65,7 @@ function beatsAfter(land: number): AnimationSequence {
 
 function validSequence(
   blocks: number,
-  catX: MotionValue<number>,
+  pose: CatPose,
   count: MotionValue<number>,
   bank: MotionValue<number>
 ): AnimationSequence {
@@ -74,22 +74,21 @@ function validSequence(
   const walk = blocks === 0 ? 0 : walkSeconds(blocks);
   const land = blocks === 0 ? 0.22 : walk;
   return [
-    [catX, [START, end], { duration: walk, ease: EASE_WALK, at: 0 }],
+    [pose.x, [START, end], { duration: walk, ease: EASE_WALK, at: 0 }],
     [count, [0, blocks], { duration: walk, ease: EASE_WALK, at: 0 }],
     ...(stampOnly
       ? ([
-          [
-            '[data-stamp]',
-            { opacity: [0, 0.9], scale: [1.9, 1] },
-            { duration: 0.32, ease: EASE_BACK, at: Math.max(0, land - 0.1) },
-          ],
+          [pose.stamp, [0, 1], { duration: 0.32, ease: EASE_BACK, at: Math.max(0, land - 0.1) }],
         ] as AnimationSequence)
       : []),
     [
-      '[data-cat]',
-      blocks === 0
-        ? { y: [0, -14, 0, 0], scaleY: [1, 1.05, 0.88, 1] }
-        : { y: [0, 1, -1, 0], scaleY: [1, 0.86, 1.04, 1] },
+      pose.lift,
+      blocks === 0 ? [0, 0.18, 0, 0] : [0, -0.012, 0.012, 0],
+      { duration: blocks === 0 ? 0.48 : 0.36, ease: 'easeOut', at: blocks === 0 ? 0 : land },
+    ],
+    [
+      pose.squash,
+      blocks === 0 ? [1, 1.05, 0.88, 1] : [1, 0.86, 1.04, 1],
       { duration: blocks === 0 ? 0.48 : 0.36, ease: 'easeOut', at: blocks === 0 ? 0 : land },
     ],
     [bank, [0, 1], { duration: 0.01, at: land }],
@@ -97,20 +96,13 @@ function validSequence(
   ];
 }
 
-function missSequence(catX: MotionValue<number>, bank: MotionValue<number>): AnimationSequence {
+function missSequence(pose: CatPose, bank: MotionValue<number>): AnimationSequence {
   const land = 1.05;
   return [
-    [catX, [START, MISS_SPOT], { duration: 0.55, ease: EASE_STOP, at: 0 }],
-    [
-      '[data-cat-head]',
-      { rotate: [0, 14, 6, 16, 0], y: [0, 5, 3, 5, 0] },
-      { duration: 0.9, ease: 'easeInOut', at: 0.58 },
-    ],
-    [
-      '[data-puff]',
-      { opacity: [0, 0.7, 0], scale: [0.4, 1.6], x: [0, 8], y: [0, -10] },
-      { duration: 0.8, ease: 'easeOut', delay: stagger(0.12), at: 0.66 },
-    ],
+    [pose.x, [START, MISS_SPOT], { duration: 0.55, ease: EASE_STOP, at: 0 }],
+    [pose.nod, [0, 14, 6, 16, 0], { duration: 0.9, ease: 'easeInOut', at: 0.58 }],
+    [pose.dip, [0, 0.06, 0.04, 0.06, 0], { duration: 0.9, ease: 'easeInOut', at: 0.58 }],
+    [pose.sniff, [0, 1], { duration: SNIFF_SECONDS, ease: 'linear', at: 0.66 }],
     [
       '[data-strip]',
       { x: [0, -5, 5, -3, 2, 0] },
@@ -128,7 +120,7 @@ export function Reveal({
   onNext,
   scope,
   play,
-  catX,
+  pose,
   count,
   bank,
 }: {
@@ -138,7 +130,7 @@ export function Reveal({
   onNext: () => void;
   scope: RefObject<HTMLElement | null>;
   play: (sequence: AnimationSequence) => AnimationPlaybackControlsWithThen;
-  catX: MotionValue<number>;
+  pose: CatPose;
   count: MotionValue<number>;
   bank: MotionValue<number>;
 }) {
@@ -148,8 +140,8 @@ export function Reveal({
     play,
     () =>
       answer.status === 'valid'
-        ? validSequence(answer.blocks, catX, count, bank)
-        : missSequence(catX, bank),
+        ? validSequence(answer.blocks, pose, count, bank)
+        : missSequence(pose, bank),
     round.id
   );
   const shownCount = useTransform(count, (value) => Math.round(value));
