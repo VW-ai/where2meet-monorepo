@@ -1,6 +1,8 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { DiveAnswer, PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { countryCentroid } from "../lib/geo/centroids.js";
+import type { LatLng } from "../lib/geo/coords.js";
 import { COUNTRY_CODES, countryName, isCountryCode } from "../lib/geo/countries.js";
 import { getPlaceFacts, PlaceNotFoundError } from "../lib/places/index.js";
 import { RATE_LIMITS } from "../lib/rateLimits.js";
@@ -48,18 +50,25 @@ const ProgressQuerySchema = z.object({
 });
 const PackParamsSchema = z.object({ slug: z.string().max(60) });
 
-type AnswerView =
-  | { status: "valid"; placeId: string; name: string; picks: number; depth: number }
-  | {
-      status: "miss";
-      reason: MissReason;
-      need: string;
-      placeId: string;
-      name: string;
-      reviewCount: number;
-      rating: number | null;
-      borough: string | null;
-    };
+/** Where the answer is on a map: the place itself, or a country's centroid. */
+interface Located {
+  location: LatLng | null;
+}
+
+type AnswerView = Located &
+  (
+    | { status: "valid"; placeId: string; name: string; picks: number; depth: number }
+    | {
+        status: "miss";
+        reason: MissReason;
+        need: string;
+        placeId: string;
+        name: string;
+        reviewCount: number;
+        rating: number | null;
+        borough: string | null;
+      }
+  );
 
 interface RoundProgress {
   roundId: string;
@@ -92,11 +101,31 @@ function missReason(verdict: string): MissReason {
   return reason;
 }
 
-function answerView(round: Round, mine: DiveAnswer, picks: number, validTotal: number): AnswerView {
+/**
+ * Coordinates are not stored with an answer, because Google allows caching them for 30 days at
+ * most. They come from the cached place facts, or a fresh lookup when the cache has expired. A
+ * failed lookup leaves the pin off instead of failing the answer.
+ */
+async function answerLocation(round: Round, answer: DiveAnswer): Promise<LatLng | null> {
+  if (round.question.answerKind === "country") return countryCentroid(answer.placeId);
+  try {
+    return (await getPlaceFacts(answer.placeId)).location;
+  } catch {
+    return null;
+  }
+}
+
+function answerView(
+  round: Round,
+  mine: DiveAnswer,
+  picks: number,
+  validTotal: number,
+  location: LatLng | null
+): AnswerView {
   const { placeId, label: name, reviewCount } = mine;
   if (mine.verdict === "valid") {
     const depth = roundDepth(round.question, { picks, validTotal, reviewCount });
-    return { status: "valid", placeId, name, picks, depth };
+    return { status: "valid", placeId, name, picks, depth, location };
   }
   const reason = missReason(mine.verdict);
   return {
@@ -108,6 +137,7 @@ function answerView(round: Round, mine: DiveAnswer, picks: number, validTotal: n
     reviewCount,
     rating: mine.rating,
     borough: mine.borough,
+    location,
   };
 }
 
@@ -126,17 +156,25 @@ async function progress(
     }),
   ]);
   const valid = mine.filter((answer) => answer.verdict === "valid");
-  const samePicks =
+  const [samePicks, locations] = await Promise.all([
     valid.length === 0
       ? []
-      : await db.diveAnswer.groupBy({
+      : db.diveAnswer.groupBy({
           by: ["roundId", "placeId"],
           where: {
             verdict: "valid",
             OR: valid.map(({ roundId, placeId }) => ({ roundId, placeId })),
           },
           _count: { _all: true },
-        });
+        }),
+    Promise.all(
+      mine.map(async (answer) => {
+        const round = rounds.find((candidate) => candidate.id === answer.roundId);
+        return [answer.id, round ? await answerLocation(round, answer) : null] as const;
+      })
+    ),
+  ]);
+  const locationOf = new Map(locations);
 
   return rounds.map((round) => {
     const validTotal = totals.find((total) => total.roundId === round.id)?._count._all ?? 0;
@@ -148,7 +186,7 @@ async function progress(
     return {
       roundId: round.id,
       validTotal,
-      answer: answerView(round, answer, picks, validTotal),
+      answer: answerView(round, answer, picks, validTotal, locationOf.get(answer.id) ?? null),
       funFact: round.question.funFact ?? null,
     };
   });
