@@ -1,7 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { DiveAnswer, PrismaClient } from "@prisma/client";
 import { z } from "zod";
-import { countryName, isCountryCode } from "../lib/geo/countries.js";
+import { COUNTRY_CODES, countryName, isCountryCode } from "../lib/geo/countries.js";
 import { getPlaceFacts, PlaceNotFoundError } from "../lib/places/index.js";
 import { RATE_LIMITS } from "../lib/rateLimits.js";
 import {
@@ -13,15 +13,17 @@ import {
   type MissReason,
   type Verdict,
 } from "../services/dive/game.js";
-import { packBySlug, PACKS } from "../services/dive/packs.js";
+import { packBySlug, PACKS, type Pack } from "../services/dive/packs.js";
 import {
   dailyDive,
   isOpen,
   newYorkDate,
   packRounds,
+  QUESTIONS_PER_DIVE,
   roundById,
   type Round,
 } from "../services/dive/rounds.js";
+import { WORLD_WALK } from "../services/dive/walks.js";
 import { ConflictError, NotFoundError, ValidationError } from "../types/errors.js";
 
 const MAX_PROGRESS_ROUNDS = 10;
@@ -63,13 +65,25 @@ interface RoundProgress {
   roundId: string;
   validTotal: number;
   answer: AnswerView | null;
+  /** Shown with the answer, so it is sent only once there is one. */
+  funFact: string | null;
 }
 
+/** A country round offers every country, so the choices give away nothing about the answers. */
 function roundView({ id, question }: Round) {
   const { slug, prompt, placeNoun, answerKind } = question;
-  if (answerKind === "country") return { id, slug, prompt, placeNoun, answerKind, conditions: {} };
+  if (answerKind === "country") {
+    return { id, slug, prompt, placeNoun, answerKind, choices: COUNTRY_CODES, conditions: {} };
+  }
   const { area, conditions } = question;
   return { id, slug, prompt, placeNoun, answerKind, area, conditions };
+}
+
+function packBody(pack: Pack, today: string) {
+  const { slug, title, blurb } = pack;
+  if (pack.kind === "set") return { slug, title, blurb, rounds: packRounds(pack).map(roundView) };
+  const { number, date, rounds } = dailyDive(pack.walk, today);
+  return { slug, title, blurb, number, date, rounds: rounds.map(roundView) };
 }
 
 function missReason(verdict: string): MissReason {
@@ -127,11 +141,16 @@ async function progress(
   return rounds.map((round) => {
     const validTotal = totals.find((total) => total.roundId === round.id)?._count._all ?? 0;
     const answer = mine.find((candidate) => candidate.roundId === round.id);
-    if (!answer) return { roundId: round.id, validTotal, answer: null };
+    if (!answer) return { roundId: round.id, validTotal, answer: null, funFact: null };
     const picks =
       samePicks.find((group) => group.roundId === round.id && group.placeId === answer.placeId)
         ?._count._all ?? 0;
-    return { roundId: round.id, validTotal, answer: answerView(round, answer, picks, validTotal) };
+    return {
+      roundId: round.id,
+      validTotal,
+      answer: answerView(round, answer, picks, validTotal),
+      funFact: round.question.funFact ?? null,
+    };
   });
 }
 
@@ -181,9 +200,11 @@ async function scoreAnswer(
  * Registers the game routes.
  *
  * Endpoints:
- * - GET /api/dive/today - Today's dive in New York: its number and seven rounds
+ * - GET /api/dive/today - Today's world walk: its number and seven rounds. The day turns at
+ *   midnight in New York.
  * - GET /api/dive/packs - Every themed pack
- * - GET /api/dive/packs/:slug - One pack and its rounds
+ * - GET /api/dive/packs/:slug - One pack and its rounds; a daily pack also sends today's number
+ *   and date
  * - POST /api/dive/answers - A player's one answer to an open round: a placeId, or a countryCode
  *   for a round that takes a country
  * - GET /api/dive/progress?player=&rounds= - That player's answers and depths for those rounds
@@ -193,7 +214,7 @@ export function diveRoutes(fastify: FastifyInstance): void {
     "/api/dive/today",
     { config: RATE_LIMITS.freeEvents },
     async (_request: FastifyRequest, reply: FastifyReply) => {
-      const { number, date, rounds } = dailyDive(newYorkDate(new Date()));
+      const { number, date, rounds } = dailyDive(WORLD_WALK, newYorkDate(new Date()));
       return reply
         .header("Cache-Control", "public, max-age=60")
         .send({ number, date, rounds: rounds.map(roundView) });
@@ -204,11 +225,12 @@ export function diveRoutes(fastify: FastifyInstance): void {
     "/api/dive/packs",
     { config: RATE_LIMITS.freeEvents },
     async (_request: FastifyRequest, reply: FastifyReply) => {
-      const packs = PACKS.map(({ slug, title, blurb, questions }) => ({
-        slug,
-        title,
-        blurb,
-        size: questions.length,
+      const packs = PACKS.map((pack) => ({
+        slug: pack.slug,
+        title: pack.title,
+        blurb: pack.blurb,
+        size: pack.kind === "set" ? pack.questions.length : QUESTIONS_PER_DIVE,
+        daily: pack.kind === "daily",
       }));
       return reply.header("Cache-Control", "public, max-age=300").send({ packs });
     }
@@ -221,10 +243,9 @@ export function diveRoutes(fastify: FastifyInstance): void {
       const params = PackParamsSchema.safeParse(request.params);
       const pack = params.success ? packBySlug(params.data.slug) : null;
       if (!pack) throw new NotFoundError("Pack");
-      const { slug, title, blurb } = pack;
       return reply
-        .header("Cache-Control", "public, max-age=300")
-        .send({ slug, title, blurb, rounds: packRounds(pack).map(roundView) });
+        .header("Cache-Control", `public, max-age=${pack.kind === "set" ? "300" : "60"}`)
+        .send(packBody(pack, newYorkDate(new Date())));
     }
   );
 
