@@ -11,7 +11,8 @@ import { describeError } from "../log-redaction.js";
 /** Cache key prefixes */
 const PLACES_SEARCH_CACHE_PREFIX = "places:search:";
 const PLACES_DETAILS_CACHE_PREFIX = "places:details:";
-const PLACES_FACTS_CACHE_PREFIX = "places:facts:";
+// v2 facts carry the country; v1 entries without it would judge every area as a miss.
+const PLACES_FACTS_CACHE_PREFIX = "places:facts:v2:";
 
 /**
  * Places caching is optional. Skip reconnecting Redis and bound each operation
