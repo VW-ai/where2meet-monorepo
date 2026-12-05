@@ -1,8 +1,15 @@
 import { describe, it, expect } from "vitest";
+import { continentOf } from "../../src/lib/geo/countries.js";
 import { boroughOf } from "../../src/lib/geo/nyc.js";
+import { regionOf } from "../../src/lib/places/facts.js";
 import type { PlaceFacts } from "../../src/lib/places/index.js";
-import { diveDepth, judge } from "../../src/services/dive/game.js";
-import type { Question } from "../../src/services/dive/questions.js";
+import { inArea, type Area } from "../../src/services/dive/area.js";
+import { diveDepth, judge, judgeCountry, roundDepth } from "../../src/services/dive/game.js";
+import {
+  BANK,
+  type CountryQuestion,
+  type PlaceQuestion,
+} from "../../src/services/dive/questions.js";
 import { dailyQuestions } from "../../src/services/dive/rounds.js";
 
 describe("diveDepth", () => {
@@ -26,9 +33,11 @@ describe("diveDepth", () => {
 });
 
 describe("judge", () => {
-  const steakhouses: Question = {
+  const steakhouses: PlaceQuestion = {
     slug: "steakhouses",
     prompt: "",
+    answerKind: "place",
+    area: { kind: "nyc" },
     placeNoun: "steakhouse",
     googlePlaceType: "steak_house",
     conditions: { minReviews: 1000 },
@@ -41,9 +50,12 @@ describe("judge", () => {
     rating: 4.6,
     location: { lat: 40.75082, lng: -73.98777 },
     address: "72 W 36th St, New York, NY 10018, USA",
+    country: { code: "US", name: "United States" },
+    locality: "New York",
+    adminArea: "New York",
     borough: "Manhattan",
   };
-  const judgeAs = (conditions: Question["conditions"], place: Partial<PlaceFacts> = {}) =>
+  const judgeAs = (conditions: PlaceQuestion["conditions"], place: Partial<PlaceFacts> = {}) =>
     judge({ ...steakhouses, conditions }, { ...keens, ...place });
 
   it("accepts an NYC place of the type that meets every condition", () => {
@@ -53,7 +65,7 @@ describe("judge", () => {
   });
 
   it("names the condition a place misses", () => {
-    const miss = (reason: string) => ({ kind: "miss", reason });
+    const miss = (reason: string) => expect.objectContaining({ kind: "miss", reason });
     expect(judgeAs({}, { types: ["pizza_restaurant", "restaurant"] })).toEqual(miss("type"));
     expect(judgeAs({ minReviews: 1000 }, { reviewCount: 999 })).toEqual(miss("reviews"));
     expect(judgeAs({ maxReviews: 300 }, { reviewCount: 301 })).toEqual(miss("reviews"));
@@ -69,6 +81,140 @@ describe("judge", () => {
         }
       )
     ).toEqual(miss("area"));
+  });
+
+  it("keeps every bank question to the five boroughs", () => {
+    const yonkers = {
+      ...keens,
+      location: { lat: 40.9312, lng: -73.8988 },
+      address: "1 Larkin Plaza, Yonkers, NY 10701, USA",
+      locality: "Yonkers",
+      borough: null,
+    };
+    for (const question of BANK) {
+      expect(judge(question, { ...yonkers, types: [question.googlePlaceType] })).toMatchObject({
+        kind: "miss",
+        reason: "area",
+      });
+    }
+  });
+
+  it("says which area a place misses", () => {
+    const fushimiInari = {
+      ...keens,
+      address: "68 Fukakusa Yabunouchicho, Fushimi Ward, Kyoto, 612-0882, Japan",
+      location: { lat: 34.96714, lng: 135.77267 },
+      country: { code: "JP", name: "Japan" },
+      locality: "Kyoto",
+    };
+    const inEurope = { ...steakhouses, area: { kind: "continent", continents: ["EU"] } } as const;
+    expect(judge(inEurope, fushimiInari)).toEqual({
+      kind: "miss",
+      reason: "area",
+      need: "in Europe",
+    });
+    expect(judge({ ...steakhouses, conditions: {} }, { ...keens, rating: null })).toEqual({
+      kind: "valid",
+    });
+  });
+});
+
+describe("inArea", () => {
+  const kyoto: PlaceFacts = {
+    placeId: "fushimi",
+    name: "Fushimi Inari Taisha",
+    types: ["shinto_shrine"],
+    reviewCount: 81200,
+    rating: 4.7,
+    location: { lat: 34.96714, lng: 135.77267 },
+    address: "68 Fukakusa Yabunouchicho, Fushimi Ward, Kyoto, 612-0882, Japan",
+    country: { code: "JP", name: "Japan" },
+    locality: "Kyoto",
+    adminArea: "Kyoto",
+    borough: null,
+  };
+  const cases: [Area, boolean][] = [
+    [{ kind: "nyc" }, false],
+    [{ kind: "city", name: "kyoto", countryCode: "JP" }, true],
+    [{ kind: "city", name: "Kyoto", countryCode: "US" }, false],
+    [{ kind: "city", name: "Osaka", countryCode: "JP" }, false],
+    [{ kind: "country", codes: ["FR", "JP"] }, true],
+    [{ kind: "country", codes: ["FR"] }, false],
+    [{ kind: "continent", continents: ["AS"] }, true],
+    [{ kind: "continent", continents: ["EU", "NA"] }, false],
+    [{ kind: "excludeCountries", codes: ["JP"] }, false],
+    [{ kind: "excludeCountries", codes: ["FR"] }, true],
+    [{ kind: "world" }, true],
+  ];
+
+  it.each(cases)("judges a Kyoto shrine against %o as %s", (area, inside) => {
+    expect(inArea(area, kyoto)).toBe(inside);
+  });
+
+  it("keeps a place with no country out of every country-based area", () => {
+    const unknown = { ...kyoto, country: null };
+    expect(inArea({ kind: "excludeCountries", codes: ["FR"] }, unknown)).toBe(false);
+    expect(inArea({ kind: "continent", continents: ["AS"] }, unknown)).toBe(false);
+    expect(inArea({ kind: "world" }, unknown)).toBe(true);
+  });
+});
+
+describe("continentOf", () => {
+  it("files each country under one continent, transcontinental ones included", () => {
+    expect(continentOf("JP")).toBe("AS");
+    expect(continentOf("br")).toBe("SA");
+    expect(continentOf("MX")).toBe("NA");
+    expect(continentOf("RU")).toBe("EU");
+    expect(continentOf("TR")).toBe("AS");
+    expect(continentOf("EG")).toBe("AF");
+    expect(continentOf("NZ")).toBe("OC");
+    expect(continentOf("AQ")).toBe("AN");
+    expect(continentOf("ZZ")).toBeNull();
+  });
+});
+
+describe("regionOf", () => {
+  it("reads the country code, city and state from Places (New) address components", () => {
+    expect(
+      regionOf([
+        { longText: "Kyoto", shortText: "Kyoto", types: ["locality", "political"] },
+        { longText: "Kyoto", shortText: "Kyoto", types: ["administrative_area_level_1"] },
+        { longText: "Japan", shortText: "JP", types: ["country", "political"] },
+      ])
+    ).toEqual({ country: { code: "JP", name: "Japan" }, locality: "Kyoto", adminArea: "Kyoto" });
+    expect(
+      regionOf([
+        { longText: "London", shortText: "London", types: ["postal_town"] },
+        { longText: "United Kingdom", shortText: "GB", types: ["country"] },
+      ])
+    ).toMatchObject({ country: { code: "GB" }, locality: "London", adminArea: null });
+    expect(regionOf([])).toEqual({ country: null, locality: null, adminArea: null });
+  });
+});
+
+describe("country answers", () => {
+  const sakuraCountries: CountryQuestion = {
+    slug: "sakura",
+    prompt: "Name a country where cherry blossoms are a national symbol.",
+    placeNoun: "country",
+    answerKind: "country",
+    countries: ["JP", "KR"],
+  };
+
+  it("accepts a country on the question's list and names the list on a miss", () => {
+    expect(judgeCountry(sakuraCountries, "JP")).toEqual({ kind: "valid" });
+    expect(judgeCountry(sakuraCountries, "CN")).toEqual({
+      kind: "miss",
+      reason: "country",
+      need: "one of Japan or South Korea",
+    });
+  });
+
+  it("scores a country on picks alone, with no review count to read as rare", () => {
+    const depth = (picks: number, validTotal: number) =>
+      roundDepth(sakuraCountries, { picks, validTotal, reviewCount: 0 });
+    expect(depth(1, 1)).toBe(48);
+    expect(depth(3, 300)).toBeGreaterThan(depth(150, 300));
   });
 });
 

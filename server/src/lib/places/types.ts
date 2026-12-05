@@ -60,6 +60,11 @@ export interface PlaceFacts {
   rating: number | null;
   location: GeoPoint;
   address: string;
+  /** ISO 3166-1 alpha-2, such as "JP", and its English name. */
+  country: { code: string; name: string } | null;
+  locality: string | null;
+  /** The first-level division, such as a US state or a Japanese prefecture. */
+  adminArea: string | null;
   borough: Borough | null;
 }
 

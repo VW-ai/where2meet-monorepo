@@ -12,7 +12,14 @@ import { PlaceNotFoundError, PlacesApiError } from "./errors.js";
 import { stubFacts } from "./stub.js";
 import type { PlaceFacts } from "./types.js";
 
-const FIELD_MASK = "id,displayName,types,userRatingCount,rating,location,formattedAddress";
+const FIELD_MASK =
+  "id,displayName,types,userRatingCount,rating,location,formattedAddress,addressComponents";
+
+interface AddressComponent {
+  longText?: string;
+  shortText?: string;
+  types?: string[];
+}
 
 interface NewPlace {
   id: string;
@@ -22,6 +29,22 @@ interface NewPlace {
   rating?: number;
   location?: { latitude: number; longitude: number };
   formattedAddress?: string;
+  addressComponents?: AddressComponent[];
+}
+
+type Region = Pick<PlaceFacts, "country" | "locality" | "adminArea">;
+
+/** Reads the country, city and state from Places API (New) address components. */
+export function regionOf(components: readonly AddressComponent[]): Region {
+  const find = (type: string) => components.find((component) => component.types?.includes(type));
+  const country = find("country");
+  const code = country?.shortText?.toUpperCase();
+  return {
+    country: code ? { code, name: country?.longText ?? code } : null,
+    // UK and Irish addresses name the town as a postal town and often leave out the locality.
+    locality: (find("locality") ?? find("postal_town"))?.longText ?? null,
+    adminArea: find("administrative_area_level_1")?.longText ?? null,
+  };
 }
 
 async function fetchFacts(placeId: string): Promise<PlaceFacts> {
@@ -49,6 +72,7 @@ async function fetchFacts(placeId: string): Promise<PlaceFacts> {
     rating: place.rating ?? null,
     location: { lat: place.location.latitude, lng: place.location.longitude },
     address,
+    ...regionOf(place.addressComponents ?? []),
     borough: boroughOf(address),
   };
 }

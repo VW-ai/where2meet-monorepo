@@ -7,6 +7,10 @@ const RESTAURANT = ["restaurant", "food", ...PLACE];
 const STEAK = ["steak_house", ...RESTAURANT];
 const PIZZA = ["pizza_restaurant", ...RESTAURANT];
 const COFFEE = ["coffee_shop", "cafe", "food", ...PLACE];
+const SIGHT = ["tourist_attraction", ...PLACE];
+
+const UNITED_STATES = { code: "US", name: "United States" };
+const newYork = (locality: string) => ({ country: UNITED_STATES, locality, adminArea: "New York" });
 
 const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
   {
@@ -17,6 +21,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.4,
     location: { lat: 40.70996, lng: -73.96236 },
     address: "178 Broadway, Brooklyn, NY 11211, USA",
+    ...newYork("Brooklyn"),
   },
   {
     placeId: "stub_keens_steakhouse_midtown",
@@ -26,6 +31,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.6,
     location: { lat: 40.75082, lng: -73.98777 },
     address: "72 W 36th St, New York, NY 10018, USA",
+    ...newYork("New York"),
   },
   {
     placeId: "stub_old_homestead_steakhouse",
@@ -35,6 +41,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.4,
     location: { lat: 40.74131, lng: -74.00468 },
     address: "56 9th Ave, New York, NY 10011, USA",
+    ...newYork("New York"),
   },
   {
     placeId: "stub_ridgewood_chop_house_queens",
@@ -44,6 +51,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.7,
     location: { lat: 40.70436, lng: -73.90512 },
     address: "60-12 Myrtle Ave, Ridgewood, NY 11385, USA",
+    ...newYork("Ridgewood"),
   },
   {
     placeId: "stub_joes_pizza_carmine_street",
@@ -53,6 +61,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.6,
     location: { lat: 40.73055, lng: -74.00217 },
     address: "7 Carmine St, New York, NY 10014, USA",
+    ...newYork("New York"),
   },
   {
     placeId: "stub_di_fara_pizza_midwood",
@@ -62,6 +71,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.5,
     location: { lat: 40.62505, lng: -73.96149 },
     address: "1424 Avenue J, Brooklyn, NY 11230, USA",
+    ...newYork("Brooklyn"),
   },
   {
     placeId: "stub_grimaldis_pizzeria_dumbo",
@@ -71,6 +81,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.3,
     location: { lat: 40.70268, lng: -73.99335 },
     address: "1 Front St, Brooklyn, NY 11201, USA",
+    ...newYork("Brooklyn"),
   },
   {
     placeId: "stub_denninos_pizzeria_staten_island",
@@ -80,6 +91,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.5,
     location: { lat: 40.63125, lng: -74.11603 },
     address: "524 Port Richmond Ave, Staten Island, NY 10302, USA",
+    ...newYork("Staten Island"),
   },
   {
     placeId: "stub_zero_otto_nove_bronx",
@@ -89,6 +101,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.5,
     location: { lat: 40.85477, lng: -73.88882 },
     address: "2357 Arthur Ave, Bronx, NY 10458, USA",
+    ...newYork("Bronx"),
   },
   {
     placeId: "stub_joes_shanghai_flushing",
@@ -98,6 +111,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.2,
     location: { lat: 40.75906, lng: -73.83031 },
     address: "136-21 37th Ave, Flushing, NY 11354, USA",
+    ...newYork("Flushing"),
   },
   {
     placeId: "stub_ippudo_east_village",
@@ -107,6 +121,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.5,
     location: { lat: 40.73094, lng: -73.99036 },
     address: "65 4th Ave, New York, NY 10003, USA",
+    ...newYork("New York"),
   },
   {
     placeId: "stub_ess_a_bagel_midtown",
@@ -116,6 +131,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.4,
     location: { lat: 40.75366, lng: -73.97164 },
     address: "831 3rd Ave, New York, NY 10022, USA",
+    ...newYork("New York"),
   },
   {
     placeId: "stub_devocion_williamsburg",
@@ -125,6 +141,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.6,
     location: { lat: 40.71607, lng: -73.96456 },
     address: "69 Grand St, Brooklyn, NY 11249, USA",
+    ...newYork("Brooklyn"),
   },
   {
     placeId: "stub_little_canal_coffee_queens",
@@ -134,6 +151,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.8,
     location: { lat: 40.74433, lng: -73.95395 },
     address: "10-34 47th Rd, Long Island City, NY 11101, USA",
+    ...newYork("Long Island City"),
   },
   {
     placeId: "stub_moma_midtown",
@@ -143,6 +161,7 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.6,
     location: { lat: 40.76143, lng: -73.97762 },
     address: "11 W 53rd St, New York, NY 10019, USA",
+    ...newYork("New York"),
   },
   {
     placeId: "stub_yonkers_chop_house",
@@ -152,6 +171,67 @@ const STUB_PLACES: readonly Omit<PlaceFacts, "borough">[] = [
     rating: 4.3,
     location: { lat: 40.9312, lng: -73.8988 },
     address: "1 Larkin Plaza, Yonkers, NY 10701, USA",
+    ...newYork("Yonkers"),
+  },
+  {
+    placeId: "stub_eiffel_tower_paris",
+    name: "Eiffel Tower",
+    types: SIGHT,
+    reviewCount: 398000,
+    rating: 4.7,
+    location: { lat: 48.85837, lng: 2.29448 },
+    address: "Av. Gustave Eiffel, 75007 Paris, France",
+    country: { code: "FR", name: "France" },
+    locality: "Paris",
+    adminArea: "Île-de-France",
+  },
+  {
+    placeId: "stub_fushimi_inari_kyoto",
+    name: "Fushimi Inari Taisha",
+    types: ["shinto_shrine", "place_of_worship", ...SIGHT],
+    reviewCount: 81200,
+    rating: 4.7,
+    location: { lat: 34.96714, lng: 135.77267 },
+    address: "68 Fukakusa Yabunouchicho, Fushimi Ward, Kyoto, 612-0882, Japan",
+    country: { code: "JP", name: "Japan" },
+    locality: "Kyoto",
+    adminArea: "Kyoto",
+  },
+  {
+    placeId: "stub_christ_the_redeemer_rio",
+    name: "Christ the Redeemer",
+    types: ["monument", ...SIGHT],
+    reviewCount: 214000,
+    rating: 4.8,
+    location: { lat: -22.95192, lng: -43.21049 },
+    address: "Parque Nacional da Tijuca, Rio de Janeiro - RJ, Brazil",
+    country: { code: "BR", name: "Brazil" },
+    locality: "Rio de Janeiro",
+    adminArea: "Rio de Janeiro",
+  },
+  {
+    placeId: "stub_museo_antropologia_cdmx",
+    name: "Museo Nacional de Antropología",
+    types: ["museum", ...SIGHT],
+    reviewCount: 96800,
+    rating: 4.8,
+    location: { lat: 19.426, lng: -99.18629 },
+    address: "Av. Paseo de la Reforma s/n, Chapultepec, 11560 Ciudad de México, CDMX, Mexico",
+    country: { code: "MX", name: "Mexico" },
+    locality: "Ciudad de México",
+    adminArea: "Ciudad de México",
+  },
+  {
+    placeId: "stub_railay_beach_krabi",
+    name: "Railay Beach",
+    types: ["beach", ...SIGHT],
+    reviewCount: 12400,
+    rating: 4.6,
+    location: { lat: 8.01159, lng: 98.83753 },
+    address: "Ao Nang, Mueang Krabi District, Krabi 81000, Thailand",
+    country: { code: "TH", name: "Thailand" },
+    locality: "Ao Nang",
+    adminArea: "Krabi",
   },
 ];
 

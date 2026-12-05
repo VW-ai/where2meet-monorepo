@@ -1,9 +1,18 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { DiveAnswer, PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { countryName, isCountryCode } from "../lib/geo/countries.js";
 import { getPlaceFacts, PlaceNotFoundError } from "../lib/places/index.js";
 import { RATE_LIMITS } from "../lib/rateLimits.js";
-import { judge, MISS_REASONS, roundDepth, type MissReason } from "../services/dive/game.js";
+import {
+  judge,
+  judgeCountry,
+  MISS_REASONS,
+  needFor,
+  roundDepth,
+  type MissReason,
+  type Verdict,
+} from "../services/dive/game.js";
 import { packBySlug, PACKS } from "../services/dive/packs.js";
 import {
   dailyDive,
@@ -23,7 +32,11 @@ const PLACE_ID = z
   .min(1)
   .max(255)
   .regex(/^[A-Za-z0-9_-]+$/);
-const AnswerSchema = z.object({ roundId: ROUND_ID, playerId: z.uuid(), placeId: PLACE_ID });
+const COUNTRY_CODE = z.string().refine(isCountryCode);
+const AnswerSchema = z.union([
+  z.object({ roundId: ROUND_ID, playerId: z.uuid(), placeId: PLACE_ID }),
+  z.object({ roundId: ROUND_ID, playerId: z.uuid(), countryCode: COUNTRY_CODE }),
+]);
 const ProgressQuerySchema = z.object({
   player: z.uuid(),
   rounds: z
@@ -38,6 +51,7 @@ type AnswerView =
   | {
       status: "miss";
       reason: MissReason;
+      need: string;
       placeId: string;
       name: string;
       reviewCount: number;
@@ -52,8 +66,10 @@ interface RoundProgress {
 }
 
 function roundView({ id, question }: Round) {
-  const { slug, prompt, placeNoun, conditions } = question;
-  return { id, slug, prompt, placeNoun, conditions };
+  const { slug, prompt, placeNoun, answerKind } = question;
+  if (answerKind === "country") return { id, slug, prompt, placeNoun, answerKind, conditions: {} };
+  const { area, conditions } = question;
+  return { id, slug, prompt, placeNoun, answerKind, area, conditions };
 }
 
 function missReason(verdict: string): MissReason {
@@ -68,9 +84,11 @@ function answerView(round: Round, mine: DiveAnswer, picks: number, validTotal: n
     const depth = roundDepth(round.question, { picks, validTotal, reviewCount });
     return { status: "valid", placeId, name, picks, depth };
   }
+  const reason = missReason(mine.verdict);
   return {
     status: "miss",
-    reason: missReason(mine.verdict),
+    reason,
+    need: needFor(round.question, reason),
     placeId,
     name,
     reviewCount,
@@ -126,6 +144,39 @@ async function placeFacts(placeId: string) {
   }
 }
 
+interface ScoredAnswer {
+  placeId: string;
+  label: string;
+  reviewCount: number;
+  rating: number | null;
+  borough: string | null;
+  verdict: Verdict;
+}
+
+/** A country answer is stored under its ISO code, so picks count the same way as places. */
+async function scoreAnswer(
+  { question }: Round,
+  answer: z.infer<typeof AnswerSchema>
+): Promise<ScoredAnswer> {
+  if (question.answerKind === "country") {
+    if (!("countryCode" in answer)) throw new ValidationError("This round takes a country code");
+    const code = answer.countryCode;
+    const verdict = judgeCountry(question, code);
+    const label = countryName(code);
+    return { placeId: code, label, reviewCount: 0, rating: null, borough: null, verdict };
+  }
+  if (!("placeId" in answer)) throw new ValidationError("This round takes a Google placeId");
+  const place = await placeFacts(answer.placeId);
+  return {
+    placeId: answer.placeId,
+    label: place.name,
+    reviewCount: place.reviewCount,
+    rating: place.rating,
+    borough: place.borough,
+    verdict: judge(question, place),
+  };
+}
+
 /**
  * Registers the game routes.
  *
@@ -133,7 +184,8 @@ async function placeFacts(placeId: string) {
  * - GET /api/dive/today - Today's dive in New York: its number and seven rounds
  * - GET /api/dive/packs - Every themed pack
  * - GET /api/dive/packs/:slug - One pack and its rounds
- * - POST /api/dive/answers - A player's one answer to an open round
+ * - POST /api/dive/answers - A player's one answer to an open round: a placeId, or a countryCode
+ *   for a round that takes a country
  * - GET /api/dive/progress?player=&rounds= - That player's answers and depths for those rounds
  */
 export function diveRoutes(fastify: FastifyInstance): void {
@@ -182,9 +234,11 @@ export function diveRoutes(fastify: FastifyInstance): void {
     async (request: FastifyRequest, reply: FastifyReply) => {
       const parsed = AnswerSchema.safeParse(request.body);
       if (!parsed.success) {
-        throw new ValidationError("A round ID, a player UUID and a Google placeId are required");
+        throw new ValidationError(
+          "A round ID, a player UUID and a Google placeId or ISO country code are required"
+        );
       }
-      const { roundId, playerId, placeId } = parsed.data;
+      const { roundId, playerId } = parsed.data;
       const round = roundById(roundId);
       if (!round) throw new NotFoundError("Round");
       if (!isOpen(round, newYorkDate(new Date()))) {
@@ -196,17 +250,13 @@ export function diveRoutes(fastify: FastifyInstance): void {
         select: { id: true },
       });
       if (!existing) {
-        const place = await placeFacts(placeId);
-        const verdict = judge(round.question, place);
+        const { verdict, label, ...scored } = await scoreAnswer(round, parsed.data);
         await fastify.db.diveAnswer.createMany({
           data: {
             roundId,
             playerId,
-            placeId,
-            label: place.name.slice(0, 100),
-            reviewCount: place.reviewCount,
-            rating: place.rating,
-            borough: place.borough,
+            ...scored,
+            label: label.slice(0, 100),
             verdict: verdict.kind === "valid" ? "valid" : verdict.reason,
           },
           skipDuplicates: true,
