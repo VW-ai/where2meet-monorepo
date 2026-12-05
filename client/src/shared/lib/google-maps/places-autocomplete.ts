@@ -5,6 +5,7 @@
  */
 
 import { loadGooglePlaces } from './loader';
+import { PLACES_STUB, searchStubPlaces } from './places-stub';
 
 export interface PlacePrediction {
   place_id: string;
@@ -36,11 +37,14 @@ export async function searchPlacesAutocomplete(
     radius?: number;
     /** Only places inside this box come back, unlike `location`, which only ranks them. */
     restriction?: google.maps.LatLngBoundsLiteral;
+    /** Only places in these countries, as ISO 3166-1 alpha-2 codes, at most 15. */
+    includedRegionCodes?: string[];
   }
 ): Promise<PlacePrediction[]> {
   if (!query || query.length < 2) {
     return [];
   }
+  if (PLACES_STUB) return searchStubPlaces(query, options?.includedRegionCodes);
 
   const maps = await loadGooglePlaces();
   const location = options?.location;
@@ -51,6 +55,7 @@ export async function searchPlacesAutocomplete(
     locationBias:
       !options?.restriction && location && radius ? { center: location, radius } : undefined,
     locationRestriction: options?.restriction,
+    includedRegionCodes: options?.includedRegionCodes,
   });
 
   return suggestions.flatMap(({ placePrediction }) =>

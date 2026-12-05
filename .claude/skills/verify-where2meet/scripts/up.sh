@@ -93,6 +93,7 @@ echo "up: writing blog photos"
 echo "up: starting the client on $WEB_PORT"
 start client "$REPO/client" env NEXT_PUBLIC_MOCK_MODE=off NEXT_PUBLIC_BACKEND_URL="$API_URL" \
   NEXT_PUBLIC_API_URL="$API_URL" BACKEND_URL="$API_URL" NEXT_PUBLIC_APP_URL="$WEB_URL" \
+  NEXT_PUBLIC_PLACES_STUB="$stub" \
   ${secrets[@]+"${secrets[@]}"} \
   sh -c 'NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="${GOOGLE_MAPS_WEB_API_KEY:-}" exec node_modules/.bin/next dev -p "$0"' "$WEB_PORT"
 
