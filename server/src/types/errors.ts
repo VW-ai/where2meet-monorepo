@@ -93,16 +93,6 @@ export class ConflictError extends AppError {
   }
 }
 
-/**
- * Error for unexpected server failures (HTTP 500).
- * Marked as non-operational since these typically indicate bugs.
- */
-export class InternalError extends AppError {
-  constructor(message = "Internal server error") {
-    super(message, 500, "INTERNAL_ERROR", false);
-  }
-}
-
 // ============================================================================
 // Business-specific errors
 // ============================================================================
