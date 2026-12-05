@@ -1,10 +1,18 @@
 import * as THREE from 'three';
 import { puffAt, PUFFS, type CatPose } from '../cat-pose';
-import { arcOfSpot, bearingOf } from '../globe';
+import { arcOfSpot, type GlobePin } from '../globe';
 import { START } from '../street';
 import type { Mark, Trail } from '../street-strip';
 import { buildCat } from './cat';
-import { buildGlobe, GLOBE_COLOR, groundAt, localForward, localPoint, RADIUS } from './globe-world';
+import {
+  buildGlobe,
+  buildTown,
+  GLOBE_COLOR,
+  groundAt,
+  localForward,
+  localPoint,
+  RADIUS,
+} from './globe-world';
 import { createIdle } from './idle';
 import { disposeTree, flatMaterial, pawShape } from './kit';
 
@@ -27,10 +35,12 @@ const RAD = Math.PI / 180;
 export interface GlobeScene {
   trail: Trail | null;
   marks: readonly Mark[];
+  pins: readonly GlobePin[];
   sniffing: boolean;
   idleKey: string | null;
   lane: number;
-  lanes: number;
+  /** Each round's bearing from home, in round order. */
+  bearings: readonly number[];
 }
 
 export interface GlobeStage {
@@ -46,7 +56,7 @@ const turnToward = (from: number, to: number, share: number) =>
 export function createGlobeStage(
   canvas: HTMLCanvasElement,
   pose: CatPose,
-  lanes: number,
+  bearings: readonly number[],
   events: { onFirstFrame: () => void; onLost: () => void }
 ): GlobeStage {
   const renderer = new THREE.WebGLRenderer({
@@ -63,8 +73,16 @@ export function createGlobeStage(
   sun.position.set(-3, 7, 5);
   scene.add(sun);
 
-  const globe = buildGlobe(flatMaterial(), lanes);
+  const material = flatMaterial();
+  const globe = buildGlobe(material);
   scene.add(globe);
+  let town = buildTown(material, bearings);
+  globe.add(town);
+
+  const pinHead = new THREE.IcosahedronGeometry(0.075, 1);
+  const pinTip = new THREE.ConeGeometry(0.06, 0.12, 8).rotateX(Math.PI);
+  const pinGroup = new THREE.Group();
+  globe.add(pinGroup);
 
   const holder = new THREE.Group();
   holder.scale.setScalar(CAT_SCALE);
@@ -99,11 +117,13 @@ export function createGlobeStage(
   let state: GlobeScene = {
     trail: null,
     marks: [],
+    pins: [],
     sniffing: false,
     idleKey: null,
     lane: 0,
-    lanes,
+    bearings,
   };
+  const bearingOfLane = (lane: number) => state.bearings[lane] ?? 0;
   let bearing: number | null = null;
   let visible = true;
   let onScreen = true;
@@ -154,7 +174,7 @@ export function createGlobeStage(
     let index = 0;
     for (const mark of state.marks) {
       if (index >= MAX_PAWS) break;
-      placePaw(index, bearingOf(mark.lane, state.lanes), mark.spot, 0, STAMP_SCALE, mark.color);
+      placePaw(index, bearingOfLane(mark.lane), mark.spot, 0, STAMP_SCALE, mark.color);
       index += 1;
     }
     const trail = state.trail;
@@ -176,6 +196,38 @@ export function createGlobeStage(
     paws.count = index;
     paws.instanceMatrix.needsUpdate = true;
     if (paws.instanceColor) paws.instanceColor.needsUpdate = true;
+  }
+
+  const up = new THREE.Vector3(0, 1, 0);
+  const pinSpot = new THREE.Vector3();
+  function setPins(pins: readonly GlobePin[]) {
+    pinGroup.children.forEach((child) => {
+      child.traverse((part) => {
+        if (part instanceof THREE.Mesh) (part.material as THREE.Material).dispose();
+      });
+    });
+    pinGroup.clear();
+    for (const pin of pins) {
+      const color = new THREE.MeshLambertMaterial({ color: pin.color, flatShading: true });
+      const marker = new THREE.Group();
+      const tip = new THREE.Mesh(pinTip, color);
+      tip.position.y = 0.06;
+      const head = new THREE.Mesh(pinHead, color);
+      head.position.y = 0.15;
+      marker.add(tip, head);
+      marker.scale.setScalar(1.6 * CAT_SCALE);
+      localPoint(pin.bearing, pin.arc, pinSpot);
+      marker.quaternion.setFromUnitVectors(up, pinSpot);
+      marker.position.copy(pinSpot).multiplyScalar(groundAt(pinSpot));
+      pinGroup.add(marker);
+    }
+  }
+
+  function setTown(next: readonly number[]) {
+    globe.remove(town);
+    town.geometry.dispose();
+    town = buildTown(material, next);
+    globe.add(town);
   }
 
   function updatePuffs() {
@@ -201,7 +253,7 @@ export function createGlobeStage(
     lastTime = now;
     const spot = pose.x.get();
     const arc = arcOfSpot(spot);
-    const wanted = bearingOf(state.lane, state.lanes);
+    const wanted = bearingOfLane(state.lane);
     if (bearing === null) bearing = wanted;
     else if (arc < HOME_ARC) bearing = turnToward(bearing, wanted, Math.min(1, dt * 5));
 
@@ -286,6 +338,9 @@ export function createGlobeStage(
     setScene(next) {
       if (next.idleKey !== state.idleKey) idle.restart();
       const turning = next.lane !== state.lane && pose.x.get() - START < 1e-3;
+      const pinKey = (scene: GlobeScene) => scene.pins.map((pin) => pin.key).join();
+      if (next.bearings.join() !== state.bearings.join()) setTown(next.bearings);
+      if (pinKey(next) !== pinKey(state)) setPins(next.pins);
       state = next;
       wake(turning ? 1400 : 60);
     },

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { MotionValue } from 'motion/react';
-import { arcOfBlocks, bearingOf, labelBearing, RING_BLOCKS } from '../globe';
+import { arcOfBlocks, labelBearing, RING_BLOCKS, viewCenter, type FromHome } from '../globe';
 import {
   laneStart,
   PIN_DELAY,
@@ -9,7 +9,7 @@ import {
   ZONE_NAMES,
   type Lane,
 } from '../walk-map';
-import { buildGlobe, groundAt, localPoint, RADIUS } from './globe-world';
+import { buildGlobe, buildTown, groundAt, localPoint, RADIUS } from './globe-world';
 import { disposeTree, flatMaterial, labelTexture, missTexture } from './kit';
 import type { Fonts } from './table';
 import type { Stage, StageEvents } from './use-stage-canvas';
@@ -22,6 +22,7 @@ const DRIFT_SECONDS = 7;
 const PIN_SCALE = 1.9;
 const MIN_ARC = 5;
 const DOT_DEGREES = 2.2;
+const MIN_LABEL_FACING = 0.3;
 const LABEL = '#6b6457';
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -55,7 +56,10 @@ function zoneLabel(text: string, font: string): { texture: THREE.CanvasTexture; 
   return { texture, aspect: width / canvas.height };
 }
 
-/** The world walk's summary: the globe from above home, with a pin at the end of each walk. */
+/**
+ * The world walk's summary: each walk from home for its blocks, a pin where each answer really
+ * is, and the globe turned so home and the pins face the camera together.
+ */
 export function createGlobeSummaryStage(
   canvas: HTMLCanvasElement,
   lanes: readonly Lane[],
@@ -78,8 +82,21 @@ export function createGlobeSummaryStage(
   sun.position.set(-3, 8, 4);
   scene.add(sun);
 
-  const globe = buildGlobe(flatMaterial(), lanes.length);
-  scene.add(globe);
+  const bearings = lanes.map((lane) => lane?.bearing ?? 0);
+  const material = flatMaterial();
+  const globe = buildGlobe(material);
+  globe.add(buildTown(material, bearings));
+  const pinAt = (lane: Exclude<Lane, null>): FromHome =>
+    'miss' in lane
+      ? { bearing: lane.bearing, arc: MIN_ARC }
+      : (lane.at ?? { bearing: lane.bearing, arc: Math.max(MIN_ARC, arcOfBlocks(lane.blocks)) });
+  const framed = new THREE.Group();
+  const [cx, cy, cz] = viewCenter(lanes.flatMap((lane) => (lane ? [pinAt(lane)] : [])));
+  framed.quaternion.setFromUnitVectors(new THREE.Vector3(cx, cy, cz), new THREE.Vector3(0, 1, 0));
+  framed.add(globe);
+  const spin = new THREE.Group();
+  spin.add(framed);
+  scene.add(spin);
 
   const up = new THREE.Vector3(0, 1, 0);
   const spot = new THREE.Vector3();
@@ -89,16 +106,20 @@ export function createGlobeSummaryStage(
     object.position.copy(spot).multiplyScalar(groundAt(spot) + lift);
   };
 
-  const between = labelBearing(lanes.length);
+  const between = labelBearing(bearings);
   const bounds = [0, ...RING_BLOCKS.map(arcOfBlocks), arcOfBlocks(100)];
+  const facing = new THREE.Vector3();
   ZONE_NAMES.forEach((name, zone) => {
+    const arc = zone === 0 ? 12 : ((bounds[zone] ?? 0) + (bounds[zone + 1] ?? 0)) / 2;
+    // Labels draw over the globe, so one round the back would show through it.
+    localPoint(between, arc, facing).applyQuaternion(framed.quaternion);
+    if (facing.y < MIN_LABEL_FACING) return;
     const { texture, aspect } = zoneLabel(name, fonts.hand);
     const label = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false })
     );
     const height = 0.42;
     label.scale.set(height * aspect, height, 1);
-    const arc = zone === 0 ? 12 : ((bounds[zone] ?? 0) + (bounds[zone + 1] ?? 0)) / 2;
     onSurface(label, between, arc, 0.12);
     label.renderOrder = 1;
     globe.add(label);
@@ -116,7 +137,7 @@ export function createGlobeSummaryStage(
     const count = Math.max(1, Math.floor(end / DOT_DEGREES));
     return Array.from({ length: count }, (_, at) => {
       const place = new THREE.Object3D();
-      onSurface(place, bearingOf(index, lanes.length), (at + 0.5) * DOT_DEGREES, 0.004);
+      onSurface(place, lane.bearing, (at + 0.5) * DOT_DEGREES, 0.004);
       return { index, share: (at + 0.5) / count, place, color: lane.color };
     });
   });
@@ -132,7 +153,7 @@ export function createGlobeSummaryStage(
 
   const pins = lanes.map((lane, index) => {
     if (!lane) return null;
-    const bearing = bearingOf(index, lanes.length);
+    const { bearing, arc } = pinAt(lane);
     const marker = new THREE.Group();
     const inner = new THREE.Group();
     marker.add(inner);
@@ -152,7 +173,7 @@ export function createGlobeSummaryStage(
       label.position.y = 0.155;
       label.renderOrder = 2;
       inner.add(tip, head, label);
-      onSurface(marker, bearing, Math.max(MIN_ARC, arcOfBlocks(lane.blocks)));
+      onSurface(marker, bearing, arc);
     } else {
       const disc = new THREE.Mesh(missDisc, [
         new THREE.MeshLambertMaterial({ color: '#fffdfa' }),
@@ -161,8 +182,10 @@ export function createGlobeSummaryStage(
       ]);
       disc.position.y = 0.0125;
       inner.add(disc);
-      onSurface(marker, bearing, MIN_ARC);
+      onSurface(marker, bearing, arc);
     }
+    // A pin round the back stays off, or its number would show through the globe.
+    marker.visible = localPoint(bearing, arc, facing).applyQuaternion(framed.quaternion).y >= 0;
     globe.add(marker);
     return { index, inner };
   });
@@ -195,7 +218,7 @@ export function createGlobeSummaryStage(
       pin.inner.position.y = (1 - pop) * 0.18;
     });
     const drift = shownAt === null ? 0 : clamp01((now - shownAt) / 1000 / DRIFT_SECONDS);
-    globe.rotation.y = DRIFT_FROM * (1 - (3 * drift * drift - 2 * drift * drift * drift));
+    spin.rotation.y = DRIFT_FROM * (1 - (3 * drift * drift - 2 * drift * drift * drift));
     camera.position.set(0, Math.cos(TILT), Math.sin(TILT)).multiplyScalar(distance);
     camera.lookAt(0, 0, 0);
   }

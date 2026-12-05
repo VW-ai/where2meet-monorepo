@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { arcOfBlocks, bearingOf, isLand, latLngOfLocal, RING_BLOCKS, zoneOfArc } from '../globe';
+import { arcOfBlocks, isLand, latLngOfLocal, RING_BLOCKS, zoneOfArc } from '../globe';
 import { Kit } from './kit';
 
 export const RADIUS = 3.2;
@@ -152,8 +152,8 @@ const hash = (n: number) => {
   return x - Math.floor(x);
 };
 
-/** Busy blocks near home that thin out with each zone; nothing past the map's edge. */
-function town(lanes: number): Kit {
+/** Busy blocks near home that thin out with each zone, clear of every walk's path. */
+function town(bearings: readonly number[]): Kit {
   const kit = new Kit();
   const up = new THREE.Vector3(0, 1, 0);
   const spot = new THREE.Vector3();
@@ -165,7 +165,6 @@ function town(lanes: number): Kit {
     geometry.applyMatrix4(matrix);
     kit.add(geometry, color, [0, 0, 0]);
   };
-  const bearings = Array.from({ length: lanes }, (_, lane) => bearingOf(lane, lanes));
   const edge = arcOfBlocks(RING_BLOCKS[2]);
   const bounds = [0, ...RING_BLOCKS.map(arcOfBlocks)];
   const counts = [220, 110, 70];
@@ -203,7 +202,13 @@ function town(lanes: number): Kit {
   return kit;
 }
 
-export function buildGlobe(material: THREE.Material, lanes: number): THREE.Group {
+/** The town is its own mesh, so a walk can clear it again once its real bearing is known. */
+export function buildTown(material: THREE.Material, bearings: readonly number[]): THREE.Mesh {
+  return town(bearings).build(material);
+}
+
+/** The globe without its town, which `buildTown` adds. */
+export function buildGlobe(material: THREE.Material): THREE.Group {
   const group = new THREE.Group();
   group.add(new THREE.Mesh(surface(), material));
   group.add(
@@ -212,6 +217,5 @@ export function buildGlobe(material: THREE.Material, lanes: number): THREE.Group
       new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })
     )
   );
-  group.add(town(lanes).build(material));
   return group;
 }

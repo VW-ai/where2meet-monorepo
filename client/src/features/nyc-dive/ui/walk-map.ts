@@ -1,4 +1,5 @@
 import { ROUND_MAX_BLOCKS } from '../model/dive';
+import type { FromHome } from './globe';
 
 export const MAP_W = 360;
 export const MAP_L = 22;
@@ -29,4 +30,11 @@ export const zoneFrom = (zone: number) => (zone === 0 ? 0 : mapX(zone * 25));
 export const zoneTo = (zone: number) => (zone === 3 ? MAP_R + 6 : mapX((zone + 1) * 25));
 export const EDGE = mapX(75) + 4;
 
-export type Lane = { color: string; blocks: number } | { miss: true } | null;
+/**
+ * One round on the summary. On the globe a walk sets off on `bearing` for its blocks, and its pin
+ * goes at `at`, where the answer really is, when the answer has coordinates.
+ */
+export type Lane =
+  | { color: string; blocks: number; bearing: number; at: FromHome | null }
+  | { miss: true; bearing: number }
+  | null;

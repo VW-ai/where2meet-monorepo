@@ -1,4 +1,15 @@
-import { arcOfBlocks, bearingOf, isLand, labelBearing, latLngOfLocal, RING_BLOCKS } from './globe';
+import {
+  arcOfBlocks,
+  isLand,
+  labelBearing,
+  latLngOfLocal,
+  localOf,
+  RING_BLOCKS,
+  turnToTop,
+  viewCenter,
+  type FromHome,
+  type Vec3,
+} from './globe';
 import { MISS_INK } from './hud';
 import { PawShape } from './paw';
 import { ZONE_NAMES, type Lane } from './walk-map';
@@ -10,35 +21,61 @@ const CY = H / 2;
 const R = 136;
 const DOT = 6;
 const MIN_ARC = 5;
+const MIN_LABEL_FACING = 0.3;
 const RAD = Math.PI / 180;
-const OCEAN = ['#c4d9dc', '#cfe0e3', '#dae7e8', '#ebf1f0'];
+const OCEAN = '#d3e3e5';
 const LAND = ['#dccbb0', '#e3d7c4', '#eae2d4', '#f4efe6'];
 const RINGS = RING_BLOCKS.map(arcOfBlocks);
 const zoneOf = (arc: number) => RINGS.filter((ring) => arc >= ring).length;
 
-/** Where a point an arc from home along a bearing lands on the board, seen from above home. */
-function project(bearing: number, arc: number): [number, number] {
-  const r = Math.sin(Math.min(90, arc) * RAD) * R;
-  return [CX + Math.sin(bearing * RAD) * r, CY - Math.cos(bearing * RAD) * r];
-}
-
-/** Land as dots in each zone's tone, on the half of the globe that faces up from home. */
-const landDots: string[] = (() => {
-  const byZone = LAND.map(() => '');
+/** The board seen from `center`, which is home unless the pins pull the view round the globe. */
+function boardView(center: Vec3) {
+  const turn = turnToTop(center);
+  const back = turnToTop(center, true);
+  /** Where a point lands on the board; a point round the back sits on the rim. */
+  const project = (bearing: number, arc: number): [number, number] => {
+    const [x, y, z] = turn(localOf(bearing, arc));
+    const rim = y < 0 ? Math.hypot(x, z) || 1 : 1;
+    return [CX + (x / rim) * R, CY + (z / rim) * R];
+  };
+  const landDots = LAND.map(() => '');
   for (let y = CY - R; y <= CY + R; y += DOT) {
     for (let x = CX - R; x <= CX + R; x += DOT) {
       const dx = (x - CX) / R;
       const dy = (y - CY) / R;
       const rho = Math.hypot(dx, dy);
       if (rho > 0.98) continue;
-      const lat = latLngOfLocal(dx, Math.sqrt(1 - rho * rho), dy);
-      if (!isLand(lat.lat, lat.lng)) continue;
-      const zone = zoneOf(Math.asin(rho) / RAD);
-      byZone[zone] += `M${x.toFixed(1)} ${y.toFixed(1)}h0`;
+      const [lx, ly, lz] = back([dx, Math.sqrt(1 - rho * rho), dy]);
+      const { lat, lng } = latLngOfLocal(lx, ly, lz);
+      if (!isLand(lat, lng)) continue;
+      const zone = zoneOf(Math.acos(Math.min(1, Math.max(-1, ly))) / RAD);
+      landDots[zone] += `M${x.toFixed(1)} ${y.toFixed(1)}h0`;
     }
   }
-  return byZone;
-})();
+  /** A ring round home, drawn only where it faces up. */
+  const ring = (arc: number) => {
+    let path = '';
+    let pen = false;
+    for (let bearing = 0; bearing <= 360; bearing += 4) {
+      const [x, y, z] = turn(localOf(bearing, arc));
+      if (y < 0) {
+        pen = false;
+        continue;
+      }
+      path += `${pen ? 'L' : 'M'}${(CX + x * R).toFixed(1)} ${(CY + z * R).toFixed(1)}`;
+      pen = true;
+    }
+    return path;
+  };
+  /** How squarely a point faces the viewer, from -1 round the back to 1 in the middle. */
+  const facing = (bearing: number, arc: number) => turn(localOf(bearing, arc))[1];
+  return { project, facing, landDots, ring };
+}
+
+const pinAt = (lane: Exclude<Lane, null>): FromHome =>
+  'miss' in lane
+    ? { bearing: lane.bearing, arc: MIN_ARC }
+    : (lane.at ?? { bearing: lane.bearing, arc: Math.max(MIN_ARC, arcOfBlocks(lane.blocks)) });
 
 export function Pin({
   x,
@@ -68,38 +105,40 @@ export function Pin({
   );
 }
 
-/** The world walk's summary without WebGL: the globe from above home, a pin per walk. */
+/**
+ * The world walk's summary without WebGL: each walk from home for its blocks and a pin where each
+ * answer really is, on the globe turned so home and the pins face up together.
+ */
 export function WorldBoard({ lanes, hidden }: { lanes: readonly Lane[]; hidden: boolean }) {
-  const between = labelBearing(lanes.length);
+  const { project, facing, landDots, ring } = boardView(
+    viewCenter(lanes.flatMap((lane) => (lane ? [pinAt(lane)] : [])))
+  );
+  const between = labelBearing(lanes.map((lane) => lane?.bearing ?? 0));
   const zoneArcs = [0, ...RINGS, 90];
+  const [homeX, homeY] = project(0, 0);
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className={`block w-full ${hidden ? 'invisible' : ''}`}
       aria-hidden="true"
     >
-      {[...OCEAN].reverse().map((fill, back) => {
-        const zone = OCEAN.length - 1 - back;
-        const r = Math.sin((zoneArcs[zone + 1] ?? 90) * RAD) * R;
-        return <circle key={fill} cx={CX} cy={CY} r={r} fill={fill} />;
-      })}
+      <circle cx={CX} cy={CY} r={R} fill={OCEAN} />
       {landDots.map((path, zone) => (
         <path key={LAND[zone]} d={path} stroke={LAND[zone]} strokeWidth={5} strokeLinecap="round" />
       ))}
-      {RINGS.map((arc, ring) => (
-        <circle
+      {RINGS.map((arc, index) => (
+        <path
           key={arc}
-          cx={CX}
-          cy={CY}
-          r={Math.sin(arc * RAD) * R}
+          d={ring(arc)}
           fill="none"
-          stroke={ring === RINGS.length - 1 ? '#bfb29b' : '#d6c9b4'}
+          stroke={index === RINGS.length - 1 ? '#bfb29b' : '#d6c9b4'}
           strokeWidth={1.5}
-          strokeDasharray={ring === RINGS.length - 1 ? '4 5' : undefined}
+          strokeDasharray={index === RINGS.length - 1 ? '4 5' : undefined}
         />
       ))}
       {ZONE_NAMES.map((name, zone) => {
         const arc = zone === 0 ? 12 : ((zoneArcs[zone] ?? 0) + (zoneArcs[zone + 1] ?? 0)) / 2;
+        if (facing(between, Math.min(arc, 66)) < MIN_LABEL_FACING) return null;
         const [x, y] = project(between, Math.min(arc, 66));
         return (
           <text
@@ -121,15 +160,17 @@ export function WorldBoard({ lanes, hidden }: { lanes: readonly Lane[]; hidden: 
       })}
       {lanes.map((lane, index) => {
         if (!lane) return null;
-        const bearing = bearingOf(index, lanes.length);
         const valid = !('miss' in lane);
-        const arc = valid ? Math.max(MIN_ARC, arcOfBlocks(lane.blocks)) : MIN_ARC;
-        const [x, y] = project(bearing, arc);
-        const length = Math.hypot(x - CX, y - CY);
+        const at = pinAt(lane);
+        const [x, y] = project(at.bearing, at.arc);
+        const walked = valid ? Math.max(MIN_ARC, arcOfBlocks(lane.blocks)) : 0;
+        const [endX, endY] = project(lane.bearing, walked);
+        const length = Math.hypot(endX - homeX, endY - homeY);
+        const angle = Math.atan2(endY - homeY, endX - homeX) / RAD;
         return (
           <g key={index}>
             {valid && (
-              <g transform={`translate(${CX} ${CY}) rotate(${bearing - 90})`}>
+              <g transform={`translate(${homeX} ${homeY}) rotate(${angle})`}>
                 <path
                   data-road={index}
                   d={`M4 0H${length}`}

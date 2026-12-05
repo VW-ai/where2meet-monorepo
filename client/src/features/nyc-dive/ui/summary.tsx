@@ -61,6 +61,7 @@ import {
   zoneTo,
   type Lane,
 } from './walk-map';
+import { fromHome, laneBearings } from './globe';
 
 const Table3d = dynamic(() => import('./street-3d/table-canvas'), { ssr: false });
 const Globe3d = dynamic(() => import('./street-3d/globe-summary-canvas'), { ssr: false });
@@ -215,12 +216,12 @@ function Street({ index, result }: { index: number; result: RoundResult | undefi
   );
 }
 
-function laneOf(result: RoundResult | undefined): Lane {
+function laneOf(result: RoundResult | undefined, bearing: number): Lane {
   if (!result) return null;
   const { answer } = result;
-  return answer.status === 'valid'
-    ? { color: tierOf(answer.blocks).color, blocks: answer.blocks }
-    : { miss: true };
+  if (answer.status !== 'valid') return { miss: true, bearing };
+  const at = answer.location && fromHome(answer.location);
+  return { color: tierOf(answer.blocks).color, blocks: answer.blocks, bearing, at };
 }
 
 function WalkMap({
@@ -236,9 +237,11 @@ function WalkMap({
   const world = dive.rounds.some(isWorldRound);
   const [scene3d, fallBack] = useScene3d();
   const [shown3d, setShown3d] = useState(false);
-  const lanes = dive.rounds.map((round) =>
-    laneOf(results.find((result) => result.roundId === round.id))
+  const answered = dive.rounds.map((round) =>
+    results.find((result) => result.roundId === round.id)
   );
+  const bearings = laneBearings(answered.map((result) => result?.answer.location ?? null));
+  const lanes = answered.map((result, index) => laneOf(result, bearings[index] ?? 0));
   const Board3d = world ? Globe3d : Table3d;
   return (
     <div className="relative mt-4 overflow-hidden rounded-[22px] bg-[#fffdfa] shadow-[0_2px_14px_rgba(23,37,45,0.08)]">

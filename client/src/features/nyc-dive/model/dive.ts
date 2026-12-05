@@ -69,19 +69,26 @@ export interface PackSummary {
 const MISS_REASONS = ['area', 'type', 'borough', 'reviews', 'rating', 'country'] as const;
 export type MissReason = (typeof MISS_REASONS)[number];
 
+/** Where an answer is: the place itself, or a country's centroid. */
+export interface Located {
+  location: { lat: number; lng: number } | null;
+}
+
 /** A country answer's placeId is its ISO code, which is no place to meet. */
-export type DiveAnswer =
-  | { status: 'valid'; placeId: string; name: string; picks: number; blocks: number }
-  | {
-      status: 'miss';
-      reason: MissReason;
-      need: string;
-      placeId: string;
-      name: string;
-      reviewCount: number;
-      rating: number | null;
-      borough: string | null;
-    };
+export type DiveAnswer = Located &
+  (
+    | { status: 'valid'; placeId: string; name: string; picks: number; blocks: number }
+    | {
+        status: 'miss';
+        reason: MissReason;
+        need: string;
+        placeId: string;
+        name: string;
+        reviewCount: number;
+        rating: number | null;
+        borough: string | null;
+      }
+  );
 
 export interface RoundResult {
   roundId: string;
@@ -201,11 +208,17 @@ export function parsePacks(body: unknown): PackSummary[] {
   );
 }
 
+function parseLocation(value: unknown): Located['location'] {
+  if (!isObject(value) || !isNumber(value.lat) || !isNumber(value.lng)) return null;
+  return { lat: value.lat, lng: value.lng };
+}
+
 function parseAnswer(value: unknown): DiveAnswer | null {
   if (!isObject(value) || !isString(value.placeId) || !isString(value.name)) return null;
   const { placeId, name } = value;
+  const location = parseLocation(value.location);
   if (value.status === 'valid' && isNumber(value.picks) && isNumber(value.depth)) {
-    return { status: 'valid', placeId, name, picks: value.picks, blocks: value.depth };
+    return { status: 'valid', placeId, name, picks: value.picks, blocks: value.depth, location };
   }
   const reason = oneOf(MISS_REASONS, value.reason);
   if (value.status === 'miss' && reason && isNumber(value.reviewCount)) {
@@ -218,6 +231,7 @@ function parseAnswer(value: unknown): DiveAnswer | null {
       reviewCount: value.reviewCount,
       rating: isNumber(value.rating) ? value.rating : null,
       borough: isString(value.borough) ? value.borough : null,
+      location,
     };
   }
   return null;

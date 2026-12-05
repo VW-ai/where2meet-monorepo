@@ -20,6 +20,7 @@ import {
 import { FarLayer, MidLayer, NearLayer } from './street-scene';
 import { WalkingCat } from './walking-cat';
 import { WorldLayer } from './world-scene';
+import type { GlobePin } from './globe';
 
 const Street3d = dynamic(() => import('./street-3d/street-canvas'), { ssr: false });
 const Globe3d = dynamic(() => import('./street-3d/globe-canvas'), { ssr: false });
@@ -125,7 +126,8 @@ function Puff({ index, sniff }: { index: number; sniff: MotionValue<number> }) {
 export function StreetStrip({
   world,
   home,
-  lanes,
+  bearings,
+  pins,
   pose,
   trail,
   marks,
@@ -134,7 +136,8 @@ export function StreetStrip({
 }: {
   world: boolean;
   home: number;
-  lanes: number;
+  bearings: readonly number[];
+  pins: readonly GlobePin[];
   pose: CatPose;
   trail: Trail | null;
   marks: readonly Mark[];
@@ -240,7 +243,8 @@ export function StreetStrip({
           sniffing={sniffing}
           idleKey={idleKey}
           lane={home}
-          lanes={lanes}
+          bearings={bearings}
+          pins={pins}
           onShown={() => setShownKind(kind)}
           onLost={() => {
             setShownKind(null);

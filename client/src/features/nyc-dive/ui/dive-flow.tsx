@@ -23,6 +23,7 @@ import {
   type RoundResult,
 } from '../model/dive';
 import { AnswerDock } from './answer-dock';
+import { fromHome, laneBearings, type GlobePin } from './globe';
 import { restPose, useCatPose } from './cat-pose';
 import { Hud } from './hud';
 import { Reveal } from './reveal';
@@ -62,6 +63,14 @@ function markOf(result: RoundResult, lane: number): Mark[] {
       spot: blocks === 0 ? STAMP_SPOT : spotOf(blocks),
       color: tierOf(blocks).color,
     },
+  ];
+}
+
+function pinOf(result: RoundResult): GlobePin[] {
+  const { answer } = result;
+  if (answer.status !== 'valid' || !answer.location) return [];
+  return [
+    { key: result.roundId, color: tierOf(answer.blocks).color, ...fromHome(answer.location) },
   ];
 }
 
@@ -152,6 +161,10 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
       )
     );
   const shownRound = dive.rounds[shownIndex];
+  const bearings = laneBearings(
+    dive.rounds.map((round) => resultOf(round)?.answer.location ?? null)
+  );
+  const pins = (results ?? []).flatMap(pinOf);
 
   return (
     <MotionConfig reducedMotion="user" transition={reduce ? INSTANT : undefined}>
@@ -190,7 +203,8 @@ export function DiveFlow({ dive, heading }: { dive: Dive; heading: ReactNode }) 
                 <StreetStrip
                   world={shownRound ? isWorldRound(shownRound) : false}
                   home={shownIndex}
-                  lanes={dive.rounds.length}
+                  bearings={bearings}
+                  pins={pins}
                   pose={pose}
                   trail={revealing && trailOf(revealing)}
                   marks={marks}

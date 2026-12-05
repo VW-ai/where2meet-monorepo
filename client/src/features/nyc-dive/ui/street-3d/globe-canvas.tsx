@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { CatPose } from '../cat-pose';
+import type { GlobePin } from '../globe';
 import type { Mark, Trail } from '../street-strip';
 import { createGlobeStage, type GlobeStage } from './globe-stage';
 import { useStageCanvas } from './use-stage-canvas';
@@ -13,7 +14,8 @@ export default function GlobeCanvas({
   sniffing,
   idleKey,
   lane,
-  lanes,
+  bearings,
+  pins,
   onShown,
   onLost,
 }: {
@@ -23,7 +25,8 @@ export default function GlobeCanvas({
   sniffing: boolean;
   idleKey: string | null;
   lane: number;
-  lanes: number;
+  bearings: readonly number[];
+  pins: readonly GlobePin[];
   onShown: () => void;
   onLost: () => void;
 }) {
@@ -31,7 +34,7 @@ export default function GlobeCanvas({
   const [ready, setReady] = useState(false);
   const canvas = useStageCanvas(
     (node, events) => {
-      const created = createGlobeStage(node, pose, lanes, events);
+      const created = createGlobeStage(node, pose, bearings, events);
       stage.current = created;
       return created;
     },
@@ -40,8 +43,8 @@ export default function GlobeCanvas({
   );
 
   useEffect(() => {
-    stage.current?.setScene({ trail, marks, sniffing, idleKey, lane, lanes });
-  }, [trail, marks, sniffing, idleKey, lane, lanes]);
+    stage.current?.setScene({ trail, marks, pins, sniffing, idleKey, lane, bearings });
+  }, [trail, marks, pins, sniffing, idleKey, lane, bearings]);
 
   return (
     <>
