@@ -1,5 +1,6 @@
+import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { coverCredit, type Photo } from '../photos';
+import { coverCredit, creditLine, LICENSES, type License, type Photo } from '../photos';
 
 function photo(author: string, license: Photo['credit']['license']): Photo {
   return {
@@ -27,6 +28,30 @@ describe('coverCredit', () => {
     expect(coverCredit(photo('Phi', 'CC0'))).toBe('Phi, CC0');
     expect(coverCredit(photo('Ypsilonatshared', 'Public domain'))).toBe(
       'Ypsilonatshared, Public domain'
+    );
+  });
+});
+
+describe('coverCredit properties', () => {
+  it('#51: adds "cropped" exactly when the license asks for attribution', () => {
+    const licenses = Object.keys(LICENSES) as License[];
+    fc.assert(
+      fc.property(
+        fc.string({ unit: 'grapheme', minLength: 1, maxLength: 30 }),
+        fc.constantFrom(...licenses),
+        fc.boolean(),
+        (author, license, cropped) => {
+          const credited = {
+            ...photo(author, license),
+            credit: { ...photo(author, license).credit, cropped },
+          };
+          expect(coverCredit(credited)).toBe(
+            LICENSES[license].attribution
+              ? `${creditLine(credited)}, cropped`
+              : creditLine(credited)
+          );
+        }
+      )
     );
   });
 });
