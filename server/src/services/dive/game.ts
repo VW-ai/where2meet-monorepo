@@ -85,7 +85,11 @@ export function judgeCountry(question: CountryQuestion, countryCode: string): Ve
 }
 
 const FULLY_POPULAR_REVIEW_MULTIPLE = 20;
-const CROWD_HALF_WEIGHT = 30;
+/**
+ * How fast the crowd's share takes over from the review-count guess, in answers after the
+ * first. At 2.5 the crowd weighs 0.80 by 5 answers, 0.94 by 8 and 0.97 by 10.
+ */
+const CROWD_TAKEOVER_ANSWERS = 2.5;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -98,8 +102,9 @@ function reviewPrior(reviewCount: number, minReviews: number): number {
   return 1 - popularity;
 }
 
+/** A lone first answer says nothing about the crowd, so it weighs nothing until a second arrives. */
 function crowdWeight(validTotal: number): number {
-  return validTotal / (validTotal + CROWD_HALF_WEIGHT);
+  return 1 - Math.exp(-Math.max(0, validTotal - 1) / CROWD_TAKEOVER_ANSWERS);
 }
 
 export function diveDepth({
