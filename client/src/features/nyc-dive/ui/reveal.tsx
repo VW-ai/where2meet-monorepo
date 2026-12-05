@@ -37,8 +37,15 @@ const HIDDEN = { opacity: 0 };
 
 export const primaryButton = `inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-[16px] bg-[#bc3942] px-4 text-[16px] font-semibold text-white hover:brightness-110 ${focusRing}`;
 
+/** Below this many answers, being the only one says more about the hour than the place. */
+const CROWD_ANSWERS = 5;
+
 function picksLine(answer: Extract<DiveAnswer, { status: 'valid' }>, validTotal: number) {
-  if (answer.picks === 1) return 'Only you picked this.';
+  if (answer.picks === 1) {
+    return validTotal < CROWD_ANSWERS
+      ? 'You’re one of the first cats here.'
+      : 'Only you picked this.';
+  }
   const others = answer.picks - 1;
   return `${others} other ${others === 1 ? 'cat' : 'cats'} picked this too, out of ${validTotal}.`;
 }
