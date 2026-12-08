@@ -45,8 +45,8 @@ export default function ClaimOrganizerPage() {
             </h1>
             <div className="rounded-[28px] bg-white p-5 shadow-[0_4px_24px_rgba(23,37,45,0.1)] sm:p-6">
               <p className="text-sm leading-relaxed text-[#666b73]">
-                Organizer links work once and expire after 7 days. You can still open the meeting
-                as a guest, or ask your assistant to make a new one.
+                Organizer links work once and expire after 7 days. You can still open the meeting as
+                a guest, or ask your assistant to make a new one.
               </p>
               <div className="mt-4">
                 <Link href={`/meet/${id}`} className={button}>
