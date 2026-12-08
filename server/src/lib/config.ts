@@ -66,6 +66,9 @@ const envSchema = z.object({
   AMAP_WEB_SERVICE_KEY: z.string().default(""),
   AMAP_TIMEOUT_MS: stringToNumber(5000).pipe(z.number().min(100).max(30000)),
 
+  // Paid venue searches the public MCP endpoint may make per UTC day, across all callers.
+  MCP_DAILY_SEARCH_BUDGET: stringToNumber(200).pipe(z.number().int().min(0)),
+
   // Google sign-in. Empty disables POST /api/auth/google.
   GOOGLE_OAUTH_CLIENT_ID: z.string().default(""),
 

@@ -1048,3 +1048,13 @@ The one source is NYC Parks Public Events, Upcoming 14 Days (NYC Open Data `w3wp
 
 #### Test Summary
 - New: `tests/services/nyu-events.test.ts` (11), `tests/migrations/add-free-event-audience.test.ts` (3); `tests/free-events.test.ts` gained the audience filter cases.
+
+---
+
+## 2026-12-08
+
+### Public MCP endpoint for AI agents (issue #257, PR 1 of 3)
+`POST /mcp` serves the Model Context Protocol (stateless Streamable HTTP, `@modelcontextprotocol/server` v2) so Claude, ChatGPT and coding agents can call Where2Meet. One tool so far: `find_meeting_spot` takes 2-10 origins (address or lat/lng) and what kind of place, geocodes them, searches around their minimum enclosing circle, and ranks venues so the person who travels furthest travels least. No login. Spend is bounded by a per-IP route limit (60/min) and a global daily budget in Redis (`MCP_DAILY_SEARCH_BUDGET`, default 200 searches, fails closed when Redis is down). GET and DELETE answer 405. Code lives in `src/mcp/`.
+
+#### Test Summary
+- New: `tests/mcp.test.ts` (5) drives the endpoint with the real MCP client over HTTP; `tests/rate-limits.test.ts` gained the `/mcp` limit.
