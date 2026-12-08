@@ -31,7 +31,8 @@ export class AppError extends Error {
 
     // Maintains proper stack trace for where error was thrown
     Error.captureStackTrace(this, this.constructor);
-    Object.setPrototypeOf(this, AppError.prototype);
+    // new.target keeps subclasses (e.g. AddressNotFoundError) matchable with instanceof.
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 

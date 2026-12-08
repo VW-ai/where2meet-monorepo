@@ -180,6 +180,6 @@ export async function findMeetingSpot(
     venues: rankByFairness(places, origins, args.limit),
     attribution: "Venue data from Google Maps. Distances are straight-line.",
     planWithGroup:
-      "To let the group vote on these and share one link, create a meetup at https://www.where2meet.org",
+      "To let the group see live travel times, vote and share one link, call create_meetup with the same people.",
   };
 }
