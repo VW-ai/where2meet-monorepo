@@ -1066,3 +1066,6 @@ The one source is NYC Parks Public Events, Upcoming 14 Days (NYC Open Data `w3wp
 
 #### Test Summary
 - `tests/mcp.test.ts` (+2): the meeting opens from the share link with everyone in it, the organizer link works once and gives an organizer token; a bad address leaves no meeting behind.
+
+### MCP at www.where2meet.org/mcp (issue #257, PR 3 of 3)
+The web app proxies `/mcp` to this API (client `src/app/mcp/route.ts`), forwarding the caller's IP with the shared proxy secret so the per-IP limit still sees each caller. The transport now answers plain JSON (`enableJsonResponse`) so replies pass through the proxy and Cloudflare without SSE. Tool copy follows the site's positioning rule (no "fair", no "meet in the middle").

@@ -28,7 +28,7 @@ const logger = createLogger("Mcp");
 const SERVER_INFO = { name: "where2meet", title: "Where2Meet", version: "1.0.0" };
 
 const INSTRUCTIONS =
-  "Where2Meet finds a fair place for a group to meet. Use find_meeting_spot with " +
+  "Where2Meet finds a place that is convenient for everyone in a group. Use find_meeting_spot with " +
   "where each person starts and what kind of place they want. Use create_meetup to " +
   "make a shared meeting page the group can open, compare travel times on and vote in.";
 
@@ -84,7 +84,7 @@ export function createWhere2MeetMcpServer(db: PrismaClient): McpServer {
     {
       title: "Find a meeting spot",
       description:
-        "Find a fair place for 2-10 people to meet. Give where each person starts " +
+        "Find a place convenient for all of 2-10 people. Give where each person starts " +
         "(address or lat/lng) and what kind of place they want. Returns the group's " +
         "midpoint and venues ranked so the person travelling furthest travels least, " +
         "with each person's straight-line distance.",
@@ -135,7 +135,12 @@ export function mcpRoutes(fastify: FastifyInstance): void {
     { config: RATE_LIMITS.mcp },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const server = createWhere2MeetMcpServer(fastify.db);
-      const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+      // Plain JSON replies: no tool streams progress, and JSON passes cleanly
+      // through the www.where2meet.org/mcp proxy and Cloudflare.
+      const transport = new NodeStreamableHTTPServerTransport({
+        sessionIdGenerator: undefined,
+        enableJsonResponse: true,
+      });
       reply.raw.on("close", () => {
         void transport.close();
         void server.close();
