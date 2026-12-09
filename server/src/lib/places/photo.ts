@@ -7,6 +7,7 @@
  */
 
 import { config, publicApiUrl } from "../config.js";
+import { cachePhotoLocation, getCachedPhotoLocation } from "./cache.js";
 
 export const PHOTO_WIDTH = 400;
 
@@ -34,13 +35,22 @@ export function publicPhotoUrl(storedUrl: string | null): string | null {
 }
 
 /**
- * Asks Google where a photo lives. Google answers with a redirect to an
- * image host that needs no key. Returns null when Google has no such photo.
+ * Where a photo lives, from the cache or else from Google. Google answers with
+ * a redirect to an image host that needs no key. Returns null when Google has
+ * no such photo.
  */
 export async function resolvePlacePhoto(
   photoReference: string,
   maxWidth: number
 ): Promise<string | null> {
+  const cached = await getCachedPhotoLocation(photoReference, maxWidth);
+  if (cached) return cached;
+  const location = await askGoogleForPhoto(photoReference, maxWidth);
+  if (location) await cachePhotoLocation(photoReference, maxWidth, location);
+  return location;
+}
+
+async function askGoogleForPhoto(photoReference: string, maxWidth: number): Promise<string | null> {
   const params = new URLSearchParams({
     photoreference: photoReference,
     maxwidth: String(maxWidth),
