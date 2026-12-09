@@ -3,13 +3,14 @@ import { shortAddress, type PlaceSummary } from './places';
 
 const PHOTO_MAX_WIDTH = 640;
 
-/** Only what a card shows, since Google bills by field. */
+/**
+ * Only what a card shows, since Google bills by field. Asking for rating would move every
+ * call to the Enterprise SKU ($20 per 1,000, 1,000 free a month) from Pro (5,000 free).
+ */
 const CARD_FIELDS = [
   'id',
   'displayName',
   'photos',
-  'rating',
-  'userRatingCount',
   'formattedAddress',
   'googleMapsURI',
   'primaryTypeDisplayName',
@@ -44,10 +45,6 @@ function toPlaceSummary(place: google.maps.places.Place): PlaceSummary[] {
       mapsUrl: place.googleMapsURI,
       type: place.primaryTypeDisplayName ?? null,
       address: place.formattedAddress ? shortAddress(place.formattedAddress) : null,
-      rating:
-        place.rating != null && place.userRatingCount
-          ? { value: place.rating, count: place.userRatingCount }
-          : null,
       photo: photo
         ? {
             url: photo.getURI({ maxWidth: PHOTO_MAX_WIDTH }),

@@ -20,7 +20,7 @@ type Lookup = { status: 'waiting' } | { status: 'done'; found: ReadonlyMap<strin
 
 /**
  * The editor's picks for a post. Labels and notes render on the server; each card's
- * photo, type, rating, address and Maps link load live from Google near the viewport
+ * photo, type, address and Maps link load live from Google near the viewport
  * and are never stored, per Google's terms. Each card links to a plan that starts at its place.
  */
 export function CuratedPlaces({
@@ -76,7 +76,7 @@ export function CuratedPlaces({
         {title}
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-[#666b73]">
-        Chosen by the Where2Meet team. Photos, ratings and addresses load live from Google Maps.
+        Chosen by the Where2Meet team. Photos and addresses load live from Google Maps.
       </p>
       <ul className={cardList}>
         {places.map((place) => {
