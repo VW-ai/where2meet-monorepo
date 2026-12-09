@@ -1,5 +1,5 @@
 /**
- * The find_meeting_spot tool: a fair midpoint for a group and venues around it.
+ * The find_meeting_spot tool: the middle of a group and the venues around it that are easiest for everyone.
  * @module mcp/findMeetingSpot
  */
 
@@ -120,9 +120,9 @@ async function resolveOrigins(origins: FindMeetingSpotArgs["origins"]): Promise<
  * @param places - Search results
  * @param origins - Resolved starting points
  * @param limit - How many to keep
- * @returns The fairest venues first
+ * @returns Venues with the shortest longest trip first
  */
-export function rankByFairness(
+export function rankByLongestTrip(
   places: PlaceResult[],
   origins: ResolvedOrigin[],
   limit: number
@@ -149,7 +149,7 @@ export function rankByFairness(
 }
 
 /**
- * Finds the midpoint of the group and the fairest venues of the asked kind around it.
+ * Finds the midpoint of the group and the venues of the asked kind around it whose longest trip is shortest.
  * @param db - Prisma client
  * @param args - Validated tool input
  * @returns Midpoint, origins and ranked venues
@@ -177,7 +177,7 @@ export async function findMeetingSpot(
   return {
     midpoint: mec.center,
     origins: origins.map((o) => ({ name: o.name, address: o.address, ...o.point })),
-    venues: rankByFairness(places, origins, args.limit),
+    venues: rankByLongestTrip(places, origins, args.limit),
     attribution: "Venue data from Google Maps. Distances are straight-line.",
     planWithGroup:
       "To let the group see live travel times, vote and share one link, call create_meetup with the same people.",

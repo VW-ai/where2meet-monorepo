@@ -23,6 +23,8 @@ How it works:
 4. Select a place to see every person's travel time and route on the map, then like the places you would go to.
 5. The organizer picks the final place from the group's shortlist.
 
+AI assistants and agents can use Where2Meet through its MCP server at https://www.where2meet.org/mcp (Streamable HTTP, no account or key). Tools: find_meeting_spot (places near 2-10 starting points, ranked so the longest trip is shortest) and create_meetup (a meeting page with a share link and a one-time organizer link).
+
 Contact: email ${SITE_CONFIG.email}. The team replies within a couple of days.
 
 ## Pages
@@ -32,6 +34,7 @@ Contact: email ${SITE_CONFIG.email}. The team replies within a couple of days.
 - [Blog](https://www.where2meet.org/blog): Guides to planning where to meet with friends, family and coworkers.
 - [About](https://www.where2meet.org/about): What Where2Meet is, why it exists and who makes it.
 - [Contact](https://www.where2meet.org/contact): How to reach the Where2Meet team.
+- [AI assistants](https://www.where2meet.org/developers): Connect Where2Meet to Claude, ChatGPT, Claude Code or Cursor over MCP.
 - [Privacy](https://www.where2meet.org/privacy): What Where2Meet collects when you plan a meeting, who can see it, which services process it, and how to delete it.
 `;
 
