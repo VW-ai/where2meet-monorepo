@@ -15,7 +15,13 @@ import { config } from "../lib/config.js";
 import { createLogger } from "../lib/logger.js";
 import { RATE_LIMITS } from "../lib/rateLimits.js";
 import { takeDailySlot } from "./budget.js";
-import { FindMeetingSpotInput, ToolInputError, findMeetingSpot } from "./findMeetingSpot.js";
+import { CreateMeetupInput, createMeetup, type CreateMeetupArgs } from "./createMeetup.js";
+import {
+  FindMeetingSpotInput,
+  ToolInputError,
+  findMeetingSpot,
+  type FindMeetingSpotArgs,
+} from "./findMeetingSpot.js";
 
 const logger = createLogger("Mcp");
 
@@ -23,7 +29,8 @@ const SERVER_INFO = { name: "where2meet", title: "Where2Meet", version: "1.0.0" 
 
 const INSTRUCTIONS =
   "Where2Meet finds a fair place for a group to meet. Use find_meeting_spot with " +
-  "where each person starts and what kind of place they want.";
+  "where each person starts and what kind of place they want. Use create_meetup to " +
+  "make a shared meeting page the group can open, compare travel times on and vote in.";
 
 const OVER_BUDGET =
   "Where2Meet has reached its daily limit for AI requests. Try again tomorrow, " +
@@ -31,6 +38,37 @@ const OVER_BUDGET =
 
 function textResult(text: string, isError = false) {
   return { content: [{ type: "text" as const, text }], isError };
+}
+
+/**
+ * Wraps a tool that may spend Google quota: takes a budget slot first, logs the call,
+ * and turns errors into tool results the agent can read.
+ * @param tool - Tool name, for logs
+ * @param failure - Message for unexpected errors
+ * @param run - The tool's work
+ * @returns An MCP tool callback
+ */
+function paidTool<Args>(tool: string, failure: string, run: (args: Args) => Promise<object>) {
+  return async (args: Args) => {
+    if (!(await takeDailySlot("search", config.MCP_DAILY_SEARCH_BUDGET))) {
+      logger.warn({ tool }, "MCP daily search budget spent");
+      return textResult(OVER_BUDGET, true);
+    }
+    try {
+      const result = await run(args);
+      logger.info({ tool }, "MCP tool call");
+      return {
+        content: [{ type: "text" as const, text: JSON.stringify(result) }],
+        structuredContent: result as Record<string, unknown>,
+      };
+    } catch (err) {
+      if (err instanceof ToolInputError) {
+        return textResult(err.message, true);
+      }
+      logger.error({ err, tool }, "MCP tool failed");
+      return textResult(failure, true);
+    }
+  };
 }
 
 /**
@@ -53,29 +91,29 @@ export function createWhere2MeetMcpServer(db: PrismaClient): McpServer {
       inputSchema: FindMeetingSpotInput,
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
-    async (args) => {
-      if (!(await takeDailySlot("search", config.MCP_DAILY_SEARCH_BUDGET))) {
-        logger.warn({ tool: "find_meeting_spot" }, "MCP daily search budget spent");
-        return textResult(OVER_BUDGET, true);
-      }
-      try {
-        const result = await findMeetingSpot(db, args);
-        logger.info(
-          { tool: "find_meeting_spot", origins: args.origins.length, venues: result.venues.length },
-          "MCP tool call"
-        );
-        return {
-          content: [{ type: "text" as const, text: JSON.stringify(result) }],
-          structuredContent: result as unknown as Record<string, unknown>,
-        };
-      } catch (err) {
-        if (err instanceof ToolInputError) {
-          return textResult(err.message, true);
-        }
-        logger.error({ err, tool: "find_meeting_spot" }, "MCP tool failed");
-        return textResult("Where2Meet could not search right now. Please try again shortly.", true);
-      }
-    }
+    paidTool(
+      "find_meeting_spot",
+      "Where2Meet could not search right now. Please try again shortly.",
+      (args: FindMeetingSpotArgs) => findMeetingSpot(db, args)
+    )
+  );
+
+  server.registerTool(
+    "create_meetup",
+    {
+      title: "Create a meetup",
+      description:
+        "Create a Where2Meet meeting page for 2-10 people. Returns shareUrl for the " +
+        "group (each person sees travel times and votes on places) and organizerUrl, a " +
+        "one-time link for the person who asked, which makes them the organizer.",
+      inputSchema: CreateMeetupInput,
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    },
+    paidTool(
+      "create_meetup",
+      "Where2Meet could not create the meetup. Please try again shortly.",
+      (args: CreateMeetupArgs) => createMeetup(db, args)
+    )
   );
 
   return server;

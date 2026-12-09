@@ -41,14 +41,30 @@ model Event {
   createdAt        DateTime    @default(now()) @map("created_at")
   updatedAt        DateTime    @updatedAt @map("updated_at")
 
-  participants  Participant[]
-  votes         Vote[]
-  userEvents    UserEvent[]
-  meetingVisits MeetingVisit[]
-  venueSearches VenueSearch[]
+  participants    Participant[]
+  votes           Vote[]
+  userEvents      UserEvent[]
+  meetingVisits   MeetingVisit[]
+  venueSearches   VenueSearch[]
+  organizerClaims OrganizerClaim[]
 
   @@index([createdAt])
   @@map("event")
+}
+
+// One-time link that makes whoever opens it the organizer of an event created
+// for them by an AI agent (POST /mcp create_meetup). Only the code's hash is kept.
+model OrganizerClaim {
+  codeHash  String    @id @map("code_hash") @db.VarChar(64)
+  eventId   String    @map("event_id") @db.VarChar(64)
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@map("organizer_claim")
 }
 
 // Participant - People joining an event with their location

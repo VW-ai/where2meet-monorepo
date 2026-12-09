@@ -33,6 +33,7 @@ vi.mock("../src/lib/maps.js", async () => {
 import { buildServer } from "../src/server.js";
 import { config } from "../src/lib/config.js";
 import { redis } from "../src/lib/redis.js";
+import { prisma } from "../src/lib/prisma.js";
 import { textSearchPlaces, type PlaceResult } from "../src/lib/places/index.js";
 
 function place(placeId: string, lng: number): PlaceResult {
@@ -135,6 +136,61 @@ describe("MCP endpoint", () => {
     expect(result.content).toEqual([
       { type: "text", text: 'Could not find the address "Atlantis" for Cy.' },
     ]);
+    await client.close();
+  });
+
+  it("creates a meetup the group can open and the asker can take over once", async () => {
+    const client = await connect();
+    const result = await client.callTool({
+      name: "create_meetup",
+      arguments: { title: "Friday coffee", people: twoFriends.origins },
+    });
+    expect(result.isError).toBeFalsy();
+    const links = result.structuredContent as { shareUrl: string; organizerUrl: string };
+    await client.close();
+
+    const shortCode = new URL(links.shareUrl).pathname.split("/").pop() ?? "";
+    const { id } = (
+      await server.inject({ method: "GET", url: `/api/events/short/${shortCode}` })
+    ).json<{ id: string }>();
+    const event = (await server.inject({ method: "GET", url: `/api/events/${id}` })).json<{
+      participants: { name: string }[];
+    }>();
+    expect(event.participants.map((p) => p.name)).toEqual(expect.arrayContaining(["Ana", "Bo"]));
+
+    const organizerUrl = new URL(links.organizerUrl);
+    expect(organizerUrl.pathname).toBe(`/meet/${id}/claim`);
+    const claim = () =>
+      server.inject({
+        method: "POST",
+        url: `/api/events/${id}/organizer-claim`,
+        payload: { code: organizerUrl.hash.slice(1) },
+      });
+    const first = await claim();
+    const { participantToken } = first.json<{ participantToken: string }>();
+    const me = await server.inject({
+      method: "GET",
+      url: `/api/events/${id}/me`,
+      headers: { authorization: `Bearer ${participantToken}` },
+    });
+    expect(me.json<{ isOrganizer: boolean }>().isOrganizer).toBe(true);
+    expect((await claim()).statusCode).toBe(404);
+  });
+
+  it("leaves no meetup behind when an address cannot be found", async () => {
+    const title = `Lost ${String(Date.now())}`;
+    const client = await connect();
+    const result = await client.callTool({
+      name: "create_meetup",
+      arguments: {
+        title,
+        people: [twoFriends.origins[0], { name: "Cy", address: "Atlantis" }],
+      },
+    });
+    expect(result.content).toEqual([
+      { type: "text", text: 'Could not find the address "Atlantis" for Cy.' },
+    ]);
+    expect(await prisma.event.count({ where: { title } })).toBe(0);
     await client.close();
   });
 

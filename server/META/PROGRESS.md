@@ -1058,3 +1058,11 @@ The one source is NYC Parks Public Events, Upcoming 14 Days (NYC Open Data `w3wp
 
 #### Test Summary
 - New: `tests/mcp.test.ts` (5) drives the endpoint with the real MCP client over HTTP; `tests/rate-limits.test.ts` gained the `/mcp` limit.
+
+### MCP create_meetup and one-time organizer links (issue #257, PR 2 of 3)
+`create_meetup` makes a meeting for 2-10 people (title, optional time and IANA zone), adds them, and returns `shareUrl` (`/m/<code>`) plus `organizerUrl` (`/meet/<id>/claim#<code>`). The organizer token only lives in the creating browser, so the agent gets no token; instead `organizer_claim` (migration `20261208120000_add_organizer_claim`) keeps the SHA-256 of a 192-bit single-use code that expires in 7 days. `POST /api/events/:id/organizer-claim {code}` spends it and rotates the organizer participant's token. If an address cannot be found, the half-made meeting is deleted. Both MCP tools share the daily budget. `PUBLIC_WEB_URL` (default https://www.where2meet.org) builds the links.
+
+`AppError` now sets the prototype from `new.target`; it used `AppError.prototype`, so `instanceof AddressNotFoundError` (and every other subclass) was always false.
+
+#### Test Summary
+- `tests/mcp.test.ts` (+2): the meeting opens from the share link with everyone in it, the organizer link works once and gives an organizer token; a bad address leaves no meeting behind.
