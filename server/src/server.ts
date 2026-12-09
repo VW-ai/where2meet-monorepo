@@ -34,6 +34,7 @@ import { placesRoutes } from "./routes/places.js";
 import { freeEventRoutes } from "./routes/free-events.js";
 import { themeSubmissionRoutes } from "./routes/theme-submissions.js";
 import { rateLimitKey } from "./lib/rateLimitKey.js";
+import { mcpRoutes } from "./mcp/server.js";
 import { createGoogleIdTokenVerifier, type GoogleIdTokenVerifier } from "./lib/googleIdToken.js";
 
 /**
@@ -191,6 +192,7 @@ export async function buildServer({
   await server.register(placesRoutes);
   await server.register(freeEventRoutes);
   await server.register(themeSubmissionRoutes);
+  await server.register(mcpRoutes);
 
   return server;
 }
