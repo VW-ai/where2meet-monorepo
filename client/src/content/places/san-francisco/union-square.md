@@ -3,10 +3,10 @@ name: Union Square
 center:
   lat: 37.7879
   lng: -122.4074
-updated_at: 2026-10-23
+updated_at: 2026-12-12
 seo:
-  title: Where to meet up in Union Square
-  description: Meet on the plaza's Powell Street steps or at the cable car turnaround. Powell St has BART and Muni Metro below, and the 38 Geary runs around the clock.
+  title: Where to meet in Union Square, San Francisco
+  description: Choose a hotel entrance, a table near the theaters or a corner of the plaza. Plan the short walk from Powell Street to Union Square in San Francisco.
 image:
   file_name: powell-market-cable-car-turnaround-union-square.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cablecar_turnaround.San_Francisco._%2815530398240%29.jpg/1280px-Cablecar_turnaround.San_Francisco._%2815530398240%29.jpg
@@ -20,25 +20,12 @@ image:
   cropped: false
 ---
 
-Union Square is San Francisco's main shopping district, with department stores, hotels and theaters around a plaza between Geary, Powell, Post and Stockton Streets. It suits plans that mix errands and food, like lunch between shops, drinks before a show in the Theater District or a weekend meetup with friends from out of town who are staying at a nearby hotel.
+Name the hotel as well as the square. For a family arriving with luggage, the front desk can be a much easier place to find each other than a busy corner of Geary Street.
 
-Two rail stations serve the square. BART and Muni Metro stop at Powell St under Market Street, a few blocks south, and the T Third has its own Union Square/Market Street station. That gives riders from the East Bay, the Peninsula and the western neighborhoods a train without a transfer.
-
-Spots that are easy to name in a plan:
-
-- the steps on the Powell Street side of the plaza
-- the cable car turnaround at Powell and Market Streets
-- Maiden Lane, the short street that runs east from the square to Kearny Street
-- the Market Street entrance of the Powell St station
+Pick [a table for the whole family](/blog/san-francisco/union-square/family-reunion-restaurants-union-square-sf) within walking distance of the lobby. For an evening out, leave time to get to the theater or try [a drink with a view](/blog/san-francisco/where-to-take-date-san-francisco) before dinner.
 
 ## Getting around
 
-- **Powell St** has four BART lines, as its [station page](https://www.bart.gov/stations/powl) shows. The J, K, L, M and N Muni Metro lines stop on the level above, as the [N Judah page](https://www.sfmta.com/routes/n-judah) and the other line pages list.
-- **Union Square/Market Street** is the T Third's station in the Central Subway. The T runs from 6 a.m. to midnight on weekdays and from 8 a.m. to midnight on weekends, as its [route page](https://www.sfmta.com/routes/t-third) says.
-- **The Powell-Hyde and Powell-Mason cable cars** start at Powell and Market and run from 7 a.m. to 11 p.m. daily, as the [Powell-Hyde page](https://www.sfmta.com/routes/powell-hyde-cable-car) says.
-- **The 38 Geary** stops at Geary and Powell and runs 24 hours a day, as its [route page](https://www.sfmta.com/routes/38-geary) says.
+From Market Street, take the walk up Powell from [the BART station](https://www.bart.gov/stations/powl) or arrive on the [T Third](https://www.sfmta.com/routes/t-third) at Union Square/Market Street. The [38 Geary](https://www.sfmta.com/routes/38-geary) serves the area too.
 
-Some of these change at night and on weekends:
-
-- BART starts at 6 a.m. on Saturdays and 8 a.m. on Sundays, and it stops around midnight every day, as its [schedules page](https://www.bart.gov/schedules) says. After 9 p.m. it runs three lines instead of five.
-- From 12 a.m. to 5 a.m., Muni's [Owl buses](https://www.sfmta.com/getting-around/muni/routes-stops/muni-owl-service-late-night-transportation) run every half hour. The 91 Owl covers the T Third's route at night, as the [91 Owl page](https://www.sfmta.com/routes/91-3rd-street19th-avenue-owl) shows, and the 38 Geary keeps running.
+After a show, look at [BART times](https://www.bart.gov/schedules) or [Muni's Owl buses](https://www.sfmta.com/getting-around/muni/routes-stops/muni-owl-service-late-night-transportation) before you choose a late supper.

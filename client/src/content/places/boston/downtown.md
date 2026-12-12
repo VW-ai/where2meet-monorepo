@@ -3,10 +3,10 @@ name: Downtown Boston
 center:
   lat: 42.3572
   lng: -71.0593
-updated_at: 2026-10-23
+updated_at: 2026-12-12
 seo:
-  title: Where to meet up in Downtown Boston
-  description: Park Street, Downtown Crossing, State and Government Center each have a different mix of T lines. Pick the one your group rides and a corner to name.
+  title: Where to meet in Downtown Boston
+  description: Meet at Boston Common, choose a table close to your train or walk toward the harbor. Find a Downtown Boston address everyone can reach.
 image:
   file_name: downtown-crossing-franklin-street-entrance-boston.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Downtown_Crossing_%22Franklin_Steps%22_entrance_April_2025.jpg/1280px-Downtown_Crossing_%22Franklin_Steps%22_entrance_April_2025.jpg
@@ -20,25 +20,12 @@ image:
   cropped: false
 ---
 
-Downtown Boston covers Downtown Crossing, Boston Common and the blocks around Faneuil Hall and Government Center. Offices, shops and the State House are all close together here, so it suits a lunch with coworkers, drinks after work, or a day out with friends who ride in on different lines.
+At the edge of Boston Common, the Park Street entrance is a good place to say hello to someone you haven't seen in a while. There's room to stand back from the stream of people coming up the stairs.
 
-Spots that are easy to name in a plan:
-
-- the Park Street station entrance at the corner of Boston Common
-- the pedestrian streets of Downtown Crossing, around Washington and Winter Streets
-- Quincy Market at Faneuil Hall Marketplace
-- City Hall Plaza, next to the Government Center station
-
-Several stations sit a few blocks apart, and each has a different mix of lines. Pick the spot by the line most of the group rides.
+Head down Winter Street for [a walk for two](/blog/boston/downtown/date-night-spots-downtown-boston). For [a day with the cousins](/blog/boston/downtown/family-reunion-ideas-downtown-boston), start closer to Quincy Market and work your way toward the boats. Save Union Street for [the last few people still out](/blog/boston/downtown/places-to-hang-out-downtown-boston).
 
 ## Getting around
 
-- **[Park Street](https://www.mbta.com/stops/place-pktrm)** has the Red Line and the Green Line's B, C, D and E branches. **Boylston**, the next Green Line stop south, has the same four branches.
-- **[Downtown Crossing](https://www.mbta.com/stops/place-dwnxg)** has the Red and Orange lines.
-- **State** has the Orange and Blue lines.
-- **Government Center** has the Blue Line and all four Green Line branches.
-- **Haymarket**, near Faneuil Hall, has the Orange Line and the Green Line's D and E branches.
+Arrive at [Park Street](https://www.mbta.com/stops/place-pktrm) on the Red or Green Line. For friends riding the Orange Line, [Downtown Crossing](https://www.mbta.com/stops/place-dwnxg) may save a change. Try State for a connection with the Blue Line.
 
-The subway closes overnight. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) gives typical hours of 5 a.m. to 1 a.m. Monday to Thursday, 5 a.m. to 2 a.m. on Friday and Saturday, and 6 a.m. to 1 a.m. on Sunday.
-
-Park Street, Downtown Crossing, State, Government Center and Haymarket are all on the guide's list of stations for the last connections of the night. Anyone changing lines on the way home should be at one of them by 12:35 a.m. Sunday to Thursday, or by 1:30 a.m. on Friday and Saturday.
+The [T's subway guide](https://www.mbta.com/guides/subway-guide) is worth a look before committing to a second stop late at night.

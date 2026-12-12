@@ -3,10 +3,10 @@ name: Harvard Square
 center:
   lat: 42.3733
   lng: -71.1190
-updated_at: 2026-10-23
+updated_at: 2026-12-12
 seo:
-  title: Where to meet up in Harvard Square
-  description: Meet at the station entrance, the Harvard Yard gates or Brattle Street in Cambridge. This page covers the Red Line and the buses that stop at Harvard.
+  title: Where to meet in Harvard Square, Cambridge
+  description: Start at a bookshop or take JFK Street down to the Charles. Pick a Harvard Square meeting point for friends arriving by bus, bike or Red Line train.
 image:
   file_name: harvard-square-shops-plaza-cambridge.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Harvard_Square%2C_Cambridge_MA.jpg/1280px-Harvard_Square%2C_Cambridge_MA.jpg
@@ -20,18 +20,12 @@ image:
   cropped: false
 ---
 
-Harvard Square is where Massachusetts Avenue, Brattle Street and JFK Street meet, beside Harvard Yard in Cambridge. Bookshops, cafes, restaurants and bars fill the blocks around it. It suits a coffee catch-up, a casual dinner, or a walk to the Charles River with friends coming from Cambridge, Somerville or the towns to the west.
+The square in Harvard Square is a busy convergence of streets. Choose a bookshop on Brattle Street and give your friend the small pleasure of browsing while they wait.
 
-Places that work as a meeting point:
-
-- the Harvard station entrance in the middle of the square
-- the gates of Harvard Yard on Massachusetts Avenue
-- Brattle Street, which runs west from the square
-- the riverbank along Memorial Drive, at the bottom of JFK Street
+For a walk, follow JFK Street toward the Charles and choose a bench by the river. If you're here with family, the Charles Hotel puts [a celebration over brunch](/blog/boston/where-to-have-baby-shower-boston) a few blocks away. For a working afternoon, look at [rooms on Church Street](/blog/boston/where-to-meet-team-meeting-boston).
 
 ## Getting around
 
-- **[Harvard](https://www.mbta.com/stops/place-harsq)** is on the Red Line. Park Street is four stops south, after Central, Kendall/MIT and Charles/MGH. To the north, the Red Line goes on to Porter, Davis and Alewife.
-- Many bus routes stop at Harvard station. They include the 66 to Nubian Station, the 71 to Watertown Square, the 77 to Arlington Heights, the 86 to Reservoir and the 96 to Medford Square.
+The Red Line stops at [Harvard](https://www.mbta.com/stops/place-harsq) between Central and Porter. Buses come in from several directions. Meet above ground on Massachusetts Avenue or outside the place you're going.
 
-The Red Line keeps the typical subway hours in the MBTA's [subway guide](https://www.mbta.com/guides/subway-guide). That's 5 a.m. to 1 a.m. Monday to Thursday, 5 a.m. to 2 a.m. on Friday and Saturday, and 6 a.m. to 1 a.m. on Sunday. Anyone who changes to another line downtown should reach Park Street or Downtown Crossing by 12:35 a.m. Sunday to Thursday, or by 1:30 a.m. on Friday and Saturday, to make the last connections.
+On a Sunday morning, check [first train times](https://www.mbta.com/guides/subway-guide) before you promise to be the one who gets the table.
