@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { LANGUAGE_TAGS, defineMessages } from '@/shared/lib/locale';
 import { CAT_HEAD, CAT_EYES, LOGO_POINTS } from '../lib/cat-paths';
 import {
   DURATIONS,
@@ -15,6 +16,10 @@ import './cat-portal.css';
 const COVER = '#faf8f3';
 const INK = '#141311';
 const PAPER = '#fffdf5';
+const messages = defineMessages({
+  en: { creating: 'Creating your meeting…', opening: 'Opening the map…' },
+  zh: { creating: '正在创建计划…', opening: '正在打开地图…' },
+});
 
 /**
  * Full-screen overlay for the create-meeting → map transition. Mounted once in
@@ -26,6 +31,8 @@ export function CatPortal() {
 }
 
 function PortalOverlay() {
+  const locale = usePortalStore((state) => state.locale);
+  const creating = usePortalStore((state) => state.createdAt === null);
   const maskId = `cat-portal-hole-${useId().replace(/:/g, '')}`;
   const [viewport, setViewport] = useState(() => ({
     width: window.innerWidth,
@@ -59,7 +66,6 @@ function PortalOverlay() {
     const geo: PortalGeometry = { ...base, kEnd: coverScale(svg, head, base) };
     let openAt: number | null = null;
     let frame = 0;
-    let caption = '';
 
     const tick = () => {
       const state = usePortalStore.getState();
@@ -121,11 +127,6 @@ function PortalOverlay() {
 
       const captionEl = captionRef.current!;
       captionEl.style.opacity = String(f.caption * (1 - leaving));
-      const text = state.createdAt === null ? 'Creating your meeting…' : 'Opening the map…';
-      if (text !== caption) {
-        captionEl.textContent = text;
-        caption = text;
-      }
 
       root.style.pointerEvents = f.passThrough || leaving > 0 ? 'none' : 'auto';
 
@@ -157,7 +158,7 @@ function PortalOverlay() {
 
   const { width, height } = viewport;
   return (
-    <div ref={rootRef} className="cat-portal">
+    <div ref={rootRef} className="cat-portal" lang={LANGUAGE_TAGS[locale]}>
       <svg
         ref={svgRef}
         className="cat-portal__stage"
@@ -193,7 +194,7 @@ function PortalOverlay() {
         role="status"
         style={{ top: portalGeometry(viewport, null).waitBottom + 26, opacity: 0 }}
       >
-        Creating your meeting…
+        {creating ? messages[locale].creating : messages[locale].opening}
       </p>
     </div>
   );

@@ -35,6 +35,7 @@ export const PLAN_KIND_LABEL: Record<Locale, Record<PlanKind, string>> = {
 };
 
 export const TIME_SLOTS: ReadonlyArray<readonly [hour: number, minute: number]> = [
+  [9, 0],
   [11, 0],
   [13, 0],
   [15, 0],
@@ -101,7 +102,7 @@ export const whenText = {
     format(date, locale, { month: 'short', day: '2-digit' }).toUpperCase(),
 };
 
-function relativeDay(date: Date, now: Date, locale: Locale): string | null {
+export function relativeDay(date: Date, now: Date, locale: Locale): string | null {
   if (isSameDay(date, now)) return locale === 'zh' ? '今天' : 'Today';
   const tomorrow = new Date(now);
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -165,38 +166,6 @@ export function offsetPoint(center: Location, zoom: number, dx: number, dy: numb
   return { lat, lng: center.lng + (dx / scale) * 360 };
 }
 
-const IDEAS = ['HOT POT', 'BOOK CLUB', 'BIRTHDAY', 'KARAOKE', 'GAME NIGHT', 'BRUNCH'];
-const IDEAS_ZH = ['火锅', '读书会', '生日', 'K 歌', '游戏夜', '早午餐'];
-
-export interface Ticker {
-  index: number;
-  count: number;
-  deleting: boolean;
-}
-
-/** One keystroke of the example names on the empty create screen, with how long to hold the result. */
-export function stepTicker(ticker: Ticker, locale: Locale): { next: Ticker; holdMs: number } {
-  const words = locale === 'zh' ? IDEAS_ZH : IDEAS;
-  const length = [...words[ticker.index % words.length]].length;
-  if (!ticker.deleting && ticker.count >= length) {
-    return { next: { ...ticker, deleting: true }, holdMs: 1500 };
-  }
-  if (ticker.deleting && ticker.count <= 0) {
-    return { next: { index: ticker.index + 1, count: 0, deleting: false }, holdMs: 260 };
-  }
-  const delta = ticker.deleting ? -1 : 1;
-  return {
-    next: { ...ticker, count: ticker.count + delta },
-    holdMs: ticker.deleting ? 36 : 85,
-  };
-}
-
-export function tickerText(ticker: Ticker, locale: Locale): string {
-  const words = locale === 'zh' ? IDEAS_ZH : IDEAS;
-  return [...words[ticker.index % words.length]].slice(0, ticker.count).join('');
-}
-
-/** The first size whose longest word fits the box in at most two lines. Anton is about .46em wide. */
 const ANTON_LINE_HEIGHT = 1.505;
 
 function wrappedLines(words: string[], width: number, measure: (text: string) => number) {

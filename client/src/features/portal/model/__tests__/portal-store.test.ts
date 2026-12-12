@@ -17,6 +17,16 @@ describe('usePortalStore', () => {
     expect(state.mapReadyAt).not.toBeNull();
   });
 
+  it('keeps the planner language through navigation and resets it for the next plan', () => {
+    const store = usePortalStore.getState();
+    store.start(null, 'zh');
+    store.created('evt_1', false);
+    expect(usePortalStore.getState().locale).toBe('zh');
+    store.finish();
+    store.start(null);
+    expect(usePortalStore.getState().locale).toBe('en');
+  });
+
   it('ignores a map signal from another meeting', () => {
     const store = usePortalStore.getState();
     store.start(null);
