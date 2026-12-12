@@ -111,7 +111,6 @@ interface PhonePlanState {
   searchOpen: boolean;
   placeQuery: string;
   expandedVenueId: string | null;
-  invited: boolean;
   ticketShown: boolean;
   menuOpen: boolean;
   satellite: boolean;
@@ -135,7 +134,6 @@ const initial = {
   searchOpen: false,
   placeQuery: '',
   expandedVenueId: null,
-  invited: false,
   ticketShown: false,
   menuOpen: false,
   userMovedMap: false,
@@ -387,8 +385,6 @@ export const phonePlan = {
     });
     await phonePlan.commit();
   },
-
-  invite: () => flow.setState({ invited: true }),
 
   startAim() {
     const { draft } = flow.getState();

@@ -123,6 +123,13 @@ describe('the homepage', () => {
     expect(text(main)).toContain('NYC maps by theme');
   });
 
+  it('keeps the three steps available on demand without repeating them in the form', async () => {
+    const main = await renderMain();
+    expect(main).toContain('aria-label="How it works"');
+    expect(text(main)).not.toContain('Invite friends');
+    expect(text(main)).not.toContain('Vote on a place');
+  });
+
   it("links each city that has guides, with its photo and its guides' occasions", async () => {
     expect(await cityTiles()).toEqual([
       {

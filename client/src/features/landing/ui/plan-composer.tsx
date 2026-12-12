@@ -7,12 +7,25 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 're
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowUpRight, Check, ChevronDown, Link2, Pencil, Plus, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  CircleHelp,
+  Heart,
+  Link2,
+  Pencil,
+  Plus,
+  Route,
+  UsersRound,
+  X,
+} from 'lucide-react';
 import catLogo from '@/components/cat/logo.svg';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { UserMenu } from '@/features/auth/ui/user-menu';
 import { CAT_HEAD, CAT_EYES } from '@/features/portal/lib/cat-paths';
 import { LANGUAGE_TAGS, defineMessages, useLocale, useMessages } from '@/shared/lib/i18n';
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
 import { invitationPath } from '@/shared/lib/meeting-link';
 import {
   SCENES,
@@ -30,6 +43,10 @@ import styles from './planner.module.css';
 const messages = defineMessages({
   en: {
     purpose: 'Compare travel times and vote on where to meet.',
+    how: 'How it works',
+    invite: 'Invite friends',
+    compare: 'Compare travel times',
+    vote: 'Vote on a place',
     signIn: 'Sign in',
     start: 'Start a plan',
     creating: 'Creating…',
@@ -40,6 +57,7 @@ const messages = defineMessages({
     custom: 'Custom plan',
     missing: 'Give your plan a name.',
     past: 'Pick a time in the future.',
+    pick: '+1 vote for your pick',
     seeded: 'Your first vote goes to the place you picked.',
     remove: 'Remove suggested place',
     open: 'Open an invitation',
@@ -49,6 +67,10 @@ const messages = defineMessages({
   },
   zh: {
     purpose: '看看每个人的路程，投票决定在哪儿见。',
+    how: '怎么用',
+    invite: '邀请朋友',
+    compare: '比较路程用时',
+    vote: '投票选地点',
     signIn: '登录',
     start: '发起计划',
     creating: '创建中…',
@@ -59,6 +81,7 @@ const messages = defineMessages({
     custom: '自定义活动',
     missing: '给这次见面起个名字。',
     past: '请选择一个还没到的时间。',
+    pick: '已选地点 +1 票',
     seeded: '发起计划时，会给你选的地点投一票。',
     remove: '移除已选地点',
     open: '打开邀请',
@@ -67,6 +90,41 @@ const messages = defineMessages({
     invalid: '请粘贴完整的邀请链接或邀请码。',
   },
 });
+
+function HowItWorks() {
+  const t = useMessages(messages);
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <button type="button" className={styles.help} aria-label={t.how} title={t.how}>
+          <CircleHelp size={22} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        className={[styles.popover, styles.steps].join(' ')}
+        align="end"
+        sideOffset={10}
+        collisionPadding={12}
+        aria-label={t.how}
+      >
+        <ol>
+          <li>
+            <UsersRound aria-hidden="true" />
+            {t.invite}
+          </li>
+          <li>
+            <Route aria-hidden="true" />
+            {t.compare}
+          </li>
+          <li>
+            <Heart aria-hidden="true" />
+            {t.vote}
+          </li>
+        </ol>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 export function OpenInvitation() {
   const router = useRouter();
@@ -298,7 +356,8 @@ export function PlanComposer({
           />
           where2meet
         </div>
-        <div data-leave="120">
+        <div className={styles.accountTools} data-leave="120">
+          <HowItWorks />
           {signedIn ? (
             <UserMenu />
           ) : (
@@ -357,7 +416,7 @@ export function PlanComposer({
             </button>
           )}
         </div>
-        <h1 className={styles.purpose}>{t.purpose}</h1>
+        <h1 className={styles.visuallyHidden}>{t.purpose}</h1>
         <div className={styles.tray}>
           <PlanTime when={when} disabled={busy} onChange={(next) => change({ when: next })} />
           <button type="button" className={styles.create} disabled={!when || busy} onClick={submit}>
@@ -372,7 +431,9 @@ export function PlanComposer({
         ) : (
           placeId && (
             <div className={styles.note}>
-              {t.seeded}
+              <Heart size={15} fill="currentColor" aria-hidden="true" />
+              <span aria-hidden="true">{t.pick}</span>
+              <span className={styles.visuallyHidden}>{t.seeded}</span>
               <button
                 type="button"
                 aria-label={t.remove}

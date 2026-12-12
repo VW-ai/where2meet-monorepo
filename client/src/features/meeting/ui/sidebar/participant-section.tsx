@@ -22,6 +22,7 @@ import { Users, Plus, BarChart3, UserPlus, Link2 } from 'lucide-react';
 import { AddParticipant, type ParticipantFormData } from './add-participant';
 import { MyLocationPrompt, MY_LOCATION_INPUT_ID } from './my-location-prompt';
 import { ParticipantPill } from './participant-pill';
+import { StartProgress } from '../start-progress';
 import { PersonRow } from './person-row';
 import { AddPersonForm } from './add-person-form';
 import { pickerMode } from './transport-parts';
@@ -52,7 +53,6 @@ const messages = defineMessages({
     error: 'Error',
     dismissError: 'Dismiss error',
     emptyTitle: 'No participants yet',
-    emptyHint: 'Send the link so everyone adds where they start from',
     leaveTitle: 'Leave Event',
     deleteTitle: 'Delete Participant',
     leaveConfirm:
@@ -65,9 +65,7 @@ const messages = defineMessages({
     undo: 'Undo',
     addSomeone: 'Add someone',
     addAnother: 'Add another',
-    sendLink: 'Send the link to your group',
-    inviteHint: 'Each friend adds their own start. Places show once two people are in.',
-    addYourself: 'Or add someone yourself',
+    invite: 'Invite friends',
     joinPlan: 'Join this plan',
     going: {
       car: 'going by car',
@@ -96,7 +94,6 @@ const messages = defineMessages({
     error: '出错了',
     dismissError: '关闭错误提示',
     emptyTitle: '还没有参与者',
-    emptyHint: '把链接发出去，每个人自己填出发地',
     leaveTitle: '退出见面',
     deleteTitle: '删除参与者',
     leaveConfirm: '确定要退出这次见面吗？之后可以重新加入。',
@@ -105,9 +102,7 @@ const messages = defineMessages({
     delete: '删除',
     undo: '撤销',
     addSomeone: '添加一个人',
-    sendLink: '把链接发到群里',
-    inviteHint: '每个朋友自己填出发地。有两个人填好就能看地点。',
-    addYourself: '或者你来替朋友填',
+    invite: '邀请朋友',
     addAnother: '再加一个',
     joinPlan: '加入这个计划',
     going: {
@@ -438,8 +433,14 @@ export function ParticipantSection() {
           {t.title}
         </h2>
         <div className="flex items-center gap-2">
-          {participantCount > 0 && (
-            <span className="text-sm text-muted-foreground">{t.count(participantCount)}</span>
+          {promptInvite ? (
+            <span className="text-xs text-muted-foreground">
+              <StartProgress count={startingPoints} />
+            </span>
+          ) : (
+            participantCount > 0 && (
+              <span className="text-sm text-muted-foreground">{t.count(participantCount)}</span>
+            )
           )}
           {/* Stats button */}
           <button
@@ -463,21 +464,21 @@ export function ParticipantSection() {
       )}
 
       {promptInvite && !showAddForm && (
-        <div className="grid gap-2 pb-2 pt-1.5">
-          <button type="button" className={cn(BUTTON.ink, 'w-full')} onClick={openShareModal}>
+        <div className="grid grid-cols-2 gap-2 pt-1.5">
+          <button type="button" className={BUTTON.ink} onClick={openShareModal}>
             <Link2 aria-hidden="true" />
-            {t.sendLink}
+            {t.invite}
           </button>
-          <p className="text-center text-xs text-muted-foreground">{t.inviteHint}</p>
           <button
             type="button"
-            className="mx-auto text-xs font-semibold text-v2-ink underline-offset-2 hover:underline"
+            className={BUTTON.line}
             onClick={() => {
               setSelectedParticipantId(null);
               setShowAddForm(true);
             }}
           >
-            {t.addYourself}
+            <Plus aria-hidden="true" />
+            {t.addSomeone}
           </button>
         </div>
       )}
@@ -645,10 +646,7 @@ export function ParticipantSection() {
           <div className="w-16 h-16 mx-auto rounded-full bg-coral-100 flex items-center justify-center">
             <Users className="w-8 h-8 text-coral-500" />
           </div>
-          <div>
-            <p className="text-sm font-medium text-foreground mb-1">{t.emptyTitle}</p>
-            <p className="text-xs text-muted-foreground">{t.emptyHint}</p>
-          </div>
+          <p className="text-sm font-medium text-foreground">{t.emptyTitle}</p>
         </div>
       )}
 

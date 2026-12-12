@@ -293,28 +293,6 @@
   font-size: 14px;
   font-weight: 700;
 }
-.pp-hint {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 4px 10px;
-  color: var(--pp-ink2);
-  font-size: 14px;
-  line-height: 19px;
-}
-.pp-breath {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--pp-brand);
-  animation: pp-breathe 1.6s ease-in-out infinite;
-}
-@keyframes pp-breathe {
-  50% {
-    opacity: 0.25;
-  }
-}
 .pp-add-row {
   display: flex;
   align-items: flex-start;
@@ -1124,8 +1102,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pp-strip-run,
-  .pp-breath {
+  .pp-strip-run {
     animation: none;
   }
 }

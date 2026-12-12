@@ -14,14 +14,14 @@ import { CatLoader } from '@/components/cat/cat-loader';
 const messages = defineMessages({
   en: {
     searchVenues: 'Search venues',
-    expandedPlaceholder: 'Search a type of place or a name…',
+    expandedPlaceholder: 'Coffee, ramen, or a name',
     clear: 'Clear search',
     searchNearby: (query: string) => `Search “${query}” near your group`,
     searchNearbyHint: 'Show every match inside the search circle',
   },
   zh: {
     searchVenues: '搜索地点',
-    expandedPlaceholder: '搜索地点类型或名称…',
+    expandedPlaceholder: '咖啡、火锅或店名',
     clear: '清除搜索',
     searchNearby: (query: string) => `在大家附近搜索“${query}”`,
     searchNearbyHint: '显示搜索范围内的所有结果',

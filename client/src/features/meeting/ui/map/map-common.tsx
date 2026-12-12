@@ -14,7 +14,6 @@ import { CatLoader } from '@/components/cat/cat-loader';
 const messages = defineMessages({
   en: {
     unavailableTitle: 'Map temporarily unavailable',
-    unavailableBody: 'You can still manage your group below. Try the map again later.',
     loadErrorTitle: 'Failed to Load Map',
     loadErrorBody: (message: string) => message,
     loading: 'Loading map...',
@@ -25,7 +24,6 @@ const messages = defineMessages({
   },
   zh: {
     unavailableTitle: '地图暂时无法使用',
-    unavailableBody: '你仍可以在下方管理参与者，稍后再试试地图。',
     loadErrorTitle: '地图加载失败',
     loadErrorBody: (_message: string) => '请检查网络后刷新页面。',
     loading: '地图加载中…',
@@ -205,10 +203,9 @@ export function MapUnavailable() {
   const t = useMessages(messages);
   return (
     <main className="w-full h-full bg-stone-100 flex items-center justify-center">
-      <div className="text-center px-8 pt-28 max-w-sm" role="status">
+      <div className="text-center px-8 pb-[36svh] md:pb-0 max-w-sm" role="status">
         <Layers className="mx-auto mb-3 text-stone-400" size={32} />
         <h3 className="font-semibold text-foreground">{t.unavailableTitle}</h3>
-        <p className="mt-2 text-sm text-muted-foreground">{t.unavailableBody}</p>
       </div>
     </main>
   );
