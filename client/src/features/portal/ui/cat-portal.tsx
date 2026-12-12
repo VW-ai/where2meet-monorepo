@@ -1,16 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import {
-  CAT_BRIM,
-  CAT_EYE_LEFT,
-  CAT_EYE_RIGHT,
-  CAT_HAT,
-  CAT_HAT_FILL,
-  CAT_HEAD,
-  CAT_MOUTH,
-  LOGO_POINTS,
-} from '../lib/cat-paths';
+import { CAT_HEAD, CAT_EYES, LOGO_POINTS } from '../lib/cat-paths';
 import {
   DURATIONS,
   openTime,
@@ -21,8 +12,9 @@ import {
 import { usePortalStore } from '../model/portal-store';
 import './cat-portal.css';
 
-const COVER = '#eef1f4';
-const BADGE = '#ffffff';
+const COVER = '#faf8f3';
+const INK = '#141311';
+const PAPER = '#fffdf5';
 
 /**
  * Full-screen overlay for the create-meeting → map transition. Mounted once in
@@ -47,11 +39,7 @@ function PortalOverlay() {
   const pulseRef = useRef<SVGCircleElement>(null);
   const catRef = useRef<SVGGElement>(null);
   const headRef = useRef<SVGPathElement>(null);
-  const hatRef = useRef<SVGGElement>(null);
-  const hatPathRef = useRef<SVGPathElement>(null);
-  const featuresRef = useRef<SVGGElement>(null);
-  const eyeLeftRef = useRef<SVGPathElement>(null);
-  const eyeRightRef = useRef<SVGPathElement>(null);
+  const eyesRef = useRef<SVGPathElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -99,24 +87,15 @@ function PortalOverlay() {
       catEl.setAttribute('transform', transform);
       catEl.style.opacity = String(cat.opacity * (1 - leaving));
       headRef.current!.style.fillOpacity = String(cat.fill);
-      hatPathRef.current!.style.fillOpacity = String(cat.fill);
-      featuresRef.current!.style.opacity = String(cat.features);
-      featuresRef.current!.style.fill = mix(BADGE, COVER, cat.featureTint);
-      hatRef.current!.setAttribute(
+      head.style.fill = mix(PAPER, INK, cat.featureTint);
+      const eyes = eyesRef.current!;
+      eyes.style.opacity = String(cat.features);
+      eyes.style.fill = mix(INK, COVER, cat.featureTint);
+      const bottom = LOGO_POINTS.eyeBottom;
+      eyes.setAttribute(
         'transform',
-        `rotate(${cat.hatRotate} ${LOGO_POINTS.hatPivot.x} ${LOGO_POINTS.hatPivot.y})`
+        cat.blink < 1 ? `translate(0 ${bottom}) scale(1 ${cat.blink}) translate(0 ${-bottom})` : ''
       );
-      for (const [eye, bottom] of [
-        [eyeLeftRef.current!, LOGO_POINTS.eyeLeftBottom],
-        [eyeRightRef.current!, LOGO_POINTS.eyeRightBottom],
-      ] as const) {
-        eye.setAttribute(
-          'transform',
-          cat.blink < 1
-            ? `translate(0 ${bottom}) scale(1 ${cat.blink}) translate(0 ${-bottom})`
-            : ''
-        );
-      }
 
       // Cover, with the cat's outline cut out while it grows
       const cover = coverRef.current!;
@@ -190,8 +169,7 @@ function PortalOverlay() {
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
             <rect width={width} height={height} fill="#fff" />
             <g ref={holeRef} fill="#000">
-              <path d={CAT_HEAD + CAT_HAT} />
-              <path d={CAT_HAT_FILL} />
+              <path d={CAT_HEAD} />
             </g>
           </mask>
         </defs>
@@ -205,16 +183,8 @@ function PortalOverlay() {
         />
         <circle ref={pulseRef} r="10" fill="rgba(239, 68, 68, 0.55)" style={{ opacity: 0 }} />
         <g ref={catRef} style={{ opacity: 0 }}>
-          <path ref={headRef} d={CAT_HEAD} fill="#000" />
-          <g ref={hatRef}>
-            <path ref={hatPathRef} d={CAT_HAT} fill="#000" />
-          </g>
-          <g ref={featuresRef} style={{ fill: BADGE }}>
-            <path ref={eyeLeftRef} d={CAT_EYE_LEFT} />
-            <path ref={eyeRightRef} d={CAT_EYE_RIGHT} />
-            <path d={CAT_MOUTH} />
-            <path d={CAT_BRIM} />
-          </g>
+          <path ref={headRef} d={CAT_HEAD} />
+          <path ref={eyesRef} d={CAT_EYES} />
         </g>
       </svg>
       <p
@@ -236,7 +206,7 @@ function shadowShape(viewport: { width: number; height: number }) {
 
 /** Smallest scale at which the cat's outline covers the screen around the target, plus a margin. */
 function coverScale(svg: SVGSVGElement, head: SVGPathElement, geo: PortalGeometry): number {
-  const fallback = 4.5;
+  const fallback = geo.kEnd;
   if (typeof head.isPointInFill !== 'function') return fallback;
   const point = svg.createSVGPoint();
   const samples: [number, number][] = [];
@@ -251,7 +221,7 @@ function coverScale(svg: SVGSVGElement, head: SVGPathElement, geo: PortalGeometr
     });
   try {
     let lo = 0.2;
-    let hi = 60;
+    let hi = fallback;
     if (!covers(hi)) return fallback;
     for (let i = 0; i < 30; i++) {
       const mid = Math.sqrt(lo * hi);

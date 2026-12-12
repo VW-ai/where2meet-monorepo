@@ -1,13 +1,14 @@
 'use client';
 
+import { CatAvatar } from '@/components/cat/cat-avatar';
 import './phone-plan.css';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { LocateFixed, MapPin, Share } from 'lucide-react';
-import { nextParticipantColor } from '@/features/meeting/lib/participant-colors';
+import { getMutedHexColor, nextParticipantColor } from '@/features/meeting/lib/participant-colors';
 import catLogo from '@/components/cat/logo.svg';
 import { useAuthStore } from '@/features/auth/model/auth-store';
-import { offsetPoint, avatarTint, whenShort } from '@/features/meeting/lib/phone-plan';
+import { offsetPoint, whenShort } from '@/features/meeting/lib/phone-plan';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import {
   draftAsksName,
@@ -123,9 +124,9 @@ function AimPin({ color }: { color: string }) {
   const lifted = usePhonePlanStore((state) => state.pinLifted);
   return (
     <div className="pp-aim-pin" data-lifted={lifted || undefined}>
-      <span className="pp-aim-head" style={{ background: color }}>
+      <CatAvatar size={42} fill={color} className="pp-aim-head">
         <MapPin size={20} strokeWidth={2.5} color="#fff" aria-hidden="true" />
-      </span>
+      </CatAvatar>
       <span className="pp-aim-stem" />
       <span className="pp-aim-dot" />
     </div>
@@ -284,7 +285,7 @@ export function PhonePlan() {
           <AimPin
             color={
               draft && draftAsksName(draft)
-                ? avatarTint(nextParticipantColor(event?.participants ?? []))
+                ? getMutedHexColor(nextParticipantColor(event?.participants ?? []))
                 : INK
             }
           />

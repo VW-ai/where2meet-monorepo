@@ -1,16 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { CatAvatar } from '@/components/cat/cat-avatar';
+import { getMutedHexColor } from '@/features/meeting/lib/participant-colors';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Coffee, MapPin, Utensils, Wine, type LucideIcon } from 'lucide-react';
 import Image from 'next/image';
 import catLogo from '@/components/cat/logo.svg';
 import type { Participant } from '@/entities';
-import {
-  avatarTint,
-  fittedWordSize,
-  initials,
-  type PlanKind,
-} from '@/features/meeting/lib/phone-plan';
+import { fittedWordSize, initials, type PlanKind } from '@/features/meeting/lib/phone-plan';
 import { useToastStore } from '@/features/meeting/model/toast-store';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 
@@ -31,7 +28,7 @@ export function useFittedWord<T extends HTMLElement>(text: string, sizes: readon
     const context = document.createElement('canvas').getContext('2d');
     if (!element || !context) return;
     const fit = () => {
-      // The phone home is hidden on desktop, and measuring it there downloads Anton for nothing.
+      // Measuring a hidden panel on desktop would download Anton for nothing.
       if (!element.clientWidth) return;
       const family = getComputedStyle(element).fontFamily;
       setSize(
@@ -74,16 +71,15 @@ export function Avatar({
   isYou?: boolean;
 }) {
   const you = useYouLabel();
-  const style: CSSProperties = {
-    width: size,
-    height: size,
-    fontSize: size * 0.37,
-    background: avatarTint(person.color),
-  };
   return (
-    <span className="pp-avatar" style={style} aria-hidden="true">
+    <CatAvatar
+      size={size}
+      className="pp-avatar"
+      fill={getMutedHexColor(person.color)}
+      title={person.name}
+    >
       {isYou ? you : initials(person.name)}
-    </span>
+    </CatAvatar>
   );
 }
 

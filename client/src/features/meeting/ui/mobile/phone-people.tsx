@@ -1,5 +1,6 @@
 'use client';
 
+import { CatAvatar } from '@/components/cat/cat-avatar';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link2, LocateFixed, MapPin, Navigation, Plus, UserRound, X } from 'lucide-react';
 import type { Participant } from '@/entities';
@@ -7,8 +8,8 @@ import { useAuthStore } from '@/features/auth/model/auth-store';
 import { hasStartingPoint } from '@/features/meeting/lib/person-routes';
 import { shouldPromptInvite } from '@/features/meeting/lib/participant-rights';
 import { analyticsEvents, type ShareSource } from '@/lib/analytics/events';
-import { nextParticipantColor } from '@/features/meeting/lib/participant-colors';
-import { avatarTint, initials, offsetPoint } from '@/features/meeting/lib/phone-plan';
+import { getMutedHexColor, nextParticipantColor } from '@/features/meeting/lib/participant-colors';
+import { initials, offsetPoint } from '@/features/meeting/lib/phone-plan';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import {
   draftAsksName,
@@ -194,8 +195,10 @@ export function RosterPanel() {
                 className="pp-quick"
                 onClick={() => void phonePlan.quickAdd(recent)}
               >
-                <span className="pp-quick-circle">
-                  {initials(recent.name)}
+                <span className="pp-quick-avatar">
+                  <CatAvatar size={46} fill="var(--pp-wash)">
+                    {initials(recent.name)}
+                  </CatAvatar>
                   <Plus size={10} strokeWidth={3} aria-hidden="true" />
                 </span>
                 <span className="pp-quick-name">{recent.name}</span>
@@ -404,7 +407,7 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
   const suggestions = useSuggestions(draft.chosen ? '' : draft.startText, draft.focus === 'start');
   const recents = asksName && kind.type === 'other' ? readRecents() : [];
   const name = draft.name.trim();
-  const dotColor = avatarTint(nextParticipantColor(event?.participants ?? []));
+  const dotColor = getMutedHexColor(nextParticipantColor(event?.participants ?? []));
   const myId = useAuthStore((state) => state.organizerParticipantId || state.currentParticipantId);
 
   useEffect(() => {
@@ -563,7 +566,9 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
                     phonePlan.choose({ label: recent.address, address: recent.address });
                   }}
                 >
-                  <span className="pp-suggestion-avatar">{initials(recent.name)}</span>
+                  <CatAvatar size={32} fill="var(--pp-wash)">
+                    {initials(recent.name)}
+                  </CatAvatar>
                   <span>
                     {recent.name}
                     <small>{t.usually(recent.address)}</small>

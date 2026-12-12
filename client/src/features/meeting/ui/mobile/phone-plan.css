@@ -42,14 +42,7 @@
 }
 
 .pp-avatar {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  border-radius: 50%;
-  border: 1.5px solid #fff;
   color: #fff;
-  font-weight: 700;
-  line-height: 1;
   letter-spacing: -0.2px;
 }
 .pp-stack {
@@ -357,19 +350,10 @@
   gap: 3px;
   width: 48px;
 }
-.pp-quick-circle {
+.pp-quick-avatar {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--pp-wash);
-  color: var(--pp-ink);
-  font-size: 15px;
-  font-weight: 700;
 }
-.pp-quick-circle svg {
+.pp-quick-avatar > svg {
   position: absolute;
   right: 6px;
   bottom: 6px;
@@ -560,17 +544,6 @@
   font-size: 13px;
   font-weight: 400;
 }
-.pp-suggestion-avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--pp-wash);
-  font-size: 12px;
-  font-weight: 700;
-}
 
 .pp-aim-text {
   flex: 1;
@@ -605,13 +578,7 @@
   translate: 0 -12px;
 }
 .pp-aim-head {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 3px solid #fff;
-  box-shadow: 0 3px 10px rgb(0 0 0 / 0.3);
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.24));
 }
 .pp-aim-stem {
   width: 3px;
@@ -1734,7 +1701,8 @@
   font-size: 12px;
 }
 
-.pp-ticket-stats .pp-avatar {
+.pp-ticket-stats .pp-avatar,
+.pp-ticket-stats .pp-avatar > span {
   color: #fff;
   font-size: 10px;
   line-height: 1;

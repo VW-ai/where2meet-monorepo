@@ -23,12 +23,8 @@ export const INTRO_DURATION = INTRO_GROW_AT + INTRO.grow;
 /** The cat's size while it sits in the middle, in screen px. */
 export const INTRO_SIZE = { phone: 112, wide: 150 } as const;
 
-/**
- * Radius, in logo units, of the largest circle around `LOGO_POINTS.betweenEyes`
- * that fits inside the cat's outline. Growing past (screen half-diagonal / this)
- * leaves no cover on screen. Measured at 231 with `isPointInFill` on the outline paths.
- */
-export const INTRO_HOLE_RADIUS = 225;
+/** The top of the head is 28 units above the eyes. Leave a margin when revealing the page. */
+export const INTRO_HOLE_RADIUS = 26;
 
 export interface IntroFrame {
   /** Multiplies the resting size while the cat pops in. */

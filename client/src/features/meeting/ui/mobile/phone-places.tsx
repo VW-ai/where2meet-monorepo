@@ -1,5 +1,6 @@
 'use client';
 
+import { getMutedHexColor } from '@/features/meeting/lib/participant-colors';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import Image from 'next/image';
 import { Check, Coffee, Heart, Navigation, Search, Utensils, Wine, X } from 'lucide-react';
@@ -9,12 +10,7 @@ import { useAuthStore } from '@/features/auth/model/auth-store';
 import { useVenueTrips } from '@/features/meeting/hooks/useVenueTrips';
 import { formatTripTime, tripClaim } from '@/features/meeting/lib/route-summary';
 import { slideLocks, slideOffset } from '@/features/meeting/lib/slide-to-lock';
-import {
-  CATEGORY_QUERY,
-  avatarTint,
-  whenShort,
-  type PlaceCategory,
-} from '@/features/meeting/lib/phone-plan';
+import { CATEGORY_QUERY, whenShort, type PlaceCategory } from '@/features/meeting/lib/phone-plan';
 import { useMapStore } from '@/features/meeting/model/map-store';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { phonePlan, usePhonePlanStore } from '@/features/meeting/model/phone-plan-store';
@@ -424,7 +420,7 @@ function TripBarRow({ trip, longest }: { trip: FoundTrip; longest: number }) {
             <i
               style={{
                 width: `${(trip.seconds / longest) * 100}%`,
-                background: avatarTint(trip.person.color),
+                background: getMutedHexColor(trip.person.color),
               }}
             />
           </span>

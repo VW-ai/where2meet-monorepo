@@ -231,29 +231,6 @@ export function fittedWordSize(
   return sizes.find(fits) ?? sizes[sizes.length - 1];
 }
 
-export const AVATAR_TINTS: Record<string, string> = {
-  coral: '#E5604D',
-  teal: '#0F8F8C',
-  gold: '#C99A06',
-  orchid: '#B658B2',
-  lime: '#5BA61C',
-  dodgerblue: '#2F7BF6',
-  tomato: '#E2553D',
-  mediumseagreen: '#2E9E6B',
-  slateblue: '#6A5ACD',
-  darkorange: '#E0812B',
-  hotpink: '#D6457A',
-  steelblue: '#4682B4',
-  yellowgreen: '#7FA62C',
-  mediumpurple: '#8E6BD8',
-  indianred: '#C2504F',
-  cadetblue: '#4A8F92',
-};
-
-export function avatarTint(color: string | undefined): string {
-  return (color && AVATAR_TINTS[color]) || '#5F636B';
-}
-
 export function initials(name: string): string {
   return [...name.trim()].slice(0, 2).join('');
 }
