@@ -3,7 +3,7 @@ import typescriptEslintPlugin from "@typescript-eslint/eslint-plugin";
 
 const eslintConfig = [
   {
-    ignores: ["node_modules/**", ".next/**", "out/**", "dist/**", "build/**", "META/**", "UlTIMATE-REFERENCE/**"],
+    ignores: ["node_modules/**", ".next/**", "out/**", "dist/**", "build/**", "META/**"],
   },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],

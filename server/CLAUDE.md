@@ -41,7 +41,6 @@ Rules for Claude when working on this project.
 | [META/CORE/REGULATION.md](META/CORE/REGULATION.md) | Development principles |
 | [META/CORE/PRODUCT.md](META/CORE/PRODUCT.md) | Product requirements |
 | [META/ARCHITECTURE/](META/ARCHITECTURE/) | Technical design |
-| [META/MILESTONES/](META/MILESTONES/) | Implementation plan |
 | [META/PROGRESS.md](META/PROGRESS.md) | Completed work |
 | [META/TODO.md](META/TODO.md) | Current tasks |
 
