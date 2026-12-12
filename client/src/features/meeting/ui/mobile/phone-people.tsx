@@ -7,7 +7,7 @@ import type { Participant } from '@/entities';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { hasStartingPoint } from '@/features/meeting/lib/person-routes';
 import { shouldPromptInvite } from '@/features/meeting/lib/participant-rights';
-import { analyticsEvents, type ShareSource } from '@/lib/analytics/events';
+import { analyticsEvents } from '@/lib/analytics/events';
 import { getMutedHexColor, nextParticipantColor } from '@/features/meeting/lib/participant-colors';
 import { initials, offsetPoint } from '@/features/meeting/lib/phone-plan';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
@@ -20,7 +20,7 @@ import {
   type PersonDraft,
   type RecentPerson,
 } from '@/features/meeting/model/phone-plan-store';
-import { useToastStore } from '@/features/meeting/model/toast-store';
+import { useUIStore } from '@/features/meeting/model/ui-store';
 import { cn } from '@/shared/lib/cn';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import { searchPlaceSuggestions } from '@/shared/lib/map-provider';
@@ -30,7 +30,6 @@ import { ClaimList } from '../sidebar/claim-list';
 import { PICKER_MODES, pickerMode } from '../sidebar/transport-parts';
 import { travelModeMessages } from '../sidebar/travel-type-filter';
 import { Avatar, Cta } from './phone-parts';
-import { meetingShareUrl } from '@/shared/lib/meeting-link';
 
 const messages = defineMessages({
   en: {
@@ -155,7 +154,7 @@ export function RosterPanel() {
           <button
             type="button"
             className="pp-invite"
-            onClick={() => void shareMeeting(event?.id, event?.title)}
+            onClick={() => useUIStore.getState().openShareModal()}
           >
             <Link2 size={15} aria-hidden="true" />
             {t.invite}
@@ -200,7 +199,7 @@ export function RosterPanel() {
       </div>
       <div className="pp-footer">
         {promptInvite ? (
-          <Cta onClick={() => void shareMeeting(event?.id, event?.title, 'prompt')}>
+          <Cta onClick={() => useUIStore.getState().openSharePrompt()}>
             <Link2 size={17} aria-hidden="true" />
             {t.inviteFriends}
           </Cta>
@@ -326,33 +325,6 @@ function PersonRow({
       </button>
     </div>
   );
-}
-
-export async function shareMeeting(
-  eventId: string | undefined,
-  title: string | undefined,
-  source?: ShareSource
-) {
-  if (!eventId) return;
-  const url = meetingShareUrl(window.location.origin, eventId);
-  if (typeof navigator.share === 'function') {
-    try {
-      await navigator.share({ title, url });
-      analyticsEvents.shareEvent(eventId, 'social', source);
-      return;
-    } catch (error) {
-      if (error instanceof Error && error.name === 'AbortError') return;
-    }
-  }
-  try {
-    await navigator.clipboard.writeText(url);
-    analyticsEvents.shareEvent(eventId, 'link', source);
-    useToastStore.getState().showToast({
-      message: document.documentElement.lang === 'zh' ? '链接已复制' : 'Link copied',
-    });
-  } catch {
-    useToastStore.getState().showToast({ message: url });
-  }
 }
 
 const SUGGEST_DELAY = 250;

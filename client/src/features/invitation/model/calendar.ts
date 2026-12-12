@@ -1,9 +1,12 @@
-import type { Invitation } from './invitation';
+import type { InviteDetails } from './invitation';
 
 const DURATION_MS = 2 * 60 * 60 * 1000;
 
 /** An iCalendar file for the invitation, or null when it has no start time. */
-export function calendarFile(invitation: Invitation, now: Date): string | null {
+export function calendarFile(
+  invitation: Pick<InviteDetails, 'when' | 'url' | 'venue' | 'title'>,
+  now: Date
+): string | null {
   if (!invitation.when) return null;
   const start = new Date(invitation.when.startsAt);
   const { venue } = invitation;

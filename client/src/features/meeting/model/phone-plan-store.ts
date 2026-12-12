@@ -111,7 +111,6 @@ interface PhonePlanState {
   searchOpen: boolean;
   placeQuery: string;
   expandedVenueId: string | null;
-  ticketShown: boolean;
   menuOpen: boolean;
   satellite: boolean;
   userMovedMap: boolean;
@@ -134,7 +133,6 @@ const initial = {
   searchOpen: false,
   placeQuery: '',
   expandedVenueId: null,
-  ticketShown: false,
   menuOpen: false,
   userMovedMap: false,
   searching: false,
@@ -528,7 +526,7 @@ export const phonePlan = {
     if (!event || !auth) return false;
     try {
       await publishVenue(event.id, venue, auth);
-      flow.setState({ detent: 'small', ticketShown: true });
+      flow.setState({ detent: 'small' });
       return true;
     } catch (error) {
       console.error('Failed to lock in:', error);

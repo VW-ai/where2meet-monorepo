@@ -162,7 +162,7 @@ export function ParticipantSection() {
   const startingPoints = currentEvent?.participants?.filter(hasStartingPoint).length ?? 0;
   const promptInvite = version === 'v2' && shouldPromptInvite(entry, startingPoints);
   const eventId = currentEvent?.id;
-  const openShareModal = useUIStore((state) => state.openShareModal);
+  const openSharePrompt = useUIStore((state) => state.openSharePrompt);
 
   useEffect(() => {
     if (promptInvite && eventId) analyticsEvents.sharePromptShown(eventId, 'desktop');
@@ -465,7 +465,7 @@ export function ParticipantSection() {
 
       {promptInvite && !showAddForm && (
         <div className="grid grid-cols-2 gap-2 pt-1.5">
-          <button type="button" className={BUTTON.ink} onClick={openShareModal}>
+          <button type="button" className={BUTTON.ink} onClick={openSharePrompt}>
             <Link2 aria-hidden="true" />
             {t.invite}
           </button>
