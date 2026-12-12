@@ -1,6 +1,6 @@
 ---
-title: Where to have a graduation dinner in Back Bay
-description: Six restaurants a train ride from BU and Fenway Park, with stations that have elevators and Sunday closing times, to help you book a graduation dinner.
+title: Back Bay graduation dinner after commencement
+description: Seven restaurants near step-free T stations, the ride from Nickerson Field and Fenway Park, and the hour to book a graduation dinner for the family.
 main_keyword: graduation dinner
 occasion: graduation-celebration
 time: null
@@ -10,26 +10,29 @@ budget: null
 city: boston
 town: back-bay
 published_at: 2026-11-06
-updated_at: 2026-11-06
+updated_at: 2026-12-01
 places:
-  - place_id: ChIJb746_OZ744kR0lShqNRTJZA
-    label: Krasi
-    note: Book this Greek restaurant on Gloucester Street for a moderately priced table after a morning or afternoon ceremony. It serves weekend brunch from 10 a.m. to 3 p.m. and dinner from 5 p.m. to 11 p.m. every day. Hynes is about a 6-minute walk.
-  - place_id: ChIJMU7XDK5744kRpfx70sxEFEI
-    label: Rochambeau
-    note: Private rooms make this French restaurant the pick for 30 or more relatives, since its Bordeaux Room divides into sections for 30 and 40. Prices run expensive, so set the budget before you book. Hynes is about a 4-minute walk, and Prudential about 7.
-  - place_id: ChIJZ7s5k8x744kRIY0GX_xBoo0
-    label: Contessa Boston
-    note: Splurge on this rooftop Italian restaurant when the family wants one big-budget meal, because it's very expensive. Reserve ahead and ask about your party size. Arlington, an accessible Green Line station, is about a 2-minute walk.
+  - place_id: ChIJWx4rUgx644kR5dVXnor_TsU
+    label: Fogo de Chão Brazilian Steakhouse
+    note: Two minutes on foot from Copley, a station with elevators, this Brazilian steakhouse suits a family that wants one long sit-down meal with meat carved at the table. It serves without a break from 11:30 a.m. on weekends, until 9 p.m. on Sunday. It's expensive, so reserve ahead.
+  - place_id: ChIJS3rn5w1644kRfBOBxuHMxqg
+    label: Legal Sea Foods - Copley Place
+    note: Grandparents arriving on the Orange Line or the commuter rail get the shortest walk here, about 2 minutes from Back Bay station, which is step-free. This seafood restaurant serves from 11:30 a.m. straight through to 9:30 p.m. on Saturday and 9 p.m. on Sunday. It's expensive and takes reservations.
+  - place_id: ChIJMxs0oQ5644kRiEmSGLdHhN8
+    label: "Stephanie's On Newbury"
+    note: Pick this Newbury Street restaurant for a moderately priced table after a Sunday ceremony, since it serves from 9 a.m. to 9 p.m. with no break in the afternoon. It takes reservations and suits groups. Copley station is about a 4-minute walk.
   - place_id: ChIJ_Yp0WBB744kR79Dkhb4EKmI
     label: LUCIE drink + dine
-    note: Relatives staying at The Colonnade hotel don't have to travel for this moderately priced dinner, since the restaurant shares its address. It has no dinner service on Sunday or Monday. Prudential, an accessible E branch station, is about a 2-minute walk.
-  - place_id: ChIJ2X25uw9644kRGG8gByNprGU
-    label: Back Bay Social
-    note: Graduates and their friends can stay late at this moderately priced Boylston Street restaurant, open until 2 a.m. every night. Its window high tops seat 30 as a semi-private area. Hynes is about a 6-minute walk, and Copley about 7.
+    note: Saturday suits this restaurant in The Colonnade hotel best, with brunch until 2 p.m. and dinner from 4 p.m. to midnight. On Sunday it closes at 2 p.m., so skip it after the BU ceremony. It's moderately priced, and Prudential station is about a 2-minute walk.
+  - place_id: ChIJz-Zu_Q1644kR3B-r8ffJeF0
+    label: The Cheesecake Factory
+    note: Families who can't agree on one cuisine can order from a long menu at this moderately priced restaurant in the Prudential Center mall, about a minute from Prudential station. It opens at 10 a.m. on Sunday and 11 a.m. on Saturday, and it takes reservations.
+  - place_id: ChIJb746_OZ744kR0lShqNRTJZA
+    label: Krasi
+    note: Book this Greek restaurant on Gloucester Street when the family can sit down by 3 p.m. for weekend brunch or wait for dinner at 5 p.m., since the kitchen closes in between. It's expensive. Hynes is about a 6-minute walk but has no elevators, so step-free riders walk about 8 minutes from Copley.
   - place_id: ChIJgTL7UAV644kRoyxoksjiU30
-    label: Dillon's
-    note: May weather matters less at this Boylston Street restaurant, since its patio is heated and open all year. It's moderately priced and takes reservations, so ask for the patio when you book. Hynes is about a 3-minute walk.
+    label: "Dillon's"
+    note: Open without a break from 11 a.m. on Saturday and Sunday, this moderately priced Boylston Street restaurant can take a late-afternoon table when the ceremony runs long. It takes reservations. Fenway Park is about a 17-minute walk away, and Prudential station, which has elevators, about 7 minutes.
 images:
   - file_name: dillons-former-police-station-boylston-street-back-bay.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/941-955_Boylston_Street%2C_Boston%2C_MA_-_front.JPG/1280px-941-955_Boylston_Street%2C_Boston%2C_MA_-_front.JPG
@@ -63,68 +66,67 @@ images:
     cropped: false
 ---
 
-A graduation dinner in Back Bay works best at a restaurant on a direct Green Line ride from the ceremony. Book the table for well after the ceremony ends, not for the minute it finishes. Grandparents may not manage stairs, the photos will run long, and the graduate's friends want to stay out after the family goes back to the hotel.
+A graduation dinner in Back Bay goes best at a restaurant that serves all afternoon and sits near a T station with elevators. Book the table for an hour the kitchen is open, not for the minute the ceremony ends. You're booking one table for parents, grandparents and the graduate after a BU or Northeastern ceremony, and someone in the group can't manage stairs.
 
-This post, part of our [Back Bay](/blog/boston/back-bay) guide, lists six restaurants, then covers the ride from commencement, stations with elevators and which kitchens close early on a Sunday. For event rooms across the city, see [graduation party venue ideas in Boston](/blog/boston/graduation-party-venue-boston).
+This part of our [Back Bay](/blog/boston/back-bay) guide lists seven restaurants, then covers the ride from Nickerson Field and Fenway Park, the stations with elevators and the hour to book. It's about one restaurant table, not a rented room.
 
-## Which Back Bay restaurants suit a graduation dinner?
+## Which Back Bay restaurants suit a graduation dinner after commencement?
 
-Choose by budget first, then by how many people need to sit together. All six take reservations and suit groups.
+Choose one that stays open through the afternoon and is a short walk from Copley, Prudential or Back Bay station. All seven take reservations and suit groups.
 
 :::places
 
-The hours, price levels, reservations and walk times on these cards come from Google Maps as of November 2026. Walk times start at each MBTA station. Room counts come from each restaurant's own event page, linked under Common questions.
+The hours, price levels, reservations and walk times on these cards come from Google Maps as of December 2026. Walk times start at the MBTA station each note names.
 
 ## How do you get from commencement to Back Bay?
 
-Ride the Green Line inbound. Two of the city's ceremonies sit a short walk from trains that reach Back Bay without a transfer.
+Take the Green Line inbound. Both ceremonies sit a few minutes from a station with trains that reach Back Bay without a change.
 
-- **Boston University.** BU [plans its 2027 ceremony](https://www.bu.edu/com/for-current-students/undergraduate-advising/graduation/) for Sunday, May 16, at Nickerson Field. Babcock Street, on the B branch, is about a 4-minute walk from the field's 285 Babcock Street address.
-- **Northeastern University.** Northeastern's [2027 Boston ceremonies](https://news.northeastern.edu/2026/09/17/commencement-2027-date-announcement/) are set for Saturday, May 8, at Fenway Park, pending city approval. Kenmore is about an 8-minute walk from the park's 4 Jersey Street address.
+- **Boston University.** BU's [all-University ceremony](https://www.bu.edu/commencement/) for 2027 is on Sunday, May 16, at 1 p.m. at Nickerson Field. Babcock Street, on the B branch, is about a 4-minute walk from the field's 285 Babcock Street address.
+- **Northeastern University.** Northeastern's [2027 Boston ceremonies](https://news.northeastern.edu/2026/09/17/commencement-2027-date-announcement/) are set for Saturday, May 8, at Fenway Park, pending city approval. Kenmore is about a 6-minute walk from 4 Jersey Street.
 
-Inbound trains from both stops reach Hynes, then Copley, then Arlington. Pick your exit before you board, because the group will be hard to gather once the train fills.
+Inbound trains from both stops reach Hynes, then Copley. From Fenway Park, the family can also walk to Boylston Street in under 20 minutes.
 
 ![](nickerson-field-stands-boston-university.jpg)
 
-## Which station works for grandparents?
+## Which stations have elevators for grandparents?
 
-Use Arlington, Copley or Prudential, which the MBTA lists as accessible. [Hynes has no elevators](https://www.mbta.com/stops/place-hymnl), even though it's the closest stop for several restaurants here.
+Get off at Copley, Prudential or Back Bay. The MBTA lists all three as accessible, along with Babcock Street and Kenmore, so the whole ride can be step-free. [Hynes has no elevators](https://www.mbta.com/stops/place-hymnl), even though it's the nearest stop for Krasi and Dillon's.
 
-From Copley, these are the walks:
+- **Copley.** The closest stop for Fogo de Chão and Stephanie's.
+- **Prudential.** For LUCIE and The Cheesecake Factory. Only E branch trains stop here, so riders on the B branch or from Kenmore change at Copley to an outbound E train.
+- **Back Bay.** An Orange Line and commuter rail station, next to Legal Sea Foods in Copley Place.
 
-- **Back Bay Social.** About 7 minutes.
-- **Krasi.** About 9 minutes.
-- **Rochambeau and Dillon's.** About 10 minutes each.
-- **LUCIE.** About 9 minutes.
-
-Prudential saves that last walk, but only E branch trains stop there. Riders from Kenmore or the B branch change at Copley to a westbound E train. Check each station's MBTA page for elevator alerts on the day.
+Check the MBTA's [accessibility alerts](https://www.mbta.com/alerts/access) the morning of the ceremony.
 
 ![](colonnade-hotel-huntington-avenue-back-bay.jpg)
 
-## What time should you book on commencement day?
+## What time should you book a graduation dinner on commencement day?
 
-Set the time by when the ceremony ends and when the kitchen is open. The two clash most on a Sunday.
+Book for when the kitchen is open and the family can be seated, which depends on the day of the week.
 
-- **After a Saturday morning ceremony.** Northeastern's graduate ceremony is scheduled for 10 a.m. Rochambeau, Back Bay Social and Dillon's stay open all afternoon, while Krasi, Contessa and LUCIE close between lunch and dinner.
-- **After a Saturday afternoon ceremony.** Northeastern's undergraduate ceremony is scheduled for 4 p.m. All six restaurants serve until at least 11 p.m. on Saturday, so a late table is easy to plan.
-- **After a Sunday ceremony.** BU's 2026 ceremony began at 1 p.m., and the page above doesn't give a 2027 time yet. On Sunday, LUCIE closes at 2 p.m., Contessa stops from 2:30 p.m. to 5 p.m., and Rochambeau closes at 9 p.m.
+- **After BU's Sunday ceremony.** LUCIE closes at 2 p.m., and Krasi doesn't reopen until 5 p.m. Fogo de Chão, Legal Sea Foods, Stephanie's, The Cheesecake Factory and Dillon's serve all afternoon.
+- **After Northeastern's 10 a.m. ceremony.** Book lunch. LUCIE serves brunch until 2 p.m., and Krasi until 3 p.m.
+- **After Northeastern's 4 p.m. ceremony.** Book dinner. Legal Sea Foods closes at 9:30 p.m. on Saturday, so book it early, while LUCIE serves until midnight.
 
-If your table is mostly friends and no ceremony is involved, see [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay). For the same occasion in New York, see [where to celebrate graduation in downtown NYC](/blog/new-york/lower-manhattan/where-to-celebrate-graduation-lower-manhattan).
+For example, if the BU ceremony lets out at about 3:30 p.m., a 5 p.m. table leaves time for photos on the field, the gown return and the B branch ride.
+
+If your table is mostly friends and no ceremony is involved, see [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay). To plan the whole day in several stops downtown, see [graduation celebration ideas in Downtown Boston](/blog/boston/downtown/graduation-celebration-ideas-downtown-boston). For New York, see [where to celebrate graduation in downtown NYC](/blog/new-york/lower-manhattan/where-to-celebrate-graduation-lower-manhattan).
 
 ## How to do it in Where2Meet
 
-Send one [Where2Meet](/) link to the family, and add Nickerson Field or Fenway Park yourself, since the graduate will be busy in a gown. Ask relatives from out of town to add their hotel, then compare Contessa and LUCIE by transit time from each starting point. Let the family vote, and the parent paying for the dinner makes the final pick.
+Start a [Where2Meet](/) plan and add the graduate's station yourself, Babcock Street for BU or Kenmore for Fenway Park, then have each relative add their hotel or home station. Compare transit times to Fogo de Chão by Copley and LUCIE by Prudential, and look at the walking route on the map for anyone who can't take stairs. Relatives vote, and whoever pays for dinner books the table.
 
 ## Common questions
 
-### How big a graduation dinner can Back Bay restaurants seat?
+### Is Hynes station accessible?
 
-[Rochambeau](https://rochambeauboston.com/private-dining) lists 12 at its Rosé Table and 75 in the full Bordeaux Room. [Back Bay Social](https://www.backbaysocial.com/private-events) seats 65 at its Down Bar, and [Dillon's](https://dillonsboston.getbento.com/private-events/) seats 40 in its Back Bar. Ask Krasi, LUCIE and Contessa directly about larger parties.
+No. The MBTA lists Hynes Convention Center as not accessible. Use Copley or Prudential, which both have elevators.
 
-### How early should you book a graduation dinner?
+### How early should you book a graduation dinner in Back Bay?
 
-Book as soon as the school posts its date. BU and Northeastern had both posted their May 2027 dates by fall 2026, so other families can start booking early too.
+Book as soon as the school posts its date. BU and Northeastern posted their May 2027 dates by fall 2026, and families from the same class want a table on the same afternoon.
 
-### Where can graduates go after the family dinner?
+### Can you walk from Fenway Park to Back Bay?
 
-Back Bay Social and Dillon's are the late picks. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) says to reach a downtown transfer station by 1:30 a.m. on Friday and Saturday, or by 12:35 a.m. on other nights, to make the last connections. None of those stations are in Back Bay, so leave earlier.
+Yes. Dillon's on Boylston Street is about a 17-minute walk from Fenway Park. For anyone who can't walk that far, Kenmore station has elevators and is about 6 minutes away.
