@@ -1,6 +1,6 @@
 ---
-title: Group dinner spots in Lower Manhattan
-description: For a group dinner downtown, eight restaurants and bars near Fulton St and Stone Street, from pizza to steak, and how to book a table for a big group.
+title: Where to book a group dinner in Lower Manhattan
+description: Six yeses and two maybes? Pick a group dinner spot near the ferry, PATH or subway, and know what to ask before you put down a deposit.
 main_keyword: group dinner
 occasion: group-dinner
 time: after-work
@@ -10,32 +10,32 @@ budget: null
 city: new-york
 town: lower-manhattan
 published_at: 2026-10-08
-updated_at: 2026-10-16
+updated_at: 2026-12-12
 places:
   - place_id: ChIJT4JpKxhawokRJsGwYfLpp60
     label: The Malt House
-    note: If the dinner runs late, this restaurant on Maiden Lane is open until 2 a.m. It takes reservations, is good for groups and is moderately priced. The Fulton St station is about a 3-minute walk away.
+    note: Keep a dinner after work close to Fulton St. The Malt House takes reservations on Maiden Lane, about a 3-minute walk from the station.
   - place_id: ChIJn-PPbBRawokR3o5lQeBaB_w
     label: Fraunces Tavern
-    note: Friends who ride the Staten Island Ferry home can walk to the terminal after dinner here. The restaurant on Pearl Street takes reservations and is good for groups, about a 3-minute walk from the Whitehall St station, next to the ferry terminal.
+    note: Someone heading home on the Staten Island Ferry can stay through dessert here on Pearl Street. Whitehall St, beside the terminal, is about a 3-minute walk away.
   - place_id: ChIJYaLtJRRawokRjw4GeC7pTdk
     label: Adrienne's Pizzabar
-    note: Split pizzas at this restaurant on Stone Street when the group wants a moderately priced dinner. It takes reservations and is good for groups, about a 4-minute walk from the Wall St station on the 2 and 3.
+    note: Share a square pie on Stone Street. If you have a head count, reserve ahead. Allow about a 4-minute walk from Wall St on the 2 or 3.
   - place_id: ChIJwy8lmxZawokRtWUTg5wuv6I
     label: Delmonico's
-    note: Choose this steak house on Beaver Street for a special night, and expect a very expensive check. It takes reservations and is good for groups. The Wall St station on the 2 and 3 is about a 3-minute walk away.
+    note: Check the steak prices before you send the invitation. This is one of the pricier tables on the list, about a 3-minute walk from Wall St on the 2 or 3.
   - place_id: ChIJ__9LNBZawokREnkOiVx7ydc
     label: Crown Shy
-    note: Splurge here when the group agrees on a big night out. The restaurant on Pine Street is open for dinner every day, takes reservations and is very expensive. From the Wall St station on the 2 and 3, it is about a 3-minute walk.
+    note: Save this Pine Street dinner for a night when everyone has agreed on a splurge. Book ahead and allow about a 3-minute walk from Wall St on the 2 or 3.
   - place_id: ChIJIRiJaRRawokR2KyQ984qa-o
     label: The Dead Rabbit
-    note: After dinner, move the group to this bar on Water Street, open until 2 a.m. or later. It takes reservations and is good for groups, about a 4-minute walk from the Whitehall St station.
+    note: Give the late arrivals a second place to find you after dinner. This Water Street bar is about a 4-minute walk from Whitehall St.
   - place_id: ChIJvx7i_BlawokRidb5WfdvqRM
     label: Eataly
-    note: Book a table by the World Trade Center when part of the group takes PATH home. The restaurant on Liberty Street takes reservations and is open 7 a.m. to 11 p.m. every day, about a 2-minute walk from the Cortlandt St station on the R and W.
+    note: Choose a restaurant inside Eataly and send its name to the group. The building is near World Trade Center for PATH riders and about a 2-minute walk from Cortlandt St on the R or W.
   - place_id: ChIJGQE3qBtawokRLgG1iiMYNso
     label: Hudson Eats
-    note: Feed a group on a budget at this inexpensive food court on Vesey Street. It's good for groups and open until 9 p.m., or 7 p.m. on Sundays, so plan an early dinner. The World Trade Center station on the E is about a 9-minute walk away.
+    note: Let people order at separate counters as they arrive. Send one person to look for seats first. The food hall is about a 9-minute walk from World Trade Center on the E.
 images:
   - file_name: stone-street-outdoor-tables-financial-district.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Stone_Street_table_settings_jeh.jpg/1280px-Stone_Street_table_settings_jeh.jpg
@@ -69,50 +69,56 @@ images:
     cropped: false
 ---
 
-Group dinner spots in Lower Manhattan sit close to the trains most people ride home. Book near Fulton St, Wall St or Stone Street, and set the time by the person with the longest trip. Maybe the group works in the Financial District, but half of it lives in Brooklyn and two people take PATH home to Jersey City.
+"Six, maybe eight" is a perfectly good answer in the group chat and a lousy one to give a restaurant. For a group dinner in [Lower Manhattan](/blog/new-york/lower-manhattan), book Adrienne's on Stone Street once you have a head count. Still counting? Meet at Hudson Eats.
 
-This post lists eight places, then covers booking and the ride home. It is part of our guide to [Lower Manhattan](/blog/new-york/lower-manhattan).
+One more question for the chat before you book. "How late can you stay?" The friend who's taking the ferry may know the answer to the minute.
 
-## Which restaurants suit a group dinner in Lower Manhattan?
+## Where should you book a group dinner downtown?
 
-Seven of the eight take reservations, and the eight span three price levels. Each walk is from the station named.
+Start with the ride home. Put Fraunces Tavern on the list for the ferry, Eataly for PATH and The Malt House for the subway at Fulton St. Then look at the menu together.
 
 :::places
 
-On these cards, the hours, reservations, price levels, walk times and which places are good for groups come from Google Maps as of October 2026.
+The reservations, price ranges and walking times on these cards come from Google Maps in October 2026.
 
-![](fulton-center-station-building-broadway.jpg)
+### What happens to the two maybes?
 
-## How do you book a table for a big group?
+At a food hall, they can arrive halfway through dinner and order their own food. The trick is finding eight seats together. At a restaurant, ask whether the first six can sit down without the last two. It's worth finding out before you have six hungry people in the doorway.
 
-Book early, and ask about the restaurant's rules for groups before you share it. For a big group, call or ask about a private room. Ask whether it needs a set menu or a card deposit and how it splits checks, then share the price per person with the group.
-
-## How will everyone get home?
-
-Pick a place near the lines people ride home, and agree on a rough end time.
-
-- **New Jersey.** PATH trains to Newark leave from World Trade Center at all hours. Trains to Hoboken run from about 6 a.m. to 11 p.m. on weekdays and 10 a.m. to 9 p.m. on weekends, as the [PATH schedules](https://www.panynj.gov/path/en/schedules-maps.html) say.
-- **Staten Island.** The [Staten Island Ferry](https://siferry.com/) is free and runs 24 hours a day from the Whitehall terminal.
-- **Late at night.** The 3, 5, C, W and Z don't run here. The 2, 4, A, E, J and 1 run all night.
+At [Adrienne's](https://www.adriennespizzabar.com/adriennes-pizzabar), splitting a square pie eight ways is easy. Splitting the bill can be harder. Decide which pies you're sharing before anyone adds a salad or a round of drinks.
 
 ![](stone-street-tables-evening-lights.jpg)
 
-If the dinner follows a meeting uptown, see [where to hold a team meeting in Midtown](/blog/new-york/midtown/how-to-choose-a-team-meeting-location). For a dinner for two, see [where to go on a date near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot).
+## What do you ask when you call for eight?
+
+Ask what happens if you turn up with six. The answer tells you whether to book now or wait for the last two replies.
+
+Find out whether you can order from the regular menu, whether a deposit goes toward the bill and when you can change the head count. If there's a set price, get the total with tax, tip and any room charge. That's the number to put in the chat.
+
+Get the name of the room, too. [Fraunces Tavern takes reservations](https://frauncestavern.com/new-york-fidi-battery-park-downtown-lower-east-side-tribeca-city-hall-south-street-seaport-fraunces-tavern-reserve) in several rooms. The friend who comes straight from work can ask for your table by name instead of looking for seven familiar heads in the wrong room.
+
+![](fulton-center-station-building-broadway.jpg)
+
+## How early does dinner need to start?
+
+Work back from the first person who has to leave. Say a friend needs to be on a ferry at nine. Leave time to pay, get coats and walk to Whitehall. Look at the [ferry schedule](https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml) together. A later boat might buy you another half hour at the table.
+
+If everyone is coming down from a [meeting in Midtown](/blog/new-york/midtown/how-to-choose-a-team-meeting-location), agree on a restaurant entrance. Fulton St has a great many places to wait for somebody who is also at Fulton St.
 
 ## How to do it in Where2Meet
 
-Pick the **Group dinner** chip on [Where2Meet](/) and share the link, or enter the starting points for coworkers who won't. Compare travel times to Fraunces Tavern, Eataly and The Malt House, so the PATH riders and the Brooklyn half both get a short trip. Everyone votes, and the organizer chooses the restaurant.
+Start a **Group dinner** on [Where2Meet](/) and send the link to the six people who said yes. Have them add where they'll be at the end of the workday and compare trips to your two restaurants. Let everyone vote before you call for the table.
 
 ## Common questions
 
-### Which station is best for a group dinner in the Financial District?
+### Can eight people eat together without a reservation?
 
-Fulton St suits most groups, with the 2, 3, 4, 5, A, C and J. Wall St, on the 2 and 3, is closer to Stone Street.
+Try Hudson Eats if you're willing to split up. If the point of dinner is to sit at one table, call ahead somewhere that takes reservations.
 
-### Is Stone Street closed to cars?
+### What if the group is split between Brooklyn and New Jersey?
 
-Two of its blocks are, near Hanover Square. Restaurants set tables out on them, as the cover photo shows.
+Compare a spot near Fulton St with one near World Trade Center. Check the [PATH schedule](https://www.panynj.gov/path/en/schedules-maps.html) for the trip back, especially on weekends.
 
-### Can friends from Staten Island stay late?
+### What if only two people can make it?
 
-Yes. The Staten Island Ferry runs 24 hours a day from the Whitehall terminal, and it is free.
+Give the restaurant back the extra seats as soon as you know. If neither of you needs to be downtown, try these [places for two near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot).

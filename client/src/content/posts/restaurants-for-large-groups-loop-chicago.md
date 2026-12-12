@@ -1,6 +1,6 @@
 ---
-title: Restaurants for large groups in the Loop
-description: Pre-show tables on Dearborn, deep dish by Millennium Park and a rooftop by Union Station. Seven restaurants for large groups, all taking reservations.
+title: Restaurants for large groups in Chicago's Loop
+description: Catch a play, a Metra train or the lights on State Street. Seven restaurants for large groups in the Loop keep dinner near the rest of your evening.
 main_keyword: restaurants for large groups
 occasion: group-dinner
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: chicago
 town: the-loop
 published_at: 2026-11-22
-updated_at: 2026-11-22
+updated_at: 2026-12-12
 places:
   - place_id: ChIJUdJovLosDogRHjZaOstJgZU
     label: Petterinos
-    note: Book this Italian and American dining room for dinner before a play, since it shares a block of Dearborn Street with the Goodman Theatre. It takes reservations and is moderately priced. Clark/Lake, Lake and Washington on the Blue Line are each about a 3-minute walk, and it closes at 8 p.m. on Sundays.
+    note: Seeing a play at the Goodman? Reserve on the same block and tell the staff when you need to leave.
   - place_id: ChIJrc2yQaUsDogRw-2jEIOgV9c
     label: The Walnut Room
-    note: Plan an early dinner here, inside Macy's on State Street, because it closes at 7 p.m. Wednesday through Saturday and at 3 p.m. the other days. It takes reservations, is moderately priced and is about a 2-minute walk from the Lake stop on the Red Line.
+    note: Treat a visit to Macy's as a lunch occasion. Check the day's hours before counting on dinner.
   - place_id: ChIJh3i0BqYsDogR6yp0y6TFlOQ
     label: Giordano's
-    note: Bring visitors who want deep-dish pizza, and order the pies as soon as you sit down, since deep dish takes longer to bake than thin crust. It's inexpensive, takes reservations and stays open until 11 p.m. except on Sundays. Millennium Station is about a 2-minute walk.
+    note: Order deep dish as soon as everyone agrees on toppings. Millennium Station is a couple of minutes away.
   - place_id: ChIJ5a8ra6QsDogRENtJLAp40AE
     label: The Gage
-    note: Save this Michigan Avenue room, across the street from Millennium Park, for a splurge dinner that runs late. It's expensive, takes reservations and serves until midnight on Fridays and Saturdays. Monroe on the Red Line and Adams/Wabash are each about a 5-minute walk.
+    note: A generous evening budget goes a long way on Michigan Avenue. Allow five minutes from Adams/Wabash.
   - place_id: ChIJD1xaCaMsDogRbB-jrzj-KCs
     label: Exchequer Restaurant & Pub
-    note: Pick this pub when the group wants pizza, ribs and burgers at a moderate price. It's about a 1-minute walk from the Adams/Wabash platform, takes reservations and stays open until 11 p.m. Thursday through Saturday.
+    note: Ribs, burgers and pizza cover a lot of appetites just a minute from the elevated tracks.
   - place_id: ChIJAdXyvrssDogRfPeijP0aa1k
     label: Roanoke Restaurant
-    note: Gather here when most of the group works on the LaSalle Street side of the Loop. It's moderately priced, takes reservations and is about a 5-minute walk from the Washington and Monroe stops on the Blue Line. Weekend hours start at 10 a.m.
+    note: Try the LaSalle Street side of the Loop for a post-work meal. Two Blue Line stops are within reach.
   - place_id: ChIJs2_UYQ4tDogRtCCLI7Pepbc
     label: Seville Chicago
-    note: Choose this Mediterranean restaurant on top of the Canopy by Hilton when several people catch trains home from Union Station, about a 7-minute walk. The Quincy 'L' stop is about 2 minutes away. It's moderately priced, has private event rooms and closes at 3 p.m. on Sundays.
+    note: A private room near Quincy puts Union Station within walking distance. Look for a daytime slot on Sunday.
 images:
   - file_name: goodman-theatre-dearborn-street-loop-chicago.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Goodman_Theatre_-_Chicago_%2851573845817%29.jpg/1280px-Goodman_Theatre_-_Chicago_%2851573845817%29.jpg
@@ -76,63 +76,54 @@ images:
     cropped: false
 ---
 
-Restaurants for large groups in the Loop work when they take a reservation and sit close to the train each person rides home. All seven restaurants for large groups below book tables, and each is a short walk from an 'L' stop or a Metra station. You're the one organizing. Half the group leaves offices on LaSalle Street, a couple of friends come in from the suburbs, and someone wants to catch a show after.
+For restaurants for large groups in [the Loop](/blog/chicago/the-loop), match the table to the next place everyone needs to be. Petterinos works before a play at the Goodman, Seville before a train from Union Station and The Gage for an evening with no particular end.
 
-This post lists the seven places, then covers which side of the Loop to pick, how late each one stays open, and dinner before a show. It's part of our guide to [the Loop](/blog/chicago/the-loop), in [Chicago](/blog/chicago).
+The city shrinks quite a bit when you're looking down from the train. From the back of a party of fourteen waiting to cross State Street, it grows again.
 
-## Which restaurants for large groups in the Loop take a reservation?
+## Which restaurants for large groups suit visiting relatives?
 
-All seven do. Pick by price and by the street the group can reach most easily, from Dearborn and State on the north side to Wabash and Franklin on the south.
+Try lunch at The Walnut Room inside Macy's or a deep-dish order at Giordano's. Leave extra time for the pizza to bake. Ask which entrance everyone should use and send a photo of it.
 
 :::places
 
 The hours, reservations, price levels and walk times on these cards come from Google Maps as of November 2026, with walks timed from each station. Seville's private event rooms come from [its own site](https://www.sevillechicago.com/).
 
-## Which side of the Loop suits the trains home?
+![](marshall-field-clock-state-washington-chicago.jpg)
 
-Start with the people who have the longest ride. Metra riders care most, because their last trains leave on a timetable and each line uses one station.
+## How early is dinner on a theater night?
 
-- **Union Station and Ogilvie** sit just west of the river. Seville is about a 7-minute walk from Union Station, and Roanoke about 12 minutes from Ogilvie.
-- **Millennium Station**, at Randolph Street and Michigan Avenue, serves the Metra Electric line. Giordano's is the closest pick.
-- **LaSalle Street Station** serves the Rock Island line, at the south end of the Loop. Seville is about 8 minutes away on foot, and Exchequer about 12.
-- **'L' riders** can reach any of the seven, since the Red Line runs under State Street and the Blue Line under Dearborn Street.
+Start with the time you want to be in your seat. Leave a stretch for the walk and a line at the door, then ask Petterinos how much time to allow at the table. Mention any ticket pickup.
 
-Check each line on [Metra's schedules page](https://metra.com/schedules) before you settle on a time, and look at the [CTA alerts page](https://www.transitchicago.com/alerts/) the day before.
-
-![](quincy-l-station-wells-street-chicago.jpg)
-
-## How late do Loop restaurants serve dinner?
-
-Earlier than you might expect. The Loop is an office district, and two of these restaurants close in the afternoon on some days.
-
-The Walnut Room closes at 7 p.m. at the latest, so it works only for an early meal. On Sundays, Seville closes at 3 p.m. and Petterino's at 8 p.m. For a dinner that runs past 10, The Gage and Giordano's are the safest choices. The Red and Blue lines run at all hours, as the [Red Line page](https://www.transitchicago.com/redline/) says, but the elevated lines stop overnight.
+A later meal at Exchequer might suit a matinee crowd. Ask whether everyone can sit together and tell visitors to look for the tracks at Adams/Wabash.
 
 ![](adams-wabash-elevated-tracks-night-chicago.jpg)
 
-## Where can a group eat before a show in the Loop?
+## Who has a train to catch?
 
-Stay on the north side, near Randolph Street. Petterino's shares a block with the Goodman Theatre, and the Walnut Room is about a 2-minute walk from the Lake Red Line stop.
+Open the [Metra schedule](https://metra.com/schedules) and check the downtown terminal printed on the route. Union Station and Millennium Station call for different dinner plans. Look at Seville for one and Giordano's for the other.
 
-Book for at least two hours before curtain, since a big table takes longer to order and pay. Ask for separate checks when you book, not when the bill arrives.
+![](quincy-l-station-wells-street-chicago.jpg)
 
-![](marshall-field-clock-state-washington-chicago.jpg)
+The walk from Seville takes about seven minutes to Union Station. Leave a separate allowance for getting downstairs from dinner, finding the platform and boarding.
 
-For group dinners in other cities, see [group dinner restaurants in Downtown Boston](/blog/boston/downtown/group-dinner-restaurants-downtown-boston) and [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay). If the same team needs a daytime room across the river, try [places for a team meeting in River North](/blog/chicago/river-north/places-for-team-meeting-river-north).
+## What changes for a work dinner?
+
+For a team based near LaSalle, try Roanoke. For a group crossing the river from [a River North meeting](/blog/chicago/river-north/places-for-team-meeting-river-north), compare the route to The Gage and check [CTA alerts](https://www.transitchicago.com/alerts/). Consider [a West Loop evening](/blog/chicago/west-loop/weekend-plans-with-friends-west-loop) if everyone is staying nearby.
 
 ## How to do it in Where2Meet
 
-Open a **Group dinner** plan in [Where2Meet](/) and have each guest add the Metra station or 'L' stop they'll leave from after dinner, not their office. Compare transit times to Seville on the west edge and Giordano's on the east edge, because those two show which side of the Loop the group leans toward. After the vote, the organizer picks one and calls to book a table for the final headcount.
+Put the theater or a departure terminal alongside your friends' starting points in [Where2Meet](/). Check which restaurant leaves you the most time together, then send the reservation name.
 
 ## Common questions
 
-### Which Loop restaurant is open latest for a group?
+### Can we get a private dining room?
 
-The Gage serves until midnight on Fridays and Saturdays and until 11 p.m. on other nights. Giordano's stays open until 11 p.m. every night except Sunday, when it closes at 10.
+Check [Seville's event options](https://www.sevillechicago.com/). Ask for a seated layout and the full cost for your guest count.
 
-### Where can a big group eat in the Loop on a Sunday?
+### Is Sunday evening a good idea?
 
-Giordano's and The Gage keep the longest Sunday hours. Exchequer and Roanoke close at 9 p.m., and Seville and the Walnut Room close at 3 p.m.
+Check each kitchen's hours. The Walnut Room and Seville usually wrap up earlier on Sundays.
 
-### Is there a place for deep-dish pizza with a group near Millennium Park?
+### What if half the group wants deep dish?
 
-Yes. Giordano's on Randolph Street takes reservations and is about a 2-minute walk from Millennium Station, at the north end of the park.
+Order the pies first. Ask when to put in the other dishes so they'll arrive together.

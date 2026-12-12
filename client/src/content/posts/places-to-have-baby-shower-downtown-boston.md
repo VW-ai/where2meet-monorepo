@@ -1,6 +1,6 @@
 ---
-title: Places to have a baby shower downtown, by hour
-description: Seven reservable tables, from a School Street dining room that closes at 2 p.m. to a bistro open until 11, among places to have a baby shower downtown.
+title: Places to have a baby shower in Downtown Boston
+description: Start with the hours that suit the guest of honor. Find places to have a baby shower near the T in Boston for breakfast, tea or an early dinner.
 main_keyword: places to have a baby shower
 occasion: baby-shower
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: boston
 town: downtown
 published_at: 2026-11-17
-updated_at: 2026-11-18
+updated_at: 2026-12-12
 places:
   - place_id: ChIJoZacmYRw44kRmJklXfYg654
     label: "Parker's Restaurant"
-    note: Breakfast showers fit this hotel restaurant on School Street, which serves from 7 a.m. to 2 p.m. every day, so seat guests by 10:30 a.m. It takes reservations, suits groups and is moderately priced. Park Street and Government Center are each about a 4-minute walk.
+    note: An early table on School Street leaves plenty of morning for presents. Arrive from Park Street or Government Center.
   - place_id: ChIJt8go3eFx44kRnKtiaUFZC1g
     label: Grana at The Langham, Boston
-    note: Book this Italian restaurant inside The Langham for a brunch table that starts by 11 a.m., because it stops serving at 2 p.m. daily. It takes reservations, is good for groups and is moderately priced. State station is about a 5-minute walk.
+    note: Plan brunch at The Langham around the afternoon end of service. An eleven o'clock start leaves a comfortable margin.
   - place_id: ChIJz8HYG4Rx44kRSy7D-SO5AEQ
     label: Cafe Bonjour
-    note: Keep this French cafe on Temple Place for a noon shower of a few close friends. It takes reservations, is open from 7 a.m. to 3 p.m. daily and is moderately priced. Downtown Crossing, on the Red and Orange lines, is about a 2-minute walk.
+    note: Gather a few close friends for a noon celebration on Temple Place. Downtown Crossing is about two minutes away.
   - place_id: ChIJP-3hK-1x44kREO9jNXUioCo
     label: Folio
-    note: Saturday afternoon showers suit this restaurant inside the Boston Athenaeum, which serves until 5 p.m. on Friday and Saturday and into the evening Tuesday to Thursday. It's closed Sunday and Monday. Book on Resy, or send the large-party request on its site. Park Street is about a 4-minute walk.
+    note: Saturday afternoon inside the Athenaeum suits a smaller gathering. Ask about the large-party process before booking individual tables.
   - place_id: ChIJ8TZWfMBx44kRLc0vcq2UUSI
     label: Silver Dove Afternoon Tea
-    note: Tea service is the whole menu at this Tremont Street tea room, so the host plans only the guest count and the gifts. It's open from 11 a.m. to 7 p.m., Wednesday to Sunday, takes reservations and is moderately priced. Government Center is about a 2-minute walk.
+    note: Let tea service set the pace of the afternoon. Government Center station is a short walk from Tremont Street.
   - place_id: ChIJFWVQXYNw44kRLfOaXuBwO5U
     label: "MAST'"
-    note: Weekday lunch showers for coworkers work at this two-story Italian restaurant on Province Street, which opens at 11 a.m. Monday to Friday. On weekends it opens at 4 p.m., so plan an early dinner. It takes reservations, suits groups and is moderately priced. Downtown Crossing is about a 2-minute walk.
+    note: A weekday lunch works for colleagues on Province Street. Weekend service starts later, in time for an early dinner.
   - place_id: ChIJwZ7YX51w44kRzyK2-tjEPg0
     label: Artisan Bistro
-    note: Every day of the week, this bistro in the Ritz-Carlton serves from 7 a.m. to 11 p.m., so it covers a Monday shower or one after work. It takes reservations, is good for groups and is moderately priced. Boylston and Chinatown stations are each about a 2-minute walk.
+    note: Consider the hotel bistro for a Monday or after-work shower. Check the route from Boylston or Chinatown.
 images:
   - file_name: omni-parker-house-school-street-entrance-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Omniparkerhouse.jpg/1280px-Omniparkerhouse.jpg
@@ -66,71 +66,52 @@ images:
     cropped: false
 ---
 
-The best places to have a baby shower in Downtown Boston for a small group are restaurants and a tea room where you reserve a table, not a room. Pick the one whose kitchen stays open well past your start time. You're hosting a dozen or fewer close friends and family, you don't want to sign a rental contract or decorate a hall, and the real question is when everyone can come.
+To narrow down places to have a baby shower in [Downtown Boston](/blog/boston/downtown), ask the guest of honor which two hours of the day feel best. Parker's works for an early start, Silver Dove for afternoon tea and Artisan Bistro for an evening.
 
-This post lists seven tables from the earliest close to the latest. It then covers how long a shower needs, how many guests one table seats and what you can bring to a restaurant. It's part of our guide to [Downtown Boston](/blog/boston/downtown).
+That question is easier to answer than a forwarded list of seven menus. It can also save somebody from smiling through a three-hour brunch at the precise time they'd most like a nap.
 
-## Which places to have a baby shower downtown fit your start time?
+## Which places to have a baby shower serve breakfast?
 
-Choose a place that stays open at least three hours past your start. The cards run from the earliest close, 2 p.m., to the latest, 11 p.m.
+Start on School Street at Parker's or a little later at Grana. Both have listed a two o'clock finish. Ask how long the table is yours and whether there's a quiet spot to open a few gifts.
 
 :::places
 
-The hours, reservations, group fit, price levels and walk times on these cards come from Google Maps as of November 2026. Folio's booking options come from its own site.
-
-## How long before closing should the shower start?
-
-Start about three hours before the kitchen closes. Plan about an hour to eat, half an hour for one game and an hour for gifts, with time to spare before the staff needs the table.
-
-- **Closes at 2 p.m.** Parker's and Grana. Start by 11 a.m.
-- **Closes at 3 p.m.** Cafe Bonjour. Start by noon.
-- **Closes at 5 p.m. on Friday and Saturday.** Folio. Start by 2 p.m.
-- **Closes at 7 p.m.** Silver Dove, Wednesday to Sunday. Start by 4 p.m.
-- **Closes at 10 or 11 p.m.** MAST' and Artisan Bistro. Start as late as 7 p.m.
-
-Here is an example. A host plans a Sunday shower for ten. Folio is closed on Sundays and MAST' opens at 4 p.m., so the host books Silver Dove for 1 p.m., and the gifts are open by 3:30.
+Hours, reservation options and estimates on foot from the T come from Google Maps, November 2026. Confirm your seating window and any rules for groups with the restaurant.
 
 ![](old-city-hall-school-street-downtown-boston.jpg)
 
-## How many guests can one restaurant table seat?
+## How does tea change the afternoon?
 
-Plan on a dozen or fewer. Past that, the group spreads over several tables, and half the guests can't see the gifts being opened.
+A tea service gives the party a beginning, a middle and an end. At [Silver Dove](https://silverdovetea.com/reservation), plan for a 90-minute tea and ask about dietary needs when you reserve. Let guests know whether the host is covering the set menu.
 
-Book for the yes replies plus one or two maybes. If the online booking page stops below your count, call the restaurant or use its large-party form. Ask for one long or round table with the guest of honor in the middle, and ask how long you can keep it.
-
-If the replies pass about 20, you need a private room you book by date. Our [baby shower venue rooms in Back Bay](/blog/boston/back-bay/baby-shower-venue-back-bay) are sorted by seat count.
+For a Saturday with more flexible ordering, try [Folio](https://bostonathenaeum.org/folio/). Ask for a table where a guest can get up easily without moving six chairs.
 
 ![](old-state-house-west-gable-state-street-boston.jpg)
 
-## What can you bring to a restaurant baby shower?
+## Can we fit a shower into a workday?
 
-Bring only what fits on the table and leaves with you. Call ahead about the cake, because some restaurants charge a fee to cut one from outside.
+Limit the invitation to one lunch hour and order ahead if the restaurant allows it. Try MAST' for a weekday gathering or Cafe Bonjour for a small group. Give one colleague the job of getting the presents home.
 
-- **Cake.** Ask whether an outside cake is allowed and what it costs, or order the restaurant's own dessert.
-- **Decorations.** Keep to a small centerpiece and a card. Ask before you bring balloons.
-- **Gifts.** Suggest gift cards or shipped gifts on the invitation. If guests bring boxes, have one helper carry them out to a ride share.
-- **Games.** Pick one that works seated, such as a baby photo guessing card.
+## What should the host bring?
 
-For a bigger table with no shower on the agenda, see our [group dinner restaurants in Downtown Boston](/blog/boston/downtown/group-dinner-restaurants-downtown-boston).
+A pen for the cards, a bag for wrapping paper and a way to carry the gifts. Ask before bringing a cake, flowers or decorations. A restaurant table can fill up surprisingly quickly once the coffee arrives.
+
+For a little more space, look at [Back Bay rooms](/blog/boston/back-bay/baby-shower-venue-back-bay) or [showers across Boston](/blog/boston/where-to-have-baby-shower-boston). Check where a car can stop close to the door.
 
 ## How to do it in Where2Meet
 
-Start a [Where2Meet](/) plan with the guest of honor's station and the two or three guests coming the farthest, since a small table means every seat counts. Search the places whose hours fit your start by name, such as Folio for a Saturday afternoon or MAST' for a weeknight, and compare transit times from each starting point. The close friends vote, and the host reserves the table.
+Use [Where2Meet](/) to compare the guest of honor's trip to School Street and Tremont Street. Have the family vote on a venue and text them the start and finish times together.
 
 ## Common questions
 
-### Can you have a baby shower at a restaurant without a private room?
+### Is an hour enough?
 
-Yes, for a small group. Reserve one table for the yes replies, keep decorations on the table and ask about an outside cake when you book.
+For a few coworkers, yes. Skip games and save gift opening for home if lunch takes most of the hour.
 
-### Where can you have a weeknight baby shower in Downtown Boston?
+### What if Sunday is our only date?
 
-Artisan Bistro serves until 11 p.m. every day, and MAST' until 10 p.m. Monday to Thursday. Folio stays open into the evening from Tuesday to Thursday.
+Call Silver Dove or Grana first. Folio generally closes on Sundays and Mondays.
 
-### Which downtown places are open for a Monday baby shower?
+### When should we take pictures?
 
-Parker's, Grana, Cafe Bonjour, MAST' and Artisan Bistro open on Mondays. Silver Dove and Folio are closed.
-
-### How much does a downtown baby shower table cost?
-
-All seven places are moderately priced. For a big party, ask whether there is a food and drink minimum when you book.
+Try just after everyone sits down, before plates cover the table. Ask the guest of honor before sharing photos.

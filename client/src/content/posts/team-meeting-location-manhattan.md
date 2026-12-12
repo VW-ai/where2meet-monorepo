@@ -1,6 +1,6 @@
 ---
-title: Team meeting location ideas across Manhattan
-description: Rooms and tables in Lower Manhattan, SoHo, Union Square, NoMad and by Penn Station, so a spread-out team can agree on a team meeting location.
+title: A team meeting location for New York commuters
+description: Compare the trip from Penn Station, PATH and the subway. Choose a team meeting location in Manhattan for a workshop, a presentation or lunch.
 main_keyword: team meeting location
 occasion: team-meeting
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: new-york
 town: null
 published_at: 2026-10-14
-updated_at: 2026-10-16
+updated_at: 2026-12-12
 places:
   - place_id: ChIJTXb6QRdawokRPZZKPYmvWcU
     label: The Capital Grille
-    note: For a client lunch or a seated team lunch downtown, this fine dining restaurant in the Equitable Building at 120 Broadway takes reservations and is good for groups. The Wall St station on the 4 and 5 is about a 2-minute walk away.
+    note: Invite a client for a sit-down lunch in the Equitable Building. The Lexington Avenue trains stop nearby at Wall Street.
   - place_id: ChIJZ1XBMopZwokRjH-NSbcyMRA
     label: The Farm Soho
-    note: Take the team out of the office for a workshop or a working day. This event venue has meeting rooms and day offices on the second floor of 447 Broadway, about a 2-minute walk from the Canal St station, where the 6, J, N, Q, R and W stop.
+    note: Reserve a second-floor room on Broadway for a working day. Give visitors the Canal Street exit along with the address.
   - place_id: ChIJt7fMLIlZwokRCRtM9bNDg78
     label: Balthazar
-    note: Start the day with a team breakfast at this French restaurant on Spring Street, or book lunch here after a meeting in SoHo. It takes reservations and is good for groups. From the Spring St station on the 6, it is about a 2-minute walk.
+    note: An early breakfast on Spring Street can lead straight into a SoHo workshop. Book for your full count.
   - place_id: ChIJ52xVOKJZwokREYLw2BJCSNk
     label: Union Square Loft
-    note: When a workshop or a planning day needs the whole team in one open room, this event venue in a loft at 873 Broadway fits. It's about a 2-minute walk from the 14 St-Union Sq station, where eight lines stop.
+    note: Gather a whole team around one project in an open loft. Union Square station is roughly two minutes away.
   - place_id: ChIJK0Nld6ZZwokRyOd9fsyinLY
     label: The Smith
-    note: Book a moderately priced team lunch at this American restaurant on Broadway in NoMad. It takes reservations and is good for groups, about a 1-minute walk from the 28 St station on the R and W.
+    note: Meet for lunch in NoMad near the R and W. Reserve at the Broadway address to avoid a branch mix-up.
   - place_id: ChIJlTvaEahZwokRumzy3wm_T_E
     label: Blender Space
-    note: Book a meeting room, or hold a presentation for the whole team, at this event venue on the eighth floor of 135 Madison Avenue. The 33 St station on the 6 is about a 3-minute walk away.
+    note: For a presentation on Madison Avenue, put the eighth floor on the invitation. Allow time for the elevator.
   - place_id: ChIJqa5vnFhZwokRNlGvlK2raRk
     label: OASIS by Workville
-    note: Teammates coming in by train can meet near Penn Station at this conference center and event venue on West 35th Street. It's about a 1-minute walk from the 34 St-Penn Station stop on the A, C and E.
+    note: Keep a short working session close to Penn Station. Guests arriving on Eighth Avenue have a particularly short walk.
 images:
   - file_name: balthazar-red-awnings-spring-street-soho.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Balthazar_on_Spring_Street.jpg/1280px-Balthazar_on_Spring_Street.jpg
@@ -66,58 +66,52 @@ images:
     cropped: false
 ---
 
-A good team meeting location in Manhattan sits a few minutes' walk from a station on the lines your team already rides. Choose the area by where people start, then pick a meeting room or a restaurant in it. Your team might be hybrid with no office of its own, or the office might be a long ride for half the people coming in.
+The right team meeting location in [New York](/blog/new-york) depends on which side of the Hudson your coworkers wake up on. Try West 35th Street for a train into Penn Station, Union Square for a tangle of subway lines and Lower Manhattan for PATH to the World Trade Center.
 
-This post covers which areas suit a team meeting, seven places across them, and when to book a room instead of a table. It is part of our guide to [New York](/blog/new-york).
+A calendar invite has room for an address and a time. What it rarely tells you is that someone has to leave home at six to make it.
 
-## Which areas of Manhattan make a good team meeting location?
+## How do you choose a team meeting location across boroughs?
 
-Lower Manhattan, SoHo, Broadway from Union Square to NoMad, and Midtown each have stations where many lines stop. The seven picks spread across all four, and each card gives the walk from its station.
+Write down the station each person reaches in Manhattan. Count transfers from there and look for the trip that goes wrong if a single train is late. Give that person a say in the start time.
 
 :::places
 
-In this post, the hours, reservations, price levels, walk times and which places are good for groups come from Google Maps as of October 2026.
-
-## How do you choose the area when the team is spread out?
-
-Start from where each person rides in, then pick the area most of them can reach without changing trains.
-
-**Lower Manhattan.** Fulton St has the 2, 3, 4, 5, A, C and J, and PATH trains from Newark, Hoboken and Jersey City end at [World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html). Our only pick here is a restaurant, so for a room downtown, search around Fulton St in Where2Meet. For dinner afterward, see our [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner).
+Routes on foot and reservation details come from Google Maps, October 2026. Check room availability directly and look at planned train changes for your date.
 
 ![](equitable-building-entrance-120-broadway.jpg)
 
-**SoHo.** The Canal St complex joins four stations, and the N and Q reach it across the Manhattan Bridge from Brooklyn. A few blocks north, Spring St has the 6 and Prince St has the R and W.
+## Which room works from New Jersey?
 
-**Union Square to NoMad.** This stretch of Broadway runs from [Union Square](/blog/new-york/union-square) at 14th Street to about 31st Street, passing the Flatiron Building where it crosses Fifth Avenue. Hoboken and Jersey City PATH trains run up Sixth Avenue, with stops at [14 St](https://www.panynj.gov/path/en/stations/14-street-station.html) and 23 St.
+For a lunch downtown, look at The Capital Grille together with the walk from [World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html). For a workshop, compare a transfer to SoHo with the walk from PATH at [14th Street](https://www.panynj.gov/path/en/stations/14-street-station.html) to Union Square.
+
+If people arrive at Penn, OASIS on West 35th gives the team a useful stretch of working time between trains. Specify the avenue as well as the street.
+
+## Do we need the whole room?
+
+For small groups that break off to work separately, ask [The Farm](https://www.thefarmsoho.com/) about day offices. For one big table covered with sketches and sticky notes, see what [Union Square Loft](https://unionsquareloft.com/book/) can set up.
 
 ![](flatiron-building-fifth-avenue-sidewalk-clock.jpg)
 
-**Midtown.** Of the four areas, Midtown has the most lines, at Times Sq-42 St, Grand Central and Herald Square. For rooms and lunches there, see [where to hold a team meeting in Midtown](/blog/new-york/midtown/how-to-choose-a-team-meeting-location). Our one Midtown pick is for people who arrive at Penn Station on LIRR, NJ Transit or Amtrak.
+If you're presenting in NoMad, ask the host at Blender Space to test the screen with your particular computer. Reserve lunch nearby once you know when you'll finish.
 
-## Should you book a meeting room or a restaurant table?
+## What goes in the invite?
 
-Book a room when the agenda needs a screen, a whiteboard or a closed door. Book a table when the meeting is mostly talk.
-
-The Farm Soho rents its rooms by the hour, as [its site](https://www.thefarmsoho.com/) says, and Union Square Loft takes bookings on [its own page](https://unionsquareloft.com/book/).
-
-Balthazar and The Smith open at 8 a.m. on weekdays, early enough for a breakfast meeting. The Capital Grille opens at 11:30 a.m., so save it for lunch. To keep the team off the train between the meeting and the meal, book both in one area. The Farm Soho is about a 6-minute walk from Balthazar, and Blender Space is about an 8-minute walk from The Smith.
-
-A Saturday meeting narrows the list. Blender Space is closed on weekends, and The Capital Grille opens at 4 p.m. on Saturdays. The W doesn't run on weekends either, so look up the MTA's [planned service changes](https://www.mta.info/alerts) for that weekend.
+Add a floor, a contact at the door and a plan for late arrivals. Check [service changes](https://www.mta.info/alerts). For visitors staying farther north, compare [Midtown options](/blog/new-york/midtown/how-to-choose-a-team-meeting-location). For a full day downtown, save time for [dinner together](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner).
 
 ## How to do it in Where2Meet
 
-Open [Where2Meet](/) with the **Team meeting** chip and send the link to the whole team. Compare everyone's travel time to The Farm Soho, Union Square Loft and OASIS by Penn Station to see which area works for most of them. After the vote, the organizer picks the area and the room.
+Have each traveler enter a station in [Where2Meet](/). Compare the extra ride to Union Square with staying near Penn, take a vote and share the chosen room's arrival instructions.
 
 ## Common questions
 
-### How close to a station should a team meeting be?
+### Is a restaurant enough for a client meeting?
 
-Within a few minutes' walk. Every pick in this post is within a 3-minute walk of a subway entrance.
+Yes for introductions over a meal. Reserve a private room to discuss figures or work through a contract.
 
-### Which area works if most of the team rides the L?
+### Can we start before the office opens?
 
-Union Square. The L runs there directly from Williamsburg and Bushwick in Brooklyn, and the same station has the 4, 5, 6, N, Q, R and W.
+Book breakfast near the first appointment. Check that visitors have somewhere to leave their bags.
 
-### Can a team meet at a restaurant instead of renting a room?
+### How do we include remote teammates?
 
-Yes, if the meeting needs no screen. Book ahead, and say how many people are coming.
+Reserve a room with a camera and microphone. Send a call link alongside the street address and choose someone to follow the chat.

@@ -1,6 +1,6 @@
 ---
-title: Where to meet for a team meeting across Boston
-description: Six rooms from Kendall Square to Jamaica Plain, sorted by home T line, for a team with no office working out where to meet for a team meeting.
+title: Where to meet for a team meeting around Boston
+description: Compare a room in Cambridge, a table in Jamaica Plain and a day on the Fish Pier. Decide where to meet for a team meeting by the route people take.
 main_keyword: where to meet for a team meeting
 occasion: team-meeting
 time: null
@@ -10,26 +10,26 @@ budget: null
 city: boston
 town: null
 published_at: 2026-10-29
-updated_at: 2026-11-21
+updated_at: 2026-12-12
 places:
   - place_id: ChIJx8GFy6Vw44kRergekFm8chY
     label: CIC Cambridge @ 1 Broadway
-    note: Book here when most of the team rides the Red Line from Dorchester or Quincy, or changes from the Green Line at Park Street, two stops away. Non-members reserve the conference rooms online and pay by card. It's open weekdays from 9 a.m. to 5 p.m., about a 1-minute walk from Kendall/MIT.
+    note: Get off the Red Line at Kendall and walk a minute to a room at 1 Broadway. Outside guests can book online.
   - place_id: ChIJD3T6YVF344kRkrY4ucFa7b8
     label: Workbar Central Square, Cambridge
-    note: Teammates who live around Central Square or Cambridgeport can walk here, and Red Line riders from either direction arrive without a change. The space is on the fifth floor of 130 Bishop Allen Drive, open weekdays from 9 a.m. to 5 p.m., about a 1-minute walk from Central.
+    note: For Cambridgeport colleagues, try the fifth floor on Bishop Allen Drive. The Central stop is about a minute away.
   - place_id: ChIJ6UhsjeB344kROWa7hfw8sDw
     label: Workbar Harvard Square
-    note: Pick this fifth-floor space at 50 Church Street when the team lives toward Porter, Davis and Alewife, or rides one of the many buses that stop at Harvard. Rooms book by the hour with no membership. It's open weekdays from 9 a.m. to 5 p.m., about a 3-minute walk from Harvard.
+    note: Consider Church Street for a team scattered along the bus routes into Harvard. Ask for an hourly booking.
   - place_id: ChIJiXwp02R544kR5zLACNtwin0
     label: The Village Works
-    note: For a team that lives in Jamaica Plain or along the southern Orange Line, this coworking space on Centre Street saves everyone the ride downtown. Its JP rooms seat 4, 5 or 10 and book by the hour or day. It's open weekdays from 9 a.m. to 5 p.m. Green Street is about a 12-minute walk.
+    note: Save a Jamaica Plain team the ride downtown. Rooms on Centre Street fit four, five or ten.
   - place_id: ChIJ20RxQ5lx44kRwZawAewGJnE
     label: societyM Meeting Rooms Boston North Station
-    note: Evening and weekend meetings fit here, because these rooms at 70 Causeway Street are open from 7 a.m. to 11 p.m. every day. North Station, with the Orange Line, the Green Line's D and E branches and four commuter rail lines, is about a 1-minute walk.
+    note: Check Causeway Street for an evening session or weekend work. North Station is about a minute away.
   - place_id: ChIJ8yqOZHdw44kRL055xYP_L-k
     label: The Exchange Conference Center
-    note: Plan a full day away from everyone's usual commute at this conference center on the Fish Pier, 212 Northern Avenue, which has conference rooms, a hall and its own caterer. Contact it with your headcount for a quote. World Trade Center, on the Silver Line, is about a 10-minute walk.
+    note: Take a full day on the Fish Pier when you want catering and space to spread out. Request a group quote.
 images:
   - file_name: kendall-mit-station-new-entrance-night.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Kendall_MIT_new_headhouse_July_2025.jpg/1280px-Kendall_MIT_new_headhouse_July_2025.jpg
@@ -73,71 +73,56 @@ images:
     cropped: false
 ---
 
-Where to meet for a team meeting across Boston depends on where your teammates live when there is no office to meet at. Pick the neighborhood on the line most of them already ride from home, then book a room a short walk from that station. Maybe four people live along the Red Line in Cambridge and Somerville, two ride the Orange Line from Jamaica Plain, and one takes a commuter train into North Station.
+If you're deciding where to meet for a team meeting around [Boston](/blog/boston), ask where people will actually start that morning. A room in Central Square can beat the downtown office for a Cambridge team, and ten people from Jamaica Plain may be happiest staying on Centre Street.
 
-This post suggests six rooms in six neighborhoods, then covers how to choose the area from home stations, which area suits which team, and late meetings. It is part of our guide to [Boston](/blog/boston).
+Somewhere on an old calendar invitation is the address of an office nobody works in anymore. Delete it before you duplicate the meeting.
 
-## Where to meet for a team meeting when nobody shares an office?
+## How do we decide where to meet for a team meeting on the Red Line?
 
-Meet in the neighborhood that the most teammates reach without changing trains. Each room below is in a different neighborhood, and four of them are within a 3-minute walk of a T station.
+Start with [Kendall](https://www.mbta.com/stops/place-knncl) for a group coming up from the south. Move a stop to Central for colleagues on foot from Cambridgeport, or try Harvard if several people will arrive by bus.
 
 :::places
 
 The hours and walk times on these cards come from Google Maps as of November 2026. Walk times start at each MBTA station. Room sizes and booking terms come from each venue's own site.
 
-## How do you choose the neighborhood from where people live?
-
-Group the team by the line they ride from home, and meet on the biggest group's line. Then check that everyone else needs one change at most.
-
-1. Ask each person for the station or cross street nearest home, not their old office.
-2. Sort them by line: Red, Orange, Green, Blue, Silver Line or commuter rail.
-3. Pick the area on the line with the most people.
-4. Check the rest. Red and Green meet at Park Street, Red and Orange at Downtown Crossing, and Orange and Green at Haymarket and North Station. The MBTA's [subway map](https://www.mbta.com/maps) shows every transfer.
-
-If the team splits evenly across four lines, no neighborhood here saves anyone a transfer. Downtown, where those lines meet, is then the shorter trip for most people.
-
-![](kendall-mit-station-new-entrance-night.jpg)
-
-## Which part of Boston suits which team?
-
-Match the area to the line, then to the length of the meeting.
-
-**Red Line teams.** [Kendall/MIT](https://www.mbta.com/stops/place-knncl), Central and Harvard are three stops in a row, so anyone on the Red Line reaches all three with no change. Kendall is the shortest ride for Green Line riders who change at Park Street. Harvard suits teammates from Porter, Davis and Alewife, and the bus riders our [Harvard Square](/blog/boston/harvard-square) page lists.
-
 ![](central-square-massachusetts-avenue-dusk.jpg)
 
-**Orange Line teams from the south.** A room on Centre Street in Jamaica Plain lets the JP crowd walk or ride a few minutes, and only the others ride in.
+## When should we stay in the neighborhood?
 
-**Commuter rail from the north.** The Lowell, Haverhill, Fitchburg and Newburyport/Rockport lines all end at [North Station](https://www.mbta.com/stops/place-north). Meet there and those riders never touch the subway.
+Count how many people share a route. Four colleagues from Jamaica Plain can spend an extra hour in a room at [The Village Works](https://www.thevillageworks.com/meetings/) with the time they might otherwise spend going downtown and back.
+
+Check the walk from Green Street, especially if someone is carrying equipment. Ask about the closest entrance and a place to set up before everyone arrives.
+
+## Which room works outside office hours?
+
+Look at the rooms on Causeway Street by [North Station](https://www.mbta.com/stops/place-north). Ask who will let guests in on a Saturday. For an evening, check [commuter departures](https://www.mbta.com/schedules/commuter-rail) before deciding how long you can stay.
 
 ![](north-station-causeway-street-entrance.jpg)
 
-**A full day with catering.** The [Seaport](/blog/boston/seaport) has no subway. The SL1, SL2 and SL3 run from South Station to World Trade Center, so add that bus to everyone's trip and make the day worth it.
+A short train ride followed by a long wait on a platform is still a long trip home. Put the last decision of the day ahead of the last possible train.
+
+## When is a longer trip worth it?
+
+For a day away from the usual routine, ask the Exchange about lunch and a room overlooking the pier. Give the team a break long enough to get outdoors.
 
 ![](boston-fish-pier-northern-avenue.jpg)
 
-## What if the meeting runs after 5 p.m. or falls on a weekend?
-
-Book societyM, the only room here open every day and into the evening. The other five list weekday hours of 9 a.m. to 5 p.m.
-
-Check the last trains home before you set the end time. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) lists the last connections downtown, and commuter rail runs on its own [schedules](https://www.mbta.com/schedules/commuter-rail).
-
-For team meetings in other cities, see [team meeting location ideas across Manhattan](/blog/new-york/team-meeting-location-manhattan) and [places for a team meeting in River North](/blog/chicago/river-north/places-for-team-meeting-river-north).
+For a quick decision, compare [rooms near downtown stations](/blog/boston/downtown/team-meeting-spots-downtown-boston) or [hourly prices in Back Bay](/blog/boston/back-bay/team-meeting-venue-back-bay). A change of scenery can wait.
 
 ## How to do it in Where2Meet
 
-Start a **Team meeting** plan in [Where2Meet](/) and ask each teammate to add the station nearest home, since this team has no office to start from. Compare transit times to CIC Cambridge, The Village Works and societyM, which sit on the Red Line, the Orange Line and the northern commuter rail side. The team votes, and the organizer books the room that wins.
+In [Where2Meet](/), compare a Cambridge address with the team's usual meeting place. Have everyone use a nearby stop as their starting point. Check whose ride gets longer before moving a recurring meeting.
 
 ## Common questions
 
-### Can we book a meeting room in Boston without a membership?
+### Can we book without a membership?
 
-Yes. Workbar's [meeting room page](https://www.workbar.com/meeting-room-rental) says anyone can book its rooms by the hour or by the day, starting at $50 an hour. CIC and The Village Works also let non-members book online.
+Check the public room options at CIC or [Workbar](https://www.workbar.com/meeting-room-rental). Ask whether the rate includes guests and equipment.
 
-### Is Cambridge a good place for a Boston team meeting?
+### How much time should we reserve?
 
-Yes, when much of the team lives on the Red Line. Kendall/MIT is two stops from Park Street, so Green Line riders add only a short ride after their change.
+Include setup and packing up. Ask whether you can extend by half an hour if a decision takes longer.
 
-### Where can a team meet in Jamaica Plain?
+### What if people work from different places each week?
 
-The Village Works on Centre Street rents three rooms in JP, for 4, 5 or 10 people, by the hour or the day. Its [meetings page](https://www.thevillageworks.com/meetings/) lists them.
+Base the vote on the specific day you're meeting. Save two familiar rooms for future dates and check availability each time.

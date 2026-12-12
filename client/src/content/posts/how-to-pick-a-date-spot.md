@@ -1,6 +1,6 @@
 ---
 title: Where to go on a date near Union Square
-description: Whether it's a first coffee or an anniversary dinner, eight places near the 14 St-Union Sq station cover where to go on a date, with a backup nearby.
+description: Start with a coffee on Irving Place or meet under a neon sign. Decide where to go on a date near Union Square with an hour or a whole evening.
 main_keyword: where to go on a date
 occasion: date-night
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: new-york
 town: union-square
 published_at: 2026-10-08
-updated_at: 2026-10-16
+updated_at: 2026-12-12
 places:
   - place_id: ChIJ3wsoxKFZwokRRg8OvEjE0bc
     label: Irving Farm Coffee
-    note: For a first coffee date, meet here before it closes at 5 p.m. The coffee shop on Irving Place is inexpensive and about an 8-minute walk from the Union Square station.
+    note: For coffee before five, leave about eight minutes to walk from the subway to Irving Place.
   - place_id: ChIJM77SlaFZwokRUdDxtDv9560
     label: Daily Provisions - Union Square
-    note: Walk in for an easy daytime bite, since this restaurant on East 19th Street doesn't take reservations. It's inexpensive and open 7 a.m. to 9 p.m. The Union Square station is about a 7-minute walk away.
+    note: Share a bite on East 19th without planning ahead. Walk over together and see how the line looks.
   - place_id: ChIJw-9BIqJZwokRJHawGH7Y_kc
     label: Old Town Bar
-    note: Decide on the night and walk in, since this bar on East 18th Street doesn't take reservations. It's about a 6-minute walk from the Union Square station.
+    note: An unplanned drink on East 18th works well if you have time to wait for a seat.
   - place_id: ChIJN40c3qFZwokRXMy2Eb1vKj8
     label: Dear Irving Gramercy
-    note: Book this cocktail bar on Irving Place for an evening date. It takes reservations and is moderately priced, and the Union Square station is about a 7-minute walk away.
+    note: Reserve an evening on Irving Place when you want to know exactly where the night begins.
   - place_id: ChIJp-sFzaJZwokRdyaZMsu_DkU
     label: Raines Law Room Chelsea
-    note: Pick this cocktail bar on West 17th Street if one of you rides the F or M. The 14 St station on those lines is about a 5-minute walk away. Reserve a table ahead. It's moderately priced.
+    note: Taking the F or M? A five-minute walk from 14th Street gets you to cocktails on the west side.
   - place_id: ChIJIQntspT8ZUARP3MLeK4a1vA
     label: Pete's Tavern
-    note: A late table works here, because this restaurant at Irving Place and East 18th Street is open until 2 a.m. every night. It takes reservations and is about an 8-minute walk from the Union Square station.
+    note: Try the corner of Irving Place and East 18th for a late table. Check last orders if you're hungry.
   - place_id: ChIJxTHke6JZwokRCLWVd99eDBw
     label: Union Square Cafe
-    note: Save this expensive restaurant on East 19th Street for a dinner date you plan ahead, and reserve a table. From the Union Square station, it is about a 7-minute walk.
+    note: Put a proper dinner on the calendar for East 19th. Take a look at the prices before suggesting it.
   - place_id: ChIJvSQIgqFZwokRFYQbJdzceSs
     label: Gramercy Tavern
-    note: Mark an anniversary here with a reservation. The restaurant on East 20th Street is very expensive and about an 8-minute walk from the Union Square station.
+    note: An anniversary on East 20th deserves a little advance planning. Agree on a budget and reserve together.
 images:
   - file_name: petes-tavern-irving-place-union-square.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Pete%27s_Tavern_%2851708610272%29.jpg/1280px-Pete%27s_Tavern_%2851708610272%29.jpg
@@ -69,48 +69,54 @@ images:
     cropped: false
 ---
 
-If you're working out where to go on a date near Union Square, pick a place within a few blocks of the 14 St-Union Sq station. Eight subway lines stop there, so you both have a good chance of a direct ride there and home. Maybe one of you lives in Williamsburg on the L and the other works in Midtown near the 4, 5 and 6. Union Square is on both lines.
+If you're wondering where to go on a date near [Union Square](/blog/new-york/union-square), give yourselves a choice between a walk to Irving Place for coffee and a booked table on East 19th. One suits a spare afternoon hour. The other gives you a reason to clear the evening.
 
-This post lists eight places, then covers the trip home and a backup plan. It is part of our guide to [Union Square](/blog/new-york/union-square).
+There are very few people you can comfortably stand next to in a subway entrance while deciding what to do. It usually takes a few dates to get there.
 
-## Where to go on a date near Union Square?
+## How do you pick where to go on a date with someone new?
 
-Choose by the kind of date, from a first coffee to a booked dinner. Walks are from the Union Square station, at 14th Street and Broadway, unless a card names another.
+Give them a time and a small invitation. "Coffee at three on Irving Place?" leaves a stretch of daylight for a walk if you both want one.
 
 :::places
 
 The hours, reservations, price levels and walk times on these cards come from Google Maps as of October 2026.
 
-![](union-square-cafe-neon-sign.jpg)
+## Where can we meet outside?
 
-## How do you get home after a late date?
-
-Check the trip home for the hour you'll leave, not the hour you arrive. Fewer trains stop here late at night.
-
-Late at night, the 5, R and W don't stop at Union Square, but the 4, 6, L, N and Q still do. On weekends, the W doesn't run. The MTA's [late-night subway map](https://www.mta.info/map/5336) shows what runs from about 11 p.m. to 5 a.m.
+Choose a landmark in the park. Say which side you'll be on, or send a picture when you arrive. On a market day, see what's in season at the [Union Square Greenmarket](https://grownyc.org/locations/union-square-greenmarket/).
 
 ![](union-square-park-washington-statue-spring.jpg)
 
-## What if the first place doesn't work out?
+Shopping for one good apple together can tell you quite a bit about a person. You'll find out whether they read every little handwritten sign, for one thing.
 
-Keep a second place a short walk away. If the wait is long or the room is too loud to talk, you can move without getting back on a train.
+## What changes after dark?
 
-The [Union Square Greenmarket](https://grownyc.org/locations/union-square-greenmarket/) runs on Mondays, Wednesdays, Fridays and Saturdays from 8 a.m. to 6 p.m. For a bigger group, see our [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner). For a Saturday with friends, see our [weekend hangout spots on the Upper West Side](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
+Old Town Bar leaves the hour open. Dear Irving gives you a reservation. For a date arriving on the F or M, consider meeting a little farther west at Raines Law Room.
+
+![](union-square-cafe-neon-sign.jpg)
+
+If you're going to Union Square Cafe, give the person looking for you the street number as well as the name. The sign makes a fine meeting point once you're on the right block.
+
+## Is dinner too much for a first date?
+
+Ask first. A long meal is a pleasure when you've both chosen it. For a special occasion, put Gramercy Tavern on the list. On a smaller budget, try an early bite at Daily Provisions.
+
+Look at [other Manhattan bars](/blog/new-york/date-night-bars-manhattan) for a later drink or make [a weekend plan uptown](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends) for the next time you see each other.
 
 ## How to do it in Where2Meet
 
-Make the plan with the **Date night** chip on [Where2Meet](/), then send the link to your date. If one of you rides the L and the other the F, compare your routes to Irving Farm and Raines Law Room before you both vote. The one who made the plan settles on the final spot.
+Enter your two subway stops in [Where2Meet](/) and compare Irving Place with West 17th. Send the one address you settle on, including the time you'll be outside.
 
 ## Common questions
 
-### Is Union Square a convenient place for a first date?
+### Can we decide when we get there?
 
-It is when you come from different directions, because eight lines stop at 14 St-Union Sq. The L runs straight here from Williamsburg and Bushwick.
+Yes. Keep two walk-in options handy and agree on how long you'll wait before trying the second.
 
-### Which trains still stop at Union Square late at night?
+### How late can we eat?
 
-The 4, 6, L, N and Q. The 5, R and W don't stop here late at night, so check the [late-night subway map](https://www.mta.info/map/5336) before you pick a closing time.
+Ask Pete's Tavern when the kitchen closes. Check the [late-night subway map](https://www.mta.info/map/5336) before counting on your usual train home.
 
-### Where exactly should we meet?
+### What if it rains?
 
-Name the plaza at the south end of the park, along 14th Street. On Greenmarket days, add a corner, since the market fills the north and west sides.
+Meet inside a cafe or book a table. Give the other person the reservation name so they can sit down first.

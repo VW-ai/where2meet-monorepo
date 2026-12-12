@@ -1,6 +1,6 @@
 ---
-title: Class reunion ideas in Downtown Boston
-description: A 33rd-floor party room, a School Street breakfast and a tavern open until 2 a.m., plus a sample weekend that turns class reunion ideas into a plan.
+title: Class reunion ideas for a Boston weekend
+description: Plan one dinner and two easy ways to drop in. These class reunion ideas put a Friday hello, a class photo and Sunday breakfast in downtown Boston.
 main_keyword: class reunion ideas
 occasion: class-reunion
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: boston
 town: downtown
 published_at: 2026-11-16
-updated_at: 2026-11-16
+updated_at: 2026-12-12
 places:
   - place_id: ChIJH9CZLYRw44kRB96v85hlWMo
     label: 'State Room: A Longwood Venue'
-    note: Book the main night at this event venue on the 33rd floor of 60 State Street when a big class wants one room for dinner and a program. It has no public hours, so ask the venue for open dates before you send a save-the-date. State station is about a 2-minute walk.
+    note: For a full-class meal with speeches, ask for dates on the 33rd floor of 60 State. Allow time downstairs to direct people up.
   - place_id: ChIJbWm8HQBx44kRmwDGu-nEjmc
     label: Sam Adams Downtown Boston Taproom
-    note: Inside the same tower as the State Room, this brewery taproom suits a Friday welcome round where classmates drift in at different times. It doesn't take reservations, so walk in. It's open until 11 p.m. on Friday and Saturday and 9 p.m. other nights. State station is about a 3-minute walk.
+    note: Let the first arrivals find a table while trains come in. Use the taproom name to distinguish it from the upstairs event space.
   - place_id: ChIJ-aKxqodw44kRYqKcnFKb_vg
     label: Granary Tavern
-    note: Reserve here for a Friday dinner or a Saturday lunch, since it takes reservations, is good for groups and opens at 10 a.m. on weekends. Prices are moderate, and it stays open until midnight on Friday and Saturday. Aquarium station is about a 3-minute walk, and 60 State Street about 5.
+    note: A Saturday lunch near Aquarium fits classmates bringing families downtown. Reserve for the people who actually want a meal.
   - place_id: ChIJnZfW9YVw44kRp5FwX3GRHcg
     label: The Green Dragon Tavern
-    note: Late classmates can keep the night going at this Marshall Street tavern, open until 2 a.m. every day. It takes reservations, suits groups and is moderately priced. Haymarket is about a 4-minute walk, and the State Room about 5 minutes on foot.
+    note: Send the Marshall Street address to the night owls. It's roughly a five-minute walk from the State Room after the program.
   - place_id: ChIJoZacmYRw44kRmJklXfYg654
     label: "Parker's Restaurant"
-    note: Plan the Sunday goodbye breakfast at this restaurant inside the Omni Parker House on School Street. It serves from 7 a.m. to 2 p.m. every day, takes reservations, is good for groups and is moderately priced. Government Center and Park Street are each about a 4-minute walk.
+    note: A breakfast table inside the Omni Parker House catches people before checkout. Ask for a spot where luggage won't crowd the aisle.
   - place_id: ChIJY0009Y5w44kRkIjOg-nvM7o
     label: Nebo Cucina & Enoteca
-    note: Classmates riding the commuter rail into South Station reach this Atlantic Avenue Italian restaurant in about 5 minutes on foot. It takes reservations, suits groups and is moderately priced. It's closed on Sunday and serves until 10:30 p.m. on Friday and Saturday.
+    note: Start here on Friday for friends arriving at South Station. The walk to Atlantic Avenue takes about five minutes.
   - place_id: ChIJNU9u84Zw44kRofnTWG87Urc
     label: Warehouse Kitchen + Sports Bar
-    note: If the reunion lands on a game day, this Broad Street sports bar lets the class eat and watch together. It takes reservations, is good for groups, is moderately priced and stays open until 1 a.m. on Friday and Saturday. State and Aquarium are each about a 5-minute walk.
+    note: For a class that used to fill the bleachers, reserve on Broad Street and check which game will have sound.
 images:
   - file_name: green-dragon-tavern-marshall-street-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Boston_MA%27s%2C_2nd_Green_Dragon_Tavern_%285433752853%29.jpg/1280px-Boston_MA%27s%2C_2nd_Green_Dragon_Tavern_%285433752853%29.jpg
@@ -66,65 +66,54 @@ images:
     cropped: false
 ---
 
-The best class reunion ideas in Downtown Boston split the weekend across a few rooms near State station. A big room on State Street holds the main night, and a tavern near Faneuil Hall holds the late hours. You're pulling together classmates who now live in different cities, ride different T lines and want different things from the night. Some want a program and name tags. Others just want a table and a late bar.
+One of the better class reunion ideas for [Downtown Boston](/blog/boston/downtown) costs the committee very little. Give people two chances to say hello outside the main event, one on Friday evening and one over breakfast on Sunday.
 
-This post suggests seven places, then covers a sample weekend, how out-of-town classmates get downtown and where to take the class photo. It's part of our guide to [Downtown Boston](/blog/boston/downtown).
+A classmate who walks into a ballroom alone on Saturday will already know whom to look for. Someone who works Saturdays can still come for eggs.
 
-## Which class reunion ideas work in Downtown Boston?
+## Which class reunion ideas fit a weekend downtown?
 
-Pick one booked room for the main event and two walk-in or reservable places for the hours around it. Everything below sits between South Station and Haymarket.
+Make Saturday the only ticketed commitment. Use the area around [State station](https://www.mbta.com/stops/place-state) for Friday arrivals and School Street for goodbyes. People can join either end without buying a weekend package.
 
 :::places
 
 The hours, reservations, group fit, price levels and walk times on these cards come from Google Maps as of November 2026. Walk times start at the MBTA station named in each note.
 
-## How do you spread a reunion over a weekend?
+## How do you make the first ten minutes easier?
 
-Give each night a different job, so classmates can pick the parts they want. Here is an example for a class of about 100.
+Tell people exactly whom they'll find at the first stop. Have two classmates get there early, one to hold the table and one to watch the door. Put the names they used at school on the invitation alongside the names they use now, with their permission.
 
-1. **Friday, 6 p.m.** Welcome drinks at the Sam Adams taproom for whoever is in town. No head count needed.
-2. **Saturday, 6:30 p.m.** The main dinner and program in the State Room upstairs.
-3. **Saturday, 11 p.m.** Walk about 5 minutes to the Green Dragon Tavern for the late crowd.
-4. **Sunday, 9 a.m.** Breakfast at Parker's Restaurant, about 6 minutes on foot from 60 State Street.
-
-A smaller class can swap the State Room for a reserved table at Granary Tavern or Nebo. For more booked tables nearby, see our [group dinner restaurants in Downtown Boston](/blog/boston/downtown/group-dinner-restaurants-downtown-boston).
-
-![](omni-parker-house-lobby-school-street-boston.jpg)
-
-## How do out-of-town classmates get downtown?
-
-Point everyone at State station. It has the Orange and Blue lines, and the State Room's building is about 2 minutes from it.
-
-- **From Logan Airport,** take the shuttle bus from the terminals to Airport station, then the Blue Line to [State](https://www.mbta.com/stops/place-state).
-- **From the south and west,** commuter rail ends at [South Station](https://www.mbta.com/stops/place-sstat). Nebo is about 5 minutes away on foot.
-- **From the north,** trains end at North Station. Ride the Orange Line two stops to State.
-
-The subway closes overnight. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) says to reach a transfer station by 1:30 a.m. on Friday and Saturday for the last connections. Anyone staying at the Green Dragon until close needs a ride share or a hotel nearby.
-
-## Where can the whole class take a photo?
-
-Use the Latin School mosaic on School Street, a few steps from the Omni Parker House. The [National Park Service](https://www.nps.gov/places/first-public-school-site.htm) lists it as a Freedom Trail site. It marks where settlers built the first schoolhouse of the Latin School, the oldest public school in America, in 1635.
-
-Gather there on Sunday morning on the way to or from breakfast at Parker's. Name one classmate as the photographer, and ask the group to line up behind the mosaic so the words stay in the frame.
+If a few people want a walk on Saturday, meet by the Latin School mosaic. The [National Park Service](https://www.nps.gov/places/first-public-school-site.htm) has the story behind the site. It's a good place to hand someone the class photo from years ago and see how many faces they can still place.
 
 ![](latin-school-mosaic-school-street-boston.jpg)
 
-For event rooms across the city, read [where to hold a class reunion in Boston](/blog/boston/where-to-hold-class-reunion-boston). For hotels near Copley, see our [class reunion venue picks in Back Bay](/blog/boston/back-bay/class-reunion-venue-back-bay).
+## When do you take the new photograph?
+
+Put a time on the invitation. Take it early enough for anyone who has to leave after dinner. Ask before sharing it, especially if the alumni page is public.
+
+Then give people the rest of the evening to talk. One announcement about breakfast is plenty. If you're still choosing the main room, look at [these Back Bay venues](/blog/boston/back-bay/class-reunion-venue-back-bay) or [compare neighborhoods across Boston](/blog/boston/where-to-hold-class-reunion-boston).
+
+## Is Sunday breakfast worth organizing?
+
+Yes, even if it's just one table. The conversation you meant to finish on Saturday has a way of finding its way back over coffee.
+
+![](omni-parker-house-lobby-school-street-boston.jpg)
+
+Ask who's heading to [South Station](https://www.mbta.com/stops/place-sstat) with a suitcase. Agree on a time to ask for the checks so two early departures can share the walk or a ride.
 
 ## How to do it in Where2Meet
 
-Start a **Class reunion** plan in [Where2Meet](/) and post the link in the class group chat, so each classmate adds the airport, station or neighborhood they're arriving from. Check transit times to 60 State Street for the Saturday crowd, then let the class vote between Granary Tavern and Nebo for Friday dinner. The organizer locks in the final picks and books the rooms.
+Give the Friday welcome its own [Where2Meet](/) link. Ask the first few arrivals to compare a walk from their trains to Nebo with a trip to State, then pick a spot where one host can stay all evening.
 
 ## Common questions
 
-### How far ahead should a class book a reunion room downtown?
+### Do people need to sign up for every stop?
 
-Ask event venues like the State Room for dates before you announce the reunion. Booked rooms set the date, and restaurants with reservations can follow once you know the head count.
+Only collect firm numbers where you're holding seats. For a casual hello, give people a window and tell them who will be there.
 
-### What are low-cost class reunion ideas in Downtown Boston?
+### Can guests come just for the walk?
 
-A walk-in round at the Sam Adams taproom costs only what each person orders. A Freedom Trail photo stop on School Street is free.
+Yes. Share the street meeting point separately so nobody has to find the group inside a private event.
 
-### Where can a class keep going after 11 p.m.?
+### What helps someone coming back after twenty years?
 
-The Green Dragon Tavern is open until 2 a.m. every night, and Warehouse Kitchen + Sports Bar until 1 a.m. on Friday and Saturday. Check the last T connections before the night ends.
+Send a current photo of the person meeting them. An old yearbook portrait is fun once everyone's made it inside.
