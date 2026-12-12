@@ -51,7 +51,7 @@ describe('AddPersonForm when it opens', () => {
     );
     expect(html).toContain('placeholder="Who&#x27;s coming?"');
     expect(html).not.toContain('type="submit"');
-    expect(text('add')).toBe('Or send them the link instead');
+    expect(text('add')).toBe('Invite by link');
   });
 
   it('offers a visitor the rows already on the list, then joining as someone new', () => {

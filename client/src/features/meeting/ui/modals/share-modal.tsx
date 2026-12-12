@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { X, Copy, Check, Link } from 'lucide-react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { X, Copy, Check, Link2 } from 'lucide-react';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { invitationFor, isPublished } from '@/features/invitation/model/invitation';
@@ -12,22 +12,20 @@ import { meetingShareUrl } from '@/shared/lib/meeting-link';
 
 const messages = defineMessages({
   en: {
-    title: 'Share Event',
+    title: 'Invite friends',
     close: 'Close',
-    description: 'Share this link with participants so they can join and vote on venues.',
-    copied: 'Copied!',
+    link: 'Invitation link',
+    copied: 'Copied',
     copyLink: 'Copy link',
-    linkCopied: 'Link copied to clipboard!',
-    done: 'Done',
+    manual: 'Copy the selected link manually.',
   },
   zh: {
-    title: '分享见面',
+    title: '邀请朋友',
     close: '关闭',
-    description: '把链接发给朋友，大家就能加入并给地点投票。',
-    copied: '已复制！',
+    link: '邀请链接',
+    copied: '已复制',
     copyLink: '复制链接',
-    linkCopied: '链接已复制！',
-    done: '完成',
+    manual: '请手动复制选中的链接。',
   },
 });
 
@@ -42,8 +40,17 @@ export function ShareModal() {
     if (isShareModalOpen && publishedVenueId) hydrateVenue(publishedVenueId);
   }, [isShareModalOpen, publishedVenueId, hydrateVenue]);
 
-  if (!isShareModalOpen) return null;
-  if (!published) return <LinkShareModal />;
+  if (!isShareModalOpen || !currentEvent) return null;
+  if (!published) {
+    return (
+      <LinkShareModal
+        key={currentEvent.id}
+        eventId={currentEvent.id}
+        title={currentEvent.title}
+        onClose={closeShareModal}
+      />
+    );
+  }
   return (
     <InvitationScreen
       invitation={invitationFor(
@@ -57,139 +64,117 @@ export function ShareModal() {
   );
 }
 
-function LinkShareModal() {
+function LinkShareModal({
+  eventId,
+  title,
+  onClose,
+}: {
+  eventId: string;
+  title: string;
+  onClose: () => void;
+}) {
   const t = useMessages(messages);
-  const { isShareModalOpen, closeShareModal } = useUIStore();
-  const { currentEvent } = useMeetingStore();
-
-  const [copied, setCopied] = useState(false);
-
-  // Reset copied state when modal opens
-  useEffect(() => {
-    if (isShareModalOpen) {
-      setCopied(false);
-    }
-  }, [isShareModalOpen]);
-
-  // Handle escape key
-  const handleEscape = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeShareModal();
-      }
-    },
-    [closeShareModal]
-  );
-
-  useEffect(() => {
-    if (isShareModalOpen) {
-      document.addEventListener('keydown', handleEscape);
-    }
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, [isShareModalOpen, handleEscape]);
-
+  const dialog = useRef<HTMLDialogElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const titleId = useId();
+  const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
   const shareUrl =
-    typeof window !== 'undefined' && currentEvent
-      ? meetingShareUrl(window.location.origin, currentEvent.id)
-      : '';
+    typeof window !== 'undefined' ? meetingShareUrl(window.location.origin, eventId) : '';
 
-  const handleCopy = async () => {
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  useEffect(() => {
+    if (status !== 'copied') return;
+    const timer = setTimeout(() => setStatus('idle'), 2000);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  async function handleCopy() {
+    const input = field.current;
+    if (!input) return;
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareUrl);
       } else {
-        // Fallback for non-secure contexts or unsupported browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = shareUrl;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
+        input.focus();
+        input.select();
+        if (!document.execCommand('copy')) {
+          setStatus('manual');
+          return;
+        }
       }
-      setCopied(true);
-
-      // Track share event in analytics
-      if (currentEvent?.id) {
-        analyticsEvents.shareEvent(currentEvent.id, 'link');
-      }
-
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    } catch {
+      input.focus();
+      input.select();
+      setStatus('manual');
+      return;
     }
-  };
-
-  if (!isShareModalOpen) return null;
+    setStatus('copied');
+    analyticsEvents.shareEvent(eventId, 'link');
+  }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200"
-      onClick={closeShareModal}
+    <dialog
+      ref={dialog}
+      aria-label={t.title}
+      aria-describedby={titleId}
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl bg-white p-0 text-v2-ink shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm"
     >
-      <div
-        className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 animate-in zoom-in-95 duration-200"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold text-foreground">{t.title}</h2>
+      <div className="grid grid-cols-1 gap-4 p-5">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id={titleId} className="min-w-0 text-xl font-semibold [overflow-wrap:anywhere]">
+            {title}
+          </h2>
           <button
-            onClick={closeShareModal}
-            className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+            type="button"
+            onClick={onClose}
+            className="-mr-1 grid size-10 shrink-0 place-items-center rounded-full hover:bg-v2-wash"
             aria-label={t.close}
           >
-            <X className="w-5 h-5 text-muted-foreground" />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
-
-        {/* Content */}
-        <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">{t.description}</p>
-
-          {/* Event Title */}
-          {currentEvent?.title && (
-            <div className="p-3 bg-coral-50 rounded-xl border border-coral-100">
-              <p className="text-sm font-medium text-coral-700">{currentEvent.title}</p>
-            </div>
+        <label className="flex min-w-0 items-center gap-2 rounded-xl bg-v2-wash px-3 py-3 text-sm focus-within:ring-2 focus-within:ring-v2-ink">
+          <Link2 size={17} aria-hidden="true" />
+          <input
+            ref={field}
+            type="text"
+            aria-label={t.link}
+            value={shareUrl}
+            readOnly
+            onFocus={(event) => event.target.select()}
+            onClick={(event) => event.currentTarget.select()}
+            className="min-w-0 flex-1 bg-transparent outline-none"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-live="polite"
+          className="flex h-11 items-center justify-center gap-2 rounded-full bg-v2-ink text-sm font-semibold text-white hover:bg-black active:scale-[.98]"
+        >
+          {status === 'copied' ? (
+            <Check size={17} aria-hidden="true" />
+          ) : (
+            <Copy size={17} aria-hidden="true" />
           )}
-
-          {/* Share Link */}
-          <div className="flex items-center gap-2">
-            <div className="flex-1 min-w-0 flex items-center gap-2 px-4 py-3 bg-gray-50 rounded-xl border border-border overflow-hidden">
-              <Link className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-              <span className="text-sm text-foreground truncate font-mono min-w-0">{shareUrl}</span>
-            </div>
-            <button
-              onClick={handleCopy}
-              className={`p-3 rounded-xl transition-all duration-200 flex-shrink-0 ${
-                copied ? 'bg-mint-500 text-white' : 'bg-coral-500 text-white hover:bg-coral-600'
-              }`}
-              aria-label={copied ? t.copied : t.copyLink}
-            >
-              {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
-            </button>
-          </div>
-
-          {/* Success message */}
-          {copied && (
-            <p className="text-sm text-mint-600 text-center animate-in fade-in duration-200">
-              {t.linkCopied}
-            </p>
-          )}
-        </div>
-
-        {/* Actions */}
-        <div className="pt-6">
-          <button
-            onClick={closeShareModal}
-            className="w-full px-4 py-3 text-sm font-medium bg-white border-2 border-border text-foreground rounded-full hover:bg-gray-50 transition-all duration-200"
-          >
-            {t.done}
-          </button>
-        </div>
+          {status === 'copied' ? t.copied : t.copyLink}
+        </button>
+        {status === 'manual' && (
+          <p role="alert" className="text-center text-sm">
+            {t.manual}
+          </p>
+        )}
       </div>
-    </div>
+    </dialog>
   );
 }
