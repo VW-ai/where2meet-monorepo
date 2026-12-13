@@ -32,11 +32,11 @@ palette:
 places:
   - place_id: ChIJ9U1mz_5YwokRosza1aAk0jM
     label: Rockefeller Center
-    note: The city's best-known Christmas tree stands over the plaza here each season. Late evenings are the least crowded.
+    note: The city's best-known Christmas tree stands over the plaza here each season. Weeknights draw smaller crowds than weekends.
     tags: [manhattan, tree]
   - place_id: ChIJ-YgSkP5YwokRcudEVWB_-Qk
     label: The Rink at Rockefeller Center
-    note: The skating rink right under the tree. Book a time slot ahead; it sells out on weekends.
+    note: The skating rink right under the tree. Book a timed slot ahead for December weekends.
     tags: [manhattan, skating]
   - place_id: ChIJBQrKATBZwokR5PiaVeIM8u4
     label: Bryant Park Winter Village
@@ -46,9 +46,9 @@ places:
     label: Union Square Holiday Market
     note: Long rows of gift and food stalls on the southwest corner of Union Square, right by the subway exits.
     tags: [manhattan, market]
-  - place_id: ChIJ7UZDQfZYwokRSS9N-PscEwo
-    label: Columbus Circle Holiday Market
-    note: Holiday stalls along the edge of Central Park at Columbus Circle. Easy to pair with a walk in the park.
+  - place_id: ChIJPx3GYQBZwokRJlqGN5zlxlA
+    label: Grand Central Terminal Vanderbilt Hall
+    note: An indoor holiday market fills this hall inside Grand Central each season, the warm option on a cold day.
     tags: [manhattan, market]
   - place_id: ChIJcQM7oP5YwokRvrQ8ty1ULps
     label: Saks Fifth Avenue
