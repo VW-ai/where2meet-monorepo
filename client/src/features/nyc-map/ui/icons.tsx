@@ -17,6 +17,7 @@ export const ICON_VIEWBOX: Record<IconName, { width: number; height: number }> =
   rain: { width: 48, height: 48 },
   laptop: { width: 48, height: 48 },
   pizza: { width: 48, height: 48 },
+  tree: { width: 40, height: 48 },
 };
 
 const DRAW: Record<IconName, (props: Omit<IconProps, 'className'>) => React.ReactNode> = {
@@ -137,6 +138,16 @@ const DRAW: Record<IconName, (props: Omit<IconProps, 'className'>) => React.Reac
       <circle cx="20" cy="18" r="2.6" fill={detail} />
       <circle cx="28" cy="22" r="2.6" fill={detail} />
       <circle cx="23" cy="29" r="2.2" fill={detail} />
+    </>
+  ),
+  tree: ({ fill, detail }) => (
+    <>
+      <path d="M20 4l9 11h-4.5l7.5 10h-5l8 11H5l8-11H8l7.5-10H11z" fill={fill} />
+      <rect x="17" y="36" width="6" height="8" rx="1" fill={fill} />
+      <circle cx="20" cy="5" r="3.5" fill={detail} />
+      <circle cx="16" cy="20" r="2" fill={detail} />
+      <circle cx="25" cy="28" r="2" fill={detail} />
+      <circle cx="13" cy="32" r="2" fill={detail} />
     </>
   ),
 };

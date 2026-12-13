@@ -22,7 +22,7 @@ import { EventListSheet, EventSheet, NYU_BADGE } from './event-sheet';
 import { ICON_VIEWBOX, ThemeIcon } from './icons';
 import { ListSheet, PlaceSheet } from './place-sheet';
 import { SuggestSheet } from './suggest-sheet';
-import { gridBackground, themeStyle } from './theme-style';
+import { patternBackground, themeStyle } from './theme-style';
 
 const NYC_CENTER = { lat: 40.73, lng: -73.95 };
 const PIN_HEIGHT = 44;
@@ -303,11 +303,11 @@ export function ThemeMap({
           role="region"
         />
       )}
-      {theme.pattern === 'grid' && (
+      {theme.pattern !== 'none' && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-50 mix-blend-multiply"
-          style={gridBackground(theme.palette.road, 22)}
+          className={`pointer-events-none absolute inset-0 ${theme.pattern === 'grid' ? 'opacity-50 mix-blend-multiply' : 'opacity-80'}`}
+          style={patternBackground(theme, 22)}
         />
       )}
 

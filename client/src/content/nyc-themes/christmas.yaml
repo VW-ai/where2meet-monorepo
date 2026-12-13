@@ -1,0 +1,84 @@
+# A theme on /nyc. Places are Google place IDs; photos, ratings and addresses load live
+# from Google. Notes are ours and say only what a visitor can check on the map.
+slug: christmas
+status: live
+order: 0
+name: Christmas
+line: Lights, markets and trees to see together
+title: Christmas in NYC
+description: Christmas trees, light shows, holiday markets and skating rinks across New York City, on one map. Pick a spot and plan the holiday meetup in Where2Meet.
+place_noun: holiday spots
+updated_at: 2026-12-13
+font: serif
+marker: tree
+art: tree
+pattern: snow
+palette:
+  land: '#eef1ea'
+  built: '#e3e8df'
+  water: '#a9c9d6'
+  park: '#c3dcb8'
+  road: '#fbfdf7'
+  label: '#4b5f55'
+  ink: '#143326'
+  muted: '#4b5f55'
+  soft: '#f6e7e2'
+  accent: '#b8322f'
+  accentInk: '#ffffff'
+  pin: '#3f8a5c'
+  pinDetail: '#e9b949'
+  tile: '#1f4d3a'
+  tileInk: '#fbf6ec'
+places:
+  - place_id: ChIJ9U1mz_5YwokRosza1aAk0jM
+    label: Rockefeller Center
+    note: The city's best-known Christmas tree stands over the plaza here each season. Late evenings are the least crowded.
+    tags: [manhattan, tree]
+  - place_id: ChIJ-YgSkP5YwokRcudEVWB_-Qk
+    label: The Rink at Rockefeller Center
+    note: The skating rink right under the tree. Book a time slot ahead; it sells out on weekends.
+    tags: [manhattan, skating]
+  - place_id: ChIJBQrKATBZwokR5PiaVeIM8u4
+    label: Bryant Park Winter Village
+    note: A skating rink ringed by rows of small holiday shops and food stalls, next to the main library.
+    tags: [manhattan, market, skating]
+  - place_id: ChIJB7kS9ZhZwokRwFC2eh9d2FI
+    label: Union Square Holiday Market
+    note: Long rows of gift and food stalls on the southwest corner of Union Square, right by the subway exits.
+    tags: [manhattan, market]
+  - place_id: ChIJ7UZDQfZYwokRSS9N-PscEwo
+    label: Columbus Circle Holiday Market
+    note: Holiday stalls along the edge of Central Park at Columbus Circle. Easy to pair with a walk in the park.
+    tags: [manhattan, market]
+  - place_id: ChIJcQM7oP5YwokRvrQ8ty1ULps
+    label: Saks Fifth Avenue
+    note: The store front turns into a light show after dark, across Fifth Avenue from the Rockefeller tree.
+    tags: [manhattan, lights]
+  - place_id: ChIJ3xjWra5ZwokRrwJ0KZ4yKNs
+    label: Macy's Herald Square
+    note: The holiday windows along 34th Street and Broadway. Walk the whole block to see them all.
+    tags: [manhattan, lights]
+  - place_id: ChIJu6kY43RawokRnmczCmSH-_s
+    label: Lotte New York Palace
+    note: A tall tree in the hotel's front courtyard on Madison Avenue, across from St. Patrick's Cathedral.
+    tags: [manhattan, tree]
+  - place_id: ChIJPS8b1vhYwokRldqq2YHmxJI
+    label: Radio City Music Hall
+    note: Home of the holiday show with the Rockettes. The marquee alone is worth a photo on the way to the tree.
+    tags: [manhattan, show]
+  - place_id: ChIJeelsevFYwokRqyH7P0aN2C8
+    label: Wollman Rink
+    note: Skating in the south end of Central Park, with the skyline over the trees.
+    tags: [manhattan, central-park, skating]
+  - place_id: ChIJa_cDuK5FwokR-VerysXOFVU
+    label: Dyker Heights Christmas Lights
+    note: Whole blocks of houses covered in lights, around 11th to 13th Avenues in the 80s streets. Best after dark.
+    tags: [brooklyn, lights]
+  - place_id: ChIJyRUHuHzzwokRPxVBNKhcP9c
+    label: New York Botanical Garden
+    note: The Holiday Train Show runs model trains past tiny New York landmarks made from plants. Timed tickets.
+    tags: [bronx, show]
+  - place_id: ChIJi9JqUYP0wokRLhCVlxy0bgU
+    label: Bronx Zoo
+    note: Holiday Lights fills the zoo paths with lit animal figures on winter evenings. Ticketed.
+    tags: [bronx, lights]
