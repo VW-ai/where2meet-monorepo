@@ -1,12 +1,16 @@
+import '@fontsource-variable/geist';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import { SiteFooter } from '@/features/landing/ui/site-footer';
-import { SiteHeader } from '@/features/landing/ui/site-header';
+import styles from '@/features/blog/ui/journal.module.css';
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#eef1f4] text-[#21252b]">
-      <SiteHeader className="mx-auto max-w-4xl px-4 pt-4 sm:pt-5" />
-      <main className="mx-auto max-w-4xl px-4 pb-12 pt-8">{children}</main>
-      <SiteFooter className="mx-auto max-w-4xl px-4 pb-8" />
+    <div className={styles.journal}>
+      <div className={styles.page}>
+        {children}
+        <SiteFooter className={styles.footer} />
+      </div>
     </div>
   );
 }

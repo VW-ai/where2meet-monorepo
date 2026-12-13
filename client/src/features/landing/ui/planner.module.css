@@ -377,6 +377,15 @@
   border-radius: 10px;
   padding: 0.48em 0.75em;
 }
+.pickLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note svg,
+.note button {
+  flex-shrink: 0;
+}
 .note button {
   padding: 5px;
   margin: -4px -0.2em -4px 0;

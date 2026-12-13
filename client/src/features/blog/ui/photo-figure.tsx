@@ -1,9 +1,8 @@
 import Image from 'next/image';
+import styles from './journal.module.css';
 import { LICENSES, showsCrop, type Photo, type PhotoCredit } from '@/features/blog/lib/photos';
 
 const creditLink = 'underline decoration-current/40 underline-offset-2 hover:decoration-current';
-
-export const CONTENT_WIDTH_SIZES = '(min-width: 896px) 864px, calc(100vw - 32px)';
 
 export function photoLoading(aboveFold: boolean) {
   return aboveFold
@@ -16,13 +15,11 @@ export function PhotoFigure({
   sizes,
   aboveFold = false,
   className = '',
-  imageClassName = '',
 }: {
   photo: Photo;
   sizes: string;
   aboveFold?: boolean;
   className?: string;
-  imageClassName?: string;
 }) {
   return (
     <figure className={className}>
@@ -33,9 +30,9 @@ export function PhotoFigure({
         height={photo.height}
         sizes={sizes}
         {...photoLoading(aboveFold)}
-        className={`h-auto w-full bg-[#eef1f4] ${imageClassName}`}
+        className={styles.image}
       />
-      <figcaption className="mt-2 px-1 text-xs leading-relaxed text-[#666b73]">
+      <figcaption className={styles.credit}>
         {photo.caption && `${photo.caption.replace(/\.$/, '')}. `}
         <CreditLine credit={photo.credit} />
       </figcaption>

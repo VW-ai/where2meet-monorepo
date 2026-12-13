@@ -37,6 +37,7 @@ import {
   type SceneDraft,
 } from '../lib/scenes';
 import { TITLE_MAX, type PlanSeed } from '../model/plan-seed';
+import { pickLabel } from '../model/suggested-place';
 import { PlanTime } from './plan-time';
 import styles from './planner.module.css';
 
@@ -249,6 +250,7 @@ export function PlanComposer({
   const locale = useLocale();
   const t = useMessages(messages);
   const signedIn = useAuthStore((state) => state.isAuthenticated);
+  const [placeLabel] = useState(() => pickLabel(seed.placeId));
   const [drafts, setDrafts] = useState(() => sceneDrafts(locale, seed, now));
   const [photo, setPhoto] = useState(() => sceneForTitle(seed.title ?? ''));
   const [scene, setScene] = useState<Scene>(photo);
@@ -432,7 +434,16 @@ export function PlanComposer({
           placeId && (
             <div className={styles.note}>
               <Heart size={15} fill="currentColor" aria-hidden="true" />
-              <span aria-hidden="true">{t.pick}</span>
+              {placeLabel ? (
+                <>
+                  <span aria-hidden="true">+1</span>
+                  <span className={styles.pickLabel} title={placeLabel}>
+                    {placeLabel}
+                  </span>
+                </>
+              ) : (
+                <span aria-hidden="true">{t.pick}</span>
+              )}
               <span className={styles.visuallyHidden}>{t.seeded}</span>
               <button
                 type="button"
