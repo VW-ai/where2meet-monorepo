@@ -10,7 +10,9 @@ import { fixtureContent } from '@/features/blog/__fixtures__/content-files';
 import { BlogPageView } from '@/features/blog/ui/blog-page';
 import { catalogImages, listPages, type Catalog } from '../catalog';
 import { parseCatalog } from '../parse';
-import { readPhotoFile, writePhotoFiles } from '../photo-files';
+import sharp from 'sharp';
+import { readPhotoFile, requirePhotoFiles, writePhotoFiles, writePhotoSizes } from '../photo-files';
+import { photoSrcSet } from '../photos';
 import { loadCatalog } from '../source';
 
 const ORIGIN = 'https://www.where2meet.org';
@@ -139,6 +141,29 @@ describe('writePhotoFiles', () => {
       `Wikimedia answered 404 for ${SKYLINE}`
     );
     expect(await photosOnDisk()).toEqual(FIXTURE_PHOTOS.filter((name) => name !== SKYLINE));
+  });
+
+  it('writes every file a photo srcset names, so no page asks the image optimizer for one', async () => {
+    const jpeg = await sharp({
+      create: { width: 1280, height: 853, channels: 3, background: '#6699cc' },
+    })
+      .jpeg()
+      .toBuffer();
+    fetchMock.mockImplementation(
+      async () => new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg' } })
+    );
+    await writePhotoFiles(skylineOnly(), root);
+    const [image] = catalogImages(skylineOnly()).values();
+    vi.spyOn(process, 'cwd').mockReturnValue(root);
+    await expect(requirePhotoFiles([image])).rejects.toThrow('-640w.webp');
+
+    expect(await writePhotoSizes(skylineOnly(), root)).toBe(2);
+    await expect(requirePhotoFiles([image])).resolves.toBeUndefined();
+    const listed = photoSrcSet(image)
+      .split(', ')
+      .map((entry) => entry.split(' ')[0].replace('/blog/images/', ''));
+    expect(listed).toEqual(await photosOnDisk());
+    expect(await writePhotoSizes(skylineOnly(), root)).toBe(0);
   });
 
   it('makes no network call when every photo is already in public/blog/images', async () => {

@@ -1,7 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { BLOG_AUTHOR, postPath, type Post } from '@/features/blog/lib/catalog';
-import { CONTENT_WIDTH_SIZES, CreditLine, photoLoading } from './photo-figure';
+import { CONTENT_WIDTH_SIZES, CreditLine, PhotoImage } from './photo-figure';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -29,13 +28,10 @@ export function PostCard({ post, aboveFold = false }: { post: Post; aboveFold?: 
   const [photo] = post.images;
   return (
     <article className="group relative overflow-hidden rounded-[28px] bg-white shadow-[0_4px_24px_rgba(23,37,45,0.1)] transition-[box-shadow,translate] duration-150 hover:-translate-y-px hover:shadow-[0_8px_32px_rgba(23,37,45,0.14)] has-[h2_a:focus-visible]:outline has-[h2_a:focus-visible]:outline-2 has-[h2_a:focus-visible]:outline-offset-2 has-[h2_a:focus-visible]:outline-[#b73540] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
+      <PhotoImage
+        photo={photo}
         sizes={CONTENT_WIDTH_SIZES}
-        {...photoLoading(aboveFold)}
+        aboveFold={aboveFold}
         className="aspect-[1200/630] w-full bg-[#eef1f4] object-cover"
       />
       <div className="p-5 sm:p-6">
