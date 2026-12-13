@@ -10,7 +10,7 @@ import { analyticsEvents, type ShareSource } from '@/lib/analytics/events';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import { calendarFile } from '../model/calendar';
 import { shareText, type InviteDetails } from '../model/invitation';
-import { drawInvitation, PAPERS } from './postcard';
+import { drawInvitation, PAPERS, postcardPng } from './postcard';
 import styles from './invitation.module.css';
 
 const messages = defineMessages({
@@ -76,21 +76,18 @@ function usePicture(invitation: InviteDetails, index: number) {
   const [attempt, retry] = useState(0);
   useEffect(() => {
     let current = true;
-    let src: string | undefined;
+    const canvas = document.createElement('canvas');
     setFailed(false);
-    drawInvitation(document.createElement('canvas'), invitation, PAPERS[index])
-      .then((blob) => {
+    drawInvitation(canvas, invitation, PAPERS[index])
+      .then(() => {
         if (!current) return;
-        const file = new File([blob], 'where2meet.png', { type: 'image/png' });
-        src = URL.createObjectURL(file);
-        setPicture({ file, src, index, invitation });
+        setPicture({ ...postcardPng(canvas), index, invitation });
       })
       .catch(() => {
         if (current) setFailed(true);
       });
     return () => {
       current = false;
-      if (src) URL.revokeObjectURL(src);
     };
   }, [invitation, index, attempt]);
   return {

@@ -247,7 +247,15 @@ export async function drawInvitation(
   ctx.fillText(action, 456, 1106, 530);
   ctx.font = `470 31px ${SANS}`;
   ctx.fillText(url.replace(/^https?:\/\/(www\.)?/, ''), 456, 1177, 532);
-  return new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No PNG'))), 'image/png')
-  );
+}
+
+// The browser can defer canvas.toBlob until it gets idle time. For our fixed-size
+// card, encode once and use the same PNG for preview, download and sharing.
+export function postcardPng(canvas: Pick<HTMLCanvasElement, 'toDataURL'>) {
+  const src = canvas.toDataURL('image/png');
+  const encoded = src.split(',', 2)[1];
+  if (!encoded) throw new Error('No PNG');
+  const bytes = Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0));
+  const file = new File([bytes], 'where2meet.png', { type: 'image/png' });
+  return { src, file };
 }
