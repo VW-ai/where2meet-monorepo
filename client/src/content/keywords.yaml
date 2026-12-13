@@ -196,3 +196,12 @@
   occasion: badminton
 - phrase: badminton courts near me
   occasion: badminton
+- phrase: christmas lights in nyc
+  occasion: holiday-lights
+  note: Seasonal search, added 2026-12-13 for the Christmas posts
+- phrase: holiday markets in nyc
+  occasion: holiday-market
+  note: Seasonal search, added 2026-12-13 for the Christmas posts
+- phrase: ice skating in nyc
+  occasion: ice-skating
+  note: Seasonal search, added 2026-12-13 for the Christmas posts
