@@ -1,4 +1,3 @@
-import { CAT_HEAD_PATH } from '@/features/meeting/lib/cat-head';
 import { describe, expect, it } from 'vitest';
 import type { Venue } from '@/entities/venue/types';
 import {
@@ -214,7 +213,6 @@ describe('personPinImage', () => {
 
   it('anchors at the tip of the tail, below the face', () => {
     const image = personPinImage(look);
-    expect(svgOf(image)).toContain(CAT_HEAD_PATH);
     expect(image.anchorX).toBe(image.width / 2);
     expect(image.anchorY).toBeGreaterThan(image.hit.y + image.hit.radius);
     expect(image.anchorY).toBeLessThan(image.height);
@@ -223,16 +221,6 @@ describe('personPinImage', () => {
   it('draws the chip only when there is a trip', () => {
     expect(textsOf(personPinImage(look))).toEqual(['Vi']);
     expect(textsOf(personPinImage({ ...look, tripLabel: '1h 24m' }))).toEqual(['Vi', '1h 24m']);
-  });
-
-  it('keeps the cat at the same point when a Chinese trip label appears', () => {
-    const person = { name: '小明', color: 'teal' };
-    const self = { isSelf: true, isSelected: false, locale: 'zh' } as const;
-    const idle = personPinImage(personPinLook(person, self));
-    const trip = personPinImage(personPinLook(person, { ...self, tripSeconds: 75 * 60 }));
-    expect(textsOf(trip)).toEqual(['我', '1时15分']);
-    expect(trip.hit.x - trip.anchorX).toBe(idle.hit.x - idle.anchorX);
-    expect(trip.hit.y - trip.anchorY).toBe(idle.hit.y - idle.anchorY);
   });
 
   it('is a little larger when selected', () => {

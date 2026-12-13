@@ -1,6 +1,6 @@
 ---
-title: Find a Boston date spot on both your T lines
-description: One of you takes the Blue Line and the other takes the Orange. Pick a Boston date spot with a short walk, even if one train runs late.
+title: Date spot ideas in Boston near the T
+description: Eight places within a 10-minute walk of the T, from a North End dinner to a ping-pong bar, with closing times for each date spot and the last trains.
 main_keyword: date spot
 occasion: date-night
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: boston
 town: null
 published_at: 2026-10-29
-updated_at: 2026-12-12
+updated_at: 2026-10-29
 places:
   - place_id: ChIJWceaK4Nw44kR3HDuPVX0acU
     label: Yvonne's
-    note: Two trains can deliver you to different stations and still leave you a couple of minutes from the same Winter Place reservation.
+    note: Pick this restaurant on Winter Place when one of you rides the Red Line and the other the Orange or Green. It's about a 2-minute walk from both Downtown Crossing and Park Street, takes reservations, and is expensive. It stays open until 1 a.m., or 2 a.m. on Fridays and Saturdays.
   - place_id: ChIJ2XHkQoZw44kRuMIaSkTas9E
     label: Apex Rooftop Bar and Lounge
-    note: Let the Blue Line rider choose between State and Aquarium. Both stations are about four minutes on foot from this roof.
+    note: Save this rooftop bar on State Street for a drink before or after dinner, any night but Monday, when it's closed. It's moderately priced and takes reservations. Aquarium on the Blue Line and State on the Orange and Blue are each about a 4-minute walk away.
   - place_id: ChIJTWBMW9F744kRZ3xXlkIrhMo
     label: OFFSUIT
-    note: A late commuter train leaves little time for a transfer. Walk from South Station to this Leather District bar in about five minutes.
+    note: Book this cocktail bar in the Leather District when one of you arrives by commuter rail, since South Station is about a 5-minute walk away. It's moderately priced, open until 1 a.m., and closed on Sundays and Mondays.
   - place_id: ChIJVbrdD4lw44kRdZLKJo0e02o
     label: Mamma Maria
-    note: Start a North End evening with the walk from Haymarket to North Square. Allow about eight minutes and book an early table.
+    note: For an early dinner in the North End, reserve at this Italian restaurant on North Square. It closes at 9:15 p.m. Monday to Thursday and 9:30 p.m. Friday to Sunday. Haymarket, on the Orange Line and the Green Line's D and E branches, is about an 8-minute walk.
   - place_id: ChIJ0VQFcQx644kR9HL-L98mUFY
     label: Lolita Back Bay
-    note: Choose Dartmouth Street on a rainy Green Line evening. From Copley, you'll spend about a minute outside before dinner.
+    note: Lolita suits a date that might run late, because this Mexican restaurant on Dartmouth Street is open until 1 a.m. every night, and 2 a.m. on Fridays and Saturdays. It's moderately priced, takes reservations, and is about a 1-minute walk from Copley on the Green Line.
   - place_id: ChIJZ7s5k8x744kRIY0GX_xBoo0
     label: Contessa Boston
-    note: Save this rooftop for a big occasion. Check the menu together and allow two minutes on foot from Arlington.
+    note: Make this rooftop Italian restaurant the splurge for an anniversary or a big night. It's very expensive, takes reservations, and serves dinner from 5 p.m. until 10 p.m., or 11 p.m. Thursday to Saturday. Arlington on the Green Line is about a 2-minute walk.
   - place_id: ChIJ07HSKsF744kRqvxwm75106I
     label: Wink and Nod
-    note: Come down from Arlington or cross over from Back Bay. Each walk to Appleton Street takes about ten minutes.
+    note: Plan on a 10-minute walk to this South End cocktail bar on Appleton Street, from Back Bay or Tufts Medical Center on the Orange Line, or from Arlington on the Green Line. It's expensive, takes reservations, and is open from 5 p.m. to midnight every day.
   - place_id: ChIJjTd23X9644kRRcFC4A99DOc
     label: SPIN Boston
-    note: For a date with a score to settle, book a ping-pong table in Fort Point. Walk across from South Station.
+    note: Choose this ping-pong bar in Fort Point for a date with something to do besides talk. It's moderately priced, takes reservations, and is closed on Sundays and Mondays. South Station is about an 8-minute walk away.
 images:
   - file_name: north-square-north-end-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/North_Square%2C_Boston_-_02.jpg/1280px-North_Square%2C_Boston_-_02.jpg
@@ -69,54 +69,58 @@ images:
     cropped: false
 ---
 
-Find a date spot in [Boston](/blog/boston) by naming the two stations you'll leave from. Blue and Orange meet at State. Red and Green meet at Park Street. That gives you a neighborhood before you've even opened a menu.
+A good date spot in Boston is a short walk from a T station on both of your lines. Downtown, Back Bay and the North End all have one within ten minutes, so pick the area first and the place second. Maybe one of you works in Cambridge, the other lives in Dorchester, and neither wants to change trains twice after dinner.
 
-The useful surprise is how often you can skip a transfer. Two trains can stop on different streets, each a short walk from the same table.
+This post suggests eight places, from dinner to rooftop drinks to ping-pong, each within a 10-minute walk of a station. Then it covers booking, the last trains and planning it together. It is part of our guide to [Boston](/blog/boston).
 
-## Which date spot works for two different lines?
+## Which date spot in Boston is easy for both of you to reach?
 
-For a Red Line rider and someone on the Orange Line, look around Downtown Crossing. If a third option would help, add the walk from Park Street to the same address.
+Start from the station where your two lines meet. Four downtown stations connect two lines each, and every pick below is near one of them or a station a single ride away.
 
 :::places
 
 The hours, reservations, price levels and walk times on these cards come from Google Maps as of October 2026. Walk times start at each MBTA station.
 
-## What if you both take the Green Line?
-
-Look at the letters on the fronts of the trains. You might be several neighborhoods apart even though the map gives you the same color.
-
-Copley and Arlington give you somewhere to start looking before choosing a branch. Try Dartmouth Street for dinner or the Arlington end of Newbury Street for a celebration. The [subway guide](https://www.mbta.com/guides/subway-guide) can help if either of you is visiting.
+[Downtown Boston](/blog/boston/downtown) works when you ride different lines, because Park Street has the Red and Green lines and Downtown Crossing has the Red and Orange. [Back Bay](/blog/boston/back-bay) suits a date after work in the office towers along Boylston Street, with the Green Line under Boylston and the Orange Line at Back Bay station.
 
 ![](newbury-boston-hotel-arlington-street.jpg)
 
-## What if an evening starts on the commuter rail?
+The North End is about an 8-minute walk from Haymarket, and its streets are narrow and winding. Say which corner you'll meet at, such as the Paul Revere House side of North Square.
 
-Find the return train first. Then look for something that fits the time in between. From South Station, you can walk into the Leather District for a drink or across the channel for [a game of ping-pong](https://wearespin.com/location/boston/).
+## Should you book ahead or walk in?
+
+Book the dinner, and keep the drink flexible. Every place here takes reservations, so the question is which part of the night can't slip.
+
+A dinner reservation fixes the start of the date. Mamma Maria and Contessa both close by 11 p.m. or earlier, so a late table there leaves little time. A bar works as the second stop. If the first drink goes well, you can stay. If not, the night ends early without a canceled booking.
+
+SPIN lists [20 ping-pong tables and a full bar](https://wearespin.com/location/boston/) on its own page. Book a table there on Friday and Saturday nights, the only nights it stays open past 11 p.m.
+
+## How late can you stay out and still catch the T?
+
+Plan to leave by about 12:30 a.m. Sunday to Thursday and 1:30 a.m. on Friday and Saturday. Several of these places stay open later than the trains.
+
+The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) says to reach a downtown transfer station by 12:35 a.m. Sunday to Thursday, or 1:30 a.m. on Friday and Saturday, to make the last connections. The subway doesn't run all night.
 
 ![](fort-point-channel-skyline-summer-street-bridge.jpg)
 
-Allow time to find the right platform. The [MBTA schedules](https://www.mbta.com/schedules/commuter-rail) will tell you how much longer you'll be out if you miss the departure you had in mind.
+Commuter rail runs on its own timetable. If one of you rides it home from South Station or Back Bay, check the last train on the [MBTA schedules page](https://www.mbta.com/schedules/commuter-rail) before you choose between OFFSUIT, SPIN and a later bar.
 
-## How do you make the last choice?
-
-Offer two genuinely different evenings. A seated dinner in North Square and a game in Fort Point will get a much more useful reply than a list of eight restaurants.
-
-If the reply is a request for a walk, try [the Common before dinner](/blog/boston/downtown/date-night-spots-downtown-boston). For a bookshop and a coffee, [start in Back Bay](/blog/boston/back-bay/first-date-spot-back-bay).
+For more date ideas in another city, see [date night bars in Manhattan](/blog/new-york/date-night-bars-manhattan) and [where to go on a date near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot).
 
 ## How to do it in Where2Meet
 
-Use the stations as your two starting points in [Where2Meet](/). Check transit times to the restaurant and the ping-pong tables, then vote for the evening you'd actually like to have.
+Open a **Date night** plan on [Where2Meet](/) and send your date the link. One of you can add a Red Line stop and the other a commuter rail station, then compare your transit times to Yvonne's and OFFSUIT. After you both vote, the person who started the plan picks the place and books it.
 
 ## Common questions
 
-### Should we wait for each other on the platform?
+### What is a good first date spot in Boston?
 
-Meeting above ground is usually simpler. Pick a named business or a street corner on the way to dinner.
+Choose a bar near a station on both of your lines, so either of you can leave after one drink. A rooftop bar near State or a cocktail bar near South Station keeps the trip home short.
 
-### Does a short subway ride always save time?
+### Where should we meet if one of us lives in Cambridge?
 
-A transfer can use up the difference. Compare a direct ride and a walk with the route that gets you closest to the door.
+Look at Downtown Crossing or Park Street. The Red Line runs there from Harvard and Kendall without a transfer, and the Orange and Green lines stop there too.
 
-### Can we make this a daytime date?
+### Is the North End good for a date night?
 
-Yes. Check which kitchens serve lunch and which places only open for dinner. A weekend afternoon can give you considerably more time together.
+It is for an early dinner. Mamma Maria closes by 9:30 p.m. every night, so plan a later drink downtown, a short walk or one Orange Line stop away.

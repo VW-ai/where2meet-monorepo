@@ -180,6 +180,7 @@ export function usePersonPins(map: google.maps.Map | null, enabled: boolean) {
   const selectedId = useMapStore((state) => state.selectedParticipantId);
   const draft = useDraftPersonStore((state) => state.draft);
   const layers = usePlanMapLayers();
+  const inPlan = layers !== null;
   const showTrips = layers?.routes ?? true;
 
   const [drops] = useState(() => createMarkerDrops());
@@ -209,6 +210,7 @@ export function usePersonPins(map: google.maps.Map | null, enabled: boolean) {
         isSelected: selectedId === person.id,
         tripSeconds: showTrips ? route?.durationSeconds : undefined,
         locale,
+        round: inPlan,
       });
       return {
         id: person.id,
@@ -292,6 +294,7 @@ export function usePersonPins(map: google.maps.Map | null, enabled: boolean) {
     draft,
     locale,
     drops,
+    inPlan,
     showTrips,
   ]);
 }

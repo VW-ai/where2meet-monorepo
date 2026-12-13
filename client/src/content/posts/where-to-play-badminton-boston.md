@@ -1,6 +1,6 @@
 ---
-title: Where to play badminton around Boston
-description: Compare a day pass with a court for four. Find where to play badminton near the T in Boston or reserve an evening in Belmont or Woburn.
+title: Where to play badminton in Boston
+description: Six indoor spots for a doubles group, from Chinatown's weekend YMCA session to a 14-court club in Woburn, plus where to play badminton on a day pass.
 main_keyword: where to play badminton
 occasion: badminton
 time: null
@@ -10,26 +10,26 @@ budget: null
 city: boston
 town: null
 published_at: 2026-11-03
-updated_at: 2026-12-12
+updated_at: 2026-11-03
 places:
-  - place_id: ChIJ4Whn6Oh544kRNbDs7r_lQ68
-    label: Boston University Fitness and Recreation Center
-    note: Bring a physical photo ID with your BU day pass. Confirm that badminton is on the open recreation calendar.
-  - place_id: ChIJ_TGto6pw44kR8F4EAUgY3gU
-    label: Rockwell Cage
-    note: Allow time to put up the nets at MIT. The walk from Kendall takes around thirteen minutes.
-  - place_id: ChIJL79YSWV344kRBgEx3xnV9Q0
-    label: Pantheon badminton club
-    note: Price a single court for doubles before buying four individual passes. Check which evenings the Belmont club opens.
   - place_id: ChIJvVAh74Rw44kREFVNn0Mo4b0
     label: Wang YMCA of Chinatown
-    note: Check the weekend gym schedule before heading to Chinatown. Ask whether a guest pass covers the badminton session.
+    note: The closest badminton to downtown runs here on Saturday and Sunday from 2:30 to 4:45 p.m. on the gym's far-side court, as a member program. Tufts Medical Center on the Orange Line is about a 1-minute walk, so ask the Y about a day pass for anyone who isn't a member.
+  - place_id: ChIJ_TGto6pw44kR8F4EAUgY3gU
+    label: Rockwell Cage
+    note: MIT offers three badminton courts in this field house, and players put up the nets themselves. Anyone can buy a $16 MIT Recreation day pass online on the day of play. Kendall/MIT on the Red Line is about a 13-minute walk.
+  - place_id: ChIJ4Whn6Oh544kRNbDs7r_lQ68
+    label: Boston University Fitness and Recreation Center
+    note: Players from Allston and Brookline can use the 3-court gym here, which is lined for badminton during open recreation hours that change each semester. Adults pay $15 for a day pass and need photo ID. Amory Street on the Green Line's B branch is about a 3-minute walk.
   - place_id: ChIJf3juXwB144kRR231BJAvfTk
     label: LJB Badminton Club
-    note: Fourteen courts give a big group a chance to play side by side. Ask about adjacent bookings in Woburn.
+    note: With 14 courts, this Woburn club is the safest bet for a big group that wants several games at once. Walk-in play costs $20 on weekdays and $22 on weekends, and a booked court is $50 an hour. It's about a 21-minute drive from Alewife and open until 11 p.m. daily.
+  - place_id: ChIJL79YSWV344kRBgEx3xnV9Q0
+    label: Pantheon badminton club
+    note: For a small group on a budget, this Belmont club sells a $12 walk-in pass, or a court for $39 an hour. It opens Tuesday, Thursday and Friday evenings from 6 to 9 p.m. and Saturday from 9 a.m. to 3 p.m. Alewife is about a 9-minute drive.
   - place_id: ChIJ3USrxVdx44kRGccL3gYNz04
     label: Arlington Badminton Club
-    note: For a regular Friday game, watch the town's registration page. This is a season commitment for players sixteen and older.
+    note: Arlington Recreation runs this club on Friday nights from 6:30 to 9:30 p.m. in the Dallin School gym, for players 16 and up. A season costs $200 for residents and non-residents alike. The fall and winter sessions are full, so plan ahead for the next registration.
 images:
   - file_name: amory-street-green-line-station-night-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Amory_Street_station_at_night%2C_August_2022.jpg/1280px-Amory_Street_station_at_night%2C_August_2022.jpg
@@ -73,54 +73,70 @@ images:
     cropped: false
 ---
 
-Two rackets or four? When you're working out where to play badminton around [Boston](/blog/boston), that fourth player can make a court in Belmont worth the drive.
+If you're looking for where to play badminton in Boston, start with a gym day pass in the city or a dedicated club just outside it. We found no city-run badminton hall in Boston, so the courts on this list are in a YMCA, two campus gyms and three clubs in Woburn, Belmont and Arlington. Your doubles group lives in Chinatown, Cambridge and Allston, and nobody knows which gym lets outsiders in.
 
-Two players near the T might try campus day passes. With four, compare the cost of a court for an hour. Get a definite yes from the last player before anybody pays.
+This post lists six indoor spots with their prices and nearest stations. Then it covers group size, what to bring and how to get there without a car. It's part of our guide to [Boston](/blog/boston).
 
-## How do we choose where to play badminton for one night?
+## Where to play badminton on the T or a short drive?
 
-Start with [Boston University](https://www.bu.edu/fitrec/?p=231) or [MIT](https://www.mitrecsports.com/join/day-and-temporary-passes) if you need access for a day. For a particular hour, compare a reserved court at [Pantheon](https://www.pantheonbc.com/) or [LJB](https://ljbbc.com/) with the cost of individual admission.
+Play on the T at the Wang YMCA, MIT or BU when the group is small, and drive to Woburn or Belmont when you need more courts.
 
 :::places
 
 The hours, walk times and drive times on these cards come from Google Maps as of November 2026. The schedules, prices and court counts come from each place's own website.
 
-## Is there a weekend game in Chinatown?
+### On the T
 
-The [Wang YMCA's November schedule](https://ymcaboston.org/wp-content/uploads/2026/10/Wang-Gym-Schedule-November-2026.pdf) put badminton on the far side of the gym on weekend afternoons. Ask for this month's schedule and check whether nonmembers can join. A gym pass and a place in a particular session can be two different purchases.
+The Wang YMCA posts its badminton slot on its [November 2026 gym schedule](https://ymcaboston.org/wp-content/uploads/2026/10/Wang-Gym-Schedule-November-2026.pdf). Courts can close for rentals, so check the schedule before you invite anyone.
 
 ![](tufts-medical-center-orange-line-platform-boston.jpg)
 
-## What's the price for four players?
-
-At BU, four $15 adult passes cost $60. At MIT, four $16 passes cost $64. Check open hours before buying, especially around exams and school breaks.
+At MIT, buy the [day pass](https://www.mitrecsports.com/join/day-and-temporary-passes) after you arrive in Cambridge, because it can't be bought in advance and it starts at purchase. Each player buys their own.
 
 ![](kendall-mit-red-line-entrance-cambridge.jpg)
 
-Pantheon lists recreational court rental at $39 per hour, or $9.75 each for four sharing the rent. Ask about any additional player fees and factor in the trip. A second hour changes the comparison.
+### Outside the city
 
-## Where can we keep playing every Friday?
-
-See the [Arlington recreation program](https://arlingtonma.myrec.com/info/activities/program_details.aspx?ProgramID=29284) for season dates and openings at the Dallin School. If the current session fills, ask about a waiting list and the next day registration opens.
+The clubs have more courts and longer hours. [LJB Badminton Club](https://ljbbc.com/) and [Pantheon](https://www.pantheonbc.com/) both take court bookings through CourtReserve. Arlington's club is a [town recreation program](https://arlingtonma.myrec.com/info/activities/program_details.aspx?ProgramID=29284) with a set season.
 
 ![](cyrus-e-dallin-school-arlington.jpg)
 
-For a different indoor game while you wait, try [basketball near Back Bay](/blog/boston/back-bay/indoor-basketball-courts-near-me-free-back-bay) or [a night of ping pong and pool](/blog/boston/back-bay/game-night-spots-back-bay).
+## How many players should you bring?
+
+Bring four for one doubles game, or eight if you want to rotate. A doubles game needs four players, so an even number keeps everyone on court.
+
+At LJB, a booked court holds up to six players. A group of six can rotate in and out of one doubles game for the hour. For 10 or more, book two courts or use walk-in play, where groups join a queue and play doubles games to 21.
+
+## What should everyone bring?
+
+Bring your own rackets, shuttlecocks and non-marking indoor shoes. LJB asks walk-in players to bring their own gear, and MIT sells rackets and shuttles at its pro shop.
+
+For the campus gyms, each player needs photo ID and a pass in their own name. BU's [day pass](https://www.bu.edu/fitrec/?p=231) is good only for the calendar day it's issued.
+
+## How does everyone get there without a car?
+
+Use the T for the Wang YMCA, BU and MIT, and share rides to the three clubs. The Chinatown, Allston and Kendall picks are each a short walk from a subway stop.
+
+The clubs are harder. LJB is about a 16-minute walk from Mishawum on the [Lowell Line](https://www.mbta.com/schedules/CR-Lowell/timetable), so check the train times first. For Belmont or Arlington, meet at Alewife and share a car from there. If the group wants food after, see [where to hang out with friends in Boston](/blog/boston/where-to-hang-out-with-friends-boston).
 
 ## How to do it in Where2Meet
 
-Ask the four players to check the trip to Belmont and the trip to BU in [Where2Meet](/). Tell them the total cost before they vote on a court. Send the confirmed court number once you have it.
+Start a **Badminton game** plan in [Where2Meet](/) and have each player add the station they'd leave from, such as Alewife, Amory Street or Tufts Medical Center. Search Rockwell Cage and LJB Badminton Club by name and compare transit and driving times, since one sits on the Red Line and the other needs a car. Everyone votes, and the organizer books the court.
 
 ## Common questions
 
-### Does a day pass include a racket?
+### Are there free badminton courts in Boston?
 
-Ask the equipment desk. Bring shuttles and find out who sets up the net before the first game.
+We didn't find any free public badminton courts in the city. The cheapest options on this list are Pantheon's $12 walk-in pass and BU's $15 day pass.
 
-### Can we get to a court without a car?
+### Can you play badminton without a membership?
 
-BU is near Amory Street. The Chinatown Y is a short walk from Tufts Medical Center. Check the session before boarding.
+Yes. MIT and BU sell day passes, and LJB and Pantheon take walk-ins. The Wang YMCA's badminton slot is a member program, so ask about a day pass first.
 
-### What if a fourth player cancels?
+### Does the Badminton and Tennis Club in the Back Bay have badminton?
 
-Check the reservation rules before you pay. Agree in advance whether you'll split the rent three ways or find a substitute.
+No. The club's [own history](https://www.bandtclub.com/wp-content/uploads/2021/02/BT_Appplicant-Interest-Forms-w-Fields_020421.pdf) says it replaced its last cork badminton court with a clay tennis court by 1955.
+
+### Where else can a group play a court sport near the T?
+
+For pickup basketball, see our [basketball courts near me in Boston](/blog/boston/basketball-courts-near-me-boston), sorted by T stop. To warm up after a winter game, see [sauna with friends in Boston](/blog/boston/sauna-with-friends-boston).

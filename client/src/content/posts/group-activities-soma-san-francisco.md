@@ -1,6 +1,6 @@
 ---
-title: Group activities in SoMa, one train at a time
-description: Choose group activities in San Francisco's SoMa by the train friends take home. Play ping pong near Moscone or bowl across from the ballpark.
+title: Group activities in SoMa, San Francisco
+description: Ping pong, bowling, VR and pinball near four SoMa stations, plus which picks close on Sunday and how to book group activities that run late.
 main_keyword: group activities
 occasion: weekend-hangout
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: san-francisco
 town: soma
 published_at: 2026-11-27
-updated_at: 2026-12-12
+updated_at: 2026-11-27
 places:
-  - place_id: ChIJ89UQqNd_j4ARKoqcRIR-dhs
-    label: Lucky Strike San Francisco
-    note: Meet Caltrain riders across from the ballpark. Reserve a weekend lane and allow four minutes on foot from the station.
   - place_id: ChIJA0ybyX2AhYARbK3751clR14
     label: SPIN San Francisco
-    note: Try Saturday ping pong after two, with food between games. Yerba Buena/Moscone is about five minutes away.
-  - place_id: ChIJgYC4rzeBhYARXLMKkmlB8T0
-    label: Sandbox VR
-    note: A minute from Powell Street, a VR session suits a small, punctual group. Confirm the player limit when you book.
+    note: Ping pong tables and a kitchen in one room suit a Saturday afternoon group that wants to play and eat without moving. It opens at 2 p.m. on Saturday and is closed Sunday and Monday. It's mid-range, good for groups and takes reservations, about a 5-minute walk from the Yerba Buena/Moscone station.
   - place_id: ChIJF-erOKKBhYARuDf3MCEVBJw
     label: Thriller Social Club
-    note: Two floors of games leave room to wander on a Friday night. Set a time to regroup before the train home.
+    note: Two floors of games and a food menu make this the pick for a Friday or Saturday night that runs late, since it stays open until 1:30 a.m. both nights. Book ahead for a big group. It's mid-range, closed Sunday and Monday, and about a 6-minute walk from the Caltrain station at 4th and King.
+  - place_id: ChIJ89UQqNd_j4ARKoqcRIR-dhs
+    label: Lucky Strike San Francisco
+    note: Bowling lanes and arcade games across King Street from the ballpark make this the easiest stop for friends on Caltrain, about a 4-minute walk from 4th and King. It opens at 11 a.m. on Saturday and Sunday and takes reservations, so reserve a lane for a weekend afternoon.
   - place_id: ChIJvaZto6GBhYARgCok3Tei3tg
     label: Yerba Buena Bowling Center
-    note: An early Sunday game fits the shorter hours here. Check lane availability before everyone heads over from Moscone.
+    note: Plan an early Sunday game here, since it opens at noon and closes at 7 p.m. On Saturday it runs from 1 to 9 p.m., and it's closed Monday and Tuesday. Call ahead about lanes for a big group. It's about a 4-minute walk from the Yerba Buena/Moscone station.
+  - place_id: ChIJgYC4rzeBhYARXLMKkmlB8T0
+    label: Sandbox VR
+    note: Small groups who want to try something new can play virtual reality games here, about a 1-minute walk from the Powell St station on Market Street. It's open from 10 a.m. to midnight on Friday, Saturday and Sunday. Check session times and player counts on its own site before the group commits.
   - place_id: ChIJj3WmKSZ-j4ARlsHcAwSVu0I
     label: BuzzWorks
-    note: Check the day's opening time before promising pinball. On weekends, Saturday evening and Sunday morning are both possibilities.
+    note: Weekend-only hours set this pinball and games bar apart. It opens Friday at 6 p.m., Saturday at 8 p.m. and Sunday at 10 a.m., and is closed Monday through Thursday. It takes reservations and is good for groups, about a 10-minute walk from the Van Ness Muni station.
   - place_id: ChIJFw3ArCd-j4AR5T85mhj6N5Y
     label: The Willows
-    note: Eat lunch, then let the pool players sort out a game. Van Ness is about ten minutes away on foot.
+    note: Pool tables and pinball next to a full food menu suit friends who want lunch and a game in one stop. It's open every day, from 11 a.m. to 2 a.m. on Saturday. It's mid-range, takes reservations and is about a 10-minute walk from the Van Ness Muni station.
 images:
   - file_name: yerba-buena-gardens-howard-street-footbridge.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Footbridge_over_Howard_Street_for_the_Yerba_Buena_Gardens.jpg/1280px-Footbridge_over_Howard_Street_for_the_Yerba_Buena_Gardens.jpg
@@ -66,52 +66,64 @@ images:
     cropped: false
 ---
 
-At eleven, with one eye on the last train, another round of bowling starts to look expensive. When two group activities in [SoMa](/blog/san-francisco/soma) sound equally good, let the ride home break the tie.
+Group activities in SoMa cover ping pong, bowling, arcade games, pinball and virtual reality, at seven spots within a 10-minute walk of a Muni, BART or Caltrain station. Most open in the afternoon on weekends and run into the evening, so one plan can hold a game, food and drinks. Your friends want to do something on Saturday besides sit at a table, and they're coming from the Peninsula, the East Bay and the far side of the city.
 
-Lucky Strike sits close to Caltrain. For SPIN, get off at Yerba Buena/Moscone. Sandbox VR is a short walk from Powell Street.
+This guide sorts the picks by the station they're close to, flags which ones close on Sunday, and covers getting home after a late game. It's part of our guide to [SoMa](/blog/san-francisco/soma).
 
-## Which group activities work on a Saturday afternoon?
+## Where can you find group activities in SoMa?
 
-Book bowling at King Street for an early start. Try ping pong at SPIN later in the afternoon if some friends have a lunch to finish first.
+Look at three clusters. The north end sits around Yerba Buena Gardens and Market Street, the south end around 4th and King, and Western SoMa near 11th and Folsom Streets.
 
 :::places
 
 The hours, price levels, reservation details and group suitability on these cards come from Google Maps as of November 2026. Walk times are Google Maps walking estimates from the station named on each card.
 
-## What if half the group works near Moscone?
-
-Start by the station. At SPIN a friend can take over a paddle when someone sits down to eat. Ask how many tables you get for the price and how long you can keep them.
-
 ![](yerba-buena-moscone-muni-station-entrance-4th-street.jpg)
 
-At Yerba Buena Bowling Center, find out whether a late arrival can join a game in progress. Order the names on the screen accordingly. Give the first turn to the friend who's already changed shoes.
+## Which end of SoMa should the group start from?
 
-## How late can the Peninsula crowd stay?
+Start where most of the group's trips end. Friends on BART or the Muni Metro lines under Market Street reach the north end fastest. Friends on Caltrain reach the south end on foot.
 
-Check the departure board for [Fourth and King](https://www.caltrain.com/station/sanfrancisco) before the first game. Work back from the train you want and agree on a last round while everyone can still hear you.
+- **North end.** Powell St serves BART and the Muni Metro. The Yerba Buena/Moscone station on 4th Street serves the T Third. SPIN, Sandbox VR and Yerba Buena Bowling Center are each about a 5-minute walk or less from one of the two.
+- **South end.** The Caltrain station at 4th and King also has T Third and N Judah stops. Lucky Strike and Thriller Social Club are both under a 7-minute walk away.
+- **Western SoMa.** BuzzWorks and The Willows are about a 10-minute walk from the Van Ness Muni station on Market Street.
+
+SPIN and Lucky Strike are about a 13-minute walk apart, or a few stops on the T Third, so a group can play at one end and eat at the other.
+
+## What's open on Saturday and what's open on Sunday?
+
+Saturday has the most choice, since all seven picks are open. On Sunday, SPIN and Thriller Social Club are closed, so pick from the other five.
+
+For a Sunday plan, Lucky Strike opens at 11 a.m. and Yerba Buena Bowling Center at noon. BuzzWorks opens Sunday at 10 a.m. but is closed Monday through Thursday. A Friday night works too, since Thriller Social Club and BuzzWorks both stay open until at least 1:30 a.m.
 
 ![](caltrain-electric-trains-4th-and-king-station.jpg)
 
-Anyone heading across the bay should look up [BART departures](https://www.bart.gov/schedules) separately. For a late ride within the city, see whether an [Owl bus](https://www.sfmta.com/getting-around/muni/routes-stops/muni-owl-service-late-night-transportation) gets close to home.
+## How does everyone get home after a late game?
 
-## Where can we play on Sunday?
+Check the last train before you book a late slot. BART closes around midnight, as its [schedules page](https://www.bart.gov/schedules) says. Caltrain riders should look up the last weekend train from Caltrain's [San Francisco station page](https://www.caltrain.com/station/sanfrancisco) before the night starts.
 
-Try a daytime lane at either bowling center. If several people would rather talk over lunch, consider The Willows. Save [a room in the Financial District](/blog/san-francisco/financial-district/team-meeting-space-financial-district-sf) for the work session and [a table near Union Square](/blog/san-francisco/union-square/family-reunion-restaurants-union-square-sf) for a meal with the extended family.
+The T Third runs until midnight on weekends. After that, Muni's [Owl buses](https://www.sfmta.com/getting-around/muni/routes-stops/muni-owl-service-late-night-transportation) run every half hour overnight, including the 91 Owl on 3rd and 4th Streets.
+
+For a whole weekend day with friends in another city, see [weekend plans with friends in the West Loop](/blog/chicago/west-loop/weekend-plans-with-friends-west-loop). For a night of singing instead, read [karaoke with friends in Koreatown](/blog/los-angeles/koreatown/karaoke-with-friends-koreatown-la).
 
 ## How to do it in Where2Meet
 
-In [Where2Meet](/), give friends the choice of a lane on King Street or a table near Moscone. Text the hourly prices to the group before they vote on a venue.
+Open a [Where2Meet](/) plan and have the Caltrain riders add their Peninsula station while the BART riders add the stop they board at, so the map shows whether 4th and King or Powell St is closer for most of the group. Compare transit times to Lucky Strike and to SPIN, which sit at opposite ends of SoMa. Put two or three activities to a vote, and the organizer books the lane, table or session.
 
 ## Common questions
 
-### Do we have to play the same game?
+### What are good group activities in SoMa on a rainy day?
 
-No. A place with pinball, pool and food gives people a way to spend time together between games.
+Every pick here is indoors, so bowling, ping pong, pinball and VR all work in the rain. For bowling, choose Lucky Strike or Yerba Buena Bowling Center.
 
-### What if someone gets motion sick?
+### Do you need to book ahead for bowling or ping pong in SoMa?
 
-Check the game description before buying VR tickets. Bowling or ping pong may be more comfortable.
+Lucky Strike, SPIN and Thriller Social Club all take reservations. Book ahead on a Saturday when the group has more than a few people.
 
-### Can we bring a teenager?
+### Which SoMa activities are open on Sunday?
 
-Ask about age limits for the specific session. Evening house rules can differ from afternoon ones.
+Lucky Strike, Yerba Buena Bowling Center, Sandbox VR, BuzzWorks and The Willows are open on Sunday. SPIN and Thriller Social Club are closed that day.
+
+### Is SoMa a good part of San Francisco for a weekend with friends?
+
+Yes, for a group spread across the Bay Area. SoMa has Caltrain, BART and several Muni lines, as the [San Francisco guide](/blog/san-francisco) shows, so friends from the Peninsula and the East Bay can each ride in without a car.

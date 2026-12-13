@@ -1,6 +1,6 @@
 ---
-title: How to book a graduation party venue in Boston
-description: Price a Boston graduation party venue for the hours you really need. Compare seated meals, open houses and rooms where you can bring your own food.
+title: Graduation party venue rentals in Boston
+description: Seven rooms to rent in seven neighborhoods, from a Roxbury hall at $150 an hour to a Seaport beer hall, and what to ask a graduation party venue first.
 main_keyword: graduation party venue
 occasion: graduation-celebration
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: boston
 town: null
 published_at: 2026-10-31
-updated_at: 2026-12-12
+updated_at: 2026-12-01
 places:
   - place_id: ChIJB939tp9w44kRdP9bWAyXKY4
     label: Hampshire House
-    note: For an afternoon reception, ask about the four-hour rental. The second floor holds 85 seated or 200 standing.
+    note: Grandparents who can't manage stairs get a wheelchair lift at the door and two elevators inside this Beacon Street house. Its second floor seats 85 for a plated meal or holds 200 for a reception, catering is in-house, and a social event gets four hours. Arlington station is about an 8-minute walk.
   - place_id: ChIJy8-ipZ1644kRfvgwPIiLvsA
     label: Harpoon Brewery & Beer Hall
-    note: Allow at least three weeks for an inquiry. The smaller beer room suits seventy guests who want to mingle.
+    note: For a crowd that wants a brewery instead of a plated dinner, this Seaport hall rents a semi-private Beer Room for 70 or half or all of the Beer Hall for up to 300. Food comes from its own kitchen, and event inquiries need at least three weeks' notice. Design Center on the Silver Line SL2 is about a 6-minute walk.
   - place_id: ChIJB3DC0s1744kRMr_wVugLYL0
     label: Southie Event Spaces
-    note: Compare the Baltic Room for up to 75 with the Amber Room for 130 seated. Both share a building with an elevator.
+    note: Three rooms of different sizes share this West Broadway building, the Lithuanian Club, so a guest list that grows can move up a floor. The Baltic Room takes up to 75, and the Amber Room seats 130. It has an elevator, and Broadway on the Red Line is about a 12-minute walk.
   - place_id: ChIJGajkXzt744kR5Cj9j-FI8C4
     label: La SALA Boston
-    note: An hourly rental and a small kitchenette suit a short open house. Ask which equipment the caterer needs to bring.
+    note: Rent this open-floor hall by the hour when the budget is tight, from $150 an hour with a two-hour minimum. A small kitchenette serves a caterer, the entrance is at street level, and a 50 percent deposit holds the date. Nubian station is about a 2-minute walk.
   - place_id: ChIJz2210k9644kRB7kfHVqJVkU
     label: Dorchester Brewing Company
-    note: Guests driving in may have access to the lot next door. Confirm dates and get permission before ordering the cake.
+    note: Relatives who drive in can park free in the 100-plus spaces next door, held for events Thursday to Sunday. The brewery books groups of 25 to 420, M&M BBQ inside the taproom caters, and a cake needs approval ahead. JFK/UMass on the Red Line is about a 15-minute walk.
   - place_id: ChIJC-HTrSx444kR-l-_kuo1HRg
     label: Garage B Events at The Speedway
-    note: A twelve-hour rental leaves room for setup and cleanup. Budget for a caterer equipped to work without a kitchen.
+    note: Families driving in from the western suburbs can seat 180 for dinner in this room on Soldiers Field Road, or fit 240 at most. There's no kitchen, so you hire a caterer, and the rental includes 12 hours for setup, the party and breakdown. Boston Landing commuter rail station is about an 18-minute walk.
   - place_id: ChIJlbK9_spw44kR8zCGxylv7uw
     label: Warehouse XI - Boston Event Space
-    note: Bring friends from Cambridge and Somerville together near Union Square. The full-day rental can accommodate up to 150.
+    note: Book this Union Square warehouse when the graduate's friends from Cambridge and Somerville fill half the list. It holds up to 150 and rents for the whole day, 8 a.m. to 11:45 p.m., with the whole venue to yourselves. Union Square, the end of the Green Line D branch, is about a 6-minute walk.
 images:
   - file_name: hampshire-house-beacon-street-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cheers_Beacon_Hill_-_Bull_%26_Finch_Pub_%2854953358762%29.jpg/1280px-Cheers_Beacon_Hill_-_Bull_%26_Finch_Pub_%2854953358762%29.jpg
@@ -66,52 +66,66 @@ images:
     cropped: false
 ---
 
-A guest list of a hundred could mean lunch for a hundred or an open house with forty people in the room. Before you book a graduation party venue in [Boston](/blog/boston), count the people who'll sit down at once.
+A graduation party venue in Boston is a room you rent by date for the whole guest list, in the part of town your guests can reach. Choose the neighborhood first and the room second, because a Seaport beer hall and a Roxbury hall rented by the hour solve different problems. The list has passed 40 names, and the graduate wants friends there too.
 
-Imagine the ten minutes after the graduate arrives. Will somebody be tapping a glass to get everyone's attention? Or will the grandparents be halfway through a piece of cake when the first classmates walk in?
+This post lists seven rooms, then covers which area suits your guests, what to ask before you sign and how the date changes the price. It's part of our guide to [Boston](/blog/boston).
 
-## What size graduation party venue should you rent?
+## Which graduation party venue in Boston fits your guest list?
 
-Price the room in the arrangement you intend to use. At Hampshire House, the difference between a plated meal and a reception on the second floor is more than a hundred guests. Ask for a drawing with the tables in place.
+Start with the head count and whether you want the food handled for you. Every room here books by inquiry, not by table reservation.
 
 :::places
 
 The addresses and walk times on these cards come from Google Maps as of December 2026, walking from the MBTA stop each note names. Capacities, prices and catering rules come from each venue's own website.
 
-## How much time are you buying?
+## Which part of Boston should host the party?
 
-At La SALA, a two-hour minimum at the listed starting rate of $150 an hour means $300 in rent before extras. Find out when the cake can arrive and how quickly you have to leave. Confirm the current rate and deposit in writing.
+Put the room near the guests who travel farthest or move slowest. That's usually the grandparents, not the graduate.
+
+- **Relatives flying into Logan.** The Silver Line SL1 runs from the airport terminals to World Trade Center, about a 12-minute walk from Harpoon.
+- **Relatives who drive.** Dorchester Brewing has free event parking Thursday to Sunday, and Garage B sells extra guest parking on those days if you ask ahead. Hampshire House offers discounted validations at the Boston Common Garage, about a quarter mile away.
+- **Friends in Cambridge and Somerville.** The Green Line reaches Union Square for Warehouse XI, and the Red Line reaches Broadway and JFK/UMass for South Boston and Dorchester.
+- **Family in Roxbury or Mattapan.** La SALA is next to [Nubian station](https://www.mbta.com/stops/place-nubn), where the Silver Line and many bus routes meet.
 
 ![](nubian-station-bus-canopy-roxbury.jpg)
 
-The short walk from [Nubian](https://www.mbta.com/stops/place-nubn) helps if people are coming and going. At Garage B, a longer rental lets you take your time setting up, but someone still has to meet the caterer.
+## What should you ask a venue before you book?
 
-## What should a quote include?
+Ask four things: the seated count, who cooks, what the price covers and how many hours you get.
 
-Request a total for your particular guest count. Include tables, linens, staff, food, cleanup and any fees. A kitchen on the premises can change the comparison considerably. Ask what happens to the deposit if the ceremony date changes.
+- **Seated or standing.** Hampshire House's second floor holds 200 for a reception but seats 85 for a meal.
+- **Who cooks.** Hampshire House and Harpoon cater in-house, and Harpoon doesn't allow outside food. Garage B has no kitchen and charges a fee for a caterer off its list.
+- **What the price covers.** La SALA and Warehouse XI publish their rates. Hampshire House sets a food and beverage minimum that changes with the date and time.
+- **How long you get.** Hampshire House gives a social event four hours. Garage B's rental covers 12 hours, setup and cleanup included.
+
+If the guest list turns out to fit a long table after all, see our [restaurant for a big group in Boston](/blog/boston/restaurant-big-group-boston).
+
+## When should you hold the graduation party?
+
+Hold it the weekend after commencement, or on a weeknight, if the ceremony weekend is taken. Rooms rent by date, so let the venue set the day.
+
+May is peak season at several rooms. From May to October, Warehouse XI charges $7,500 for a Saturday and $2,500 for a Monday to Wednesday, so a party on the Wednesday after a Saturday ceremony costs a third as much. Garage B also prices May to December higher than January to April.
+
+Send inquiries as soon as the school posts its date. If the party runs late, check the MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) for the last trains home.
 
 ![](union-square-somerville-autumn.jpg)
 
-For a room in Somerville, walk from Union Square to the correct door before sending directions. Make a second pass from the drop-off point if anyone needs a step-free route.
-
-## When is a restaurant enough?
-
-If the whole program is dinner, a toast and a family photograph, ask about [private dining in Back Bay](/blog/boston/back-bay/graduation-dinner-back-bay). Smaller parties can also [celebrate around the ceremony](/blog/boston/downtown/graduation-celebration-ideas-downtown-boston) without taking a room for the day.
+For the same occasion in New York, see [where to celebrate graduation in downtown NYC](/blog/new-york/lower-manhattan/where-to-celebrate-graduation-lower-manhattan).
 
 ## How to do it in Where2Meet
 
-In [Where2Meet](/), compare the room near Nubian with the one near Union Square from the addresses guests will leave from. Share the two quotes with the family before taking a vote.
+Before you call any venue, send one [Where2Meet](/) link to the family and the graduate's friends, and have each person add the station or neighborhood they'll leave from. Compare driving and transit times to two rooms on opposite sides of town, such as Warehouse XI and Dorchester Brewing. Everyone votes, and the host who signs the rental contract picks the room.
 
 ## Common questions
 
-### Can the graduate bring younger friends to a brewery?
+### How much does a graduation party venue cost in Boston?
 
-Check the venue's age and supervision policy for your hours and your particular room. Get an answer before inviting classmates.
+La SALA starts at $150 an hour with a two-hour minimum. Warehouse XI runs from $2,500 to $7,500 for a full day. Hampshire House doesn't publish prices, so ask for its food and beverage minimum on your date.
 
-### Who takes care of cleanup?
+### Can you bring your own food to a graduation party venue?
 
-Read the rental agreement. Name one person to collect cards, gifts and photographs even if the venue handles everything else.
+Harpoon doesn't allow outside food, and Dorchester Brewing allows it only by arrangement with its events manager. Garage B expects you to hire a caterer and charges a fee for one off its list.
 
-### How do we keep the party affordable?
+### How many guests need a rented room instead of a restaurant?
 
-Quote a shorter afternoon with cake and coffee. Count paid setup time and the cost of bringing in supplies before deciding.
+Rent a room once the list is longer than one restaurant table. The smallest rooms here, Harpoon's Beer Room and Southie Event Spaces' Baltic Room, hold 70 and 75.

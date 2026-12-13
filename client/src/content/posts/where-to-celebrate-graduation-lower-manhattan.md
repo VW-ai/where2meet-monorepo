@@ -1,6 +1,6 @@
 ---
 title: Where to celebrate graduation in downtown NYC
-description: Give the family a table and the graduate a night with friends. Decide where to celebrate graduation from Tribeca down to the Seaport.
+description: Families and graduates want different things after the ceremony. Book lunch in Tribeca, then rooftop drinks, with tips on where to celebrate graduation.
 main_keyword: where to celebrate graduation
 occasion: graduation-celebration
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: new-york
 town: lower-manhattan
 published_at: 2026-10-17
-updated_at: 2026-12-12
+updated_at: 2026-10-17
 places:
-  - place_id: ChIJW36sYEpZwokRS9MbIsZ_Hnk
-    label: Paros Tribeca
-    note: Young cousins have a short walk to this Greek lunch on West Broadway. Preview the menu with whoever is paying.
-  - place_id: ChIJo9uywzxawokR0qaNwBPTfY8
-    label: Il Brigante
-    note: A table on Front Street may bring the bill down for a large family. Ask about sitting outside.
-  - place_id: ChIJQV4litZbwokRPc2qPtWjFsw
-    label: Skinos
-    note: Inquire about a private family lunch near the World Trade Center. Allow roughly six minutes from WTC Cortlandt.
   - place_id: ChIJTWkuhfVZwokRS_go-fdp7Vs
     label: Locanda Verde Tribeca
-    note: Treat the family to a generous breakfast the next morning. Ask about private dining inside the Greenwich Hotel.
+    note: Book the morning after the ceremony here, since this Italian restaurant in the Greenwich Hotel opens at 7 a.m. every day and serves brunch. It has a private dining room and recommends reservations. Plan on $100 or more a person. The Franklin St station on the 1 is about a 5-minute walk away.
+  - place_id: ChIJW36sYEpZwokRS9MbIsZ_Hnk
+    label: Paros Tribeca
+    note: Grandparents and young cousins both fit at this Greek restaurant on West Broadway, which is good for kids. It opens at 11:30 a.m. every day, so lunch right after a morning ceremony works. Reserve ahead and plan on $100 or more a person. It's about a 1-minute walk from the Franklin St station on the 1.
   - place_id: ChIJbZWna-NZwokRlEJVbtLTLgI
     label: Osteria Carlina Tribeca
-    note: Plan a weekday dinner with parents just steps from Franklin Street. Leave Sunday off the list.
+    note: Save this northern Italian restaurant on Varick Street for a weekday dinner with parents, because it's closed on Sundays and opens at 4:30 p.m. on Saturdays. Book dinner ahead. Plan on $100 or more a person. It's about a 1-minute walk from the Franklin St station on the 1.
   - place_id: ChIJf6YdRR5awokRsb84CtJHw6w
     label: Muse Paintbar - Tribeca
-    note: Book a few easels on Greenwich Street if the graduate would enjoy making something with friends.
+    note: Graduates who'd rather do something than sit through a long meal can book a sip-and-paint class at this studio on Greenwich Street. It opens at 11:30 a.m. on weekends and 2:30 p.m. on weekdays. Book a seat on its own site. The Chambers St station on the 1, 2 and 3 is about a 5-minute walk away.
+  - place_id: ChIJQV4litZbwokRPc2qPtWjFsw
+    label: Skinos
+    note: For a big family lunch near the World Trade Center, this Greek restaurant in the Washington Hotel has a private dining room and is good for kids. It opens at 11:30 a.m. daily and stays open until 12:30 a.m. on Fridays and Saturdays. Book ahead, and plan on $100 or more a person. WTC Cortlandt on the 1 is about a 6-minute walk.
+  - place_id: ChIJo9uywzxawokR0qaNwBPTfY8
+    label: Il Brigante
+    note: Lower prices than most picks here, at $30 to $90 a person, make this Italian restaurant on Front Street a good choice for a bigger family. It has outdoor seating, is good for kids and recommends booking dinner. It opens at noon daily, about a 7-minute walk from the Fulton St station.
   - place_id: ChIJB7hsPRZawokRT_0UkYOFFMk
     label: Highwater Rooftop
-    note: Save a reunion with classmates on Water Street for Tuesday through Saturday. Check the private room for a larger party.
+    note: Once the family heads home, the graduates can move on to this two-level rooftop bar on Water Street. It takes reservations and has a private room for a class party. It opens at 4 p.m., closes on Sundays and Mondays, and stays open until midnight Thursday to Saturday. The Wall St station on the 2 and 3 is about a 4-minute walk.
   - place_id: ChIJ0QUBXPNbwokRGC3ihVh2NP4
     label: Hide Rooftop
-    note: Tell friends to enter through the hotel lobby on John Street. Friday works for a later start.
+    note: Late plans fit this cocktail bar on the 20th floor of the Artezen Hotel on John Street, open until 2 a.m. on Fridays. Enter through the hotel lobby. It takes reservations, costs about $20 to $80 a person and is closed on Sundays. The Fulton St station is about a 4-minute walk away.
 images:
   - file_name: pace-university-one-pace-plaza-lower-manhattan.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pace_University_-_1_Pace_Plaza_%2855314071109%29.jpg/1280px-Pace_University_-_1_Pace_Plaza_%2855314071109%29.jpg
@@ -69,52 +69,67 @@ images:
     cropped: false
 ---
 
-Graduation is one of the few mornings when every friend you're looking for is wearing the same hat. While the graduate rounds everybody up for a picture, let the relatives in town for just one meal choose where to celebrate graduation in [Lower Manhattan](/blog/new-york/lower-manhattan).
+Where to celebrate graduation in Lower Manhattan depends on who's coming and when the ceremony ends. Book a family meal near the Franklin St, Fulton St or World Trade Center stations, then pick a rooftop for the graduates later. Your parents are flying in, your grandparents can't walk far, your friends want to go out after, and the family chat wants one plan.
 
-Try Paros near Franklin Street for a short walk from the train or Il Brigante for an afternoon by the Seaport.
+This post suggests eight places, from a Tribeca lunch to a rooftop bar near Wall Street. Then it covers booking in graduation season, getting the family downtown and splitting the day between family and friends. It is part of our guide to [Lower Manhattan](/blog/new-york/lower-manhattan).
 
-## How do we decide where to celebrate graduation with family?
+## Where to celebrate graduation after a downtown ceremony?
 
-Ask where everyone's staying and when they need to leave. For relatives taking PATH to the [World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html), a private lunch at Skinos keeps the afternoon close to their ride home.
+Pick a place a few minutes' walk from a station on the line your family rides. Tribeca suits a sit-down meal, and the Financial District suits drinks afterward.
 
 :::places
 
 The hours, reservations, price ranges and walk times on these cards come from Google Maps as of October 2026.
 
+Two colleges have their main buildings downtown. Pace University is at One Pace Plaza, across from City Hall Park. The Borough of Manhattan Community College is on Chambers Street in Tribeca, the same street as the Chambers St station.
+
 ![](borough-of-manhattan-community-college-chambers-street.jpg)
 
-## What should we expect to spend?
+## Should you book a graduation meal ahead?
 
-The original price listings for several Tribeca tables ran to $100 or more a person. At Il Brigante the range was closer to $30 to $90. Ask for a sample group menu with tax and service before you count the children as full-price guests.
+Yes. Book as soon as you know the ceremony date, because other families from the same class want a table the same afternoon.
 
-For a smaller celebration with parents, try Osteria Carlina on a weekday. If graduation day is already full, a long breakfast at Locanda Verde the following morning might be the first chance everybody gets to talk.
+Leave time between the ceremony and the meal. Ceremonies can run long, and photos after take longer. A table about two hours after the scheduled end gives everyone time to get there.
+
+When you book, ask the restaurant:
+
+- whether it has a private room or one long table for your group
+- whether a large group pays a deposit or a minimum spend
+- whether it has high chairs, if young kids are coming
+- how long you can keep the table
+
+## How does the family get downtown?
+
+Pick a place right next to a station when older relatives are coming. Paros and Osteria Carlina are each about a 1-minute walk from Franklin St.
+
+Families from New Jersey can take PATH to [World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html), where trains from Newark arrive at all hours. Family from Staten Island can take the [Staten Island Ferry](https://siferry.com/), which is free and runs 24 hours a day to Whitehall Street. Fulton St connects the 2, 3, 4, 5, A, C and J in one station.
 
 ![](peck-slip-south-street-seaport.jpg)
 
-## What if the graduate wants to see friends?
+The Seaport has older streets paved with cobblestones. Leave extra time there for anyone with a cane, a stroller or a wheelchair.
 
-Give them the evening. Reserve a few places at Muse Paintbar for an activity, or compare Highwater and Hide for a rooftop gathering. Ask about age restrictions before paying a deposit.
+## How do you celebrate with family and friends on the same day?
 
-Send the latecomers the name of the hotel or the entrance on the street. A rooftop is easy to see and sometimes surprisingly hard to get to.
+Plan two stops. Have lunch or an early dinner with family, then move to a bar with friends.
 
-## When should we leave the Seaport?
+The rooftop bars open at 4 p.m. or 5 p.m., so a noon lunch and evening drinks fit in one day. For more on booking a big table, see our [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner). If the day doubles as a birthday, see [where to celebrate a birthday in New York](/blog/new-york/where-to-celebrate-birthday-new-york).
 
-Check the [Staten Island Ferry](https://siferry.com/) or the [late-night map](https://www.mta.info/map/5336) and work back from the trip home. For other ideas, look at [dinner tables downtown](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner) and [Manhattan bars](/blog/new-york/date-night-bars-manhattan).
+Check the trains home before the night ends. Late at night, the 3, 5 and C don't run here, and the 2, 4, A, E, J and 1 run all night. The MTA's [late-night subway map](https://www.mta.info/map/5336) shows every line that runs overnight.
 
 ## How to do it in Where2Meet
 
-Compare the trips from the ceremony and the hotel in [Where2Meet](/). Let relatives weigh in on a table near Franklin Street or Front Street, then send the meal time before arranging the evening.
+Name the plan **Graduation celebration** on [Where2Meet](/), send the link to the family chat, and add the grandparents' starting point yourself. For relatives who can't walk far, compare routes to Paros and Osteria Carlina, each about a 1-minute walk from Franklin St, then vote on the meal. The organizer picks the restaurant and books a table for about two hours after the ceremony ends.
 
 ## Common questions
 
-### Is lunch possible after a morning ceremony?
+### Where can a big family celebrate graduation in Lower Manhattan?
 
-Yes, if you leave enough time for photos and travel. Ask about last seating before reserving a late lunch.
+Choose a restaurant with a private dining room, and book it early. Locanda Verde and Skinos both have one, and both open before noon.
 
-### Where can we meet on Sunday?
+### Can you rent a graduation party venue in Lower Manhattan?
 
-Try Paros or Il Brigante. Check the day's hours, as some of the dinner and rooftop options close on Sunday.
+Yes. Ask a restaurant or bar with a private room about a minimum spend for the group. Highwater Rooftop has a private room for a party with friends.
 
-### Do we need a private room?
+### What's a good place for graduation brunch downtown?
 
-Only if the group wants to give speeches or needs more space. Ask how close two neighboring tables would be first.
+Try a restaurant that opens early. Locanda Verde opens at 7 a.m. and serves brunch, and Paros and Skinos open at 11:30 a.m.

@@ -8,7 +8,7 @@ import {
   portalFrame,
   portalGeometry,
 } from '../timeline';
-import { LOGO_POINTS, LOGO_WIDTH } from '../cat-paths';
+import { LOGO_POINTS } from '../cat-paths';
 
 const phone = { width: 390, height: 844 };
 const laptop = { width: 1280, height: 800 };
@@ -50,11 +50,10 @@ describe('mapTarget', () => {
 describe('portalGeometry', () => {
   it('starts on the badge logo and waits in the middle', () => {
     const geo = portalGeometry(phone, badge);
-    const k = 36 / LOGO_WIDTH;
+    const k = 36 / 1024;
     expect(geo.start.k).toBeCloseTo(k);
     expect(geo.start.x).toBeCloseTo(22 + LOGO_POINTS.forehead.x * k);
-    expect(geo.start.y).toBeCloseTo(22 + LOGO_POINTS.forehead.y * k);
-    expect(geo.wait.k).toBeCloseTo(112 / LOGO_WIDTH);
+    expect(geo.wait.k).toBeCloseTo(112 / 1024);
     expect(geo.anchor).toEqual(LOGO_POINTS.forehead);
   });
 

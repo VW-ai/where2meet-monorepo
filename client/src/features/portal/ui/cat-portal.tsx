@@ -1,8 +1,16 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { LANGUAGE_TAGS, defineMessages } from '@/shared/lib/locale';
-import { CAT_HEAD, CAT_EYES, LOGO_POINTS } from '../lib/cat-paths';
+import {
+  CAT_BRIM,
+  CAT_EYE_LEFT,
+  CAT_EYE_RIGHT,
+  CAT_HAT,
+  CAT_HAT_FILL,
+  CAT_HEAD,
+  CAT_MOUTH,
+  LOGO_POINTS,
+} from '../lib/cat-paths';
 import {
   DURATIONS,
   openTime,
@@ -13,13 +21,8 @@ import {
 import { usePortalStore } from '../model/portal-store';
 import './cat-portal.css';
 
-const COVER = '#faf8f3';
-const INK = '#141311';
-const PAPER = '#fffdf5';
-const messages = defineMessages({
-  en: { creating: 'Creating your meeting…', opening: 'Opening the map…' },
-  zh: { creating: '正在创建计划…', opening: '正在打开地图…' },
-});
+const COVER = '#eef1f4';
+const BADGE = '#ffffff';
 
 /**
  * Full-screen overlay for the create-meeting → map transition. Mounted once in
@@ -31,8 +34,6 @@ export function CatPortal() {
 }
 
 function PortalOverlay() {
-  const locale = usePortalStore((state) => state.locale);
-  const creating = usePortalStore((state) => state.createdAt === null);
   const maskId = `cat-portal-hole-${useId().replace(/:/g, '')}`;
   const [viewport, setViewport] = useState(() => ({
     width: window.innerWidth,
@@ -46,7 +47,11 @@ function PortalOverlay() {
   const pulseRef = useRef<SVGCircleElement>(null);
   const catRef = useRef<SVGGElement>(null);
   const headRef = useRef<SVGPathElement>(null);
-  const eyesRef = useRef<SVGPathElement>(null);
+  const hatRef = useRef<SVGGElement>(null);
+  const hatPathRef = useRef<SVGPathElement>(null);
+  const featuresRef = useRef<SVGGElement>(null);
+  const eyeLeftRef = useRef<SVGPathElement>(null);
+  const eyeRightRef = useRef<SVGPathElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -66,6 +71,7 @@ function PortalOverlay() {
     const geo: PortalGeometry = { ...base, kEnd: coverScale(svg, head, base) };
     let openAt: number | null = null;
     let frame = 0;
+    let caption = '';
 
     const tick = () => {
       const state = usePortalStore.getState();
@@ -93,15 +99,24 @@ function PortalOverlay() {
       catEl.setAttribute('transform', transform);
       catEl.style.opacity = String(cat.opacity * (1 - leaving));
       headRef.current!.style.fillOpacity = String(cat.fill);
-      head.style.fill = mix(PAPER, INK, cat.featureTint);
-      const eyes = eyesRef.current!;
-      eyes.style.opacity = String(cat.features);
-      eyes.style.fill = mix(INK, COVER, cat.featureTint);
-      const bottom = LOGO_POINTS.eyeBottom;
-      eyes.setAttribute(
+      hatPathRef.current!.style.fillOpacity = String(cat.fill);
+      featuresRef.current!.style.opacity = String(cat.features);
+      featuresRef.current!.style.fill = mix(BADGE, COVER, cat.featureTint);
+      hatRef.current!.setAttribute(
         'transform',
-        cat.blink < 1 ? `translate(0 ${bottom}) scale(1 ${cat.blink}) translate(0 ${-bottom})` : ''
+        `rotate(${cat.hatRotate} ${LOGO_POINTS.hatPivot.x} ${LOGO_POINTS.hatPivot.y})`
       );
+      for (const [eye, bottom] of [
+        [eyeLeftRef.current!, LOGO_POINTS.eyeLeftBottom],
+        [eyeRightRef.current!, LOGO_POINTS.eyeRightBottom],
+      ] as const) {
+        eye.setAttribute(
+          'transform',
+          cat.blink < 1
+            ? `translate(0 ${bottom}) scale(1 ${cat.blink}) translate(0 ${-bottom})`
+            : ''
+        );
+      }
 
       // Cover, with the cat's outline cut out while it grows
       const cover = coverRef.current!;
@@ -127,6 +142,11 @@ function PortalOverlay() {
 
       const captionEl = captionRef.current!;
       captionEl.style.opacity = String(f.caption * (1 - leaving));
+      const text = state.createdAt === null ? 'Creating your meeting…' : 'Opening the map…';
+      if (text !== caption) {
+        captionEl.textContent = text;
+        caption = text;
+      }
 
       root.style.pointerEvents = f.passThrough || leaving > 0 ? 'none' : 'auto';
 
@@ -158,7 +178,7 @@ function PortalOverlay() {
 
   const { width, height } = viewport;
   return (
-    <div ref={rootRef} className="cat-portal" lang={LANGUAGE_TAGS[locale]}>
+    <div ref={rootRef} className="cat-portal">
       <svg
         ref={svgRef}
         className="cat-portal__stage"
@@ -170,7 +190,8 @@ function PortalOverlay() {
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
             <rect width={width} height={height} fill="#fff" />
             <g ref={holeRef} fill="#000">
-              <path d={CAT_HEAD} />
+              <path d={CAT_HEAD + CAT_HAT} />
+              <path d={CAT_HAT_FILL} />
             </g>
           </mask>
         </defs>
@@ -184,8 +205,16 @@ function PortalOverlay() {
         />
         <circle ref={pulseRef} r="10" fill="rgba(239, 68, 68, 0.55)" style={{ opacity: 0 }} />
         <g ref={catRef} style={{ opacity: 0 }}>
-          <path ref={headRef} d={CAT_HEAD} />
-          <path ref={eyesRef} d={CAT_EYES} />
+          <path ref={headRef} d={CAT_HEAD} fill="#000" />
+          <g ref={hatRef}>
+            <path ref={hatPathRef} d={CAT_HAT} fill="#000" />
+          </g>
+          <g ref={featuresRef} style={{ fill: BADGE }}>
+            <path ref={eyeLeftRef} d={CAT_EYE_LEFT} />
+            <path ref={eyeRightRef} d={CAT_EYE_RIGHT} />
+            <path d={CAT_MOUTH} />
+            <path d={CAT_BRIM} />
+          </g>
         </g>
       </svg>
       <p
@@ -194,7 +223,7 @@ function PortalOverlay() {
         role="status"
         style={{ top: portalGeometry(viewport, null).waitBottom + 26, opacity: 0 }}
       >
-        {creating ? messages[locale].creating : messages[locale].opening}
+        Creating your meeting…
       </p>
     </div>
   );
@@ -207,7 +236,7 @@ function shadowShape(viewport: { width: number; height: number }) {
 
 /** Smallest scale at which the cat's outline covers the screen around the target, plus a margin. */
 function coverScale(svg: SVGSVGElement, head: SVGPathElement, geo: PortalGeometry): number {
-  const fallback = geo.kEnd;
+  const fallback = 4.5;
   if (typeof head.isPointInFill !== 'function') return fallback;
   const point = svg.createSVGPoint();
   const samples: [number, number][] = [];
@@ -222,7 +251,7 @@ function coverScale(svg: SVGSVGElement, head: SVGPathElement, geo: PortalGeometr
     });
   try {
     let lo = 0.2;
-    let hi = fallback;
+    let hi = 60;
     if (!covers(hi)) return fallback;
     for (let i = 0; i < 30; i++) {
       const mid = Math.sqrt(lo * hi);

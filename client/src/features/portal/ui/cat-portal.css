@@ -281,7 +281,7 @@ html[data-intro] .opening-intro {
 .opening-intro__cover {
   position: absolute;
   inset: 0;
-  background: #faf8f3;
+  background: #eef1f4;
   mask-image: url('./cat-hole.svg'), linear-gradient(#000 0 0);
   mask-repeat: no-repeat;
   mask-size:
@@ -294,7 +294,8 @@ html[data-intro] .opening-intro {
   top: 0;
   left: 0;
   max-width: none;
-  height: auto;
+  width: 1024px;
+  height: 1024px;
   transform-origin: 0 0;
   opacity: 0;
 }

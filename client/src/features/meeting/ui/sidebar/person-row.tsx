@@ -26,6 +26,7 @@ const messages = defineMessages({
   en: {
     you: 'You',
     addLocation: 'Add starting location',
+    noLikes: 'No likes yet',
     edit: 'Edit',
     remove: 'Remove',
     removeNamed: (name: string) => `Remove ${name}`,
@@ -35,6 +36,7 @@ const messages = defineMessages({
   zh: {
     you: '我',
     addLocation: '添加出发地点',
+    noLikes: '还没有喜欢的地点',
     edit: '编辑',
     remove: '移除',
     removeNamed: (name: string) => `移除${name}`,
@@ -47,17 +49,23 @@ const LINK =
   'text-xs text-v2-ink-2 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-v2-ink';
 
 function LikedSpots({ participantId }: { participantId: string }) {
+  const t = useMessages(messages);
   const { voteStatsByVenueId } = useVotingStore();
   const venueById = useMeetingStore((state) => state.venueById);
   const names = Object.entries(voteStatsByVenueId).flatMap(([venueId, stats]) => {
     const name = venueById[venueId]?.name;
     return name && stats.voterIds.includes(participantId) ? [name] : [];
   });
-  if (!names.length) return null;
   return (
     <div className="mt-[3px] flex items-center gap-1 whitespace-nowrap text-xs text-v2-ink-3">
-      <Heart className="size-3 flex-none fill-v2-coral text-v2-coral" aria-hidden="true" />
-      <span className="truncate">{names.join(', ')}</span>
+      {names.length > 0 ? (
+        <>
+          <Heart className="size-3 flex-none fill-v2-coral text-v2-coral" aria-hidden="true" />
+          <span className="truncate">{names.join(', ')}</span>
+        </>
+      ) : (
+        <span>{t.noLikes}</span>
+      )}
     </div>
   );
 }

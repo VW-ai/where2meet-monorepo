@@ -22,7 +22,7 @@ import {
   usePlanMapLayers,
 } from '@/features/meeting/model/phone-plan-store';
 import { MapBlurOverlay } from './map-blur-overlay';
-import { personPinImage, personPinLook } from './map-pins';
+import { personPinLabel, personPinLook } from './map-pins';
 import { usePortalStore } from '@/features/portal/model/portal-store';
 import { useLocale } from '@/shared/lib/i18n';
 import {
@@ -84,6 +84,11 @@ function shapeContent(style: ReturnType<typeof likedVenueMarkerStyle>): string {
   return `<svg width="${size}" height="${size}" viewBox="${-1 - pad} ${-1 - pad} ${extent} ${extent}" style="display:block"><path d="${style.path}" fill="${style.fillColor}" stroke="${style.strokeColor}" stroke-width="${style.strokeWeight}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
+function roundPinContent(label: string, color: string): string {
+  const safe = label.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
+  return `<div style="width:42px;height:42px;display:grid;place-items:center;box-sizing:border-box;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 3px 10px rgb(0 0 0 / .28);color:#fff;font:700 13px/1 system-ui">${safe}</div>`;
+}
+
 const inPhonePlan = () => usePhonePlanStore.getState().active;
 
 const ROUTE_DASH: Pick<AMap.PolylineOptions, 'strokeStyle' | 'strokeDasharray'> = {
@@ -108,7 +113,6 @@ export function AmapMapArea() {
     setMecCircle,
     setSearchCircle,
     setSearchRadius,
-    routes,
     setRoutes,
     clearRoutes,
     selectedParticipantId,
@@ -410,12 +414,6 @@ export function AmapMapArea() {
     }
   }, [currentEvent?.participants, map, setMecCircle, setSearchCircle, setSearchRadius]);
 
-  // Match the visibility of travel times to the route layer on either screen size.
-  const routesShown = planLayers?.routes ?? true;
-  const showCatPins = version === 'v2' || inPlan;
-  const markerRoutes =
-    showCatPins && selectedVenue && routesShown && !isCalculatingRoutes ? routes : undefined;
-
   // Update participant markers
   useEffect(() => {
     if (!map) return;
@@ -431,25 +429,24 @@ export function AmapMapArea() {
       }
 
       const style = participantMarkerStyle(selectedParticipantId === participant.id);
-      const pin = showCatPins
-        ? personPinImage(
-            personPinLook(participant, {
-              isSelf: participant.id === myId,
-              isSelected: selectedParticipantId === participant.id,
-              tripSeconds: markerRoutes?.find((r) => r.participantId === participant.id)
-                ?.durationSeconds,
-              locale,
-            })
-          )
+      const roundLook = inPlan
+        ? personPinLook(participant, {
+            isSelf: participant.id === myId,
+            isSelected: selectedParticipantId === participant.id,
+            locale,
+            round: true,
+          })
         : null;
 
       const marker = new AMap.Marker({
         position: toAmap({ lat: participant.location.lat, lng: participant.location.lng }),
-        content: pin
-          ? `<img alt="" width="${pin.width}" height="${pin.height}" src="${pin.url}"/>`
+        content: roundLook
+          ? roundPinContent(
+              personPinLabel(participant.name, participant.id === myId, locale),
+              roundLook.color
+            )
           : dotContent(style.scale, personColor(participant.color), style.strokeWeight),
-        anchor: pin ? 'top-left' : 'center',
-        offset: pin ? new AMap.Pixel(-pin.anchorX, -pin.anchorY) : undefined,
+        anchor: 'center',
         title: participant.name,
         zIndex: style.zIndex,
       });
@@ -471,8 +468,7 @@ export function AmapMapArea() {
     currentEvent?.participants,
     selectedParticipantId,
     setSelectedParticipantId,
-    showCatPins,
-    markerRoutes,
+    inPlan,
     myId,
     locale,
   ]);
@@ -630,6 +626,7 @@ export function AmapMapArea() {
     );
   }, [selectedParticipantId, map, currentEvent?.participants, isVenueInfoOpen]);
 
+  const routesShown = planLayers?.routes ?? true;
   const routesShownRef = useRef(routesShown);
   useEffect(() => {
     routesShownRef.current = routesShown;

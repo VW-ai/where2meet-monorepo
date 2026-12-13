@@ -3,10 +3,10 @@ name: Downtown LA
 center:
   lat: 34.0485
   lng: -118.2510
-updated_at: 2026-12-12
+updated_at: 2026-10-23
 seo:
-  title: Where to meet in Downtown Los Angeles
-  description: Find a table inside Union Station, a quiet moment on Bunker Hill or lunch near Little Tokyo. Choose a place to meet in Downtown LA.
+  title: Where to meet up in Downtown LA
+  description: Grand Central Market, Union Station and Little Tokyo are easy to find. Most Metro Rail lines cross here, and this page gives each line's last train out.
 image:
   file_name: grand-central-market-hall-downtown-la.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Grand_Central_Market_-_February_2024_-_Sarah_Stierch_01.jpg/1280px-Grand_Central_Market_-_February_2024_-_Sarah_Stierch_01.jpg
@@ -20,12 +20,28 @@ image:
   cropped: false
 ---
 
-Give a visitor getting off a train at Union Station a moment to stand in the hall and look around. If they only have a short stay, [meet them for lunch](/blog/los-angeles/downtown/where-to-have-team-meeting-downtown-la) right there.
+Downtown LA is where most Metro Rail lines cross, so it suits a group coming from different parts of the county. It works for a lunch near the office towers on Bunker Hill, dinner in Little Tokyo or the Arts District, or a drink before a game or a concert at Crypto.com Arena. Drivers and train riders can both get here, which helps when the group is split between the two.
 
-For an afternoon with more room in it, choose a street corner in Little Tokyo, cross into the Arts District and see what catches your eye. After work, meet on Bunker Hill or try [a view from above Seventh Street](/blog/los-angeles/things-to-do-on-date-los-angeles).
+Places that are easy to name in a plan:
+
+- Grand Central Market on Broadway, near the Historic Broadway station
+- the old waiting room of Union Station, where Metrolink and Amtrak riders arrive
+- Grand Park, which runs from the Music Center down to City Hall
+- Japanese Village Plaza in Little Tokyo, near the Little Tokyo/Arts District station
+- Pershing Square, at the station of the same name
 
 ## Getting around
 
-The A, B, D and E Lines meet at 7th St/Metro Center. The A and E also serve Grand Av Arts/Bunker Hill, Historic Broadway and Little Tokyo/Arts District.
+- **7th St/Metro Center** is the main transfer point. The A, B, D and E lines all stop there.
+- **Union Station** has the A, B and D lines. Metro's timetables list parking there, but not at 7th St/Metro Center, so a driver who wants to park once and ride should aim for Union Station.
+- **The A and E lines** share three stations past 7th St, at Grand Av Arts/Bunker Hill, Historic Broadway and Little Tokyo/Arts District.
+- **The B and D lines** share the stops from Union Station to Wilshire/Vermont. Together they run about every 5 minutes in the daytime and every 10 minutes late at night, on weekdays and weekends.
 
-Look at [Metro departures](https://www.metro.net/riding/schedules/) before an evening event. The last train can leave well before the last guests do.
+Late at night, check the last train for each person's way home. These times are the same every day, as Metro's [timetables](https://www.metro.net/riding/schedules/) show:
+
+- The last B Line train toward Hollywood leaves Union Station at 12:02 a.m.
+- The last D Line train toward Koreatown leaves Union Station at 12:12 a.m.
+- The last A Line train toward Pasadena leaves 7th St/Metro Center at 12:04 a.m.
+- The last E Line train toward Santa Monica leaves 7th St/Metro Center at 12:40 a.m.
+
+After the trains stop, Metro's owl buses run from midnight to 4 a.m. Its [Night Services map](https://cdn.beta.metro.net/wp-content/uploads/2026/05/04165507/26-1719_blt_owl_NightServicesMap_44x38_DCR.pdf) shows the routes and says Union Station is open 24 hours.

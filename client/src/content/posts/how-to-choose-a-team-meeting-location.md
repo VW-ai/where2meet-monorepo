@@ -1,6 +1,6 @@
 ---
 title: Where to hold a team meeting in Midtown
-description: Choose a private room, a coffee counter or a lunch table. Here's where to hold a team meeting in Midtown when half the office uses Grand Central.
+description: Book a room with a door, a client lunch or one big table near Grand Central, and let the stations your team rides decide where to hold a team meeting.
 main_keyword: where to hold a team meeting
 occasion: team-meeting
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: new-york
 town: midtown
 published_at: 2026-10-04
-updated_at: 2026-12-12
+updated_at: 2026-10-16
 places:
   - place_id: ChIJC4bmgFVYwokRu5RK8aA7ikY
     label: Convene 117 West 46th Street
-    note: Reserve a weekday room on West 46th for work that needs a closed door. Rockefeller Center station is nearby.
+    note: When the meeting needs a space of its own, this event venue on West 46th Street fits. Plan it for a weekday, since it's open 7 a.m. to 7 p.m. on weekdays only. The 47-50 Sts-Rockefeller Ctr station is about a 2-minute walk away.
   - place_id: ChIJdco4TKpZwokRdtg39W89yog
     label: Culture Espresso
-    note: Keep a coffee conversation on West 38th to two or three people. Save the slide deck for the office.
+    note: Keep this coffee shop on West 38th Street for a check-in of two or three, because it isn't good for groups. It's inexpensive and about a 5-minute walk from the 42 St-Bryant Pk station.
   - place_id: ChIJqTF1eABZwokR3ZMQ2obIW4w
     label: Bryant Park Grill
-    note: For a seated lunch near Bryant Park, confirm service and the size of your table before sending the address.
+    note: Book ahead for a seated team lunch. This restaurant on West 40th Street takes reservations and is good for groups, and the 42 St-Bryant Pk station is about a 3-minute walk away.
   - place_id: ChIJXSh7-f1YwokR5MTjegK5cGQ
     label: Vanderbilt Market - Bars & Eateries
-    note: Lunch at 230 Park Avenue lets everyone spend what they want. Agree on a meeting spot after ordering.
+    note: Everyone picks their own lunch at this food hall at 230 Park Avenue, so the team doesn't have to agree on one menu. It's good for groups and moderately priced, but closed on weekends. Grand Central is about a 4-minute walk away.
   - place_id: ChIJR9legAFZwokRa1s5gcFXPZw
     label: Grand Central Oyster Bar
-    note: Ask for a weekday lunch reservation when a client has a train to catch. Allow room in the expense budget.
+    note: For a client lunch, reserve a table at this expensive oyster bar and restaurant on East 42nd Street, about a 2-minute walk from Grand Central. It's closed on weekends.
   - place_id: ChIJvQwwiQFZwokRQDZSQpZrTrk
     label: The Campbell
-    note: A drink near the platforms makes a short sendoff possible for Metro-North riders. Reserve for a group.
+    note: Teammates who ride Metro-North home can have a drink after work here, about a 1-minute walk from Grand Central. The bar takes reservations and is open from noon to 2 a.m. every day.
   - place_id: ChIJ99_m8KhZwokRz33z_j0NaQ8
     label: miss KOREA BBQ
-    note: Share a Korean barbecue lunch on West 32nd. Give the person tending the grill a break from taking notes.
+    note: Order Korean barbecue for the table, and the whole team shares one lunch. The restaurant on West 32nd Street is good for groups and open 24 hours. From the Herald Square station, it is about a 5-minute walk.
   - place_id: ChIJv8YTWFRYwokRkTUSNDg04Y4
     label: Junior's Restaurant & Bakery
-    note: Try a bigger table near Times Square for a visiting team. The subway is roughly five minutes away.
+    note: Bring the whole team here when the table needs to be big. The restaurant on Broadway at West 45th Street, near Times Square, takes reservations and is good for groups, about a 5-minute walk from the Times Sq-42 St station.
 images:
   - file_name: herald-square-plaza-clock-midtown.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Herald_Square_wts.jpg/1280px-Herald_Square_wts.jpg
@@ -69,52 +69,42 @@ images:
     cropped: false
 ---
 
-Imagine the couple at the next table can hear every word of your agenda. How that feels should tell you where to hold a team meeting in [Midtown](/blog/new-york/midtown).
+Where to hold a team meeting in Midtown depends on the station most of your team rides into. Book a room or a table a few minutes' walk from Times Sq-42 St, Grand Central, Herald Square or Bryant Park, since those stations serve 18 subway lines plus the 42 St Shuttle on weekdays between them. Maybe half the team commutes from Brooklyn and two people take Metro-North in from Westchester. A spot by the right station gives most of them a ride with no transfer.
 
-For a confidential conversation, rent a room. For two colleagues comparing notes between appointments, try Culture Espresso.
+This post lists eight places to meet and what changes after work. It is part of our guide to [Midtown](/blog/new-york/midtown).
 
-## How do you choose where to hold a team meeting?
+## Where to hold a team meeting in Midtown?
 
-For a workshop, start with Convene on West 46th. Ask about screens, a whiteboard and the time you can get in to test a call. For introductions, a table at lunch may do more good than another hour around a screen.
+Pick by what the meeting needs, from a room with a door to a lunch the whole team can share. Each walk is from the station named.
 
 :::places
 
 On these cards, the hours, reservations, price levels, walk times and which places are good for groups come from Google Maps as of October 2026.
 
-## What works near Grand Central?
+![](koreatown-west-32nd-street-midtown.jpg)
 
-Give visitors a specific place to find you before lunch. "I'm in the station" is an easy text to send and a difficult one to act on when four people have suitcases.
+## What changes after work and on weekends?
+
+Fewer trains run here at night and on weekends, and some picks close. On weekends, the B, M and W don't run through Midtown, and Convene, Vanderbilt Market and the Oyster Bar are closed. Late at night, the B, C, M, R, W and 5 don't run here either, and the 42 St Shuttle stops from about midnight to 6 a.m., as its [MTA timetable](https://www.mta.info/schedules/subway/42-st-shuttle) says.
 
 ![](grand-central-main-concourse-midtown.jpg)
 
-Vanderbilt Market gives everyone a choice of lunch. At the Oyster Bar, a single reservation takes care of the seating question. For anyone on a deadline, check the [train timetable](https://www.mta.info/schedules/subway/42-st-shuttle) before ordering.
-
-## Can a shared meal count as the meeting?
-
-It can if the aim is to get to know one another. A barbecue table on West 32nd gives people small jobs to do and easy questions to ask. A new colleague can offer someone a plate before having to introduce themselves to the whole room.
-
-![](koreatown-west-32nd-street-midtown.jpg)
-
-Keep a separate fifteen minutes for decisions. Write them down somewhere people who couldn't travel will see them.
-
-## How big a table is too big?
-
-When the two ends can hold different conversations, let them. Switch seats before coffee. If everyone needs to hear one speaker, see [other New York meeting spaces](/blog/new-york/team-meeting-location-manhattan). A visiting team with a free evening can [head downtown for dinner](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner).
+If the meeting turns into dinner downtown, see our [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner). For a Saturday team outing, see our [weekend hangout spots on the Upper West Side](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
 
 ## How to do it in Where2Meet
 
-Ask the travelers to add their arrival stations in [Where2Meet](/). Compare the walk to West 46th with a lunch near Grand Central, choose the format that suits the agenda and share the door address.
+Open a **Team meeting** plan on [Where2Meet](/), post the link in the team channel, and add starting points yourself for anyone who doesn't. Select Convene, Bryant Park Grill or Vanderbilt Market to see who has the longest ride, including anyone on Metro-North. The team votes, and the organizer makes the final call.
 
 ## Common questions
 
-### Can we take a video call at a cafe?
+### Which Midtown station gives the most people a direct ride?
 
-Book an equipped room for that part of the day. The person joining remotely deserves to hear everyone.
+Times Sq-42 St has the 1, 2, 3, 7, N, Q, R and W, plus the A, C and E at its Eighth Avenue end. 34 St-Herald Sq has the B, D, F, M, N, Q, R and W.
 
-### What works for two people on a budget?
+### Where should teammates from New Jersey get off?
 
-Meet for coffee on West 38th. Have a second place in mind in case the seats are full.
+PATH trains from Hoboken and Jersey City stop at 33 St, next to Herald Square. A lunch near Herald Square, such as miss KOREA BBQ, keeps their walk short.
 
-### Should we invite clients to a food hall?
+### Where do teammates on Metro-North arrive?
 
-Ask what would suit them. If you need to sit down at a particular time, a reservation is a safer choice.
+Metro-North trains end at Grand Central Terminal, where the 4, 5, 6 and 7 also stop. The Campbell, the Oyster Bar and Vanderbilt Market are each a few minutes' walk away.

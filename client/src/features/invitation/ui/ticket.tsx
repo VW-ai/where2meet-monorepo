@@ -4,7 +4,12 @@ import { CAT_HEAD_PATH } from '@/features/meeting/lib/cat-head';
 import { defineMessages } from '@/shared/lib/locale';
 import { VENUE_KINDS, type Invitation } from '../model/invitation';
 
-/** Satori renders published meeting previews with explicit sizes and flex layout. */
+/**
+ * The invitation ticket, drawn by both the share screen in the browser and the
+ * server's PNGs (satori). Satori reads a subset of CSS: every element with more
+ * than one child is a flex box, sizes are numbers, and there are no animations,
+ * so `live` switches on the two things only a browser can do.
+ */
 
 export const ACCENT = '#bc3942';
 const ACCENT_ON_DARK = '#ff8a8f';

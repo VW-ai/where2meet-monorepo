@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import type { Event, Venue } from '@/entities';
 import { calendarFile } from '../calendar';
 import {
-  inviteDetails,
   invitationCode,
   invitationFor,
   isPublished,
@@ -60,35 +59,6 @@ function event(overrides: Partial<PublishedEvent> = {}): PublishedEvent {
     ...overrides,
   };
 }
-
-describe('shareable details', () => {
-  const origin = 'https://www.where2meet.org';
-
-  it('keeps a draft private except for the plan and its invitation link', () => {
-    const draft = { ...event(), publishedVenueId: null, publishedAt: null };
-    draft.participants[0].address = 'Private starting point';
-    expect(inviteDetails(draft, coffee, origin)).toEqual({
-      locale: 'en',
-      title: 'Coffee test',
-      url: origin + '/m/a8K3mX2pQr',
-      when: { startsAt: draft.meetingTime, date: 'Sat, Oct 17', time: '11:00 AM EDT' },
-      venue: null,
-      published: false,
-    });
-  });
-
-  it('shares only the confirmed venue and keeps the original joining URL', () => {
-    const plan = event();
-    expect(inviteDetails(plan, coffee, origin).venue).toEqual({
-      name: coffee.name,
-      address: coffee.address,
-    });
-    expect(inviteDetails(plan, { ...coffee, id: 'another' }, origin).venue).toBe(null);
-    expect(inviteDetails(plan, coffee, origin).url).toBe(
-      inviteDetails({ ...plan, publishedAt: null }, coffee, origin).url
-    );
-  });
-});
 
 describe('invitationFor', () => {
   it('reads the ticket off the event, its venue and its people, in the meeting zone', () => {

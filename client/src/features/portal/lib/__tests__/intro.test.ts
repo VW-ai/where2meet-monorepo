@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CAT_EYES, CAT_HEAD } from '../cat-paths';
+import { CAT_HAT, CAT_HAT_FILL, CAT_HEAD } from '../cat-paths';
 import { INTRO_DURATION, INTRO_GROW_AT, introFrame, introKeyframes } from '../intro';
 
 describe('introFrame', () => {
@@ -46,13 +46,6 @@ describe('introKeyframes', () => {
 describe('cat-hole.svg', () => {
   it('is the cat outline from cat-paths', () => {
     const svg = readFileSync(join(__dirname, '../../ui/cat-hole.svg'), 'utf8');
-    expect(svg).toContain(`d="${CAT_HEAD}"`);
-  });
-  it('keeps the app and tab logo in sync with the animated face', () => {
-    for (const file of ['src/components/cat/logo.svg', 'src/app/icon.svg', 'public/logo.svg']) {
-      expect(readFileSync(join(process.cwd(), file), 'utf8')).toContain(
-        `d="${CAT_HEAD + CAT_EYES}"`
-      );
-    }
+    expect(svg).toContain(`d="${CAT_HEAD + CAT_HAT + CAT_HAT_FILL}"`);
   });
 });

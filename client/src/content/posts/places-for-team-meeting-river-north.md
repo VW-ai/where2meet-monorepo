@@ -1,6 +1,6 @@
 ---
 title: Places for a team meeting in River North
-description: Go from the Chicago train platform to the conference room with your coat still dry. Compare seven places for a team meeting in River North.
+description: A bookable room inside the Merchandise Mart, two lunch tables and early coffee near the Brown and Red lines. Seven places for a team meeting, by 'L' stop.
 main_keyword: places for a team meeting
 occasion: team-meeting
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: chicago
 town: river-north
 published_at: 2026-11-19
-updated_at: 2026-12-12
+updated_at: 2026-11-19
 places:
   - place_id: ChIJAZ2JhEYtDogR1_L6ncC7dGY
     label: WorkLife Meetings at THE MART
-    note: Head for Suite 250 for a room with a door. Share the floor number along with the building name.
+    note: Book a room here when the meeting needs a screen, a door and a full morning. It's in Suite 250 on the Mart's second floor, open weekdays from 8 a.m. to 5 p.m., and the Merchandise Mart platform connects straight into that floor.
   - place_id: ChIJgSOI-rYsDogRgNSc-P2ppfo
     label: Marshall's Landing
-    note: Stay on the same floor at the Mart for lunch after a workshop. Check weekday catering with your host.
+    note: Reserve a table on the same floor of the Mart for lunch after a session at WorkLife, which uses this restaurant for its catering. It's good for groups and moderately priced, open weekdays from 8 a.m. to 7 p.m. and closed on weekends.
   - place_id: ChIJCe55-9ctDogRYEJe7eqRwCg
     label: Workbox Chicago - River North
-    note: For colleagues coming down the Brown Line, try a room on West Erie. Call ahead about guest access.
+    note: Try this coworking space on West Erie Street when most of the team rides the Brown Line in from the north. It's about a 5-minute walk from the Chicago station and open weekdays from 8:30 a.m. to 5 p.m., so call ahead about a room.
   - place_id: ChIJ1TvaOWYtDogRW-IvvH1x_DI
     label: avec River North
-    note: A larger team can sit down to a weekday lunch here. Check the menu against the office allowance.
+    note: Keep this restaurant for a working lunch with a bigger group, since it's good for groups and takes reservations. Weekday lunch runs from 11 a.m. to 2 p.m., and it's expensive. The Chicago Brown Line stop is about an 8-minute walk.
   - place_id: ChIJZY5tO64sDogRZxHN7VGnPGg
     label: Travelle at The Langham, Chicago
-    note: Start early at the hotel when colleagues have morning flights to catch. Allow seven minutes from Grand on foot.
+    note: Set an early meeting at this hotel restaurant, which opens at 6:30 a.m. every day and closes at 11 p.m. It takes reservations, suits groups and is moderately priced. Grand on the Red Line is about a 7-minute walk, and Clark/Lake about 9.
   - place_id: ChIJ7_dmIFotDogR0XHvjfL6ht4
     label: Happy Monday Coffee - River North
-    note: A few people can check in over coffee on North LaSalle. Choose a morning slot for the best margin.
+    note: Use this coffee shop on North LaSalle Drive for a one-on-one or a check-in of three, because it takes no reservations. It's inexpensive and open weekdays from 7:30 a.m. to 2 p.m., about a 7-minute walk from the Chicago Brown Line stop.
   - place_id: ChIJ--gYJE8tDogRvWutrnJfdwg
     label: Blue Bottle Coffee
-    note: Stop on Wolf Point Plaza before an early appointment. Leave a few minutes to walk back to the Mart.
+    note: Grab coffee on Wolf Point Plaza before a session at the Mart, about a 4-minute walk from the Merchandise Mart station. It opens at 6 a.m. every day and closes at 7 p.m. It's inexpensive and takes no reservations.
 images:
   - file_name: merchandise-mart-north-bank-chicago-river-1994.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Merchandise_Mart%2C_Chicago%2C_1994.jpg/1280px-Merchandise_Mart%2C_Chicago%2C_1994.jpg
@@ -76,54 +76,65 @@ images:
     cropped: false
 ---
 
-Two handy places for a team meeting in [River North](/blog/chicago/river-north) share the second floor of the Mart. WorkLife has meeting rooms, Marshall's Landing has lunch and the train platform connects to the building.
+Places for a team meeting in River North start at the Merchandise Mart, where a bookable conference room and a restaurant share a floor with an 'L' platform. For a smaller group or an early start, the places for a team meeting spread east toward State Street and the Red Line. Your team works on both sides of the river. Some ride the Brown Line, some walk over from the Loop, and you have to find a room that suits every trip.
 
-A little Chicago weather makes a very convincing argument for spending a morning on one floor. So does a colleague with a box of samples and nowhere to put it down.
+This post lists seven places, then covers 'L' stops, rooms versus tables, and weekends. It's part of our guide to [River North](/blog/chicago/river-north), in [Chicago](/blog/chicago).
 
-## Which places for a team meeting work well in winter?
+## Which places for a team meeting in River North fit your group?
 
-Start at [Merchandise Mart](https://www.transitchicago.com/travel-information/rail-station/?StopId=98) for a workshop. Ask your contact at [WorkLife](https://www.worklifemeetingsatthemart.com/) for directions from the station as well as the street entrance. The people in a cab will see a different side of the building.
+Pick by what the meeting needs. A session with slides needs a room with a screen, a working lunch needs a reservation, and a quick check-in needs only coffee.
 
 :::places
 
-Weekday hours and estimated walks from CTA stations come from Google Maps, November 2026. The platform connection and catering details come from WorkLife Meetings.
+The hours, reservations, price levels and walk times on these cards come from Google Maps as of November 2026, with walks timed from each CTA station. The Mart's second-floor link to the platform and the catering arrangement come from the [WorkLife Meetings site](https://www.worklifemeetingsatthemart.com/).
+
+## Which 'L' stop should the team aim for?
+
+Count who rides which line before you choose. The Brown and Purple lines stop at the Mart on the west side of River North, and the Red Line runs under State Street on the east side.
+
+- **Brown Line riders** get off at [Merchandise Mart](https://www.transitchicago.com/travel-information/rail-station/?StopId=98) for the Mart and Wolf Point, or one stop north at Chicago for West Erie Street and North LaSalle Drive.
+- **Red Line riders** get off at [Grand](https://www.transitchicago.com/station/grre). The Langham on Wabash is the closest pick.
+- **Loop office workers** can walk across the river. From Clark/Lake, the Mart is about a 9-minute walk.
+- **Metra riders** walk about 15 minutes from Ogilvie to the Mart, or about 21 from Union Station.
+
+The Purple Line stops at the Mart only on weekday rush trips, as the [Purple Line page](https://www.transitchicago.com/purpleline/) says, so a midday meeting can't count on it. Check the [CTA alerts page](https://www.transitchicago.com/alerts/) the day before.
 
 ![](merchandise-mart-station-platform-loop-train.jpg)
 
-## What do you need before the first slide?
+## Should you book a room or a table?
 
-Ask about a guest list at the desk, a delivery address and the earliest time you can use the room. A nine o'clock booking can be tight for a nine o'clock presentation.
+Book a room when the meeting has an agenda and a screen. Book a table when the point is to talk, or to eat once the work is done.
 
-For a shorter working session, check Workbox on West Erie. Tell the team which Chicago station you mean and include the color of the train line.
+WorkLife and Workbox both close at 5 p.m., so a session there has to end by late afternoon. WorkLife posts its room rates online and takes bookings through an inquiry form, so send the headcount and date early. Because its catering comes from Marshall's Landing, a morning in the room can turn into lunch on the same floor.
 
-## Could we start with breakfast?
-
-Try Travelle at The Langham for an early table within walking distance of [Grand](https://www.transitchicago.com/station/grre). Make sure a breakfast reservation leaves enough time to get to the next appointment across the river.
+A restaurant suits a meeting that is mostly talk. The coffee shops take no reservations, so keep them for two or three people.
 
 ![](marina-city-330-north-wabash-from-below.jpg)
 
-For two people who have already eaten, coffee on North LaSalle or Wolf Point Plaza may be all you need. Sit down before opening a laptop and keep private work for the office.
+## What's open for a weekend team meeting?
+
+Fewer places. The two Mart venues and Workbox are closed on Saturday and Sunday, so a weekend meeting moves to a restaurant or a cafe.
+
+Travelle and Blue Bottle keep the same hours every day. On weekends avec opens at 10 a.m., an hour earlier than on weekdays, and closes at 2 p.m. before its evening hours. The Red Line runs at all hours, as its [line page](https://www.transitchicago.com/redline/) says, but the Purple Line doesn't stop at the Mart on weekends.
 
 ![](wolf-point-east-riverwalk-chicago-2022.jpg)
 
-## How should the morning end?
-
-Book lunch on the same floor for anyone with a tight schedule. If there's time to walk, a table at avec gives everyone a change of scene. See [the Loop for bigger groups](/blog/chicago/the-loop/restaurants-for-large-groups-loop-chicago) or [the West Loop for a free afternoon](/blog/chicago/west-loop/weekend-plans-with-friends-west-loop).
+For team meetings in other cities, see [where to meet for a team meeting in Boston](/blog/boston/where-to-meet-team-meeting-boston) and [team meeting location ideas across Manhattan](/blog/new-york/team-meeting-location-manhattan).
 
 ## How to do it in Where2Meet
 
-Ask colleagues which stations they'll use. Compare the routes to WorkLife and Workbox in [Where2Meet](/), then email the suite number and visitor instructions with the meeting link.
+Start a **Team meeting** plan in [Where2Meet](/) and ask each person to add the station they ride from, such as Merchandise Mart, Grand or Ogilvie. Compare transit times to WorkLife and to Travelle, since one sits on the Brown Line side of River North and the other on the Red Line side. Once the team has voted, the organizer picks the place and makes the booking.
 
 ## Common questions
 
-### Can everyone take the Purple Line?
+### Is there a meeting room inside the Merchandise Mart?
 
-Look up [Purple Line service](https://www.transitchicago.com/purpleline/) for your travel hour. Check the return journey separately if you're finishing at lunch.
+Yes. WorkLife Meetings rents conference rooms in Suite 250 on the second floor, between the Kinzie and Orleans entrances. Guests check in at its concierge desk.
 
-### Can the meeting room serve lunch?
+### Is River North close to the Loop for a team meeting?
 
-Ask about catering from Marshall's Landing and where the food will be set up. Include dietary needs in your order.
+Yes, it's just across the Chicago River from the Loop. Walking from Clark/Lake to the Mart takes about 9 minutes, so a Loop team can skip the train.
 
-### Where should a pair of early arrivals wait?
+### Where can two or three people meet in River North without booking?
 
-Blue Bottle on Wolf Point Plaza is a short walk away. Agree on a time to head inside together.
+Walk in at one of the two coffee shops on the cards. Neither takes reservations, so book a restaurant table instead once the group grows past three.

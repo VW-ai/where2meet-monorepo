@@ -1,6 +1,6 @@
 ---
 title: Weekend hangout spots on the Upper West Side
-description: Try a weekend hangout with a bakery stop, a museum entrance everyone can find and an easy way for the friend who only has an hour to join.
+description: Brunch, a museum if it rains and a bar to end on. Eight places near the 1, 2, 3 and C make a full weekend hangout for a small group of friends.
 main_keyword: weekend hangout
 occasion: weekend-hangout
 time: weekend-afternoon
@@ -10,32 +10,32 @@ budget: null
 city: new-york
 town: upper-west-side
 published_at: 2026-10-05
-updated_at: 2026-12-12
+updated_at: 2026-10-16
 places:
   - place_id: ChIJ6SmehIlYwokRaO14xlmbWZU
     label: Levain Bakery
-    note: Start with a cookie if someone has only half an hour. The West 74th Street bakery is about a 3-minute walk from 72 St on the 1, 2 or 3.
-  - place_id: ChIJCXoPsPRYwokRsV1MYnKBfaI
-    label: American Museum of Natural History
-    note: Choose an entrance before you split up for the train. On a weekend afternoon, take the C to 81 St for the Central Park West side of the museum.
-  - place_id: ChIJr6LJHIlYwokR1nUYpYgH7Uc
-    label: TESSA
-    note: Make lunch the meeting point for anyone skipping the morning. Reserve a table on Amsterdam Avenue, about a 5-minute walk from 79 St on the 1.
+    note: Start the day with a quick, inexpensive stop at this bakery on West 74th Street, open from 7 a.m. The 72 St station is about a 3-minute walk away, and the 1, 2 and 3 all stop there.
   - place_id: ChIJJWjnqYhYwokRXKDyQj71TzA
     label: Sarabeth's Upper West Side
-    note: Book a breakfast table for the early risers. From 79 St on the 1, allow about 4 minutes on foot to this spot on Amsterdam Avenue.
+    note: Early risers can book breakfast here, since it opens at 8 a.m. The restaurant on Amsterdam Avenue takes reservations, is good for groups and is moderately priced. It is about a 4-minute walk from the 79 St station on the 1.
+  - place_id: ChIJr6LJHIlYwokR1nUYpYgH7Uc
+    label: TESSA
+    note: Reserve lunch for the group at this moderately priced restaurant on Amsterdam Avenue, which opens at 11 a.m. and is good for groups. The 79 St station on the 1 is about a 5-minute walk away.
   - place_id: ChIJZ996e4RYwokR2kEubU7CVhA
     label: Barney Greengrass
-    note: Go for a walk-in breakfast if nobody minds a wait. The deli on Amsterdam Avenue is about a 3-minute walk from 86 St on the 1.
+    note: Walk in for a weekend breakfast, since this expensive breakfast restaurant on Amsterdam Avenue doesn't take reservations. It's open 8:30 a.m. to 5 p.m. From the 86 St station on the 1, it is about a 3-minute walk.
   - place_id: ChIJCehOSIRYwokRs4ijKsy1oiI
     label: Jacob's Pickles
-    note: Call ahead if two friends have turned into a whole brunch party. Allow about a 7-minute walk from 96 St on the C to the Columbus Avenue restaurant.
+    note: When the group grows, book a big table at this restaurant on Columbus Avenue. It opens at 9 a.m., takes reservations and is good for groups, about a 7-minute walk from the 96 St station on the C.
+  - place_id: ChIJCXoPsPRYwokRsV1MYnKBfaI
+    label: American Museum of Natural History
+    note: On a rainy afternoon, move the group indoors to this museum on Central Park West. It's open 10 a.m. to 5:30 p.m. and about a 6-minute walk from the 81 St station on the C.
   - place_id: ChIJ02dcCoZYwokReJRvMFYrq-8
     label: The Dead Poet
-    note: Leave room for a drink after the museum without committing to another booking. The pub is about a 5-minute walk from 79 St on the 1.
+    note: Drop in for an afternoon pint once this Irish pub on Amsterdam Avenue opens at noon. It's good for groups and doesn't take reservations. The 79 St station on the 1 is about a 5-minute walk away.
   - place_id: ChIJKcIAUYlYwokR_ur7CccUjXk
     label: Dive 75
-    note: Finish near the express trains if friends have a long ride downtown. Allow about 7 minutes on foot to 72 St for the 1, 2 or 3.
+    note: End the day here without a booking. This bar on West 75th Street opens at 2 p.m., doesn't take reservations and is good for groups. The 72 St station on the 1, 2 and 3 is about a 7-minute walk away.
 images:
   - file_name: american-museum-of-natural-history-77th-street.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/AMNH_S_side_jeh.jpg/1280px-AMNH_S_side_jeh.jpg
@@ -69,54 +69,44 @@ images:
     cropped: false
 ---
 
-A cookie makes a good excuse to walk a few extra blocks with a friend. For a weekend hangout on the [Upper West Side](/blog/new-york/upper-west-side), start at Levain on West 74th Street and walk up to the American Museum of Natural History.
+A weekend hangout on the Upper West Side goes best near the 1, 2, 3 or C, because the B doesn't run on weekends. Pick the activity first, then a spot a short walk from the line most of the group rides. Maybe two friends live uptown, one rides the 2 from Brooklyn and another crosses Central Park by bus from the Upper East Side.
 
-If someone has only an hour, spend it on the walk. By the time you've caught up on the thing you couldn't get into over text, you may have walked right past the museum.
+This post lists eight places for a Saturday or Sunday, then covers which trains run. It is part of our guide to the [Upper West Side](/blog/new-york/upper-west-side).
 
-## Where can people join a weekend hangout at different times?
+## Where can friends spend a weekend hangout on the Upper West Side?
 
-Give everyone two chances to join. Pick a bakery or a breakfast table for the morning, then a particular museum door for the afternoon. The walk between them is long enough to finish a cookie.
+Start with food, add the museum if it rains, and end at a bar. Each card gives the weekend hours and the walk from the station it names.
 
 :::places
 
-Walking times and reservation information come from Google Maps in October 2026.
+On these cards, the hours, reservations, price levels, walk times and which places are good for groups come from Google Maps as of October 2026.
 
 ![](barney-greengrass-deli-counter.jpg)
 
-### Is it worth booking brunch?
+## Which trains run on the Upper West Side on weekends?
 
-Book if brunch is the part everyone wants to be there for. If you're meeting one friend early and another at noon, leave enough room to linger over breakfast. The quickest way to spoil a second cup of coffee is to spend it watching somebody else look at the time.
+Plan around the 1, 2, 3 and C. On weekends the B doesn't run, so during the day only the C stops on Central Park West.
 
-## Which museum entrance should you meet at?
-
-For the walk up Columbus Avenue, pick the **Gilder Center entrance at 415 Columbus Avenue**, near West 79th Street. If your friends are coming on the C, try the Rose Center entrance on West 81st Street.
-
-One person can be standing on Columbus Avenue and another on Central Park West, each waiting outside the same museum. Send the [museum's directions](https://www.amnh.org/plan-your-visit) with the street name. A photo of the building on West 77th Street makes a lovely postcard and a poor set of instructions.
-
-Before buying tickets, check the [museum's hours and hall closures](https://www.amnh.org/plan-your-visit/hours). Ask everyone to pick one thing they'd be sorry to miss. Start with the choice of whoever has to leave first.
+On Broadway, the 1 stops at every station from 66 St-Lincoln Center to Cathedral Pkwy (110 St), and the 2 and 3 stop only at 72 St and 96 St. Check the MTA's [planned service changes](https://www.mta.info/alerts) before Saturday.
 
 ![](central-park-west-north-past-museum.jpg)
 
-## Which trains run here on weekends?
-
-For the museum, take the [C to 81 St](https://www.mta.info/maps/subway-line-maps/c-line) during the day. The B runs on weekdays. For the bakery, the [1, 2 and 3 stop at 72 St](https://www.mta.info/maps/subway-line-maps/1-line) on Broadway.
-
-There are two 72 St stations on the Upper West Side. If you plan to meet at the subway, add the word **Broadway** or **Central Park West** to the message. Check [weekend service changes](https://www.mta.info/alerts) before leaving.
+Settle the plan by Thursday, and ask everyone to vote by then. For a weekday meeting, see [where to hold a team meeting in Midtown](/blog/new-york/midtown/how-to-choose-a-team-meeting-location). For a night out for two, see [where to go on a date near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot).
 
 ## How to do it in Where2Meet
 
-Start a **Weekend hangout** on [Where2Meet](/) and share it with the friends who can make the first hour. Compare their trips to the bakery and the museum and vote on where to begin. Send the others the afternoon time and the street name of the entrance.
+Set up a **Weekend hangout** on [Where2Meet](/) by Thursday and drop the link in the group chat. Friends add where they're starting, and you compare each route to Levain, TESSA and the museum, whether it's the 2 from Brooklyn or a bike ride across the park. The vote narrows it down, and the organizer picks the place.
 
 ## Common questions
 
-### What can we do if it rains?
+### Does the B train run on weekends on the Upper West Side?
 
-Start inside the museum and save the walk for later. Check that everyone is happy with the ticket price before making it the rainy-day plan.
+No. The B runs on weekdays only, so on weekend days only the C stops on Central Park West.
 
-### Can someone join after lunch?
+### What can a group do on the Upper West Side when it rains?
 
-Yes. Give them a time and a door, and have one person meet them there. It's easier than finding three friends who have wandered off into three different halls.
+Go to the American Museum of Natural History. It closes at 5:30 p.m., so start there early.
 
-### What if we only have time for dinner?
+### How do friends from the Upper East Side get across?
 
-Skip the afternoon itinerary and settle on a table. If people are heading downtown, try these [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner) or [places for two near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot).
+By crosstown bus through Central Park. The M66, M72, M79-SBS, M86-SBS, M96 and M106 all cross to the west side, and the MTA's [schedules page](https://www.mta.info/schedules) has their timetables.

@@ -1,6 +1,6 @@
 ---
-title: Game night spots from Back Bay to Fenway
-description: Six Boston game night spots for the friend who loves trivia, the one who comes straight from work and the eight people who want a bowling lane.
+title: Game night spots in Back Bay
+description: Crazy golf, bowling, billiards and Friday trivia near Copley, Hynes and Kenmore, plus the age rules and team sizes for six game night spots.
 main_keyword: game night spots
 occasion: game-night
 time: null
@@ -10,26 +10,26 @@ budget: null
 city: boston
 town: back-bay
 published_at: 2026-11-08
-updated_at: 2026-12-12
+updated_at: 2026-11-08
 places:
-  - place_id: ChIJX9gQ4hx644kRT6GRnKaqK6Y
-    label: Lucky Strike Fenway
-    note: Eight bowlers fit on a lane. Ask for adjacent lanes for a bigger party and check the evening age cutoff.
-  - place_id: ChIJNRQDqRp644kRisiIyUr2Wc8
-    label: Kings Dining & Entertainment
-    note: Order dinner while you wait for a turn at pool or bowling. Hynes is about four minutes away on foot.
-  - place_id: ChIJPWuhSAV644kRBAzOCF4Bqno
-    label: Trident Booksellers & Cafe
-    note: Friday trivia rewards the punctual. A team can have six players and most need to be present to sit down.
   - place_id: ChIJ8duYVwB744kR2CGahmWzCLY
     label: Swingers Back Bay
-    note: A round of mini golf gets everyone playing quickly. Walk four minutes from Copley and leave Monday off the poll.
+    note: Crazy golf and a retro arcade let a mixed group play without anyone learning rules first. It's closed on Monday, opens at noon on weekends and stays open to midnight on Friday and Saturday. Copley is about a 4-minute walk.
+  - place_id: ChIJNRQDqRp644kRisiIyUr2Wc8
+    label: Kings Dining & Entertainment
+    note: Pick this bowling and billiards restaurant when the group wants to eat and play in one room. It's mid-priced, takes reservations, suits groups and stays open to 1 a.m. on Friday and Saturday. Hynes is about a 4-minute walk, and Prudential about 5.
+  - place_id: ChIJX9gQ4hx644kRT6GRnKaqK6Y
+    label: Lucky Strike Fenway
+    note: Book lanes here for a big group, since each of the 16 lanes holds up to 8 bowlers and lanes can be booked 8 days ahead. It turns 21+ at 7 p.m. Lansdowne station is about an 8-minute walk, and Kenmore about 9.
   - place_id: ChIJ6bV0Gx1644kRjbtygVcbOq4
     label: Cheeky Monkey Brewing Company
-    note: Darts and billiards suit a group arriving in shifts. The brewpub takes Monday and Tuesday off.
+    note: Play billiards, darts and arcade games at this mid-priced brewpub, then order dinner without moving. It's closed Monday and Tuesday, takes reservations and turns 21+ at 8 p.m. Kenmore is about an 8-minute walk.
   - place_id: ChIJnSbGM_Z544kRulxrWhlDlMk
     label: Game On!
-    note: Ask specifically for a ping pong table when reserving. Lansdowne station is about three minutes away.
+    note: For ping pong and other bar games beside the TVs, try this mid-priced sports bar on Lansdowne Street. It takes reservations and suits groups, so ask for a game table when you book. It's open to 2 a.m. Thursday to Saturday, about a 3-minute walk from Lansdowne station.
+  - place_id: ChIJPWuhSAV644kRBAzOCF4Bqno
+    label: Trident Booksellers & Cafe
+    note: Teams of up to 6 play general knowledge trivia in this inexpensive bookstore cafe every Friday from 7 to 9 p.m. Seats are first come, first served, the line opens at 5:30 p.m., and most of your team must be there to sit. Hynes is about a 2-minute walk.
 images:
   - file_name: lansdowne-street-fenway-park-house-of-blues.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Fenway_Park_-_Lansdowne_Street_%2854954428668%29.jpg/1280px-Fenway_Park_-_Lansdowne_Street_%2854954428668%29.jpg
@@ -63,52 +63,68 @@ images:
     cropped: false
 ---
 
-The best game night spots around [Back Bay](/blog/boston/back-bay) depend on who will actually arrive at seven. Book bowling for a punctual bunch, try billiards for a rolling start or get to Trident early for Friday trivia.
+The best game night spots in Back Bay put the game in the room for you, from crazy golf on Boylston Street to bowling lanes by the Prudential Center. Swingers Back Bay is a 4-minute walk from Copley, and Trident Booksellers & Cafe runs trivia every Friday near Hynes. Your group wants a night out with something to play, but nobody agrees on what, and nobody wants to host.
 
-Every group has a friend who means "I'm leaving work" when they text "I'm here." Let that friend pick the music on the way home. Give somebody else the lane reservation.
+This post lists six places, which ones turn 21+ at night, how to book for a big group, and the T stop for each. It's part of our [Back Bay](/blog/boston/back-bay) guide.
 
-## Which game night spots can take eight people?
+## Which game night spots in Back Bay fit your group?
 
-A single lane at Lucky Strike Fenway holds eight. For a group that wants to play more often than once every eight turns, ask how much two lanes would cost.
+Choose by the game first. Pick golf or trivia when half the group has never played, and bowling or billiards when people want to keep score.
 
 :::places
 
-Station walks and opening hours come from Google Maps, November 2026. See [Boston.com's account of Swingers](https://www.boston.com/culture/winter-fun/2026/01/27/swingers-back-bay-mini-golf/) and [Trident's Friday trivia listing](https://tridentbookscafe.com/event/2026-08-28/friday-night-trivia) for the games and house rules.
+Hours, price levels, reservations and group details on these cards come from Google Maps as of November 2026, and walk times are Google Maps walking directions from the station each note names. The games, lane sizes and age rules come from each venue's own website or its Google Maps listing. Swingers' games come from [Boston.com's opening report](https://www.boston.com/culture/winter-fun/2026/01/27/swingers-back-bay-mini-golf/), and Trident's trivia rules from its [events page](https://tridentbookscafe.com/event/2026-08-28/friday-night-trivia).
 
-## How early is early for trivia?
+Back Bay has no board game bar. Three of these picks sit on the Fenway side of Massachusetts Avenue, a short walk past the neighborhood's western edge.
 
-On the Friday schedule at Trident, the line opened at half past five for a seven o'clock game. Check that week's listing before you promise anyone a seat. One enthusiastic teammate typically can't hold a whole table.
+## Can players under 21 come along?
+
+At some picks, and only early at others. Two of the bars turn 21+ in the evening, so check ages before you choose.
+
+- **Lucky Strike Fenway** is 21+ after 7 p.m., [its page says](https://www.luckystrikeent.com/location/lucky-strike-boston).
+- **Cheeky Monkey** is 21+ after 8 p.m., according to [its page](https://www.luckystrikeent.com/location/cheeky-monkey-brewing-co).
+- **Kings** and **Swingers** don't post an age rule on the pages we could read, so ask when you book.
+
+For a group with teenagers, plan an afternoon at the bowling lanes or Friday trivia at Trident.
+
+## How do you book a game night for a big group?
+
+Split the group to fit each game. Bowling and trivia both cap how many people play together.
+
+1. **Bowling.** Lucky Strike holds up to 8 people per lane, so a group of 12 needs two lanes. Lanes open for booking 8 days ahead, and events 6 months ahead.
+2. **Trivia.** Trident caps teams at 6, so 10 friends play as two teams at neighboring tables if the room has space.
+3. **Billiards and bowling with dinner.** Kings and Cheeky Monkey both take reservations, and both have event planners for a private party.
 
 ![](hynes-convention-center-station-outbound-platform-green-columns.jpg)
 
-Give the people taking the Green Line a time to be at Hynes. If eight friends say yes to a six-person team, settle on two teams of four before anyone gets in line.
+## Which T stop should each player use?
 
-## Who can play late in Fenway?
+Copley is closest to Swingers, Hynes to Kings and Trident, and Kenmore or Lansdowne station to the Lansdowne Street picks.
 
-Check [Lucky Strike](https://www.luckystrikeent.com/location/lucky-strike-boston) and [Cheeky Monkey](https://www.luckystrikeent.com/location/cheeky-monkey-brewing-co) before inviting younger players. The evening cutoffs for guests under 21 have differed by an hour. Ask what happens if a game runs past the cutoff.
+- **Green Line B, C and D riders** stop at Copley, Hynes and Kenmore.
+- **E branch riders** stop at Copley and Prudential, about a 5-minute walk from Kings, but skip Hynes and Kenmore.
+- **Commuter rail riders** on the Framingham/Worcester line stop at Lansdowne, about 3 minutes on foot from Game On!.
 
 ![](kenmore-station-green-line-train-platform.jpg)
 
-An afternoon booking takes the pressure off. For a crowd that wants a quiet table and a long game, look at [Boston board game places](/blog/boston/board-game-bar-boston). For a night built around the score on TV, pick [a bar with a good screen](/blog/boston/back-bay/watch-party-bar-back-bay).
+Four picks stay open to 1 a.m. or later on weekends, past the last connections. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) says to reach a downtown transfer station by 12:35 a.m. Sunday to Thursday, or 1:30 a.m. on Friday and Saturday.
 
-## How do you split the bill?
-
-Find out whether the price is per lane, per hour or per person. Add shoe rental before you quote a number in the chat. Separate food orders are a kindness to the friend who comes for one game.
+For a game night with board games, see our [Boston board game bar guide](/blog/boston/board-game-bar-boston). For dinner first, see [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay).
 
 ## How to do it in Where2Meet
 
-Set Kings and Lucky Strike side by side in [Where2Meet](/). Ask the group to vote after seeing the trips from work, then have one person reserve the lanes and share the start time.
+Whoever is holding the lane or trivia table sends a [Where2Meet](/) link to the players. Each one adds the T stop they'll ride from, and the group compares transit times to Copley, Hynes and Lansdowne Street before voting between golf, bowling and trivia. The organizer picks the winner and books it.
 
 ## Common questions
 
-### What can we do on Monday?
+### Is there a board game bar near me in Back Bay?
 
-Try Kings and confirm lane availability. Swingers and Cheeky Monkey normally close on Mondays.
+Not on this list. The nearest board game cafes are Tavern of Tales in Mission Hill and Knight Moves in Brookline, both in our [Boston board game bar guide](/blog/boston/board-game-bar-boston).
 
-### Does everyone have to bowl?
+### Which game night spots are open on a Monday?
 
-Ask the venue about space for spectators. A table near the lanes can make the whole evening work for a friend with an injured wrist.
+Kings, Lucky Strike, Game On! and Trident are. Swingers is closed on Monday, and Cheeky Monkey on Monday and Tuesday.
 
-### Can we change games midway?
+### Where can a game night keep going after midnight?
 
-A place with several games makes that easier. Check whether a second activity needs a separate reservation before paying for the first.
+Game On! stays open to 2 a.m. Thursday to Saturday. Lucky Strike and Cheeky Monkey close at 2 a.m. on Friday and Saturday, and Kings at 1 a.m.

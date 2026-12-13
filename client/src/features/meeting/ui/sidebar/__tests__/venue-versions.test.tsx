@@ -12,7 +12,6 @@ import { useVotingStore } from '@/features/voting/model/voting-store';
 import type { TravelMode } from '@/shared/types/map';
 import { ParticipantSection } from '../participant-section';
 import { PlanTicket, isPublishMoment } from '../plan-ticket';
-import { RosterPanel } from '../../mobile/phone-people';
 import { PlacesPanel } from '../../mobile/phone-places';
 import { usePhonePlanStore } from '@/features/meeting/model/phone-plan-store';
 import { VenueSection } from '../venue-section';
@@ -514,28 +513,6 @@ describe('per-person transport', () => {
       role,
     });
     expect(people()).not.toContain(label);
-  });
-
-  it.each([0, 1, 2])('counts %i starting points, even with two people on the list', (count) => {
-    const participants = [SAM, MAYA].map((person, index) =>
-      index < count ? person : { ...person, location: null }
-    );
-    arrange({ event: { ...EVENT, participants }, role: 'organizer', voters: [] });
-    const phone = renderToStaticMarkup(<RosterPanel />);
-    const desktop = people();
-    for (const panel of [desktop, phone]) {
-      expect(panel).toContain('Add someone');
-      expect(panel).not.toContain('No likes yet');
-      if (count < 2) {
-        expect(panel).toContain(count + '/2 starting points');
-        expect(panel.match(/Invite/g)).toHaveLength(1);
-        expect(panel).toContain('Invite friends');
-      } else {
-        expect(panel).not.toContain('/2 starting points');
-        expect(panel).not.toContain('Invite friends');
-      }
-    }
-    if (count === 2) expect(phone).toContain('Find places');
   });
 
   it('gives someone already on the list no way to add anyone', () => {

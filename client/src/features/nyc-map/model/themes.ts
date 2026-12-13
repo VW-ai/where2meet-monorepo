@@ -298,7 +298,15 @@ export function themeSource(theme: Pick<Theme, 'slug'>): string {
   return `nyc-${theme.slug}`;
 }
 
-export { mapsUrl } from '@/shared/lib/google-maps/place-link';
+/** Google Maps' own link for a place, with no API call. */
+export function mapsUrl(place: Pick<ThemePlace, 'label' | 'placeId'>): string {
+  const params = new URLSearchParams({
+    api: '1',
+    query: place.label,
+    query_place_id: place.placeId,
+  });
+  return `https://www.google.com/maps/search/?${params}`;
+}
 
 export function directionsUrl(place: Pick<ThemePlace, 'label' | 'placeId'>): string {
   const params = new URLSearchParams({

@@ -51,52 +51,29 @@ export interface Invitation {
   issued: string;
 }
 
-export type InviteDetails = Pick<Invitation, 'locale' | 'title' | 'url' | 'when'> & {
-  venue: Pick<Venue, 'name' | 'address'> | null;
-  published: boolean;
-};
-
-export function inviteDetails(event: Event, venue: Venue | null, origin: string): InviteDetails {
-  const locale = localeFor(event.mapProvider);
-  const published = isPublished(event);
-  return {
-    locale,
-    title: event.title,
-    url: meetingShareUrl(origin, event.id),
-    when: event.meetingTime
-      ? {
-          startsAt: event.meetingTime,
-          ...dateAndTime(event.meetingTime, event.meetingTimeZone ?? 'UTC', locale),
-        }
-      : null,
-    venue:
-      published && venue && venue.id === event.publishedVenueId
-        ? { name: venue.name, address: venue.address }
-        : null,
-    published,
-  };
-}
-
 export function invitationFor(
   event: PublishedEvent,
   venue: Venue | null,
   origin: string
 ): Invitation {
-  const { locale, title, url, when } = inviteDetails(event, venue, origin);
+  const locale = localeFor(event.mapProvider);
+  const zone = event.meetingTimeZone ?? 'UTC';
   return {
     locale,
-    title,
-    url,
-    when,
+    title: event.title,
     host: event.participants.find((p) => p.isOrganizer)?.name ?? null,
+    url: meetingShareUrl(origin, event.id),
     code: invitationCode(event.id),
     kind: (venue && KIND_BY_CATEGORY[getVenueCategory(venue.types)]) ?? 'place',
+    when: event.meetingTime
+      ? { startsAt: event.meetingTime, ...dateAndTime(event.meetingTime, zone, locale) }
+      : null,
     venue: venue && { name: venue.name, address: venue.address, photoUrl: venue.photoUrl },
     going: event.participants.map((p) => ({
       initial: Array.from(p.name.trim())[0]?.toUpperCase() ?? '?',
       color: getMutedHexColor(p.color),
     })),
-    issued: stamp(event.publishedAt, event.meetingTimeZone ?? 'UTC', locale),
+    issued: stamp(event.publishedAt, zone, locale),
   };
 }
 
@@ -157,12 +134,7 @@ function stamp(iso: string, timeZone: string, locale: Locale): string {
 
 const INVITED: Record<Locale, string> = { en: "You're invited: ", zh: '邀请你来：' };
 
-export function shareText({
-  locale,
-  title,
-  when,
-  venue,
-}: Omit<InviteDetails, 'published'>): string {
+export function shareText({ locale, title, when, venue }: Invitation): string {
   return [
     `${INVITED[locale]}${title}`,
     when && `${when.date}, ${when.time}`,

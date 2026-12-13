@@ -31,9 +31,7 @@
   "homepage": "https://github.com/V1ctor2182/where2meet-monorepo/tree/main/client#readme",
   "dependencies": {
     "@amap/amap-jsapi-types": "^0.0.15",
-    "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/anton": "^5.3.0",
-    "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@radix-ui/react-popover": "^1.1.15",
@@ -50,7 +48,6 @@
     "next": "^16.0.3",
     "postcss": "^8.5.6",
     "posthog-js": "^1.438.12",
-    "qrcode-generator": "^2.0.4",
     "react": "^19.2.0",
     "react-day-picker": "^9.11.1",
     "react-dom": "^19.2.0",
@@ -73,7 +70,6 @@
     "@vitest/ui": "^4.0.13",
     "eslint": "^9.39.1",
     "fast-check": "^4.11.0",
-    "jsqr": "^1.4.0",
     "prettier": "^3.6.2",
     "vitest": "^4.0.13"
   },
