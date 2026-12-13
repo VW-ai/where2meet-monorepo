@@ -15,21 +15,21 @@ places:
   - place_id: ChIJ86tbnRx744kR4wVMuYurZSc
     label: A.T. O'Keeffe's
     note: Ask about live music on the night of the game. Walk about five minutes from Hynes for a reserved table.
-  - place_id: ChIJgTL7UAV644kRoyxoksjiU30
-    label: Dillon's
-    note: Try a weekend afternoon game close to the train. Confirm where the screen is before choosing a patio seat.
   - place_id: ChIJ2X25uw9644kRGG8gByNprGU
     label: Back Bay Social
     note: Make dinner part of the reservation on Boylston Street. Check whether there's a band playing during the second half.
+  - place_id: ChIJY_1MWwB744kRBrGJE4l6SW4
+    label: Sweeney's on Boylston
+    note: Meet two minutes from Copley to keep the walk short for friends on different Green Line branches.
+  - place_id: ChIJgTL7UAV644kRoyxoksjiU30
+    label: Dillon's
+    note: Try a weekend afternoon game close to the train. Confirm where the screen is before choosing a patio seat.
   - place_id: ChIJNRQDqRp644kRSGnmtOTWXvA
     label: Bukowski Tavern
     note: Bring a couple of friends early to Dalton Street. Walk-in seating makes a bigger party harder to place.
   - place_id: ChIJW3tv8QR644kR1gWmzhUiRnM
     label: Corner Tavern
     note: For a spur-of-the-moment game on Marlborough Street, check the crowd before everyone sets out.
-  - place_id: ChIJY_1MWwB744kRBrGJE4l6SW4
-    label: Sweeney's on Boylston
-    note: Meet two minutes from Copley to keep the walk short for friends on different Green Line branches.
   - place_id: ChIJNdgHZw1644kRlje-mpuVP3Y
     label: Clerys
     note: An afternoon game suits friends taking the train from Back Bay. Check Sunday's early finish and skip Monday.

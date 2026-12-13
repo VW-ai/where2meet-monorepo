@@ -12,15 +12,18 @@ town: downtown
 published_at: 2026-11-10
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJVVWVXoRw44kR9LLzsLz0uWw
-    label: Convene One Boston Place
-    note: Ask about a small group booking or a larger room with lunch included. State station is about a minute away.
+  - place_id: ChIJ5eoNN-tx44kRjGrr7-t7SU4
+    label: Loft on Two
+    note: A minute from South Station, the smallest room seats fourteen. Request the layout for a larger workshop.
   - place_id: ChIJ8RL1JYRw44kRLYb36YIj7y4
     label: Davinci Meeting Rooms
     note: For ten people, compare the Tower Boardroom's hourly rate with a block booking for the conference center.
   - place_id: ChIJsZhcPeZx44kRAggqy3aIfJc
     label: Spaces State Street
     note: Two extra chairs change the quote considerably here. Get a firm count before choosing the four or six-seat room.
+  - place_id: ChIJVVWVXoRw44kR9LLzsLz0uWw
+    label: Convene One Boston Place
+    note: Ask about a small group booking or a larger room with lunch included. State station is about a minute away.
   - place_id: ChIJ21gFdoRw44kRQ6nn61NeFLE
     label: CIC Boston
     note: Allow at least a day to book the Milk Street rooms. The largest takes sixteen on the 16th floor.
@@ -30,9 +33,6 @@ places:
   - place_id: ChIJy3NWE4Nx44kRvBfKuAYWjpU
     label: WeWork Office Space & Coworking
     note: Start early on Lincoln Street near South Station. Check the hourly inventory for that building in the app.
-  - place_id: ChIJ5eoNN-tx44kRjGrr7-t7SU4
-    label: Loft on Two
-    note: A minute from South Station, the smallest room seats fourteen. Request the layout for a larger workshop.
 images:
   - file_name: old-state-house-washington-street-downtown-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Old_State_House%2C_Boston.jpg/1280px-Old_State_House%2C_Boston.jpg

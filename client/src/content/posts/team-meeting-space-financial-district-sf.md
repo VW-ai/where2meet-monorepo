@@ -12,18 +12,18 @@ town: financial-district
 published_at: 2026-11-22
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJjfdYMWGAhYARP6fi08I1dNE
-    label: Carr Workplaces Embarcadero - Coworking & Office Space
-    note: Choose a room for five, twelve or fourteen at One Embarcadero Center. Confirm screen and speakerphone access when reserving.
-  - place_id: ChIJb5TrPWWAhYARxfCPXYsEWCU
-    label: WeWork Office Space & Coworking
-    note: Book a short weekday slot on Spear Street through the app. Send visitors the building's check-in instructions.
-  - place_id: ChIJcQhwjGuBhYARZtuqJxPYXB4
-    label: CANOPY Financial District
-    note: Three room sizes on Kearny cover groups of six to fourteen. Allow six minutes on foot from Montgomery.
   - place_id: ChIJmXMebf2BhYARkjk4f74Rfeg
     label: Terrene
     note: Meet the morning boats with breakfast near the Ferry Building. Ask about the minimum for ten or more.
+  - place_id: ChIJjfdYMWGAhYARP6fi08I1dNE
+    label: Carr Workplaces Embarcadero - Coworking & Office Space
+    note: Choose a room for five, twelve or fourteen at One Embarcadero Center. Confirm screen and speakerphone access when reserving.
+  - place_id: ChIJcQhwjGuBhYARZtuqJxPYXB4
+    label: CANOPY Financial District
+    note: Three room sizes on Kearny cover groups of six to fourteen. Allow six minutes on foot from Montgomery.
+  - place_id: ChIJb5TrPWWAhYARxfCPXYsEWCU
+    label: WeWork Office Space & Coworking
+    note: Book a short weekday slot on Spear Street through the app. Send visitors the building's check-in instructions.
   - place_id: ChIJDzBboWOAhYARKT5j0sGvFDU
     label: Barcha Restaurant
     note: A short walk from Salesforce Transit Center puts bus commuters close to lunch. Reserve on a weekday.

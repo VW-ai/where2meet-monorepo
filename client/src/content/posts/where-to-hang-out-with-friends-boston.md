@@ -12,24 +12,24 @@ town: null
 published_at: 2026-10-30
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJgTg86kN744kRcSUXmnlUjdo
-    label: Puttshack - Boston
-    note: Book a tee time before crossing to the Seaport. Younger players should check the weekend evening cutoff.
-  - place_id: ChIJX9gQ4hx644kRT6GRnKaqK6Y
-    label: Lucky Strike Fenway
-    note: Take the Green Line to Kenmore for an afternoon of bowling. Reserve enough lanes for the people actually playing.
   - place_id: ChIJRf1zPn9544kR_3xDhk0Ty-U
     label: 'Tavern of Tales: Café & Bar'
     note: Spread out a long game and order lunch near Roxbury Crossing. A reservation helps on a busy weekend.
+  - place_id: ChIJZVYyoI5644kRnr6Tlu1Ob6M
+    label: South Boston Candlepin
+    note: Give visitors a turn with the small balls and narrow pins. Check the 9 bus from Broadway to shorten the walk.
+  - place_id: ChIJX9gQ4hx644kRT6GRnKaqK6Y
+    label: Lucky Strike Fenway
+    note: Take the Green Line to Kenmore for an afternoon of bowling. Reserve enough lanes for the people actually playing.
+  - place_id: ChIJgTg86kN744kRcSUXmnlUjdo
+    label: Puttshack - Boston
+    note: Book a tee time before crossing to the Seaport. Younger players should check the weekend evening cutoff.
   - place_id: ChIJeRyjfXt544kRdjPWKIshi2A
     label: Samuel Adams Boston Brewery - Jamaica Plain
     note: Pair an afternoon brewery tour with time to talk afterward. Stony Brook is about five minutes away.
   - place_id: ChIJz2210k9644kRB7kfHVqJVkU
     label: Dorchester Brewing Company
     note: Try a later start in Dorchester if friends are riding up from Quincy. Leave time to walk from JFK/UMass.
-  - place_id: ChIJZVYyoI5644kRnr6Tlu1Ob6M
-    label: South Boston Candlepin
-    note: Give visitors a turn with the small balls and narrow pins. Check the 9 bus from Broadway to shorten the walk.
   - place_id: ChIJgVOgb-lx44kRmcClp8gxvnQ
     label: Urban Wild Boston
     note: A bowling lane near Sullivan Square works for the Charlestown crew. Check the live music calendar before choosing a night.

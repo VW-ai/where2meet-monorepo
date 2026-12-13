@@ -12,6 +12,15 @@ town: null
 published_at: 2026-10-30
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJ99tZ9Ax644kRF96OnpZdQY8
+    label: Fairmont Copley Plaza, Boston
+    note: Sleeping and eating in one building makes naps possible between events. Back Bay station is about three minutes away.
+  - place_id: ChIJB939tp9w44kRdP9bWAyXKY4
+    label: Hampshire House
+    note: Reserve a meal facing the Public Garden. Cross over afterward for a photograph with everyone still dressed up.
+  - place_id: ChIJH9CZLYRw44kRB96v85hlWMo
+    label: 'State Room: A Longwood Venue'
+    note: A private reception high above State Street puts Orange and Blue Line relatives close to the door.
   - place_id: ChIJ__qTvoZ644kRRr8AlGL7d1U
     label: the Lawn on D
     note: On a warm day, give the youngest cousins a stretch of lawn in the Seaport. Check the public event calendar first.
@@ -21,18 +30,9 @@ places:
   - place_id: ChIJKUeTG1R744kRovJ5-2K27v4
     label: View Boston
     note: Find the streets where relatives used to live from the 52nd floor. Check visibility before committing to a time.
-  - place_id: ChIJB939tp9w44kRdP9bWAyXKY4
-    label: Hampshire House
-    note: Reserve a meal facing the Public Garden. Cross over afterward for a photograph with everyone still dressed up.
-  - place_id: ChIJ99tZ9Ax644kRF96OnpZdQY8
-    label: Fairmont Copley Plaza, Boston
-    note: Sleeping and eating in one building makes naps possible between events. Back Bay station is about three minutes away.
   - place_id: ChIJmX0dZ3R644kRkW114PBYGvg
     label: The Saunders Castle at Park Plaza
     note: Give a very large family a room of its own in a former armory. Arrange a visit through the events team.
-  - place_id: ChIJH9CZLYRw44kRB96v85hlWMo
-    label: 'State Room: A Longwood Venue'
-    note: A private reception high above State Street puts Orange and Blue Line relatives close to the door.
 images:
   - file_name: boston-tea-party-ships-museum-fort-point-channel.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Boston_Tea_Party_Ships_%26_Museum_%2854960819933%29.jpg/1280px-Boston_Tea_Party_Ships_%26_Museum_%2854960819933%29.jpg

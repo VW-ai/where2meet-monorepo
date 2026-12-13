@@ -12,6 +12,15 @@ town: null
 published_at: 2026-10-14
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJX_oqBotYwokRFtZXHIdv5Ek
+    label: Bin 71
+    note: For a weeknight that ends early, book on Columbus Avenue. Allow about six minutes for the walk from 72 St.
+  - place_id: ChIJw0ol8QFbwokR6-65pS8JSDk
+    label: Bar Room at the Beekman
+    note: Coming from opposite ends of town? Start a couple of minutes from Fulton Street and confirm the bar's hours when you reserve.
+  - place_id: ChIJp3PsL_ZYwokRUH1k95teGuM
+    label: Dizzy's Club
+    note: Choose a set before you plan dinner. Columbus Circle station leaves you close to the building, with time to find the club inside.
   - place_id: ChIJq38lzVVYwokRSQFHWasfeqc
     label: The Rum House
     note: Try a walk-in on West 47th after the theater. If there's a line, decide together how long the two of you want to wait.
@@ -21,18 +30,9 @@ places:
   - place_id: ChIJ_8dmJ0lbwokRIJHQFfXiMNo
     label: Overstory
     note: A reservation on the 64th floor gives you a time to aim for. Meet downstairs at 70 Pine Street and go up together.
-  - place_id: ChIJw0ol8QFbwokR6-65pS8JSDk
-    label: Bar Room at the Beekman
-    note: Coming from opposite ends of town? Start a couple of minutes from Fulton Street and confirm the bar's hours when you reserve.
   - place_id: ChIJLztrVJNZwokRTmcQJheGNR4
     label: Employees Only
     note: Keep this Hudson Street address for a late second round. It's a five-minute walk from Christopher Street on the 1.
-  - place_id: ChIJp3PsL_ZYwokRUH1k95teGuM
-    label: Dizzy's Club
-    note: Choose a set before you plan dinner. Columbus Circle station leaves you close to the building, with time to find the club inside.
-  - place_id: ChIJX_oqBotYwokRFtZXHIdv5Ek
-    label: Bin 71
-    note: For a weeknight that ends early, book on Columbus Avenue. Allow about six minutes for the walk from 72 St.
   - place_id: ChIJS_7f3yT2wokR4dsAb0bTwDo
     label: Smoke Jazz & Supper Club
     note: Make dinner and a performance the whole evening here. Check the total for two, including music, before you commit.

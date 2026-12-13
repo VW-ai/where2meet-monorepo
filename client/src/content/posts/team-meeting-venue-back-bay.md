@@ -12,21 +12,21 @@ town: back-bay
 published_at: 2026-11-04
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJk3v5UxB644kRZWeLf6oAnHM
+    label: Davinci Meeting Rooms
+    note: Compare the ten and twelve-seat options on the 17th floor. Prudential station is roughly a minute away.
+  - place_id: ChIJb61iuQ9644kRxXQcT5RwAAg
+    label: Idea Space
+    note: Try the half-day rate for a longer planning session. The fifth-floor room holds twelve to fourteen people.
+  - place_id: ChIJHauXLwV644kRsQUSsFGk8AE
+    label: Spaces Newbury Street
+    note: Book near Hynes for a team coming on the B, C or D. Ask by phone about evening access.
   - place_id: ChIJc3pn3XR644kRe7W9ViVyWbE
     label: Workbar Back Bay
     note: Bring a small team together near Arlington. Check the rate for your group size at this sixth-floor location.
   - place_id: ChIJlw9QQBp744kRFbeacEDlDSw
     label: WeWork Office Space & Coworking
     note: For two or three colleagues, check the first available huddle room on Boylston. Two Green Line stops are nearby.
-  - place_id: ChIJk3v5UxB644kRZWeLf6oAnHM
-    label: Davinci Meeting Rooms
-    note: Compare the ten and twelve-seat options on the 17th floor. Prudential station is roughly a minute away.
-  - place_id: ChIJHauXLwV644kRsQUSsFGk8AE
-    label: Spaces Newbury Street
-    note: Book near Hynes for a team coming on the B, C or D. Ask by phone about evening access.
-  - place_id: ChIJb61iuQ9644kRxXQcT5RwAAg
-    label: Idea Space
-    note: Try the half-day rate for a longer planning session. The fifth-floor room holds twelve to fourteen people.
   - place_id: ChIJHy9yDBB644kRaiG39EGdzZc
     label: Hilton Boston Back Bay
     note: Call the events team for a bigger meeting on Dalton Street. Request a price including equipment and catering.

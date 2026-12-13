@@ -12,27 +12,27 @@ town: back-bay
 published_at: 2026-11-05
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJ2X25uw9644kRGG8gByNprGU
-    label: Back Bay Social
-    note: Bringing old photos? Ask where the screens face and what connects to the sound system before booking a room on Boylston.
-  - place_id: ChIJMU7XDK5744kRpfx70sxEFEI
-    label: Rochambeau
-    note: Keep cocktails and dinner under one roof. Ask when you'll need to leave the table if you'd like to stay out late.
-  - place_id: ChIJXw7lPMV744kRWzcOcJP8pWI
-    label: 'The Tower: A Longwood Venue'
-    note: Four floors give a big class room to spread out. Walk the route between drinks and speeches with the coordinator.
+  - place_id: ChIJcegu8Q9644kRUPFhuWlCGQ8
+    label: The Red Room at Cafe 939
+    note: Give the school band a stage with a piano. First-time renters need to apply before they can hold a date.
   - place_id: ChIJLTG3KQx644kRUYQdVWHBlbY
     label: The Lenox Hotel Boston
     note: Count the overnight guests separately from the diners. The hotel asks about both when you inquire about an event.
+  - place_id: ChIJMU7XDK5744kRpfx70sxEFEI
+    label: Rochambeau
+    note: Keep cocktails and dinner under one roof. Ask when you'll need to leave the table if you'd like to stay out late.
+  - place_id: ChIJ2X25uw9644kRGG8gByNprGU
+    label: Back Bay Social
+    note: Bringing old photos? Ask where the screens face and what connects to the sound system before booking a room on Boylston.
+  - place_id: ChIJXw7lPMV744kRWzcOcJP8pWI
+    label: 'The Tower: A Longwood Venue'
+    note: Four floors give a big class room to spread out. Walk the route between drinks and speeches with the coordinator.
   - place_id: ChIJNdgHZw1644kRlje-mpuVP3Y
     label: Clerys
     note: A short walk from Back Bay station helps people slip in after work. Pick Friday over Sunday for a late gathering.
   - place_id: ChIJzR2kK3V644kRDKMMzrsZ6v8
     label: The College Club of Boston
     note: A smaller class might prefer a Commonwealth Avenue brownstone. Check whether you need a member to make the reservation.
-  - place_id: ChIJcegu8Q9644kRUPFhuWlCGQ8
-    label: The Red Room at Cafe 939
-    note: Give the school band a stage with a piano. First-time renters need to apply before they can hold a date.
   - place_id: ChIJ99tZ9Ax644kRF96OnpZdQY8
     label: Fairmont Copley Plaza, Boston
     note: For a big anniversary, ask for a banquet layout with a dance floor. The largest room's published capacity is 580 for dinner.

@@ -12,24 +12,24 @@ town: back-bay
 published_at: 2026-11-06
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJb746_OZ744kR0lShqNRTJZA
-    label: Krasi
-    note: Weekend brunch gives you an alternative to dinner at this Greek spot. Allow about six minutes from Hynes.
-  - place_id: ChIJMU7XDK5744kRpfx70sxEFEI
-    label: Rochambeau
-    note: Ask how the Bordeaux Room divides for a family of thirty or forty. Compare each section's minimum spend.
-  - place_id: ChIJZ7s5k8x744kRIY0GX_xBoo0
-    label: Contessa Boston
-    note: Budget for a splurge on the rooftop and confirm your party size. Arlington station is about two minutes away.
   - place_id: ChIJ_Yp0WBB744kR79Dkhb4EKmI
     label: LUCIE drink + dine
     note: Staying at The Colonnade puts everyone at the dinner address already. Check service carefully for Sunday or Monday.
-  - place_id: ChIJ2X25uw9644kRGG8gByNprGU
-    label: Back Bay Social
-    note: The window high tops make a lively base for a crowd of thirty. Ask for standard chairs if anyone needs one.
   - place_id: ChIJgTL7UAV644kRoyxoksjiU30
     label: Dillon's
     note: A heated patio gives you another option for a cool May evening. Request it by name when reserving.
+  - place_id: ChIJMU7XDK5744kRpfx70sxEFEI
+    label: Rochambeau
+    note: Ask how the Bordeaux Room divides for a family of thirty or forty. Compare each section's minimum spend.
+  - place_id: ChIJb746_OZ744kR0lShqNRTJZA
+    label: Krasi
+    note: Weekend brunch gives you an alternative to dinner at this Greek spot. Allow about six minutes from Hynes.
+  - place_id: ChIJZ7s5k8x744kRIY0GX_xBoo0
+    label: Contessa Boston
+    note: Budget for a splurge on the rooftop and confirm your party size. Arlington station is about two minutes away.
+  - place_id: ChIJ2X25uw9644kRGG8gByNprGU
+    label: Back Bay Social
+    note: The window high tops make a lively base for a crowd of thirty. Ask for standard chairs if anyone needs one.
 images:
   - file_name: dillons-former-police-station-boylston-street-back-bay.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/941-955_Boylston_Street%2C_Boston%2C_MA_-_front.JPG/1280px-941-955_Boylston_Street%2C_Boston%2C_MA_-_front.JPG

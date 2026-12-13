@@ -15,21 +15,21 @@ places:
   - place_id: ChIJ6SmehIlYwokRaO14xlmbWZU
     label: Levain Bakery
     note: Start with a cookie if someone has only half an hour. The West 74th Street bakery is about a 3-minute walk from 72 St on the 1, 2 or 3.
-  - place_id: ChIJJWjnqYhYwokRXKDyQj71TzA
-    label: Sarabeth's Upper West Side
-    note: Book a breakfast table for the early risers. From 79 St on the 1, allow about 4 minutes on foot to this spot on Amsterdam Avenue.
+  - place_id: ChIJCXoPsPRYwokRsV1MYnKBfaI
+    label: American Museum of Natural History
+    note: Choose an entrance before you split up for the train. On a weekend afternoon, take the C to 81 St for the Central Park West side of the museum.
   - place_id: ChIJr6LJHIlYwokR1nUYpYgH7Uc
     label: TESSA
     note: Make lunch the meeting point for anyone skipping the morning. Reserve a table on Amsterdam Avenue, about a 5-minute walk from 79 St on the 1.
+  - place_id: ChIJJWjnqYhYwokRXKDyQj71TzA
+    label: Sarabeth's Upper West Side
+    note: Book a breakfast table for the early risers. From 79 St on the 1, allow about 4 minutes on foot to this spot on Amsterdam Avenue.
   - place_id: ChIJZ996e4RYwokR2kEubU7CVhA
     label: Barney Greengrass
     note: Go for a walk-in breakfast if nobody minds a wait. The deli on Amsterdam Avenue is about a 3-minute walk from 86 St on the 1.
   - place_id: ChIJCehOSIRYwokRs4ijKsy1oiI
     label: Jacob's Pickles
     note: Call ahead if two friends have turned into a whole brunch party. Allow about a 7-minute walk from 96 St on the C to the Columbus Avenue restaurant.
-  - place_id: ChIJCXoPsPRYwokRsV1MYnKBfaI
-    label: American Museum of Natural History
-    note: Choose an entrance before you split up for the train. On a weekend afternoon, take the C to 81 St for the Central Park West side of the museum.
   - place_id: ChIJ02dcCoZYwokReJRvMFYrq-8
     label: The Dead Poet
     note: Leave room for a drink after the museum without committing to another booking. The pub is about a 5-minute walk from 79 St on the 1.

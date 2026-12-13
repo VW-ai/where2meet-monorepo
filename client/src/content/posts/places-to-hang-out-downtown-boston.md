@@ -15,6 +15,12 @@ places:
   - place_id: ChIJHTF784Vw44kRgfkpGmXBtic
     label: Bell in Hand
     note: Start by Haymarket if the group likes live music. Check the lineup and leave time for a walk-in table.
+  - place_id: ChIJyT90TYNw44kRVi_EF9KQ-XE
+    label: The Hub Pub
+    note: A game of pool on Province Street gives the friends still waiting on dinner something to do.
+  - place_id: ChIJP_FWr4l744kRvWI1JTsVqQg
+    label: El Jefe's Taqueria - Boston Common
+    note: Order tacos near the Common when everyone else has stopped serving dinner. Boylston station is just down the street.
   - place_id: ChIJcZwr74Vw44kRJcaBYDUpFOE
     label: The White Bull Tavern
     note: A few steps along Union Street give you another door to try. Expect a louder evening when a DJ plays.
@@ -27,12 +33,6 @@ places:
   - place_id: ChIJp0uL-YZw44kRkkBCl8jR4qQ
     label: Coogan's
     note: Turn onto Milk Street for a Friday or Saturday pint. Aquarium station is about five minutes away.
-  - place_id: ChIJyT90TYNw44kRVi_EF9KQ-XE
-    label: The Hub Pub
-    note: A game of pool on Province Street gives the friends still waiting on dinner something to do.
-  - place_id: ChIJP_FWr4l744kRvWI1JTsVqQg
-    label: El Jefe's Taqueria - Boston Common
-    note: Order tacos near the Common when everyone else has stopped serving dinner. Boylston station is just down the street.
 images:
   - file_name: bell-in-hand-union-street-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/UnionStreet_Boston.jpg/1280px-UnionStreet_Boston.jpg

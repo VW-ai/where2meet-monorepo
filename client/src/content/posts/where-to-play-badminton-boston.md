@@ -12,21 +12,21 @@ town: null
 published_at: 2026-11-03
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJvVAh74Rw44kREFVNn0Mo4b0
-    label: Wang YMCA of Chinatown
-    note: Check the weekend gym schedule before heading to Chinatown. Ask whether a guest pass covers the badminton session.
-  - place_id: ChIJ_TGto6pw44kR8F4EAUgY3gU
-    label: Rockwell Cage
-    note: Allow time to put up the nets at MIT. The walk from Kendall takes around thirteen minutes.
   - place_id: ChIJ4Whn6Oh544kRNbDs7r_lQ68
     label: Boston University Fitness and Recreation Center
     note: Bring a physical photo ID with your BU day pass. Confirm that badminton is on the open recreation calendar.
-  - place_id: ChIJf3juXwB144kRR231BJAvfTk
-    label: LJB Badminton Club
-    note: Fourteen courts give a big group a chance to play side by side. Ask about adjacent bookings in Woburn.
+  - place_id: ChIJ_TGto6pw44kR8F4EAUgY3gU
+    label: Rockwell Cage
+    note: Allow time to put up the nets at MIT. The walk from Kendall takes around thirteen minutes.
   - place_id: ChIJL79YSWV344kRBgEx3xnV9Q0
     label: Pantheon badminton club
     note: Price a single court for doubles before buying four individual passes. Check which evenings the Belmont club opens.
+  - place_id: ChIJvVAh74Rw44kREFVNn0Mo4b0
+    label: Wang YMCA of Chinatown
+    note: Check the weekend gym schedule before heading to Chinatown. Ask whether a guest pass covers the badminton session.
+  - place_id: ChIJf3juXwB144kRR231BJAvfTk
+    label: LJB Badminton Club
+    note: Fourteen courts give a big group a chance to play side by side. Ask about adjacent bookings in Woburn.
   - place_id: ChIJ3USrxVdx44kRGccL3gYNz04
     label: Arlington Badminton Club
     note: For a regular Friday game, watch the town's registration page. This is a season commitment for players sixteen and older.

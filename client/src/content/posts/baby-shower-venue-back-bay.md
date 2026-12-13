@@ -15,18 +15,18 @@ places:
   - place_id: ChIJ8XZQ9A5644kR-8i3134hx2I
     label: Atlantic Fish Company
     note: Count the people at the table before booking the Board Room. All 22 seats can go quickly once the hosts sit down.
-  - place_id: ChIJEVvPZnR644kR1UrjRf9rpEM
-    label: "Davio's Northern Italian Steakhouse"
-    note: A Sunday afternoon works better here than brunch. Ask whether the Arlington and Berkeley rooms can be combined if more relatives say yes.
-  - place_id: ChIJJ730snV644kR_3x6ThKaqsw
-    label: Bistro du Midi
-    note: For brunch with 15 guests, ask for the Wine Room. The larger Bistro room gives you another option once you pass 30.
-  - place_id: ChIJAybIQgV644kRiU0zHxGqzLY
-    label: Sonsie
-    note: Want an early start on Newbury Street? Ask when the Wine Room opens for setup and whether all 36 guests can sit together.
   - place_id: ChIJCzvujLR744kR9XcbVoc69I0
     label: The Newbury Boston
     note: Round tables make it easy to seat a few families together. Compare Salon East for 30 with West for 50.
+  - place_id: ChIJJ730snV644kR_3x6ThKaqsw
+    label: Bistro du Midi
+    note: For brunch with 15 guests, ask for the Wine Room. The larger Bistro room gives you another option once you pass 30.
+  - place_id: ChIJEVvPZnR644kR1UrjRf9rpEM
+    label: "Davio's Northern Italian Steakhouse"
+    note: A Sunday afternoon works better here than brunch. Ask whether the Arlington and Berkeley rooms can be combined if more relatives say yes.
+  - place_id: ChIJAybIQgV644kRiU0zHxGqzLY
+    label: Sonsie
+    note: Want an early start on Newbury Street? Ask when the Wine Room opens for setup and whether all 36 guests can sit together.
   - place_id: ChIJvSu6T-p744kR3FpYMO_ygzk
     label: French Cultural Center
     note: Look for the French Library on Marlborough Street. Ask about kitchen access if an aunt has offered to bring lunch for everyone.

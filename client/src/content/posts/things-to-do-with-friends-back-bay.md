@@ -12,15 +12,18 @@ town: back-bay
 published_at: 2026-11-05
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJ__-phBB644kRHe4I-52hNi4
-    label: Christian Science Plaza
-    note: Choose one end of the reflecting pool for a free meeting point. The Mapparium entrance is a couple of minutes away.
   - place_id: ChIJQwysYRp644kR69CDm19fMGo
     label: The Mary Baker Eddy Library
     note: Try a morning ticket if you want a time in hand before leaving home. The visit inside the globe is short.
   - place_id: ChIJ0VP3TA5644kRIDNe5oe_Evc
     label: Eataly
     note: Split up for pizza and sandwiches at the counters. Book a restaurant if sitting together is the whole point of lunch.
+  - place_id: ChIJu2Argp5w44kRAecWXgt_18s
+    label: Public Garden
+    note: Pick the Washington statue by Arlington Street for the last photo. The T is five minutes away on foot.
+  - place_id: ChIJ__-phBB644kRHe4I-52hNi4
+    label: Christian Science Plaza
+    note: Choose one end of the reflecting pool for a free meeting point. The Mapparium entrance is a couple of minutes away.
   - place_id: ChIJj4ThiAx644kRbCvrkTyWGgY
     label: Trinity Church
     note: Give yourselves at least half an hour to look around on Saturday. Ask about tour tickets at the door.
@@ -33,9 +36,6 @@ places:
   - place_id: ChIJ7WAYMA9644kRatCfTRfbjps
     label: Commonwealth Avenue Mall
     note: Follow the benches and statues toward the Public Garden. A few friends can peel off at almost any cross street.
-  - place_id: ChIJu2Argp5w44kRAecWXgt_18s
-    label: Public Garden
-    note: Pick the Washington statue by Arlington Street for the last photo. The T is five minutes away on foot.
 images:
   - file_name: christian-science-plaza-reflecting-pool-mother-church.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Looking_across_the_Reflecting_Pool_toward_the_Mother_Church_%28First_Church_of_Christ%2C_Scientist%29_%2853956619821%29.jpg/1280px-Looking_across_the_Reflecting_Pool_toward_the_Mother_Church_%28First_Church_of_Christ%2C_Scientist%29_%2853956619821%29.jpg

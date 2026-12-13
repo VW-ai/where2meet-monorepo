@@ -12,6 +12,9 @@ town: null
 published_at: 2026-11-02
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJafiMGoRw44kRTuvfQ_3el_k
+    label: Sip Café
+    note: An early coffee at Post Office Square suits a few people who can start promptly. Tables are walk-in only.
   - place_id: ChIJWYJc4Pxx44kRc8Wx-dkxO_4
     label: Workbar Downtown Boston
     note: Ask about seating for a panel and standing room afterward. State station is a short walk away.
@@ -30,9 +33,6 @@ places:
   - place_id: ChIJdUC7x5dx44kRx1xCjfsc3Co
     label: Headroom Hi-Fi Lounge
     note: Catch the Fort Point crowd on the walk from work. Courthouse station is around a minute away.
-  - place_id: ChIJafiMGoRw44kRTuvfQ_3el_k
-    label: Sip Café
-    note: An early coffee at Post Office Square suits a few people who can start promptly. Tables are walk-in only.
 images:
   - file_name: old-state-house-state-street-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Old_State_Houston_Boston_from_State_Street.jpg/1280px-Old_State_Houston_Boston_from_State_Street.jpg

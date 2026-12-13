@@ -12,21 +12,21 @@ town: wicker-park
 published_at: 2026-11-28
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJrUv3hMfSD4gRuiS9z5fg7x4
-    label: Wicker Park
-    note: Choose the fountain for the photograph and save the playground for afterward. Damen station is two minutes away.
-  - place_id: ChIJW0QCSOvTD4gRgebcy0XCoE8
-    label: The Bloomingdale Trail - Damen Access Point
-    note: Take a smaller party up to the 606 for an afternoon walk. Agree on a turnaround point before setting out.
-  - place_id: ChIJfWmJOsfSD4gRVMPC4R4Q10w
-    label: Piece Pizzeria and Brewery
-    note: Go for pizza at lunch if conversation matters. Check the evening music schedule before bringing the whole family.
-  - place_id: ChIJbbvXaMHSD4gR5Ut6IMVbbWk
-    label: Club Lucky
-    note: Plan a sit-down dinner with the grandparents and allow nine minutes on foot from Damen.
   - place_id: ChIJwwvDb8fSD4gRb54qO3OOpVA
     label: Big Star
     note: Meet arriving relatives a minute from the station on Friday. Reserve a table for the people coming to eat.
+  - place_id: ChIJrUv3hMfSD4gRuiS9z5fg7x4
+    label: Wicker Park
+    note: Choose the fountain for the photograph and save the playground for afterward. Damen station is two minutes away.
+  - place_id: ChIJfWmJOsfSD4gRVMPC4R4Q10w
+    label: Piece Pizzeria and Brewery
+    note: Go for pizza at lunch if conversation matters. Check the evening music schedule before bringing the whole family.
+  - place_id: ChIJW0QCSOvTD4gRgebcy0XCoE8
+    label: The Bloomingdale Trail - Damen Access Point
+    note: Take a smaller party up to the 606 for an afternoon walk. Agree on a turnaround point before setting out.
+  - place_id: ChIJbbvXaMHSD4gR5Ut6IMVbbWk
+    label: Club Lucky
+    note: Plan a sit-down dinner with the grandparents and allow nine minutes on foot from Damen.
   - place_id: ChIJ7eprWcPTD4gRNnr53n0VNX4
     label: Lone Owl
     note: A ten o'clock weekend brunch puts early flights and late sleepers on separate schedules. Count the people staying for breakfast.

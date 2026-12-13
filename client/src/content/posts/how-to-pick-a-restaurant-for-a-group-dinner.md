@@ -12,15 +12,18 @@ town: lower-manhattan
 published_at: 2026-10-08
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJT4JpKxhawokRJsGwYfLpp60
-    label: The Malt House
-    note: Keep a dinner after work close to Fulton St. The Malt House takes reservations on Maiden Lane, about a 3-minute walk from the station.
-  - place_id: ChIJn-PPbBRawokR3o5lQeBaB_w
-    label: Fraunces Tavern
-    note: Someone heading home on the Staten Island Ferry can stay through dessert here on Pearl Street. Whitehall St, beside the terminal, is about a 3-minute walk away.
   - place_id: ChIJYaLtJRRawokRjw4GeC7pTdk
     label: Adrienne's Pizzabar
     note: Share a square pie on Stone Street. If you have a head count, reserve ahead. Allow about a 4-minute walk from Wall St on the 2 or 3.
+  - place_id: ChIJGQE3qBtawokRLgG1iiMYNso
+    label: Hudson Eats
+    note: Let people order at separate counters as they arrive. Send one person to look for seats first. The food hall is about a 9-minute walk from World Trade Center on the E.
+  - place_id: ChIJn-PPbBRawokR3o5lQeBaB_w
+    label: Fraunces Tavern
+    note: Someone heading home on the Staten Island Ferry can stay through dessert here on Pearl Street. Whitehall St, beside the terminal, is about a 3-minute walk away.
+  - place_id: ChIJT4JpKxhawokRJsGwYfLpp60
+    label: The Malt House
+    note: Keep a dinner after work close to Fulton St. The Malt House takes reservations on Maiden Lane, about a 3-minute walk from the station.
   - place_id: ChIJwy8lmxZawokRtWUTg5wuv6I
     label: Delmonico's
     note: Check the steak prices before you send the invitation. This is one of the pricier tables on the list, about a 3-minute walk from Wall St on the 2 or 3.
@@ -33,19 +36,16 @@ places:
   - place_id: ChIJvx7i_BlawokRidb5WfdvqRM
     label: Eataly
     note: Choose a restaurant inside Eataly and send its name to the group. The building is near World Trade Center for PATH riders and about a 2-minute walk from Cortlandt St on the R or W.
-  - place_id: ChIJGQE3qBtawokRLgG1iiMYNso
-    label: Hudson Eats
-    note: Let people order at separate counters as they arrive. Send one person to look for seats first. The food hall is about a 9-minute walk from World Trade Center on the E.
 images:
-  - file_name: stone-street-outdoor-tables-financial-district.jpg
-    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Stone_Street_table_settings_jeh.jpg/1280px-Stone_Street_table_settings_jeh.jpg
-    page_url: https://commons.wikimedia.org/wiki/File:Stone_Street_table_settings_jeh.jpg
+  - file_name: stone-street-tables-evening-lights.jpg
+    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Stone_Street_%2825335225864%29.jpg/1280px-Stone_Street_%2825335225864%29.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Stone_Street_(25335225864).jpg
     width: 1280
-    height: 960
-    alt: Long wooden tables and benches set out on Stone Street in the Financial District, under restaurant awnings
-    caption: Tables set out on Stone Street on a June morning
-    author: Jim.henderson
-    license: CC0
+    height: 853
+    alt: Outdoor tables under a tent and string lights on Stone Street, with lit restaurant fronts on both sides
+    caption: Stone Street at night, with tables set out under a tent and string lights
+    author: spurekar
+    license: CC BY 2.0
     cropped: false
   - file_name: fulton-center-station-building-broadway.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Fulton_Center_-_Full_%2848126530611%29.jpg/1280px-Fulton_Center_-_Full_%2848126530611%29.jpg
@@ -57,15 +57,15 @@ images:
     author: Ajay Suresh
     license: CC BY 2.0
     cropped: false
-  - file_name: stone-street-tables-evening-lights.jpg
-    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Stone_Street_%2825335225864%29.jpg/1280px-Stone_Street_%2825335225864%29.jpg
-    page_url: https://commons.wikimedia.org/wiki/File:Stone_Street_(25335225864).jpg
+  - file_name: stone-street-outdoor-tables-financial-district.jpg
+    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Stone_Street_table_settings_jeh.jpg/1280px-Stone_Street_table_settings_jeh.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Stone_Street_table_settings_jeh.jpg
     width: 1280
-    height: 853
-    alt: Outdoor tables under a tent and string lights on Stone Street, with lit restaurant fronts on both sides
-    caption: Stone Street at night, with tables set out under a tent and string lights
-    author: spurekar
-    license: CC BY 2.0
+    height: 960
+    alt: Long wooden tables and benches set out on Stone Street in the Financial District, under restaurant awnings
+    caption: Tables set out on Stone Street on a June morning
+    author: Jim.henderson
+    license: CC0
     cropped: false
 ---
 
@@ -87,7 +87,7 @@ At a food hall, they can arrive halfway through dinner and order their own food.
 
 At [Adrienne's](https://www.adriennespizzabar.com/adriennes-pizzabar), splitting a square pie eight ways is easy. Splitting the bill can be harder. Decide which pies you're sharing before anyone adds a salad or a round of drinks.
 
-![](stone-street-tables-evening-lights.jpg)
+![](stone-street-outdoor-tables-financial-district.jpg)
 
 ## What do you ask when you call for eight?
 

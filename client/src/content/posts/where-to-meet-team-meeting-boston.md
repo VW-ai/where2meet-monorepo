@@ -12,18 +12,18 @@ town: null
 published_at: 2026-10-29
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJx8GFy6Vw44kRergekFm8chY
-    label: CIC Cambridge @ 1 Broadway
-    note: Get off the Red Line at Kendall and walk a minute to a room at 1 Broadway. Outside guests can book online.
   - place_id: ChIJD3T6YVF344kRkrY4ucFa7b8
     label: Workbar Central Square, Cambridge
     note: For Cambridgeport colleagues, try the fifth floor on Bishop Allen Drive. The Central stop is about a minute away.
-  - place_id: ChIJ6UhsjeB344kROWa7hfw8sDw
-    label: Workbar Harvard Square
-    note: Consider Church Street for a team scattered along the bus routes into Harvard. Ask for an hourly booking.
   - place_id: ChIJiXwp02R544kR5zLACNtwin0
     label: The Village Works
     note: Save a Jamaica Plain team the ride downtown. Rooms on Centre Street fit four, five or ten.
+  - place_id: ChIJx8GFy6Vw44kRergekFm8chY
+    label: CIC Cambridge @ 1 Broadway
+    note: Get off the Red Line at Kendall and walk a minute to a room at 1 Broadway. Outside guests can book online.
+  - place_id: ChIJ6UhsjeB344kROWa7hfw8sDw
+    label: Workbar Harvard Square
+    note: Consider Church Street for a team scattered along the bus routes into Harvard. Ask for an hourly booking.
   - place_id: ChIJ20RxQ5lx44kRwZawAewGJnE
     label: societyM Meeting Rooms Boston North Station
     note: Check Causeway Street for an evening session or weekend work. North Station is about a minute away.

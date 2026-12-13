@@ -15,6 +15,12 @@ places:
   - place_id: ChIJmxlF1FNewokRpCNcaaavPWQ
     label: SPIN New York Flatiron
     note: Pair friends who have never met for doubles on East 23rd. The 6 train stops about a minute away.
+  - place_id: ChIJlSsnN_NZwokRD4CVvN0DPYE
+    label: RH Rooftop Restaurant at RH New York
+    note: Take the morning people to Ninth Avenue for a weekend brunch. Reserve ahead for the rooftop.
+  - place_id: ChIJG2u13VZYwokRpDUVLE-tg-g
+    label: The Gazillion Bubble Show
+    note: A show on West 50th gives a child's party a clear finish time. Look for adjacent seats before buying tickets.
   - place_id: ChIJSZr2ZqNZwokRN89ggdSWGiQ
     label: Slate
     note: Reserve pool tables on West 21st if the guest list includes people arriving straight from the F or M.
@@ -27,15 +33,9 @@ places:
   - place_id: ChIJtcPJYqtZwokRiiFBAJz8krQ
     label: The Skylark - Rooftop Bar
     note: Save a weeknight for a toast thirty floors up. A short walk from Times Square suits the theater crowd.
-  - place_id: ChIJlSsnN_NZwokRD4CVvN0DPYE
-    label: RH Rooftop Restaurant at RH New York
-    note: Take the morning people to Ninth Avenue for a weekend brunch. Reserve ahead for the rooftop.
   - place_id: ChIJmamBZtVZwokR6phs86DKbP0
     label: Color Factory NYC
     note: Book the same entry slot for everyone on Spring Street. Check the route from Houston Street for the youngest walkers.
-  - place_id: ChIJG2u13VZYwokRpDUVLE-tg-g
-    label: The Gazillion Bubble Show
-    note: A show on West 50th gives a child's party a clear finish time. Look for adjacent seats before buying tickets.
 images:
   - file_name: rh-new-york-rooftop-meatpacking-district.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/RH_New_York_%2855380999019%29.jpg/1280px-RH_New_York_%2855380999019%29.jpg

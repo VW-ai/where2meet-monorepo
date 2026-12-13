@@ -12,18 +12,18 @@ town: downtown
 published_at: 2026-11-21
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJQd2i-PPHwoARPFWfgouuACA
-    label: CENTRL Office Downtown Los Angeles
-    note: Ask for a screen and a whiteboard on the eighth floor. Rooms range from four to twenty seats.
-  - place_id: ChIJmRr_HrTHwoARjigvltPYgzo
-    label: Sheraton Grand Los Angeles
-    note: For a company gathering near 7th Street, get a quote from the hotel that includes the equipment.
   - place_id: ChIJyUY-akTGwoARL9Tyux-Vpb0
     label: Traxx Restaurant
     note: A table inside Union Station saves visitors a second trip. Give them the Alameda Street entrance as a landmark.
+  - place_id: ChIJQd2i-PPHwoARPFWfgouuACA
+    label: CENTRL Office Downtown Los Angeles
+    note: Ask for a screen and a whiteboard on the eighth floor. Rooms range from four to twenty seats.
   - place_id: ChIJd9NcMVvGwoARpVcjtJfZBQo
     label: Philippe The Original
     note: Get an early start over sandwiches near the station. A few people can find seats more easily than a whole department.
+  - place_id: ChIJmRr_HrTHwoARjigvltPYgzo
+    label: Sheraton Grand Los Angeles
+    note: For a company gathering near 7th Street, get a quote from the hotel that includes the equipment.
   - place_id: ChIJq0IHewzHwoARYMG4rYVPFlY
     label: BADMAASH Downtown LA
     note: Plan a weekday lunch on West Second Street near Historic Broadway. Book ahead for a bigger group.

@@ -12,6 +12,15 @@ town: back-bay
 published_at: 2026-11-04
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJbxuswgR644kRlRCoQxZTZws
+    label: Deuxave
+    note: Email the events team when you reach thirteen guests. Going past twenty can mean buying out part of the restaurant.
+  - place_id: ChIJ8XZQ9A5644kR-8i3134hx2I
+    label: Atlantic Fish Company
+    note: Try the Board Room for twenty-two seafood lovers or request the larger dining room for thirty.
+  - place_id: ChIJN_AW9wt644kRqBK2oztOokI
+    label: Buttermilk & Bourbon - Back Bay
+    note: Choose a partly private space for twenty, thirty or forty. This is worth pricing before the steakhouses.
   - place_id: ChIJLeKcZ3N644kRfM2CTS_nHEU
     label: Grill 23 & Bar
     note: Compare eight private suites for a guest list anywhere from ten to 140. Budget for a high-end steakhouse meal.
@@ -21,15 +30,6 @@ places:
   - place_id: ChIJEVvPZnR644kR1UrjRf9rpEM
     label: Davio's Northern Italian Steakhouse
     note: Two rooms that seat twenty to forty apiece give a growing party options near Arlington. Confirm the combined layout.
-  - place_id: ChIJ8XZQ9A5644kR-8i3134hx2I
-    label: Atlantic Fish Company
-    note: Try the Board Room for twenty-two seafood lovers or request the larger dining room for thirty.
-  - place_id: ChIJbxuswgR644kRlRCoQxZTZws
-    label: Deuxave
-    note: Email the events team when you reach thirteen guests. Going past twenty can mean buying out part of the restaurant.
-  - place_id: ChIJN_AW9wt644kRqBK2oztOokI
-    label: Buttermilk & Bourbon - Back Bay
-    note: Choose a partly private space for twenty, thirty or forty. This is worth pricing before the steakhouses.
   - place_id: ChIJx3HrOXR644kRX-ITHrA0ulQ
     label: M.J. O'Connor's
     note: The Fireplace room seats thirty. For forty to fifty at dinner, ask about the Park Dining room.

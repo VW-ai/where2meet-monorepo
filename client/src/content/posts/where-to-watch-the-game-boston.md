@@ -18,6 +18,9 @@ places:
   - place_id: ChIJFQH4Xo9w44kRi5sA32OImzw
     label: The Point Boston
     note: Ask the Hanover Street team about group reservations for a big game. Haymarket is about three minutes away.
+  - place_id: ChIJEb5_VTBx44kRwkSBAbxDeX0
+    label: F1 Arcade Boston
+    note: Take Formula 1 fans to the Seaport for a Grand Prix. Ask what the viewing ticket includes before adding simulator time.
   - place_id: ChIJgz6vE4Zw44kRvFoXyLuI79I
     label: J.J. Donovan's Tavern
     note: Keep the party small for a walk-in pint near State. Ask for a view of your game before settling in.
@@ -30,9 +33,6 @@ places:
   - place_id: ChIJlfVH9nh644kRKtVuvugQAP4
     label: Corner Pub
     note: Send a party request for a larger crowd near South Station. Confirm closing time for a Sunday night game.
-  - place_id: ChIJEb5_VTBx44kRwkSBAbxDeX0
-    label: F1 Arcade Boston
-    note: Take Formula 1 fans to the Seaport for a Grand Prix. Ask what the viewing ticket includes before adding simulator time.
 images:
   - file_name: td-garden-arena-north-station-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/TD_Garden_2013.jpg/1280px-TD_Garden_2013.jpg

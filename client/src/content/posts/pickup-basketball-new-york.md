@@ -12,12 +12,18 @@ town: null
 published_at: 2026-10-16
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJK4_iLYD2wokRE9yKY_Rub-c
-    label: Holcombe Rucker Park
-    note: For a game uptown, send the station and the line. The D stops at 155 St by Harlem River Drive, about a 4-minute walk from Rucker.
   - place_id: ChIJr9PT25NZwokRRMHXYq4iWok
     label: West 4th Street Courts
     note: Try the Cage if you want to join a game. Look for the tall fence at Sixth Avenue and West 3rd Street, about a 2-minute walk from W 4 St.
+  - place_id: ChIJ7Tv68jhawokR9bWS2N7TXS4
+    label: Brooklyn Bridge Park Basketball Courts
+    note: Two of the five courts on Pier 2 have a roof. Allow about 16 minutes on foot from High St on the A or C, or 18 from Clark St on the 2 or 3.
+  - place_id: ChIJo0Ga5h1awokRPEzUjBfVPSE
+    label: Basketball Court at Harrison St
+    note: Bring the ball to the river if someone is riding down the Hudson River Greenway. From Franklin St on the 1, the walk takes about 9 minutes.
+  - place_id: ChIJK4_iLYD2wokRE9yKY_Rub-c
+    label: Holcombe Rucker Park
+    note: For a game uptown, send the station and the line. The D stops at 155 St by Harlem River Drive, about a 4-minute walk from Rucker.
   - place_id: ChIJvYB48YdZwokRaj_P5aPWYqY
     label: Grand Street Basketball Courts
     note: Put these courts on your list if a friend is coming straight down on the D. The walk from Grand St to the south end of Sara D. Roosevelt Park takes about 2 minutes.
@@ -27,21 +33,15 @@ places:
   - place_id: ChIJqZXApHdZwokRgC_HFQxOxsQ
     label: Tompkins Square Park Basketball Courts
     note: Coming from Williamsburg or Bushwick? Take the L to 1 Av and allow about 8 minutes on foot to the courts inside the park.
-  - place_id: ChIJo0Ga5h1awokRPEzUjBfVPSE
-    label: Basketball Court at Harrison St
-    note: Bring the ball to the river if someone is riding down the Hudson River Greenway. From Franklin St on the 1, the walk takes about 9 minutes.
-  - place_id: ChIJ7Tv68jhawokR9bWS2N7TXS4
-    label: Brooklyn Bridge Park Basketball Courts
-    note: Two of the five courts on Pier 2 have a roof. Allow about 16 minutes on foot from High St on the A or C, or 18 from Clark St on the 2 or 3.
 images:
-  - file_name: holcombe-rucker-park-basketball-court-harlem.jpg
-    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rucker_Park.jpg/1280px-Rucker_Park.jpg
-    page_url: https://commons.wikimedia.org/wiki/File:Rucker_Park.jpg
+  - file_name: lower-east-side-playground-basketball-courts-east-village.jpg
+    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Empty_Courts_%2851185060136%29.jpg/1280px-Empty_Courts_%2851185060136%29.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Empty_Courts_(51185060136).jpg
     width: 1280
     height: 960
-    alt: The outdoor basketball court at Holcombe Rucker Park in Harlem, with bleachers and apartment towers behind it
-    caption: The basketball court at Holcombe Rucker Park in Harlem in 2008
-    author: Stefano Brivio
+    alt: Empty outdoor pickup basketball courts with graffiti murals on the wall at the Lower East Side Playground in the East Village
+    caption: Basketball courts at the Lower East Side Playground on East 12th Street
+    author: Eden, Janine and Jim
     license: CC BY 2.0
     cropped: false
   - file_name: pier-25-hudson-river-park-tribeca-skyline.jpg
@@ -54,14 +54,14 @@ images:
     author: Qtaa
     license: CC BY 4.0
     cropped: false
-  - file_name: lower-east-side-playground-basketball-courts-east-village.jpg
-    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Empty_Courts_%2851185060136%29.jpg/1280px-Empty_Courts_%2851185060136%29.jpg
-    page_url: https://commons.wikimedia.org/wiki/File:Empty_Courts_(51185060136).jpg
+  - file_name: holcombe-rucker-park-basketball-court-harlem.jpg
+    source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rucker_Park.jpg/1280px-Rucker_Park.jpg
+    page_url: https://commons.wikimedia.org/wiki/File:Rucker_Park.jpg
     width: 1280
     height: 960
-    alt: Empty outdoor pickup basketball courts with graffiti murals on the wall at the Lower East Side Playground in the East Village
-    caption: Basketball courts at the Lower East Side Playground on East 12th Street
-    author: Eden, Janine and Jim
+    alt: The outdoor basketball court at Holcombe Rucker Park in Harlem, with bleachers and apartment towers behind it
+    caption: The basketball court at Holcombe Rucker Park in Harlem in 2008
+    author: Stefano Brivio
     license: CC BY 2.0
     cropped: false
   - file_name: tompkins-square-park-snow-east-village.jpg
@@ -94,7 +94,7 @@ Take 155 St. The [D](https://www.mta.info/maps/subway-line-maps/d-line) lets you
 
 For Rucker, send the park pin. The person with the ball can go straight to the court.
 
-![](lower-east-side-playground-basketball-courts-east-village.jpg)
+![](holcombe-rucker-park-basketball-court-harlem.jpg)
 
 ## What if you get there and both baskets are taken?
 

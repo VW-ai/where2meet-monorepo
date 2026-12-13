@@ -15,24 +15,24 @@ places:
   - place_id: ChIJ3wsoxKFZwokRRg8OvEjE0bc
     label: Irving Farm Coffee
     note: For coffee before five, leave about eight minutes to walk from the subway to Irving Place.
+  - place_id: ChIJxTHke6JZwokRCLWVd99eDBw
+    label: Union Square Cafe
+    note: Put a proper dinner on the calendar for East 19th. Take a look at the prices before suggesting it.
+  - place_id: ChIJN40c3qFZwokRXMy2Eb1vKj8
+    label: Dear Irving Gramercy
+    note: Reserve an evening on Irving Place when you want to know exactly where the night begins.
   - place_id: ChIJM77SlaFZwokRUdDxtDv9560
     label: Daily Provisions - Union Square
     note: Share a bite on East 19th without planning ahead. Walk over together and see how the line looks.
   - place_id: ChIJw-9BIqJZwokRJHawGH7Y_kc
     label: Old Town Bar
     note: An unplanned drink on East 18th works well if you have time to wait for a seat.
-  - place_id: ChIJN40c3qFZwokRXMy2Eb1vKj8
-    label: Dear Irving Gramercy
-    note: Reserve an evening on Irving Place when you want to know exactly where the night begins.
   - place_id: ChIJp-sFzaJZwokRdyaZMsu_DkU
     label: Raines Law Room Chelsea
     note: Taking the F or M? A five-minute walk from 14th Street gets you to cocktails on the west side.
   - place_id: ChIJIQntspT8ZUARP3MLeK4a1vA
     label: Pete's Tavern
     note: Try the corner of Irving Place and East 18th for a late table. Check last orders if you're hungry.
-  - place_id: ChIJxTHke6JZwokRCLWVd99eDBw
-    label: Union Square Cafe
-    note: Put a proper dinner on the calendar for East 19th. Take a look at the prices before suggesting it.
   - place_id: ChIJvSQIgqFZwokRFYQbJdzceSs
     label: Gramercy Tavern
     note: An anniversary on East 20th deserves a little advance planning. Agree on a budget and reserve together.

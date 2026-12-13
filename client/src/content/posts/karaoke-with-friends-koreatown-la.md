@@ -12,27 +12,27 @@ town: koreatown
 published_at: 2026-11-26
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJsy-fHYS4woARAZJOUb-wZEE
-    label: Rosen Karaoke
-    note: Book a private room big enough for the whole birthday crowd. Allow eleven minutes on foot from Wilshire/Western.
   - place_id: ChIJy5bAtpy4woAR1CmisQe8Td4
     label: Feel Karaoke
     note: Look here for Korean and English songs in the same room. Tell latecomers to head upstairs at Harvard and Sixth.
+  - place_id: ChIJzW2xj33HwoARTsQxe1w7UfQ
+    label: Cafe Brass Monkey
+    note: Hand the microphone to a friend who likes a crowd. An early weekend opening leaves room for dinner afterward.
+  - place_id: ChIJd_5Chn3HwoARnNDNIPKtpQs
+    label: The Venue
+    note: Have dinner downstairs on Wilshire and stay to sing. Check the room booking separately from the table.
+  - place_id: ChIJsy-fHYS4woARAZJOUb-wZEE
+    label: Rosen Karaoke
+    note: Book a private room big enough for the whole birthday crowd. Allow eleven minutes on foot from Wilshire/Western.
   - place_id: ChIJ55wg-QjHwoAR1ypPlCu1fvM
     label: Gaam Karaoke
     note: A short walk from Wilshire/Vermont brings B Line riders to Korean pub food and a round of songs.
   - place_id: ChIJIaFl64K4woARfY6BevmwIQg
     label: Break Room 86
     note: Save this one for a late Thursday, Friday or Saturday. The walk from Wilshire/Normandie takes about two minutes.
-  - place_id: ChIJd_5Chn3HwoARnNDNIPKtpQs
-    label: The Venue
-    note: Have dinner downstairs on Wilshire and stay to sing. Check the room booking separately from the table.
   - place_id: ChIJRfL4Qn3HwoARxcZk6qgHaLQ
     label: Recital Karaoke
     note: Eat elsewhere first, then aim for an eight o'clock start on Sixth Street. Reserve ahead on Saturday.
-  - place_id: ChIJzW2xj33HwoARTsQxe1w7UfQ
-    label: Cafe Brass Monkey
-    note: Hand the microphone to a friend who likes a crowd. An early weekend opening leaves room for dinner afterward.
 images:
   - file_name: wiltern-theatre-wilshire-western-koreatown.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/The_corner_of_Western_and_Wilshire_Aves_%E2%80%93_L._A._%28zoom%29.jpg/1280px-The_corner_of_Western_and_Wilshire_Aves_%E2%80%93_L._A._%28zoom%29.jpg

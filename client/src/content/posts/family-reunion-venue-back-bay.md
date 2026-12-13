@@ -15,21 +15,21 @@ places:
   - place_id: ChIJ1bbD43R644kR5ZwXEJHXZaM
     label: Parish Cafe & Bar
     note: For a smaller family lunch, start a minute from Arlington on foot. Ask about the children's menu and step-free entrance.
+  - place_id: ChIJ2X25uw9644kRGG8gByNprGU
+    label: Back Bay Social
+    note: A children's menu helps with a mixed-age gathering. Ask the events team for seating with room to maneuver between tables.
+  - place_id: ChIJ99tZ9Ax644kRF96OnpZdQY8
+    label: Fairmont Copley Plaza, Boston
+    note: Let relatives stay in the building where they'll eat. Copley and Back Bay stations are both a few minutes away on foot.
   - place_id: ChIJzR2kK3V644kRDKMMzrsZ6v8
     label: The College Club of Boston
     note: Consider a house gathering if the guests are all adults. Ask about the twelve overnight rooms and who can reserve event space.
   - place_id: ChIJMU7XDK5744kRpfx70sxEFEI
     label: Rochambeau
     note: Try a private room for an evening with the grown-ups. Check the menu and minimum spend before asking households to commit.
-  - place_id: ChIJ2X25uw9644kRGG8gByNprGU
-    label: Back Bay Social
-    note: A children's menu helps with a mixed-age gathering. Ask the events team for seating with room to maneuver between tables.
   - place_id: ChIJXw7lPMV744kRWzcOcJP8pWI
     label: 'The Tower: A Longwood Venue'
     note: For a reunion with several activities, ask which floors you'll use and how everyone can get between them.
-  - place_id: ChIJ99tZ9Ax644kRF96OnpZdQY8
-    label: Fairmont Copley Plaza, Boston
-    note: Let relatives stay in the building where they'll eat. Copley and Back Bay stations are both a few minutes away on foot.
   - place_id: ChIJbX90TQx644kRGaWFkn19mH0
     label: The Westin Copley Place, Boston
     note: Start here for a crowd over 200. Ask for a room diagram that includes a quieter area for anyone taking a break.

@@ -15,12 +15,15 @@ places:
   - place_id: ChIJUZ2BqIFw44kRShjLhpPs2eo
     label: Trade
     note: Four minutes from South Station, a Greek dinner here leaves a little more room for dessert. Avoid Sundays and Mondays.
-  - place_id: ChIJKcyMPZl744kRCAbNX1U6xEo
-    label: Stillwater
-    note: An early table works well for a weekday train. Allow five minutes on foot to South Station before finding your platform.
+  - place_id: ChIJo1pnLoxw44kR4mg6iWO-h94
+    label: Filippo Ristorante & Bar
+    note: Settle in for Italian food near the northbound trains. Pick an earlier hour on Sunday when dinner ends sooner.
   - place_id: ChIJHT_dpINw44kRJHjZbHPZFVE
     label: The Merchant Kitchen & Drinks
     note: Meet just a minute from Downtown Crossing. South Station riders should leave about nine minutes for the walk.
+  - place_id: ChIJKcyMPZl744kRCAbNX1U6xEo
+    label: Stillwater
+    note: An early table works well for a weekday train. Allow five minutes on foot to South Station before finding your platform.
   - place_id: ChIJQYBdkoNw44kRLu3c6_WE5Fg
     label: Elephant & Castle
     note: State station is two minutes away for Blue and Orange Line riders. Ask how late dinner orders run.
@@ -30,9 +33,6 @@ places:
   - place_id: ChIJm54kN5Bw44kRGGUdKBuyjDk
     label: Causeway Boston
     note: Give the Lowell or Haverhill crowd a break with a table roughly three minutes from North Station.
-  - place_id: ChIJo1pnLoxw44kR4mg6iWO-h94
-    label: Filippo Ristorante & Bar
-    note: Settle in for Italian food near the northbound trains. Pick an earlier hour on Sunday when dinner ends sooner.
 images:
   - file_name: south-station-headhouse-night-atlantic-avenue.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/South_Station_headhouse_at_night%2C_January_2017_%28Unsplash_xKQIz_5XjY%29.jpg/1280px-South_Station_headhouse_at_night%2C_January_2017_%28Unsplash_xKQIz_5XjY%29.jpg

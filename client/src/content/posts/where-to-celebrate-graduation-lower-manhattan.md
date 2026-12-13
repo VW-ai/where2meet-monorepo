@@ -12,24 +12,24 @@ town: lower-manhattan
 published_at: 2026-10-17
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJTWkuhfVZwokRS_go-fdp7Vs
-    label: Locanda Verde Tribeca
-    note: Treat the family to a generous breakfast the next morning. Ask about private dining inside the Greenwich Hotel.
   - place_id: ChIJW36sYEpZwokRS9MbIsZ_Hnk
     label: Paros Tribeca
     note: Young cousins have a short walk to this Greek lunch on West Broadway. Preview the menu with whoever is paying.
+  - place_id: ChIJo9uywzxawokR0qaNwBPTfY8
+    label: Il Brigante
+    note: A table on Front Street may bring the bill down for a large family. Ask about sitting outside.
+  - place_id: ChIJQV4litZbwokRPc2qPtWjFsw
+    label: Skinos
+    note: Inquire about a private family lunch near the World Trade Center. Allow roughly six minutes from WTC Cortlandt.
+  - place_id: ChIJTWkuhfVZwokRS_go-fdp7Vs
+    label: Locanda Verde Tribeca
+    note: Treat the family to a generous breakfast the next morning. Ask about private dining inside the Greenwich Hotel.
   - place_id: ChIJbZWna-NZwokRlEJVbtLTLgI
     label: Osteria Carlina Tribeca
     note: Plan a weekday dinner with parents just steps from Franklin Street. Leave Sunday off the list.
   - place_id: ChIJf6YdRR5awokRsb84CtJHw6w
     label: Muse Paintbar - Tribeca
     note: Book a few easels on Greenwich Street if the graduate would enjoy making something with friends.
-  - place_id: ChIJQV4litZbwokRPc2qPtWjFsw
-    label: Skinos
-    note: Inquire about a private family lunch near the World Trade Center. Allow roughly six minutes from WTC Cortlandt.
-  - place_id: ChIJo9uywzxawokR0qaNwBPTfY8
-    label: Il Brigante
-    note: A table on Front Street may bring the bill down for a large family. Ask about sitting outside.
   - place_id: ChIJB7hsPRZawokRT_0UkYOFFMk
     label: Highwater Rooftop
     note: Save a reunion with classmates on Water Street for Tuesday through Saturday. Check the private room for a larger party.

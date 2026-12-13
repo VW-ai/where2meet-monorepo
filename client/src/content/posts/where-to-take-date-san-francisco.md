@@ -12,12 +12,6 @@ town: null
 published_at: 2026-11-19
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJaZ68K5CAhYARBLiNrwnNReA
-    label: Bourbon & Branch
-    note: Book a table on Jones Street and read the arrival instructions together. Allow nine minutes from Powell.
-  - place_id: ChIJZYKHDZiAhYARXV0sNJgKAi8
-    label: Smuggler's Cove
-    note: Try a spontaneous drink on Gough Street if you have time for a line. Van Ness is about thirteen minutes away.
   - place_id: ChIJxZMBuHV_j4ARK1fO7KSqyOE
     label: Bottega
     note: For a later dinner, walk over to Valencia from 24th Street Mission. Check the kitchen's last seating before you leave.
@@ -27,6 +21,12 @@ places:
   - place_id: ChIJeSJHoI-AhYARzRXXNKquDMg
     label: Cityscape
     note: Look out over downtown from O'Farrell Street. Reserve a time that leaves a little daylight for the view.
+  - place_id: ChIJaZ68K5CAhYARBLiNrwnNReA
+    label: Bourbon & Branch
+    note: Book a table on Jones Street and read the arrival instructions together. Allow nine minutes from Powell.
+  - place_id: ChIJZYKHDZiAhYARXV0sNJgKAi8
+    label: Smuggler's Cove
+    note: Try a spontaneous drink on Gough Street if you have time for a line. Van Ness is about thirteen minutes away.
   - place_id: ChIJZZ_cOYaAhYARnyfbDrAkvJ8
     label: The View Lounge
     note: A seat by the tall windows in the Marriott Marquis makes an occasion of one drink. Check prices together.

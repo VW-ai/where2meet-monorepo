@@ -15,6 +15,9 @@ places:
   - place_id: ChIJU_ibQgx644kRc6zBW_5d1Lk
     label: Boston Public Library
     note: Bring a chapter to finish at the long tables in Bates Hall. Keep the conversation for a break afterward.
+  - place_id: ChIJBwSVgYNw44kRDG1TtmfpVXM
+    label: Ogawa Coffee
+    note: Schedule a morning review near State while everyone still has energy. Set a different meeting place on Monday.
   - place_id: ChIJgdUiJQx644kRg9EJyK2Rooo
     label: Newsfeed Café
     note: Take the questions you saved up while reading to a table inside the library. Check afternoon service before starting.
@@ -30,9 +33,6 @@ places:
   - place_id: ChIJYSgDQQBx44kRA8ntPKRbfYE
     label: BON! Specialty Coffee
     note: An easy walk from Park Street helps friends on two different lines. Come early for a better choice of seats.
-  - place_id: ChIJBwSVgYNw44kRDG1TtmfpVXM
-    label: Ogawa Coffee
-    note: Schedule a morning review near State while everyone still has energy. Set a different meeting place on Monday.
 images:
   - file_name: bates-hall-reading-room-boston-public-library.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Reading_room_-_Boston_Public_Library%2C_McKim_Building_-_DSC09268.JPG/1280px-Reading_room_-_Boston_Public_Library%2C_McKim_Building_-_DSC09268.JPG

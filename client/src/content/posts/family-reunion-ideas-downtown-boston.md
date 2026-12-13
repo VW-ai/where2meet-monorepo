@@ -12,21 +12,21 @@ town: downtown
 published_at: 2026-11-16
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJjbhQv4dw44kReJ25Ysa0tho
+    label: Legal Sea Foods - Long Wharf
+    note: Reserve lunch here if the grandparents are meeting you after the aquarium. The two stops are about two minutes apart on foot.
+  - place_id: ChIJhdC_YH1w44kRSX0V1oo9pt0
+    label: New England Aquarium
+    note: Let the youngest cousins choose a favorite animal to show everyone. Check ticket times before you promise a morning on Central Wharf.
+  - place_id: ChIJj_zwcYhw44kRnACtdwYYGDI
+    label: Christopher Columbus Waterfront Park
+    note: Leave a little unclaimed time for the playground. Aquarium station is about two minutes away for anyone heading home early.
   - place_id: ChIJpyiwa4Zw44kRBQSGWKv4wgA
     label: Faneuil Hall Marketplace
     note: Split up for lunch if everyone wants something different. Pick a specific doorway and a time to meet after the food runs.
   - place_id: ChIJMVYI84Vw44kRKNGrFHLCsVc
     label: Union Oyster House
     note: Seat the family for a long meal on Union Street. From Haymarket, allow about four minutes on foot before your reservation.
-  - place_id: ChIJhdC_YH1w44kRSX0V1oo9pt0
-    label: New England Aquarium
-    note: Let the youngest cousins choose a favorite animal to show everyone. Check ticket times before you promise a morning on Central Wharf.
-  - place_id: ChIJjbhQv4dw44kReJ25Ysa0tho
-    label: Legal Sea Foods - Long Wharf
-    note: Reserve lunch here if the grandparents are meeting you after the aquarium. The two stops are about two minutes apart on foot.
-  - place_id: ChIJj_zwcYhw44kRnACtdwYYGDI
-    label: Christopher Columbus Waterfront Park
-    note: Leave a little unclaimed time for the playground. Aquarium station is about two minutes away for anyone heading home early.
   - place_id: ChIJFUWFZ4Zw44kR0RI3sWVFTnE
     label: Bostonia Public House
     note: A weekend brunch near State gives late risers and early trains a common destination. Confirm the seating time for children.

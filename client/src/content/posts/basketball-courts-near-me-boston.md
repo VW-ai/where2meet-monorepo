@@ -12,21 +12,21 @@ town: null
 published_at: 2026-11-03
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJySri7YB544kRU8ru4RcRpFI
+    label: Jackson Square Playground
+    note: A one-minute walk from Jackson Square station saves you a long warm-up with a gym bag. Good for a quick Orange Line game.
   - place_id: ChIJYZCJ4l1w44kRJepl5BZnZpQ
     label: LoPresti Park
     note: Bring a ball on the Blue Line and get off at Maverick. The waterfront courts are about five minutes away on foot.
+  - place_id: ChIJv3UiyxB544kRhRkIK-EqPNY
+    label: Mission Hill Playground
+    note: Bring the E branch and Orange Line players here for full court. Allow about eight minutes from Brigham Circle on foot.
   - place_id: ChIJq--ZqNhx44kRFxxydzXZGyE
     label: Langone Park Basketball Court
     note: Ten coming through North Station? Allow a 12-minute walk to the single court and a little time to wait your turn.
   - place_id: ChIJP-BpOulw44kR7VK02NQBV2E
     label: Edwards Playground
     note: For a Charlestown game, meet by the basketball hoop. This playground also has a street hockey rink that can confuse a new arrival.
-  - place_id: ChIJySri7YB544kRU8ru4RcRpFI
-    label: Jackson Square Playground
-    note: A one-minute walk from Jackson Square station saves you a long warm-up with a gym bag. Good for a quick Orange Line game.
-  - place_id: ChIJv3UiyxB544kRhRkIK-EqPNY
-    label: Mission Hill Playground
-    note: Bring the E branch and Orange Line players here for full court. Allow about eight minutes from Brigham Circle on foot.
   - place_id: ChIJ72v2YkZ744kRGh5K-Qa0tJE
     label: Joe Moakley Park Basketball Courts
     note: Red Line riders coming from Quincy can walk from Andrew in about ten minutes. Name the basketball courts when you send the pin.

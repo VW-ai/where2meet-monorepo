@@ -12,9 +12,15 @@ town: west-loop
 published_at: 2026-11-26
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJocgPPdAsDogRw7G2LZnxz-I
+    label: Beatrix
+    note: Book the table that brings the morning and evening crowds together. Morgan is about five minutes away.
   - place_id: ChIJ6ZFu2tosDogRPqdBeBkX6IU
     label: Sawada Coffee
     note: Give the early risers a place to get coffee. From Morgan the walk takes about seven minutes.
+  - place_id: ChIJs3TzE9AsDogRBxcP9xfz7h8
+    label: Emporium Arcade Bar
+    note: A handful of arcade games keeps someone arriving early busy. Try it after noon on the weekend.
   - place_id: ChIJkeTIjdwsDogR7ltfbuZpU-M
     label: Bartelme (Mary) Park
     note: Take a dog for a walk while everyone wakes up. Choose a corner of the park where latecomers can find you.
@@ -24,15 +30,9 @@ places:
   - place_id: ChIJ1SgOPdAsDogRSDKlM1oEOnY
     label: Punch Bowl Social
     note: For a lively afternoon, ask about bowling, karaoke or bocce with your table. Check age limits before booking.
-  - place_id: ChIJs3TzE9AsDogRBxcP9xfz7h8
-    label: Emporium Arcade Bar
-    note: A handful of arcade games keeps someone arriving early busy. Try it after noon on the weekend.
   - place_id: ChIJgwIq-pAtDogRYRwi-mN7-NA
     label: Recess
     note: Stretch a warm afternoon over a board game on the patio. Allow about nine minutes heading north from Morgan.
-  - place_id: ChIJocgPPdAsDogRw7G2LZnxz-I
-    label: Beatrix
-    note: Book the table that brings the morning and evening crowds together. Morgan is about five minutes away.
 images:
   - file_name: sawada-coffee-counter-green-street-west-loop.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sawada_Coffee%2C_West_Loop%2C_Chicago_%2846963747835%29.jpg/1280px-Sawada_Coffee%2C_West_Loop%2C_Chicago_%2846963747835%29.jpg

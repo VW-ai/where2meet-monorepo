@@ -15,18 +15,18 @@ places:
   - place_id: ChIJ2X25uw9644kRGG8gByNprGU
     label: Back Bay Social
     note: Suggest a drink on Boylston. If you both want dinner, the menu is already there.
-  - place_id: ChIJXZsSDcB744kRVeMqthyiy_8
-    label: Moon Bar
-    note: Coming from different train lines? Allow about four minutes from Arlington or ten from Back Bay. Skip Sunday and Monday.
-  - place_id: ChIJE_jtwb5744kRNp44sW_NGyA
-    label: Stratus
-    note: A view from the 51st floor comes with an admission charge. Check the ticket price together before you suggest cocktails.
   - place_id: ChIJ8duYVwB744kR2CGahmWzCLY
     label: Swingers Back Bay
     note: Break the ice over a bad putt. Copley is about five minutes away and the course takes Mondays off.
   - place_id: ChIJY4e0mw9644kRzVEy_IX2MvQ
     label: Eva
     note: An early dinner on Newbury leaves time to wander. Reserve well before the usual 9 p.m. weekday close.
+  - place_id: ChIJXZsSDcB744kRVeMqthyiy_8
+    label: Moon Bar
+    note: Coming from different train lines? Allow about four minutes from Arlington or ten from Back Bay. Skip Sunday and Monday.
+  - place_id: ChIJE_jtwb5744kRNp44sW_NGyA
+    label: Stratus
+    note: A view from the 51st floor comes with an admission charge. Check the ticket price together before you suggest cocktails.
   - place_id: ChIJcc9ktY9744kRxZjzlcChDeE
     label: Serafina Back Bay
     note: Walk up from Copley for Italian food. Monday service starts at five, so save the afternoon invitation for another day.

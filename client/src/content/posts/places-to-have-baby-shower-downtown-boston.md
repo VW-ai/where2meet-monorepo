@@ -15,6 +15,12 @@ places:
   - place_id: ChIJoZacmYRw44kRmJklXfYg654
     label: "Parker's Restaurant"
     note: An early table on School Street leaves plenty of morning for presents. Arrive from Park Street or Government Center.
+  - place_id: ChIJ8TZWfMBx44kRLc0vcq2UUSI
+    label: Silver Dove Afternoon Tea
+    note: Let tea service set the pace of the afternoon. Government Center station is a short walk from Tremont Street.
+  - place_id: ChIJwZ7YX51w44kRzyK2-tjEPg0
+    label: Artisan Bistro
+    note: Consider the hotel bistro for a Monday or after-work shower. Check the route from Boylston or Chinatown.
   - place_id: ChIJt8go3eFx44kRnKtiaUFZC1g
     label: Grana at The Langham, Boston
     note: Plan brunch at The Langham around the afternoon end of service. An eleven o'clock start leaves a comfortable margin.
@@ -24,15 +30,9 @@ places:
   - place_id: ChIJP-3hK-1x44kREO9jNXUioCo
     label: Folio
     note: Saturday afternoon inside the Athenaeum suits a smaller gathering. Ask about the large-party process before booking individual tables.
-  - place_id: ChIJ8TZWfMBx44kRLc0vcq2UUSI
-    label: Silver Dove Afternoon Tea
-    note: Let tea service set the pace of the afternoon. Government Center station is a short walk from Tremont Street.
   - place_id: ChIJFWVQXYNw44kRLfOaXuBwO5U
     label: "MAST'"
     note: A weekday lunch works for colleagues on Province Street. Weekend service starts later, in time for an early dinner.
-  - place_id: ChIJwZ7YX51w44kRzyK2-tjEPg0
-    label: Artisan Bistro
-    note: Consider the hotel bistro for a Monday or after-work shower. Check the route from Boylston or Chinatown.
 images:
   - file_name: omni-parker-house-school-street-entrance-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Omniparkerhouse.jpg/1280px-Omniparkerhouse.jpg

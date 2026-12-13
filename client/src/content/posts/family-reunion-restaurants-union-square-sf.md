@@ -15,24 +15,24 @@ places:
   - place_id: ChIJlW39lY6AhYAR-kYSJfvNY6A
     label: Sears Fine Food
     note: Let the first family up take charge of breakfast. It's about three minutes on foot from the Powell side of the square.
+  - place_id: ChIJVQHYG4uAhYARy5TU756NqIk
+    label: R & G Lounge
+    note: For a Cantonese dinner, ask how many can share one table. Get a serving suggestion for the dishes you'd like to pass around.
+  - place_id: ChIJdfXhM46AhYAREL50HHWg8ys
+    label: Tratto
+    note: Hold the goodbye breakfast here if everyone has an early start. Confirm the opening time for the day people check out.
   - place_id: ChIJ2QAWz4iAhYARhwcyOa3aaoQ
     label: The Rotunda
     note: Book a fourth-floor lunch on Stockton Street. Send the floor number along with the reservation so relatives can come straight up.
   - place_id: ChIJHT3R4oqAhYARLvyjGU7q9Y4
     label: City View Restaurant
     note: Try an early dim sum table with the cousins. Meet at Chinatown-Rose Pak station and walk over together.
-  - place_id: ChIJVQHYG4uAhYARy5TU756NqIk
-    label: R & G Lounge
-    note: For a Cantonese dinner, ask how many can share one table. Get a serving suggestion for the dishes you'd like to pass around.
   - place_id: ChIJe9MuVY-AhYARb8Su4vUOneY
     label: John's Grill
     note: A good last meal before BART for relatives who want steak or seafood. Allow three minutes on foot to Powell St.
   - place_id: ChIJ68_X-I6AhYARVIBz4k3uCNw
     label: Corzetti
     note: Look at the pasta prices before proposing a fixed menu. This Geary Street stop gives households a chance to order separately.
-  - place_id: ChIJdfXhM46AhYAREL50HHWg8ys
-    label: Tratto
-    note: Hold the goodbye breakfast here if everyone has an early start. Confirm the opening time for the day people check out.
 images:
   - file_name: johns-grill-dining-room-ellis-street-san-francisco.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/John%27s_Grill_interior.jpg/1280px-John%27s_Grill_interior.jpg

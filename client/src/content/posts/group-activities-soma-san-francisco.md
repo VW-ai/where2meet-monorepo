@@ -12,21 +12,21 @@ town: soma
 published_at: 2026-11-27
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJA0ybyX2AhYARbK3751clR14
-    label: SPIN San Francisco
-    note: Try Saturday ping pong after two, with food between games. Yerba Buena/Moscone is about five minutes away.
-  - place_id: ChIJF-erOKKBhYARuDf3MCEVBJw
-    label: Thriller Social Club
-    note: Two floors of games leave room to wander on a Friday night. Set a time to regroup before the train home.
   - place_id: ChIJ89UQqNd_j4ARKoqcRIR-dhs
     label: Lucky Strike San Francisco
     note: Meet Caltrain riders across from the ballpark. Reserve a weekend lane and allow four minutes on foot from the station.
-  - place_id: ChIJvaZto6GBhYARgCok3Tei3tg
-    label: Yerba Buena Bowling Center
-    note: An early Sunday game fits the shorter hours here. Check lane availability before everyone heads over from Moscone.
+  - place_id: ChIJA0ybyX2AhYARbK3751clR14
+    label: SPIN San Francisco
+    note: Try Saturday ping pong after two, with food between games. Yerba Buena/Moscone is about five minutes away.
   - place_id: ChIJgYC4rzeBhYARXLMKkmlB8T0
     label: Sandbox VR
     note: A minute from Powell Street, a VR session suits a small, punctual group. Confirm the player limit when you book.
+  - place_id: ChIJF-erOKKBhYARuDf3MCEVBJw
+    label: Thriller Social Club
+    note: Two floors of games leave room to wander on a Friday night. Set a time to regroup before the train home.
+  - place_id: ChIJvaZto6GBhYARgCok3Tei3tg
+    label: Yerba Buena Bowling Center
+    note: An early Sunday game fits the shorter hours here. Check lane availability before everyone heads over from Moscone.
   - place_id: ChIJj3WmKSZ-j4ARlsHcAwSVu0I
     label: BuzzWorks
     note: Check the day's opening time before promising pinball. On weekends, Saturday evening and Sunday morning are both possibilities.

@@ -12,21 +12,21 @@ town: null
 published_at: 2026-10-21
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJuw6oHVZZwokRzYyh9VP9irE
-    label: Stavros Niarchos Foundation Library (SNFL)
-    note: Try a long weekday session near Fifth Avenue. Teens can check the separate room rules before bringing a group.
   - place_id: ChIJicyj7JZZwokRagn5wfATxZ8
     label: Jefferson Market Library
     note: Read quietly together upstairs in the former courthouse. West Fourth Street puts several train lines within walking distance.
+  - place_id: ChIJK0FlVPNZwokR2waVBj-VHko
+    label: Ariston Coffee Bar
+    note: Meet near Union Square to share a laptop over coffee. Ask which tables are available for a longer stay.
+  - place_id: ChIJuw6oHVZZwokRzYyh9VP9irE
+    label: Stavros Niarchos Foundation Library (SNFL)
+    note: Try a long weekday session near Fifth Avenue. Teens can check the separate room rules before bringing a group.
   - place_id: ChIJZ-sbLypawokRCB0zWUxZeXc
     label: Seward Park Library
     note: For a group arriving on the F, look for the adult collection upstairs. Choose a day other than Sunday.
   - place_id: ChIJjW5AuIFZwokRdNPH7jFGigM
     label: Black Cat LES
     note: Keep a late review on Rivington Street in mind if you're prepared to pay for Wi-Fi. Download the notes first.
-  - place_id: ChIJK0FlVPNZwokR2waVBj-VHko
-    label: Ariston Coffee Bar
-    note: Meet near Union Square to share a laptop over coffee. Ask which tables are available for a longer stay.
   - place_id: ChIJ_abIqHtZwokRLWbw0G-lzu8
     label: Café-Flor / Bar 21
     note: Book an evening table on Eighth Avenue and check the laptop policy for the time you're considering.

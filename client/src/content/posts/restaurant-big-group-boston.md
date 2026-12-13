@@ -15,21 +15,21 @@ places:
   - place_id: ChIJuVlROXh644kRqUIF4W7-ZNo
     label: Peach Farm
     note: Order seafood for the center of the table on Tyler Street. Ask which dishes will stretch to a dozen people.
-  - place_id: ChIJv7k_M4lw44kRuVhaTg8i9UQ
-    label: La Famiglia Giorgio's Restaurant
-    note: Get an early table in the North End. Large Italian portions reward sharing and a little restraint on the first order.
+  - place_id: ChIJtSsNQLd544kRu-YMno6zDcI
+    label: Time Out Market Boston
+    note: Separate kitchens and payments help with a mixed budget. Plan to scout for seats before scattering to order.
   - place_id: ChIJlS678X5w44kRj4IogckkDYI
     label: Committee
     note: Let everyone choose a Greek meze to try. The walk from Courthouse takes about two minutes.
+  - place_id: ChIJv7k_M4lw44kRuVhaTg8i9UQ
+    label: La Famiglia Giorgio's Restaurant
+    note: Get an early table in the North End. Large Italian portions reward sharing and a little restraint on the first order.
   - place_id: ChIJxxfR6gx644kRoH80MYCbsCk
     label: Myers+Chang
     note: Spread a few copies of each dish along the table. The East Berkeley Street bus stop is near the door.
   - place_id: ChIJnZnSkMV544kRHx_QghKjMaE
     label: Korean Garden
     note: Cooking together gives a table of new friends something to talk about. Take the B branch to Harvard Avenue.
-  - place_id: ChIJtSsNQLd544kRu-YMno6zDcI
-    label: Time Out Market Boston
-    note: Separate kitchens and payments help with a mixed budget. Plan to scout for seats before scattering to order.
   - place_id: ChIJ_3Ksr2x344kRvwN5KyrNiMc
     label: Source Restaurants
     note: Pizza on Church Street works for a big Cambridge contingent. Meet about four minutes from Harvard station.

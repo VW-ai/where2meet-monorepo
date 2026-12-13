@@ -15,6 +15,12 @@ places:
   - place_id: ChIJS3HCSgNx44kRR5e2TK-zI2E
     label: Flight Club Boston
     note: A minute from Courthouse, darts gives people something to do while they wait for colleagues to arrive.
+  - place_id: ChIJXwQss4Rw44kRHit4Nd0i2Bk
+    label: Carrie Nation Cocktail Club
+    note: Start with lunch on Beacon Street for people due home by five. Park Street is about five minutes away.
+  - place_id: ChIJEU121HZx44kRCj6Kq9xcz5s
+    label: Prima Boston
+    note: Plan for a more expensive Italian meal in Charlestown. A weekend morning start is worth asking about.
   - place_id: ChIJdf0UqX9w44kRX6coI6Z8XpM
     label: Kings Dining & Entertainment
     note: Book lanes and food together. Check afternoon opening times if you're planning to let everyone out of work early.
@@ -27,12 +33,6 @@ places:
   - place_id: ChIJJVaXYH1w44kR8ToNTIv56Qs
     label: Central Wharf Co.
     note: A short walk from Aquarium works well for a midweek gathering. Aim for Wednesday or later in the week.
-  - place_id: ChIJXwQss4Rw44kRHit4Nd0i2Bk
-    label: Carrie Nation Cocktail Club
-    note: Start with lunch on Beacon Street for people due home by five. Park Street is about five minutes away.
-  - place_id: ChIJEU121HZx44kRCj6Kq9xcz5s
-    label: Prima Boston
-    note: Plan for a more expensive Italian meal in Charlestown. A weekend morning start is worth asking about.
   - place_id: ChIJ7xtdKop644kRuwVQK1AYbyg
     label: Capo Restaurant & Supper Club
     note: Gather South Boston friends for a weekend lunch near home. Allow about sixteen minutes on foot from Broadway.

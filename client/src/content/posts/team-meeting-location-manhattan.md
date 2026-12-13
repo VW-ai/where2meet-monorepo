@@ -12,6 +12,12 @@ town: null
 published_at: 2026-10-14
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJqa5vnFhZwokRNlGvlK2raRk
+    label: OASIS by Workville
+    note: Keep a short working session close to Penn Station. Guests arriving on Eighth Avenue have a particularly short walk.
+  - place_id: ChIJ52xVOKJZwokREYLw2BJCSNk
+    label: Union Square Loft
+    note: Gather a whole team around one project in an open loft. Union Square station is roughly two minutes away.
   - place_id: ChIJTXb6QRdawokRPZZKPYmvWcU
     label: The Capital Grille
     note: Invite a client for a sit-down lunch in the Equitable Building. The Lexington Avenue trains stop nearby at Wall Street.
@@ -21,18 +27,12 @@ places:
   - place_id: ChIJt7fMLIlZwokRCRtM9bNDg78
     label: Balthazar
     note: An early breakfast on Spring Street can lead straight into a SoHo workshop. Book for your full count.
-  - place_id: ChIJ52xVOKJZwokREYLw2BJCSNk
-    label: Union Square Loft
-    note: Gather a whole team around one project in an open loft. Union Square station is roughly two minutes away.
   - place_id: ChIJK0Nld6ZZwokRyOd9fsyinLY
     label: The Smith
     note: Meet for lunch in NoMad near the R and W. Reserve at the Broadway address to avoid a branch mix-up.
   - place_id: ChIJlTvaEahZwokRumzy3wm_T_E
     label: Blender Space
     note: For a presentation on Madison Avenue, put the eighth floor on the invitation. Allow time for the elevator.
-  - place_id: ChIJqa5vnFhZwokRNlGvlK2raRk
-    label: OASIS by Workville
-    note: Keep a short working session close to Penn Station. Guests arriving on Eighth Avenue have a particularly short walk.
 images:
   - file_name: balthazar-red-awnings-spring-street-soho.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Balthazar_on_Spring_Street.jpg/1280px-Balthazar_on_Spring_Street.jpg

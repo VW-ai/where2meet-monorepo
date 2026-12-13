@@ -12,21 +12,21 @@ town: downtown
 published_at: 2026-11-16
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJH9CZLYRw44kRB96v85hlWMo
-    label: 'State Room: A Longwood Venue'
-    note: For a full-class meal with speeches, ask for dates on the 33rd floor of 60 State. Allow time downstairs to direct people up.
   - place_id: ChIJbWm8HQBx44kRmwDGu-nEjmc
     label: Sam Adams Downtown Boston Taproom
     note: Let the first arrivals find a table while trains come in. Use the taproom name to distinguish it from the upstairs event space.
+  - place_id: ChIJH9CZLYRw44kRB96v85hlWMo
+    label: 'State Room: A Longwood Venue'
+    note: For a full-class meal with speeches, ask for dates on the 33rd floor of 60 State. Allow time downstairs to direct people up.
+  - place_id: ChIJoZacmYRw44kRmJklXfYg654
+    label: "Parker's Restaurant"
+    note: A breakfast table inside the Omni Parker House catches people before checkout. Ask for a spot where luggage won't crowd the aisle.
   - place_id: ChIJ-aKxqodw44kRYqKcnFKb_vg
     label: Granary Tavern
     note: A Saturday lunch near Aquarium fits classmates bringing families downtown. Reserve for the people who actually want a meal.
   - place_id: ChIJnZfW9YVw44kRp5FwX3GRHcg
     label: The Green Dragon Tavern
     note: Send the Marshall Street address to the night owls. It's roughly a five-minute walk from the State Room after the program.
-  - place_id: ChIJoZacmYRw44kRmJklXfYg654
-    label: "Parker's Restaurant"
-    note: A breakfast table inside the Omni Parker House catches people before checkout. Ask for a spot where luggage won't crowd the aisle.
   - place_id: ChIJY0009Y5w44kRkIjOg-nvM7o
     label: Nebo Cucina & Enoteca
     note: Start here on Friday for friends arriving at South Station. The walk to Atlantic Avenue takes about five minutes.

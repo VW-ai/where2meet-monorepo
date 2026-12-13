@@ -12,6 +12,9 @@ town: downtown
 published_at: 2026-11-09
 updated_at: 2026-12-12
 places:
+  - place_id: ChIJKyNuvJ1w44kRBE-pe_yDhj8
+    label: Boston Common
+    note: Spend the first twenty minutes outside without buying anything. Start by Park Street and come back to Tremont for your table.
   - place_id: ChIJWceaK4Nw44kR3HDuPVX0acU
     label: Yvonne's
     note: Reserve on Winter Place for the evening you both want to dress up. It's a short walk from Downtown Crossing.
@@ -30,9 +33,6 @@ places:
   - place_id: ChIJTWBMW9F744kRZ3xXlkIrhMo
     label: OFFSUIT
     note: A drink on Utica Street can fit between dinner and a train. The walk to South Station takes about five minutes.
-  - place_id: ChIJKyNuvJ1w44kRBE-pe_yDhj8
-    label: Boston Common
-    note: Spend the first twenty minutes outside without buying anything. Start by Park Street and come back to Tremont for your table.
 images:
   - file_name: frog-pond-skating-rink-boston-common.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Boston_Common_Frog_Pond_-_IMG_8279.JPG/1280px-Boston_Common_Frog_Pond_-_IMG_8279.JPG

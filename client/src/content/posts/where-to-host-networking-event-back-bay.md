@@ -15,6 +15,9 @@ places:
   - place_id: ChIJc3pn3XR644kRe7W9ViVyWbE
     label: Workbar Back Bay
     note: Ask about an evening with a panel near Arlington. Get a quote that includes the time to set up chairs.
+  - place_id: ChIJ1xfP5UF744kRHtogoC0JhsA
+    label: Willow & Ivy | Back Bay Boston
+    note: Check the breakfast menu and price before inviting a small group to an early table.
   - place_id: ChIJ5XQlXHN644kR9vIKg07nCgU
     label: Back Bay Events Center
     note: For a hiring event with hundreds of visitors, ask how many tables fit once you leave space for lines.
@@ -27,9 +30,6 @@ places:
   - place_id: ChIJM3NBpU5744kRx21eXHxJXd4
     label: The Irving at The Lenox
     note: A few listeners can move to The Lenox for a conversation after a talk near Copley.
-  - place_id: ChIJ1xfP5UF744kRHtogoC0JhsA
-    label: Willow & Ivy | Back Bay Boston
-    note: Check the breakfast menu and price before inviting a small group to an early table.
   - place_id: ChIJX6drgyJ744kRZOBYowIiX6s
     label: Capital One Café
     note: For a few informal introductions, try a morning coffee across from the library. Seating is first come.

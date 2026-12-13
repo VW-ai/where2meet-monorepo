@@ -12,24 +12,24 @@ town: back-bay
 published_at: 2026-11-08
 updated_at: 2026-12-12
 places:
-  - place_id: ChIJ8duYVwB744kR2CGahmWzCLY
-    label: Swingers Back Bay
-    note: A round of mini golf gets everyone playing quickly. Walk four minutes from Copley and leave Monday off the poll.
-  - place_id: ChIJNRQDqRp644kRisiIyUr2Wc8
-    label: Kings Dining & Entertainment
-    note: Order dinner while you wait for a turn at pool or bowling. Hynes is about four minutes away on foot.
   - place_id: ChIJX9gQ4hx644kRT6GRnKaqK6Y
     label: Lucky Strike Fenway
     note: Eight bowlers fit on a lane. Ask for adjacent lanes for a bigger party and check the evening age cutoff.
+  - place_id: ChIJNRQDqRp644kRisiIyUr2Wc8
+    label: Kings Dining & Entertainment
+    note: Order dinner while you wait for a turn at pool or bowling. Hynes is about four minutes away on foot.
+  - place_id: ChIJPWuhSAV644kRBAzOCF4Bqno
+    label: Trident Booksellers & Cafe
+    note: Friday trivia rewards the punctual. A team can have six players and most need to be present to sit down.
+  - place_id: ChIJ8duYVwB744kR2CGahmWzCLY
+    label: Swingers Back Bay
+    note: A round of mini golf gets everyone playing quickly. Walk four minutes from Copley and leave Monday off the poll.
   - place_id: ChIJ6bV0Gx1644kRjbtygVcbOq4
     label: Cheeky Monkey Brewing Company
     note: Darts and billiards suit a group arriving in shifts. The brewpub takes Monday and Tuesday off.
   - place_id: ChIJnSbGM_Z544kRulxrWhlDlMk
     label: Game On!
     note: Ask specifically for a ping pong table when reserving. Lansdowne station is about three minutes away.
-  - place_id: ChIJPWuhSAV644kRBAzOCF4Bqno
-    label: Trident Booksellers & Cafe
-    note: Friday trivia rewards the punctual. A team can have six players and most need to be present to sit down.
 images:
   - file_name: lansdowne-street-fenway-park-house-of-blues.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Fenway_Park_-_Lansdowne_Street_%2854954428668%29.jpg/1280px-Fenway_Park_-_Lansdowne_Street_%2854954428668%29.jpg

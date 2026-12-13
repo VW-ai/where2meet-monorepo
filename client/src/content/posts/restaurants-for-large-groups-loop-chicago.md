@@ -15,24 +15,24 @@ places:
   - place_id: ChIJUdJovLosDogRHjZaOstJgZU
     label: Petterinos
     note: Seeing a play at the Goodman? Reserve on the same block and tell the staff when you need to leave.
+  - place_id: ChIJs2_UYQ4tDogRtCCLI7Pepbc
+    label: Seville Chicago
+    note: A private room near Quincy puts Union Station within walking distance. Look for a daytime slot on Sunday.
+  - place_id: ChIJ5a8ra6QsDogRENtJLAp40AE
+    label: The Gage
+    note: A generous evening budget goes a long way on Michigan Avenue. Allow five minutes from Adams/Wabash.
   - place_id: ChIJrc2yQaUsDogRw-2jEIOgV9c
     label: The Walnut Room
     note: Treat a visit to Macy's as a lunch occasion. Check the day's hours before counting on dinner.
   - place_id: ChIJh3i0BqYsDogR6yp0y6TFlOQ
     label: Giordano's
     note: Order deep dish as soon as everyone agrees on toppings. Millennium Station is a couple of minutes away.
-  - place_id: ChIJ5a8ra6QsDogRENtJLAp40AE
-    label: The Gage
-    note: A generous evening budget goes a long way on Michigan Avenue. Allow five minutes from Adams/Wabash.
   - place_id: ChIJD1xaCaMsDogRbB-jrzj-KCs
     label: Exchequer Restaurant & Pub
     note: Ribs, burgers and pizza cover a lot of appetites just a minute from the elevated tracks.
   - place_id: ChIJAdXyvrssDogRfPeijP0aa1k
     label: Roanoke Restaurant
     note: Try the LaSalle Street side of the Loop for a post-work meal. Two Blue Line stops are within reach.
-  - place_id: ChIJs2_UYQ4tDogRtCCLI7Pepbc
-    label: Seville Chicago
-    note: A private room near Quincy puts Union Station within walking distance. Look for a daytime slot on Sunday.
 images:
   - file_name: goodman-theatre-dearborn-street-loop-chicago.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Goodman_Theatre_-_Chicago_%2851573845817%29.jpg/1280px-Goodman_Theatre_-_Chicago_%2851573845817%29.jpg
