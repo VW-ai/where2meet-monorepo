@@ -12,6 +12,7 @@ export const ICON_NAMES = [
   'rain',
   'laptop',
   'pizza',
+  'tree',
 ] as const;
 export type IconName = (typeof ICON_NAMES)[number];
 
@@ -56,8 +57,8 @@ const PALETTE_KEYS: readonly (keyof Palette)[] = [
 ];
 
 /** A texture drawn over the tile and, faintly, over the map. */
-export type ThemePattern = 'none' | 'grid';
-const PATTERNS: readonly ThemePattern[] = ['none', 'grid'];
+export type ThemePattern = 'none' | 'grid' | 'snow';
+const PATTERNS: readonly ThemePattern[] = ['none', 'grid', 'snow'];
 
 export interface ThemePlace {
   placeId: string;

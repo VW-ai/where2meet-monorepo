@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { themePath, type LiveTheme, type Theme } from '../model/themes';
 import { DISPLAY_FONT, DISPLAY_SCALE } from './fonts';
 import { ThemeIcon } from './icons';
-import { gridBackground } from './theme-style';
+import { patternBackground } from './theme-style';
 
 const tileBase =
   'relative flex min-h-[150px] flex-col justify-between gap-3 overflow-hidden rounded-[22px] p-4 sm:min-h-[200px] sm:p-5';
@@ -48,7 +48,7 @@ function LiveTile({ theme, count }: { theme: LiveTheme; count: string | null }) 
       style={{
         backgroundColor: palette.tile,
         color: palette.tileInk,
-        ...(theme.pattern === 'grid' ? gridBackground(palette.road, 14) : {}),
+        ...patternBackground(theme, 14),
       }}
     >
       <span

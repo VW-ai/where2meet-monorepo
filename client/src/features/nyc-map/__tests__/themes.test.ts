@@ -11,8 +11,9 @@ const files = readdirSync(DIR).filter((name) => name.endsWith('.yaml'));
 const raw = (name: string) => parseYaml(readFileSync(path.join(DIR, name), 'utf8'));
 
 describe('theme files', () => {
-  it('include the four map themes and the hackathon Coming soon tile', () => {
+  it('include the five map themes and the hackathon Coming soon tile', () => {
     expect(files.sort()).toEqual([
+      'christmas.yaml',
       'ducks.yaml',
       'free-food.yaml',
       'hackathons.yaml',
