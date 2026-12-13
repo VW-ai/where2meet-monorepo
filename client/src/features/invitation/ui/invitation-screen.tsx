@@ -1,134 +1,119 @@
 'use client';
 
-import '@fontsource-variable/geist';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import Image from 'next/image';
-import { CalendarPlus, Check, Copy, Download, Link2, Share, X } from 'lucide-react';
-import { analyticsEvents, type ShareSource } from '@/lib/analytics/events';
+import '@fontsource/anton/400.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
+import { useEffect, useState, type ComponentType } from 'react';
+import { CalendarPlus, Check, Copy, Download, Link2, Share } from 'lucide-react';
+import catLogo from '@/components/cat/logo.svg';
+import { analyticsEvents } from '@/lib/analytics/events';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import { calendarFile } from '../model/calendar';
-import { shareText, type InviteDetails } from '../model/invitation';
-import { drawInvitation, PAPERS, postcardPng } from './postcard';
-import styles from './invitation.module.css';
+import { shareText, type Invitation } from '../model/invitation';
+import { BigWord, Ticket, TicketBackdrop } from './ticket';
 
 const messages = defineMessages({
   en: {
-    title: 'Invite friends',
-    published: 'Invitation',
-    close: 'Close',
-    color: 'Card color',
-    share: 'Share',
-    link: 'Copy link',
-    url: 'Invitation link',
-    image: 'Copy image',
+    dialog: 'Invitation',
+    shareVia: 'Share via',
+    copyLink: 'Copy link',
+    copyImage: 'Copy image',
+    save: 'Save',
     calendar: 'Calendar',
-    save: 'Save image',
-    manual: 'Copy the selected link manually.',
-    failed: 'Try saving the image or copying the link.',
-    linkOnly: 'Image unavailable. You can still share the link.',
     copied: 'Copied',
     saved: 'Saved',
-    qr: 'Scan to open the plan',
-    retry: 'Try again',
+    close: 'Close',
   },
   zh: {
-    title: '邀请朋友',
-    published: '邀请函',
-    close: '关闭',
-    color: '请柬颜色',
-    share: '分享',
-    link: '复制链接',
-    url: '邀请链接',
-    image: '复制图片',
+    dialog: '邀请',
+    shareVia: '分享到',
+    copyLink: '复制链接',
+    copyImage: '复制图片',
+    save: '保存',
     calendar: '日历',
-    save: '保存图片',
-    manual: '请手动复制选中的链接。',
-    failed: '请尝试保存图片或复制链接。',
-    linkOnly: '暂时无法生成图片，仍可分享链接。',
     copied: '已复制',
     saved: '已保存',
-    qr: '扫码打开计划',
-    retry: '重试',
+    close: '关闭',
   },
 });
 
-type Action = 'link' | 'save' | 'image' | 'calendar' | 'share';
+type Messages = (typeof messages)['en'];
 
-function download(file: Blob, filename: string) {
-  const url = URL.createObjectURL(file);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
+interface Action {
+  id: 'share' | 'link' | 'image' | 'save' | 'calendar';
+  icon: ComponentType<{ className?: string }>;
+  label: keyof Messages;
+  /** Shown in place of the label for a moment after it worked. */
+  done?: keyof Messages;
+  run: () => Promise<void> | void;
 }
 
-function usePicture(invitation: InviteDetails, index: number) {
-  const [picture, setPicture] = useState<{
-    file: File;
-    src: string;
-    index: number;
-    invitation: InviteDetails;
-  } | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [attempt, retry] = useState(0);
+/** The portrait PNG, fetched up front: Safari only shares or copies files inside the tap itself. */
+function usePortrait(url: string) {
+  const [blob, setBlob] = useState<Promise<Blob> | null>(null);
   useEffect(() => {
-    let current = true;
-    const canvas = document.createElement('canvas');
-    setFailed(false);
-    drawInvitation(canvas, invitation, PAPERS[index])
-      .then(() => {
-        if (!current) return;
-        setPicture({ ...postcardPng(canvas), index, invitation });
-      })
-      .catch(() => {
-        if (current) setFailed(true);
-      });
-    return () => {
-      current = false;
-    };
-  }, [invitation, index, attempt]);
-  return {
-    picture: picture?.index === index && picture.invitation === invitation ? picture : null,
-    failed,
-    retry: () => retry((n) => n + 1),
-  };
+    const pending = fetch(url).then((response) => {
+      if (!response.ok) throw new Error(`invitation image: ${response.status}`);
+      return response.blob();
+    });
+    pending.catch((error: unknown) => console.error(error));
+    setBlob(pending);
+  }, [url]);
+  return blob;
 }
 
+function download(href: string, filename: string) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = filename;
+  link.click();
+}
+
+async function copyText(value: string) {
+  try {
+    await navigator.clipboard.writeText(value);
+    return;
+  } catch {
+    // Non-secure contexts have no async clipboard, and embedded browsers can deny it.
+  }
+  const textArea = document.createElement('textarea');
+  textArea.value = value;
+  textArea.style.position = 'fixed';
+  textArea.style.left = '-9999px';
+  document.body.appendChild(textArea);
+  textArea.select();
+  const copied = document.execCommand('copy');
+  document.body.removeChild(textArea);
+  if (!copied) throw new Error('copy command refused');
+}
+
+/**
+ * The published event's share screen: the venue kind's word, the live ticket, a row of
+ * share actions and Close. Full screen on a phone, a phone-sized column on desktop.
+ */
 export function InvitationScreen({
   invitation,
   eventId,
-  source,
   onClose,
 }: {
-  invitation: InviteDetails;
+  invitation: Invitation;
   eventId: string;
-  source?: ShareSource;
   onClose: () => void;
 }) {
   const t = useMessages(messages);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const link = useRef<HTMLInputElement>(null);
-  const touch = useRef<number | null>(null);
-  const [index, choose] = useState(0);
-  const { picture, failed, retry } = usePicture(invitation, index);
-  const [done, setDone] = useState<Action | null>(null);
-  const [problem, setProblem] = useState<'manual' | 'failed' | null>(null);
-  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-  const canCopy =
-    typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function';
-  const calendar = invitation.published && invitation.when;
-  const title = invitation.published ? t.published : t.title;
-  const caption = shareText(invitation);
+  const imageUrl = `/meet/${eventId}/invite.png?format=portrait`;
+  const portrait = usePortrait(imageUrl);
+  const [done, setDone] = useState<Action['id'] | null>(null);
+  const photo = invitation.venue?.photoUrl ?? null;
+  const ics = calendarFile(invitation, new Date());
 
-  useLayoutEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    element.showModal();
-    return () => element.close();
-  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   useEffect(() => {
     if (!done) return;
@@ -136,162 +121,140 @@ export function InvitationScreen({
     return () => clearTimeout(timer);
   }, [done]);
 
-  async function run(action: Action) {
-    setDone(null);
-    setProblem(null);
-    const file = picture?.file;
-    try {
-      if (action === 'link') {
-        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(invitation.url);
-        else {
-          link.current?.select();
-          if (!document.execCommand('copy')) throw new Error('Manual copy required');
-        }
-        analyticsEvents.shareEvent(eventId, 'link', source);
-      } else if (action === 'share') {
-        const data: ShareData = { title: invitation.title, text: caption, url: invitation.url };
-        if (file && navigator.canShare?.({ ...data, files: [file] })) data.files = [file];
-        await navigator.share(data);
-        analyticsEvents.shareEvent(eventId, 'social', source);
-        return;
-      } else if (action === 'image' && file) {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
-      } else if (action === 'save' && file) download(file, file.name);
-      else if (action === 'calendar') {
-        const ics = calendarFile(invitation, new Date());
-        if (!ics) return;
-        download(new Blob([ics], { type: 'text/calendar' }), 'invitation.ics');
-      } else return;
-      setDone(action);
-    } catch (error) {
-      if (action === 'share' && error instanceof Error && error.name === 'AbortError') return;
-      if (action === 'link') {
-        link.current?.focus();
-        link.current?.select();
-        setProblem('manual');
-      } else setProblem('failed');
-    }
-  }
+  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const canCopyImage =
+    typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function';
 
-  function action(id: Action) {
-    const imageAction = id === 'save' || id === 'image';
-    const Icon =
-      done === id
-        ? Check
-        : { link: Link2, image: Copy, save: Download, share: Share, calendar: CalendarPlus }[id];
-    const label = done === id ? (id === 'image' || id === 'link' ? t.copied : t.saved) : t[id];
-    return (
-      <button
-        key={id}
-        type="button"
-        data-action={id}
-        disabled={imageAction && !picture}
-        onClick={() => void run(id)}
-        aria-label={label}
-        title={label}
-        aria-live="polite"
-      >
-        <Icon size={19} aria-hidden="true" />
-        {id !== 'image' && id !== 'calendar' && label}
-      </button>
-    );
-  }
+  const actions: Action[] = [
+    ...(canShare
+      ? [
+          {
+            id: 'share',
+            icon: Share,
+            label: 'shareVia',
+            run: async () => {
+              const data: ShareData = {
+                title: invitation.title,
+                text: shareText(invitation),
+                url: invitation.url,
+              };
+              const blob = await portrait?.catch(() => null);
+              const file = blob && new File([blob], 'invitation.png', { type: 'image/png' });
+              if (file && navigator.canShare?.({ files: [file] })) data.files = [file];
+              try {
+                await navigator.share(data);
+                analyticsEvents.shareEvent(eventId, 'social');
+              } catch (err) {
+                if (err instanceof Error && err.name === 'AbortError') return;
+                throw err;
+              }
+            },
+          } satisfies Action,
+        ]
+      : []),
+    {
+      id: 'link',
+      icon: Link2,
+      label: 'copyLink',
+      done: 'copied',
+      run: async () => {
+        await copyText(invitation.url);
+        analyticsEvents.shareEvent(eventId, 'link');
+      },
+    },
+    ...(canCopyImage && portrait
+      ? [
+          {
+            id: 'image',
+            icon: Copy,
+            label: 'copyImage',
+            done: 'copied',
+            run: () => navigator.clipboard.write([new ClipboardItem({ 'image/png': portrait })]),
+          } satisfies Action,
+        ]
+      : []),
+    {
+      id: 'save',
+      icon: Download,
+      label: 'save',
+      done: 'saved',
+      run: () => download(imageUrl, 'invitation.png'),
+    },
+    ...(ics
+      ? [
+          {
+            id: 'calendar',
+            icon: CalendarPlus,
+            label: 'calendar',
+            run: () => {
+              const href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+              download(href, 'invitation.ics');
+              setTimeout(() => URL.revokeObjectURL(href), 1000);
+            },
+          } satisfies Action,
+        ]
+      : []),
+  ];
+
+  const run = async (action: Action) => {
+    try {
+      await action.run();
+      if (action.done) setDone(action.id);
+    } catch (err) {
+      console.error(`Invitation ${action.id} failed:`, err);
+    }
+  };
 
   return (
-    <dialog
-      ref={dialog}
-      className={styles.dialog}
-      onCancel={onClose}
-      aria-label={title}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={onClose}
     >
-      <div className={styles.sheet}>
-        <header>
-          <h2>{title}</h2>
-          <button type="button" onClick={onClose} aria-label={t.close}>
-            <X aria-hidden="true" size={20} />
+      <style>{`
+        @keyframes invitation-strip { to { transform: translateX(-50%); } }
+        .invitation-strip { animation: invitation-strip 18s linear infinite; }
+        @media (prefers-reduced-motion: reduce) { .invitation-strip { animation: none; } }
+      `}</style>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.dialog}
+        className="relative h-full w-full overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 sm:h-[min(844px,calc(100dvh-48px))] sm:w-[390px] sm:rounded-[44px]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <TicketBackdrop photo={photo} />
+        <div className="relative flex h-full flex-col overflow-y-auto px-[18px] pb-[max(env(safe-area-inset-bottom),24px)] pt-[max(env(safe-area-inset-top),40px)]">
+          <div className="mb-7 mt-6 flex justify-center">
+            <BigWord invitation={invitation} size={88} />
+          </div>
+          <Ticket invitation={invitation} u={1} photo={photo} cat={catLogo.src} live />
+          <div className="mt-auto flex justify-between gap-1 px-0.5 pt-8">
+            {actions.map((action) => {
+              const Icon = done === action.id ? Check : action.icon;
+              return (
+                <button
+                  key={action.id}
+                  onClick={() => run(action)}
+                  className="group flex min-w-0 flex-1 flex-col items-center gap-2 text-[12.5px] font-medium text-white"
+                >
+                  <span className="grid h-[58px] w-[58px] place-items-center rounded-full bg-white/20 backdrop-blur-md transition-colors group-hover:bg-white/30">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <span className="truncate">
+                    {t[done === action.id && action.done ? action.done : action.label]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            onClick={onClose}
+            className="mt-5 shrink-0 rounded-[20px] border border-white/30 py-[15px] text-center font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            {t.close}
           </button>
-        </header>
-        <div
-          className={styles.preview}
-          onTouchStart={(e) => {
-            touch.current = e.touches.length === 1 ? e.touches[0].clientY : null;
-          }}
-          onTouchEnd={(e) => {
-            if (
-              touch.current !== null &&
-              e.changedTouches[0].clientY - touch.current > 96 &&
-              dialog.current?.scrollTop === 0
-            )
-              onClose();
-            touch.current = null;
-          }}
-          aria-busy={!picture && !failed}
-        >
-          {picture ? (
-            <Image
-              src={picture.src}
-              width={1080}
-              height={1350}
-              alt={caption + '. ' + t.qr}
-              unoptimized
-              priority
-              draggable={false}
-            />
-          ) : failed ? (
-            <div role="alert">
-              {t.linkOnly}
-              <button type="button" onClick={retry}>
-                {t.retry}
-              </button>
-            </div>
-          ) : null}
         </div>
-        <div className={styles.colors} role="group" aria-label={t.color}>
-          {PAPERS.map((p, i) => (
-            <button
-              key={p.name.en}
-              type="button"
-              aria-label={p.name[invitation.locale]}
-              title={p.name[invitation.locale]}
-              aria-pressed={i === index}
-              onClick={() => {
-                choose(i);
-                setDone(null);
-                setProblem(null);
-              }}
-            >
-              <span
-                style={{ background: `linear-gradient(135deg,${p.ground} 50%,${p.paper} 50%)` }}
-              />
-            </button>
-          ))}
-          {canCopy && action('image')}
-          {calendar && action('calendar')}
-        </div>
-        <div className={styles.link}>
-          <input
-            ref={link}
-            aria-label={t.url}
-            value={invitation.url}
-            readOnly
-            onFocus={(e) => e.target.select()}
-            onClick={(e) => e.currentTarget.select()}
-          />
-          {action('link')}
-        </div>
-        <div className={styles.actions}>
-          {action('save')}
-          {canShare && action('share')}
-        </div>
-        {problem && (
-          <p role="alert" className={styles.problem}>
-            {t[problem]}
-          </p>
-        )}
       </div>
-    </dialog>
+    </div>
   );
 }

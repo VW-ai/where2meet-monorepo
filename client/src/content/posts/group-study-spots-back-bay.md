@@ -1,6 +1,6 @@
 ---
-title: Group study spots around Copley Square
-description: Find group study spots in Back Bay for six people or sixteen. Book a library room, plan a food break and see where to go when the library closes.
+title: Group study spots in Back Bay
+description: How to book a library alcove or study room by head count, plus cafes open to 10 p.m. and the T stop for each of these group study spots.
 main_keyword: group study spots
 occasion: study-session
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: boston
 town: back-bay
 published_at: 2026-11-07
-updated_at: 2026-12-12
+updated_at: 2026-11-17
 places:
   - place_id: ChIJU_ibQgx644kRc6zBW_5d1Lk
     label: Boston Public Library
-    note: Count heads before booking. Six people can use an alcove, while seven to twenty should look at the mezzanine.
+    note: Book a space here when the group wants a set two hours of work, because alcoves hold up to 6 and the mezzanine study rooms hold 7 to 20. It has Wi-Fi and stays open to 8 p.m. Monday to Thursday and 5 p.m. Friday to Sunday. Copley is about a 1-minute walk.
   - place_id: ChIJgdUiJQx644kRg9EJyK2Rooo
     label: Newsfeed Café
-    note: Take a food break inside the Central Library. Check the closing time before saving lunch for late afternoon.
+    note: Eat between sessions at this inexpensive cafe inside the Central Library, since the library's booked spaces don't allow food. It suits groups and closes at 5 p.m. every day, and it opens at 11 a.m. on Sunday. Copley is about a 2-minute walk.
   - place_id: ChIJc3pn3XR644kRe7W9ViVyWbE
     label: Workbar Back Bay
-    note: Pay for a weekday room with a whiteboard when a deadline leaves little room for chance. Arlington is nearby.
+    note: Rent a meeting room at this coworking office when your group will pay for a booked weekday slot. Non-members can book online, and the space lists whiteboards and Wi-Fi. It's on the sixth floor, open 9 a.m. to 5 p.m. Monday to Friday, about a 1-minute walk from Arlington.
   - place_id: ChIJPWuhSAV644kRBAzOCF4Bqno
     label: Trident Booksellers & Cafe
-    note: Move the conversation to Newbury Street over supper. Call about a table and mention how long you'll be staying.
+    note: After the library closes, move your group to this inexpensive bookstore cafe on Newbury Street, open to 10 p.m. every day. Book ahead, because it takes reservations and suits groups. Hynes is about a 2-minute walk, and that station has no elevators.
   - place_id: ChIJTzsjNj5744kRK__m7xpIOck
     label: Tatte Bakery & Cafe | Copley Square
-    note: An easy walk from Back Bay station makes this a handy breakfast stop. Seats go to walk-ins.
+    note: Orange Line and commuter rail riders reach this inexpensive cafe in about 4 minutes from Back Bay station. It suits groups but doesn't take reservations, so send someone ahead to find seats. It's open to 8 p.m., or 7 p.m. on Sunday.
   - place_id: ChIJh-s49Hl744kRAizp91-StyU
     label: Life Alive Organic Cafe Back Bay
-    note: Work through the last few questions over dinner on Boylston. Arrive together for a better chance of adjoining seats.
+    note: Keep going through dinner at this inexpensive restaurant on Boylston Street, which suits groups and stays open to 9 p.m. every day. It takes no reservations, so come early to sit together. Arlington is about a 2-minute walk.
   - place_id: ChIJX6drgyJ744kRZOBYowIiX6s
     label: Capital One Café
-    note: Power outlets and Wi-Fi help when laptop batteries run low. Check Friday hours before crossing from the library.
+    note: Plug in here, since this inexpensive coffee shop across Boylston Street from the library offers free Wi-Fi and outlets. Tables are walk-in only. It closes at 7 p.m. Monday to Thursday, 12:30 p.m. on Friday and 6 p.m. on weekends, about a 3-minute walk from Copley.
 images:
   - file_name: boston-public-library-johnson-building-boylston-street-entrance.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Boston_Public_Library_Johnson_Building_Boylston_Street_Entrance_March_2025.jpg/1280px-Boston_Public_Library_Johnson_Building_Boylston_Street_Entrance_March_2025.jpg
@@ -66,52 +66,62 @@ images:
     cropped: false
 ---
 
-The most useful number for finding group study spots in [Back Bay](/blog/boston/back-bay) is seven. At Boston Public Library, adding a seventh person changes the room you can use and how far ahead you'll need to ask.
+The best group study spots in Back Bay are the Boston Public Library's bookable spaces at Copley, plus a few cafes for the part of the session when you talk out loud. Book the library first if you want a set two hours, and move to Trident Booksellers & Cafe when it closes. You have a midterm coming, classmates on two T lines, and no table big enough at the first cafe you try.
 
-Get a count that includes the person who plans to pop in for the last half hour. Nobody wants to be the one standing in the doorway with a laptop.
+This post, part of our [Back Bay](/blog/boston/back-bay) guide, lists seven places, explains library bookings by head count, and matches each pick to its T stop. For downtown picks, see [study group meeting place ideas in Boston](/blog/boston/study-group-meeting-place-boston).
 
-## Which group study spots let us book a room?
+## Which group study spots in Back Bay fit your group?
 
-Start with the Central Library at Copley Square for a two-hour session. Try Workbar near Arlington if you need a whiteboard on a particular weekday and have money for a rental.
+Choose by head count and how long you need the space. Book a room for a long block of work, and walk in to a cafe for a shorter review.
 
 :::places
 
 The hours, price levels, reservations, group details and walk times on these cards come from Google Maps as of November 2026. The library's spaces and Wi-Fi come from its [meeting spaces](https://www.bpl.org/services-central-library/meeting-spaces/) and [Central Library](https://www.bpl.org/locations/central/) pages, Workbar's details from its [Back Bay page](https://www.workbar.com/locations/back-bay/), and Capital One's Wi-Fi and outlets from its [Back Bay page](https://www.capitalone.com/local/boston-backbay/).
 
-## How do we get the right library room?
+Ask the other places about Wi-Fi before you plan around laptops.
 
-For up to six, check the [Kirstein alcoves](https://bpl.libcal.com/reserve/meetingroom) and ask where to check in. For seven to twenty, request a [mezzanine study room](https://www.bpl.org/study-room-application/) at least two business days ahead and within thirty days of the date.
+## How do you book a study room at the Boston Public Library?
+
+Pick the space by head count, because the library splits its bookings at six people. Neither booking page lists a fee, so confirm the cost when you apply.
+
+1. **Up to 6 people.** Book a [KBLIC alcove](https://bpl.libcal.com/reserve/meetingroom) in the Kirstein Business Library, on the lower level. Each group gets 2 hours a day and 3 sessions a week. Check in at the Info Desk when you arrive.
+2. **7 to 20 people.** Apply for a [mezzanine study room](https://www.bpl.org/study-room-application/) at least 2 business days ahead and no more than 30 days out. You get 2 hours and one booking a week. The room isn't yours until the library's Special Events Department approves the request.
+3. **Meet in person.** Study rooms have no video conferencing and aren't meant for virtual meetings.
+4. **Bring only covered drinks.** Food isn't allowed in the library, so eat at Newsfeed Café first.
+
+The library's [community rooms](https://www.bpl.org/reservable-community-spaces/) are for nonprofits holding free public meetings, so skip that form.
 
 ![](boston-public-library-new-and-novel-section-johnson-building.jpg)
 
-Look for approval before sending out the room number. The separate [community room application](https://www.bpl.org/reservable-community-spaces/) serves a different purpose. Check the rules about covered drinks and leave food for the cafe.
+## Which T stop should each person use?
 
-## How much can we get done in two hours?
+Copley is closest to the library and Capital One Café, and Arlington is closest to Workbar and Life Alive. Trident is about 12 minutes on foot from Copley but 2 from Hynes.
 
-Bring one stubborn problem apiece. Spend the first ten minutes finding the ones you have in common. A room full of people quietly rereading the same chapter can be a very expensive way to avoid asking a question.
+- **Green Line B, C and D riders.** All three stop at Arlington, Copley and Hynes.
+- **Green Line E riders.** The E skips Hynes. Prudential is about a 10-minute walk from Trident.
+- **Orange Line and commuter rail riders.** Back Bay station is about a 4-minute walk from the library, but about 17 minutes from Trident, so favor the Copley picks.
+- **Classmates who need an elevator.** [Hynes has no elevators](https://www.mbta.com/stops/place-hymnl). Prudential, Copley, Arlington and Back Bay all have step-free access.
+
+Check the MBTA's [Green Line alerts](https://www.mbta.com/schedules/Green/alerts) the day before. When trains aren't running through Arlington, Copley or Hynes, start from the library, about a 4-minute walk from Back Bay station on the Orange Line and commuter rail.
 
 ![](hynes-convention-center-station-outbound-b-train.jpg)
 
-Save the last ten minutes for writing down what you still don't understand. If you're moving to Trident, check the [access information for Hynes](https://www.mbta.com/stops/place-hymnl) and arrange another route if needed.
-
-## Can we study over dinner?
-
-Ask about laptop use and buy something while you're there. If people are waiting for tables, wrap up. Look [elsewhere in Boston](/blog/boston/study-group-meeting-place-boston) for a longer session, or try [these reading groups and rooms](/blog/boston/back-bay/book-club-meeting-place-back-bay) if you're gathering to talk about one book.
+If your group reads for discussion, see [book club meeting place picks in Back Bay](/blog/boston/back-bay/book-club-meeting-place-back-bay). For Manhattan, see [where to study with friends in New York](/blog/new-york/where-to-study-with-friends-new-york).
 
 ## How to do it in Where2Meet
 
-Put Copley and Arlington options in [Where2Meet](/). Take a vote on the easiest trip from each campus, then request the room from the library or coworking space. Text the floor number once you have a confirmation.
+Start at least three days before the session, since a study room needs 2 business days' notice. Classmates add the T stop they'll ride from in a shared [Where2Meet](/) link, then compare transit times to the library and Trident. After the vote, the organizer picks the spot and files the booking.
 
 ## Common questions
 
-### Does a request guarantee a room?
+### Can you reserve a table to study at a Back Bay cafe?
 
-Wait for confirmation from the library. Keep a second date open if your group can manage one.
+Trident takes reservations. Tatte, Life Alive and Capital One Café don't, so arrive early. Capital One's [Back Bay page](https://www.capitalone.com/local/boston-backbay/) says account holders can reserve a private nook, so ask whether this cafe has one.
 
-### Can one person join the library session by video?
+### Where can a study group keep working after the library closes?
 
-Check the room rules. The mezzanine rooms are intended for in-person work and lack conferencing equipment.
+Trident stays open to 10 p.m. every day and Life Alive to 9 p.m. Tatte closes at 8 p.m., or 7 p.m. on Sunday.
 
-### What if we only need to swap notes?
+### Where can a study group meet on a Sunday morning in Back Bay?
 
-Try a short coffee break near the station most of you use. Leave the bookable rooms for groups that need them.
+Start at a cafe, because the library doesn't open until 11 a.m. on Sunday. Life Alive opens at 7 a.m., Tatte at 7:30 a.m., and Trident and Capital One Café at 8 a.m.

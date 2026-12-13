@@ -1,6 +1,6 @@
 ---
 title: Where to study with friends in New York
-description: Take a few quiet hours at a library or talk through an exam over coffee. Here's where to study with friends in Manhattan from morning to evening.
+description: Three free NYPL libraries and four laptop-friendly cafes in Manhattan, with room and talking rules, Wi-Fi and hours, to settle where to study with friends.
 main_keyword: where to study with friends
 occasion: study-session
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: new-york
 town: null
 published_at: 2026-10-21
-updated_at: 2026-12-12
+updated_at: 2026-10-25
 places:
-  - place_id: ChIJicyj7JZZwokRagn5wfATxZ8
-    label: Jefferson Market Library
-    note: Read quietly together upstairs in the former courthouse. West Fourth Street puts several train lines within walking distance.
-  - place_id: ChIJK0FlVPNZwokR2waVBj-VHko
-    label: Ariston Coffee Bar
-    note: Meet near Union Square to share a laptop over coffee. Ask which tables are available for a longer stay.
   - place_id: ChIJuw6oHVZZwokRzYyh9VP9irE
     label: Stavros Niarchos Foundation Library (SNFL)
-    note: Try a long weekday session near Fifth Avenue. Teens can check the separate room rules before bringing a group.
+    note: Spread out on the open floors of NYPL's largest circulating branch, which doubled its seating in its 2021 renovation and stays open until 9 p.m. Monday to Thursday. Teens 13 to 19 can book a study room for four. The 5 Av station on the 7 is about a 4-minute walk.
+  - place_id: ChIJicyj7JZZwokRagn5wfATxZ8
+    label: Jefferson Market Library
+    note: Work side by side in the second-floor Adult Reading Room of this former courthouse, open until 8 p.m. Monday to Thursday and from 1 to 5 p.m. on Sundays. The W 4 St-Wash Sq station, on seven lines, is about a 4-minute walk.
   - place_id: ChIJZ-sbLypawokRCB0zWUxZeXc
     label: Seward Park Library
-    note: For a group arriving on the F, look for the adult collection upstairs. Choose a day other than Sunday.
+    note: Students on the F can study at this Carnegie branch on East Broadway, which keeps its adult and reference collections on the third floor. It's open until 8 p.m. Monday to Thursday and closed on Sundays, about a 3-minute walk from the East Broadway station.
   - place_id: ChIJjW5AuIFZwokRdNPH7jFGigM
     label: Black Cat LES
-    note: Keep a late review on Rivington Street in mind if you're prepared to pay for Wi-Fi. Download the notes first.
+    note: Late sessions fit this cafe on Rivington Street, which stays open until 11 p.m. Thursday to Saturday. It's good for groups and for working on a laptop, and it's quiet, but its Wi-Fi is paid. The Delancey St-Essex St station is about a 6-minute walk.
+  - place_id: ChIJK0FlVPNZwokR2waVBj-VHko
+    label: Ariston Coffee Bar
+    note: Groups coming from many directions can use this cafe on Fifth Avenue near 13th Street, about a 6-minute walk from 14 St-Union Sq. It's good for groups and laptops, has free Wi-Fi, and closes at 7 p.m. most days and 6 p.m. on Sundays.
   - place_id: ChIJ_abIqHtZwokRLWbw0G-lzu8
     label: Café-Flor / Bar 21
-    note: Book an evening table on Eighth Avenue and check the laptop policy for the time you're considering.
+    note: Book a table here for an evening review, since this cafe and bar on Eighth Avenue takes reservations and stays open until 10 p.m., or 11 p.m. on Fridays and Saturdays. It's good for working on a laptop and has Wi-Fi. It's about a 3-minute walk from the 23 St station on the C and E.
   - place_id: ChIJhWNXb1tZwokRyLpRsan63bo
     label: Charlotte Cafe
-    note: For a weekday session before class, arrive with the reading saved offline. The walk from the 6 takes about eight minutes.
+    note: East Side groups can settle in at this quiet cafe on Second Avenue, which is good for groups and laptops and opens at 6:30 a.m. on weekdays. It lists no Wi-Fi, so download readings first. The 33 St station on the 6 is about an 8-minute walk.
 images:
   - file_name: washington-square-park-arch-greenwich-village.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Washington_Square_Park_-_New_York_City_-_September_2025.jpg/1280px-Washington_Square_Park_-_New_York_City_-_September_2025.jpg
@@ -66,52 +66,64 @@ images:
     cropped: false
 ---
 
-There's something reassuring about looking up from a very difficult page and seeing a friend still on it too. The question of where to study with friends in [New York](/blog/new-york) comes down to whether you want to talk about that page.
+Where to study with friends in New York comes down to a free public library or a cafe that welcomes laptops. A library suits a group that can work quietly side by side, and a cafe suits one that needs to talk problems through. Your study group lives in three boroughs, finals are coming, and nobody agrees on whose side of the city to meet on.
 
-Try the reading room at Jefferson Market for a quiet afternoon together. Take the conversation to a café near Union Square.
+This post suggests three New York Public Library branches and four cafes in Manhattan, each near the subway. Then it covers what libraries let groups do, how long to stay at a cafe, and where to study late. It is part of our guide to [New York](/blog/new-york).
 
-## How do we pick where to study with friends for free?
+## Where to study with friends in Manhattan?
 
-Choose an NYPL branch on the train line you share. Start near Bryant Park at Stavros Niarchos Foundation Library, near West Fourth Street at Jefferson Market or off the F at Seward Park.
+Pick a library if the group can keep its voices down, and a cafe if it can't.
 
 :::places
 
 The library details on these cards come from each branch's NYPL page, and the cafe details and every walk time from Google Maps, as of October 2026.
 
-## Can we have a room to ourselves?
-
-At Stavros Niarchos, students ages thirteen to nineteen can check the [Teen Center room rules](https://www.nypl.org/spotlight/snfl/teen/study) for groups of up to four. Read the age and reservation details before heading there. Adults should ask the branch about space for a conversation.
+The Greenwich Village and Union Square picks reach the most people. W 4 St-Wash Sq has seven lines, and 14 St-Union Sq has eight.
 
 ![](union-square-plaza-night-manhattan.jpg)
 
-Check the [library rules](https://www.nypl.org/help/legal-notices/policies-and-rules) for food, drinks and calls. Agree on a place outside to go over the hard questions before you head home.
+The Lower East Side picks suit students on the F, J, M and Z. The Stavros Niarchos Foundation Library (SNFL) suits the 7 at 5 Av and the B, D, F and M at 42 St-Bryant Pk, one connected station. Café-Flor suits the C and E, and Charlotte Cafe suits the 6.
 
-## Which cafe suits an evening session?
+## Can a study group book a room or talk at the library?
 
-Try Ariston near Union Square for a late afternoon start. For a later finish, check Black Cat on Rivington Street or Café-Flor on Eighth Avenue. Ask before setting up three laptops at a dinner table.
+At SNFL, only people 19 and under can book a room, and every branch bans loud talking.
+
+At SNFL's Teen Center, ages 13 to 19 can book a study room that seats four, up to a day ahead. Email snflteens@nypl.org, call 212-340-0925 or ask at the Teen Center desk. Bring a full-service library card, because ecards don't count. The group gets one booking a day. The [Teen Center room rules](https://www.nypl.org/spotlight/snfl/teen/study) list the rest.
+
+Groups of adults can try [Bloomingdale Library](https://www.nypl.org/locations/bloomingdale) on West 100th Street, whose page offers timeslots in its second-floor study room.
+
+Everywhere else, the group shares open tables. NYPL's [rules](https://www.nypl.org/help/legal-notices/policies-and-rules) ban loud talking. They also ban phone calls and any eating or drinking outside designated areas, so finish your coffees before you sit down. Nobody may take over space or outlets that others need. Step outside to argue a problem through.
+
+## How long can a study group stay at a cafe?
+
+Plan on a few hours, and buy something as you go. A cafe has to turn tables, so a group that orders once and stays all day takes seats from paying customers.
+
+Order a drink each when you sit down and food around mealtimes. If the cafe fills up, give up the extra chairs.
 
 ![](ludlow-street-sign-lower-east-side.jpg)
 
-Download the practice test first. One bad connection can take the whole group out of a problem just as somebody has figured out the first line.
+## Where can you study with friends late at night?
 
-## When should we finish?
+Black Cat LES and Café-Flor / Bar 21 stay open the latest, until 11 p.m. on some nights.
 
-Pick a train home from the [late-night map](https://www.mta.info/map/5336). Spend the last quarter hour testing each other without notes. Then close the books. For an hour outside after studying, try [a walk near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot) or [a weekend uptown](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
+Check the train home before you settle in. Late at night, the F and J still stop at Delancey St-Essex St, and the A and E stop at 23 St, but the C doesn't run. The MTA's [late-night subway map](https://www.mta.info/map/5336) shows every line that runs overnight.
+
+For a work session in an office setting instead, see [team meeting location ideas across Manhattan](/blog/new-york/team-meeting-location-manhattan). For the weekend after exams, see [how to plan a weekend hangout with friends](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
 
 ## How to do it in Where2Meet
 
-Compare the routes to Jefferson Market and Seward Park in [Where2Meet](/). Share the branch entrance and choose a second place to talk about the assignment once you've finished reading.
+Put a **Study session** plan on [Where2Meet](/) so the study group picks a library or a cafe together. Each person adds the station they ride from, then you compare trips to SNFL, Jefferson Market and Ariston near Union Square to find the spot most of you reach fastest. Vote, and the organizer makes the pick.
 
 ## Common questions
 
-### Can we eat while we study?
+### Which libraries in NYC have study rooms for groups?
 
-Check the branch policy. For a meal and a conversation, use a cafe and buy something while you're there.
+At SNFL, teens 13 to 19 can book a four-person study room, but adults can't. Bloomingdale Library on the Upper West Side lets you book a timeslot in its study room from its NYPL page.
 
-### What's a good Sunday option?
+### Can you talk in an NYPL library?
 
-Look up the afternoon hours at Jefferson Market. Seward Park usually closes on Sundays.
+Quietly. NYPL's rules ban loud talking and phone calls outside designated areas, so keep voices low at the tables and take long discussions outside.
 
-### How do we find seats for six?
+### Do NYC cafes have free Wi-Fi for studying?
 
-Ask the branch about group space. For silent work, split into pairs and agree to meet outside at a set time.
+Many do. Ariston Coffee Bar has free Wi-Fi, Black Cat LES charges for it, and Charlotte Cafe lists none. NYPL branches have Wi-Fi too.

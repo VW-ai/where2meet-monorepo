@@ -1,6 +1,6 @@
 ---
-title: Where to have a group dinner of 20 in Back Bay
-description: Count the chairs, compare private rooms and get the whole bill in writing. Here's where to have a group dinner in Back Bay for twenty to a hundred.
+title: Where to have a group dinner of 20+ in Back Bay
+description: Private rooms for 20 to 50 at seven restaurants, with seat counts and the deposit questions to ask, for where to have a group dinner in Back Bay.
 main_keyword: where to have a group dinner
 occasion: group-dinner
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: boston
 town: back-bay
 published_at: 2026-11-04
-updated_at: 2026-12-12
+updated_at: 2026-11-28
 places:
-  - place_id: ChIJbxuswgR644kRlRCoQxZTZws
-    label: Deuxave
-    note: Email the events team when you reach thirteen guests. Going past twenty can mean buying out part of the restaurant.
-  - place_id: ChIJ8XZQ9A5644kR-8i3134hx2I
-    label: Atlantic Fish Company
-    note: Try the Board Room for twenty-two seafood lovers or request the larger dining room for thirty.
-  - place_id: ChIJN_AW9wt644kRqBK2oztOokI
-    label: Buttermilk & Bourbon - Back Bay
-    note: Choose a partly private space for twenty, thirty or forty. This is worth pricing before the steakhouses.
   - place_id: ChIJLeKcZ3N644kRfM2CTS_nHEU
     label: Grill 23 & Bar
-    note: Compare eight private suites for a guest list anywhere from ten to 140. Budget for a high-end steakhouse meal.
+    note: Eight private suites, seating 10 to 140, let this steakhouse at Berkeley and Stuart streets fit almost any headcount. It's very expensive and takes reservations. Dinner runs from 5 p.m. to 10 p.m. Monday to Thursday, later on Friday and Saturday. Back Bay station is about a 4-minute walk, and Arlington about 5.
   - place_id: ChIJTRzF9w5644kRRYPN6R49ZDs
     label: Abe & Louie's
-    note: Ask about the Board Room for thirty diners. A much bigger gathering can move to the Louie, Louie Room.
+    note: Book the Board Room at this Boylston Street steakhouse for a private dinner of up to 30, or the Louie, Louie Room for up to 100. It's very expensive, takes reservations and closes at 10 p.m., or 11 p.m. on Friday and Saturday. Copley is about a 4-minute walk.
   - place_id: ChIJEVvPZnR644kR1UrjRf9rpEM
     label: Davio's Northern Italian Steakhouse
-    note: Two rooms that seat twenty to forty apiece give a growing party options near Arlington. Confirm the combined layout.
+    note: Two rooms of the same size at this Arlington Street steakhouse, the Arlington and the Berkeley, each seat 20 to 40 and combine for 60 to 100. It's expensive and takes reservations. It opens at 3 p.m. on Saturday and Sunday. Arlington station is about a 3-minute walk.
+  - place_id: ChIJ8XZQ9A5644kR-8i3134hx2I
+    label: Atlantic Fish Company
+    note: Keep this Boylston Street seafood restaurant for a party at the small end, since its private dining room holds 30 and its Board Room 22. It's expensive, takes reservations and closes at 10 p.m., or 11 p.m. on Friday and Saturday. Copley is about a 4-minute walk.
+  - place_id: ChIJbxuswgR644kRlRCoQxZTZws
+    label: Deuxave
+    note: Parties of 13 or more at this French restaurant on Commonwealth Avenue book through its team by email, and it charges no room fee. Its main dining room seats up to 20, so a bigger group needs a partial or full buyout. It's very expensive and opens at 5 p.m. Hynes is about a 3-minute walk.
+  - place_id: ChIJN_AW9wt644kRqBK2oztOokI
+    label: Buttermilk & Bourbon - Back Bay
+    note: One of two moderately priced picks, this New Orleans-style restaurant on Commonwealth Avenue has three semi-private rooms seating 20, 30 and 40. It takes reservations and opens at 5 p.m. on Monday and at noon or earlier the rest of the week. Copley is about a 3-minute walk.
   - place_id: ChIJx3HrOXR644kRX-ITHrA0ulQ
     label: M.J. O'Connor's
-    note: The Fireplace room seats thirty. For forty to fifty at dinner, ask about the Park Dining room.
+    note: Groups of 40 to 50 fit the Park Dining room at this Irish restaurant in the Boston Park Plaza hotel, and the Fireplace room seats 30. It's moderately priced, takes reservations and stays open until 1 a.m., or 2 a.m. on Friday and Saturday. Arlington is about a 3-minute walk.
 images:
   - file_name: salada-tea-building-elephant-capital-berkeley-street.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Salada_Tea_Building_-_Boston%2C_MA_-_DSC08126.JPG/1280px-Salada_Tea_Building_-_Boston%2C_MA_-_DSC08126.JPG
@@ -66,52 +66,66 @@ images:
     cropped: false
 ---
 
-Twenty people have said yes, and here comes one more. That last reply might settle where to have a group dinner in [Back Bay](/blog/boston/back-bay). At Deuxave it can change the kind of booking you need. At Atlantic Fish Company, a room for twenty-two still has a spare chair.
+Where to have a group dinner of 20 or more in Back Bay comes down to which restaurants have a room that seats your whole party. Seven restaurants from Park Square to Massachusetts Avenue publish rooms for 20 to 50 guests. You're booking a rehearsal dinner, a retirement party or a company dinner, and one long table won't hold everyone.
 
-Ask the person keeping the guest list to count the hosts. It's easy to get to twenty replies and forget the two people who sent the invitation.
+This post lists those seven, then covers which room fits your headcount, private versus semi-private, and what to ask about minimums and deposits. It's part of our guide to [Back Bay](/blog/boston/back-bay).
 
-## How do you choose where to have a group dinner for twenty?
+## Which Back Bay restaurants have a private room for 20 to 50?
 
-For seafood, look at [Atlantic Fish Company](https://www.atlanticfish.com/group-dining/). For a special occasion with exactly twenty diners, ask [Deuxave](https://www.deuxave.com/group-dining) about the main room and what changes if someone brings a guest.
+All seven take reservations and publish room sizes for groups of 20 or more. Each card names the room most groups need and the T stop to use.
 
 :::places
 
-Walks from the T and price ranges come from Google Maps, November 2026. Seating counts come from restaurant event pages. Ask for the layout with everyone seated for dinner.
+The hours, price levels, reservations and walk times on these cards come from Google Maps as of November 2026. Walk times start at the MBTA station in each note. Room sizes come from each restaurant's event page, linked below.
+
+## Which room fits your headcount?
+
+Match your headcount to a room's seated number, not its reception number, which is often higher.
+
+- **20 to 30.** Abe & Louie's Board Room, Atlantic Fish Company's private dining room and M.J. O'Connor's Fireplace room each seat 30. Grill 23's Exeter Suite seats 26.
+- **30 to 40.** Grill 23's Dartmouth and Clarendon suites seat 38 and 40. Davio's Arlington and Berkeley rooms and Buttermilk & Bourbon's Garden Room seat up to 40.
+- **40 to 50.** M.J. O'Connor's Park Dining room seats 50. Abe & Louie's Louie, Louie Room seats up to 100, and Davio's two rooms combine for 60 to 100.
+- **Over 20 at Deuxave.** Ask for a partial or full buyout.
+
+Seat counts come from the event pages of [Grill 23](https://www.grill23.com/private-dining), [Abe & Louie's](https://abeandlouies.com/wp-content/uploads/2025/04/Abe-and-Louies-Boston-Group-Dining-One-Sheet-1.pdf), [Davio's](https://davios.com/bos/private-dining), [Atlantic Fish Company](https://www.atlanticfish.com/group-dining/), [Deuxave](https://www.deuxave.com/group-dining), [Buttermilk & Bourbon](https://party-request.tripleseat.com/venues/6nU2i3ka/) and [M.J. O'Connor's](https://party-request.tripleseat.com/venues/SW65CEM9).
 
 ![](hynes-convention-center-station-d-train-platform.jpg)
 
-## How private does it have to be?
+## Do you need a private or a semi-private room?
 
-At [Buttermilk & Bourbon](https://party-request.tripleseat.com/venues/6nU2i3ka/), a partly enclosed area may be enough for a birthday. For sensitive conversations, ask whether there's a door and where the neighboring tables sit. Get a photograph from the far end of the room.
+Book a private room when the night has toasts, a speech or a slideshow. A semi-private room is set apart for you but stays open to the dining room, which suits a birthday with no speeches.
 
-A space that looks generous when empty can shrink quickly once a server has to carry a tray past twenty winter coats.
-
-## Which rooms can grow with the list?
-
-Ask [Davio's](https://davios.com/bos/private-dining) about joining two rooms, or [Grill 23](https://www.grill23.com/private-dining) about moving between suites. At [Abe & Louie's](https://abeandlouies.com/wp-content/uploads/2025/04/Abe-and-Louies-Boston-Group-Dining-One-Sheet-1.pdf) the bigger room seats up to a hundred. Find out the last date you can change rooms without losing a deposit.
+- **Private.** Grill 23's suites, Abe & Louie's Board Room and Louie, Louie Room, Davio's two rooms and Atlantic Fish Company's private dining room. Davio's says its rooms suit meetings that need audio-visual equipment or internet access.
+- **Semi-private.** Buttermilk & Bourbon's three rooms, and Abe & Louie's Window Alcove and Mirror Alley, which seat 30 and 40.
+- **Ask first.** M.J. O'Connor's doesn't say whether its Fireplace and Park Dining rooms close off from the pub.
 
 ![](commonwealth-avenue-gloucester-street-row-houses-back-bay.jpg)
 
-## What will everyone pay?
+## What should you ask about minimums and deposits?
 
-Get a quote for the low end of the guest count and another for the high end. Include drinks, tax, service, any room charge and the minimum spend. For a more moderate bill, compare [M.J. O'Connor's](https://party-request.tripleseat.com/venues/SW65CEM9).
+Get the minimum spend and the deposit in writing before you hold a date. None of the seven posts those numbers online as of November 2026. Deuxave is the only one that says it charges no administrative or room fee.
 
-See [dining in other Boston neighborhoods](/blog/boston/restaurant-big-group-boston) for a smaller party or [office celebrations in Back Bay](/blog/boston/back-bay/office-holiday-party-venue-back-bay) for a reception.
+1. What is the minimum spend for our date, and is it higher on a Friday or Saturday?
+2. Do tax and gratuity count toward it? Davio's private dining packet prices set menus per person, with tax and gratuity on top.
+3. How much is the deposit, and until when is it refundable?
+4. When is the final headcount due, and do we pay for no-shows?
+
+For other big-party plans here, see [class reunion venue picks in Back Bay](/blog/boston/back-bay/class-reunion-venue-back-bay) and [where to have a graduation dinner in Back Bay](/blog/boston/back-bay/graduation-dinner-back-bay). For another city, see [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner).
 
 ## How to do it in Where2Meet
 
-Compare Arlington and Copley in [Where2Meet](/) with two rooms that have space for the full list. Show the group the cost per guest before they vote on a restaurant. Send the room name with the link.
+Once you've shortlisted two rooms at opposite ends of Back Bay, such as Davio's near Arlington and Deuxave near Hynes, start a **Group dinner** plan in [Where2Meet](/) and search for both by name. Ask the guests coming farthest to add the station they'll leave from, and see whose transit time grows at each. Put the two rooms to a vote, then the organizer books the winner and pays the deposit.
 
 ## Common questions
 
-### Can we reserve two regular tables?
+### Which Back Bay restaurants have a private room for 50?
 
-Ask the restaurant. Many handle large parties through a separate team even when you plan to split up.
+M.J. O'Connor's Park Dining room seats 50. Abe & Louie's Louie, Louie Room seats up to 100, Davio's two rooms combine for 60 to 100, and Grill 23's Full Suite holds 140.
 
-### Who chooses the menu?
+### What is a semi-private dining room?
 
-Have the host ask for a few choices and collect dietary needs privately. Confirm any substitutions before paying.
+It's a part of the restaurant set aside for your group that stays open to the dining room. Buttermilk & Bourbon lists all three of its event rooms that way.
 
-### What does no room fee mean?
+### Do Back Bay restaurants charge a room fee for private dining?
 
-You may still need to spend a certain amount on food and drinks. Ask for the lowest possible total on the invoice.
+Deuxave says it charges no administrative or room fee for parties of 13 or more. The other six don't publish fees or minimums, so ask when you request a date.

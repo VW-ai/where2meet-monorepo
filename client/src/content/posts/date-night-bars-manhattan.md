@@ -1,6 +1,6 @@
 ---
-title: Date night bars in Manhattan for two
-description: A seat at the piano, a drink before dinner or a long look at the skyline? Try eight Manhattan date night bars with a plan for getting home.
+title: Date night bars in Manhattan
+description: Eight date night bars near the subway in Midtown, downtown and uptown, including two jazz clubs, with booking tips and which bars close early.
 main_keyword: date night bars
 occasion: date-night
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: new-york
 town: null
 published_at: 2026-10-14
-updated_at: 2026-12-12
+updated_at: 2026-10-16
 places:
-  - place_id: ChIJX_oqBotYwokRFtZXHIdv5Ek
-    label: Bin 71
-    note: For a weeknight that ends early, book on Columbus Avenue. Allow about six minutes for the walk from 72 St.
-  - place_id: ChIJw0ol8QFbwokR6-65pS8JSDk
-    label: Bar Room at the Beekman
-    note: Coming from opposite ends of town? Start a couple of minutes from Fulton Street and confirm the bar's hours when you reserve.
-  - place_id: ChIJp3PsL_ZYwokRUH1k95teGuM
-    label: Dizzy's Club
-    note: Choose a set before you plan dinner. Columbus Circle station leaves you close to the building, with time to find the club inside.
   - place_id: ChIJq38lzVVYwokRSQFHWasfeqc
     label: The Rum House
-    note: Try a walk-in on West 47th after the theater. If there's a line, decide together how long the two of you want to wait.
+    note: Walk in without a booking, since this cocktail bar on West 47th Street doesn't take reservations. It's moderately priced and open until 1 a.m., or 2 a.m. on Fridays and Saturdays. The 49 St station on the N, R and W is about a 2-minute walk away.
   - place_id: ChIJT_kaUvpYwokRvHWcgFVsKZk
     label: King Cole Bar
-    note: For a drink before a Midtown dinner, meet inside the St. Regis. Allow about three minutes on foot from 5 Av/53 St.
+    note: For a first drink before dinner, this bar in the St. Regis hotel on East 55th Street is open from 4 to 11 p.m. every day. It is about a 3-minute walk from the 5 Av/53 St station on the E, and the F on weekdays before 9 p.m.
   - place_id: ChIJ_8dmJ0lbwokRIJHQFfXiMNo
     label: Overstory
-    note: A reservation on the 64th floor gives you a time to aim for. Meet downstairs at 70 Pine Street and go up together.
+    note: Book ahead for a table on the 64th floor of 70 Pine Street. The cocktail bar takes reservations and is open until midnight, or 11 p.m. on Sundays. From the Wall St station on the 2 and 3, it is about a 3-minute walk.
+  - place_id: ChIJw0ol8QFbwokR6-65pS8JSDk
+    label: Bar Room at the Beekman
+    note: The 2, 3, 4, 5, A, C and J stop at Fulton St, about a 2-minute walk from this cocktail bar at the Beekman on Nassau Street, so it suits two people coming from different directions. It takes reservations, but no hours were listed when we checked, so confirm them before you book.
   - place_id: ChIJLztrVJNZwokRTmcQJheGNR4
     label: Employees Only
-    note: Keep this Hudson Street address for a late second round. It's a five-minute walk from Christopher Street on the 1.
+    note: Make this the late second stop. The bar on Hudson Street in the West Village takes reservations and is open from 6 p.m. to 4 a.m. every night, about a 5-minute walk from the Christopher St-Stonewall station on the 1.
+  - place_id: ChIJp3PsL_ZYwokRUH1k95teGuM
+    label: Dizzy's Club
+    note: Plan the evening around a set at Jazz at Lincoln Center's jazz club at Columbus Circle. It takes reservations and is moderately priced, about a 1-minute walk from the 59 St-Columbus Circle station on the 1, A, B, C and D.
+  - place_id: ChIJX_oqBotYwokRFtZXHIdv5Ek
+    label: Bin 71
+    note: Choose this bar on Columbus Avenue for an early date, because it closes at 10 p.m. Monday to Thursday. It's moderately priced and takes reservations. The 72 St station on the 1, 2 and 3 is about a 6-minute walk away.
   - place_id: ChIJS_7f3yT2wokR4dsAb0bTwDo
     label: Smoke Jazz & Supper Club
-    note: Make dinner and a performance the whole evening here. Check the total for two, including music, before you commit.
+    note: Save this jazz supper club on Broadway for a planned night with dinner and music. It takes reservations, it's very expensive, and it's closed on Mondays and Tuesdays. The 103 St station on the 1 is about a 3-minute walk away.
 images:
   - file_name: st-regis-new-york-entrance-east-55th-street.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/St._Regis_New_York_%2851395760708%29.jpg/1280px-St._Regis_New_York_%2851395760708%29.jpg
@@ -69,54 +69,65 @@ images:
     cropped: false
 ---
 
-A wonderful place to hear a trumpet can be a terrible place to ask how the interview went. Two Manhattan date night bars where you can settle in for a conversation are Bin 71, for an early glass, and the Beekman, for an evening downtown.
+The most convenient date night bars in Manhattan are a few minutes' walk from a station on both of your lines. Pick the area by where each of you starts, then the bar by how long you want the night to last. Maybe one of you leaves work downtown, the other starts uptown, and you both need a train home.
 
-If you've been talking all week and would happily spend an hour sitting side by side listening to somebody else, go to Dizzy's.
+This post suggests eight bars in Midtown, Lower Manhattan, the West Village and the Upper West Side. Then it covers booking, late trains and planning it together. It is part of our guide to [New York](/blog/new-york).
 
-## Which date night bars work before dinner?
+## Which date night bars in Manhattan are easy for both of you to reach?
 
-Pick a bar within walking distance of your table. On the East Side, consult the [St. Regis dining page](https://www.marriott.com/en-us/hotels/nycxr-the-st-regis-new-york/dining/) for King Cole Bar. Leave a little space between the last sip and the reservation.
+Each of these eight bars is within a 6-minute walk of a subway entrance. Pick one on a line you can both ride without changing trains.
 
 :::places
 
 The hours, reservations, price levels and walk times on these cards come from Google Maps as of October 2026.
 
-## How do you make a jazz date work?
+[Lower Manhattan](/blog/new-york/lower-manhattan) works when one of you comes from Brooklyn or New Jersey. Trains from Brooklyn stop at Fulton St, and PATH trains from New Jersey stop at [World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html). [Midtown](/blog/new-york/midtown) suits a date straight from the office. The [Upper West Side](/blog/new-york/upper-west-side) suits a date near home, with the 1 under Broadway from Columbus Circle to 110th Street.
 
-Choose a [set at Dizzy's](https://jazz.org/dizzys/) and keep the hour before it free. Meet at Columbus Circle, take a walk if you're early and save the conversation about the music for afterward.
+For cafes and dinner as well as bars near [Union Square](/blog/new-york/union-square), see [where to go on a date near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot). For a daytime date uptown, see our [weekend hangout spots on the Upper West Side](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
+
+## Should you book a table or walk in?
+
+Book the bar you're crossing town for, and walk in where a short wait won't spoil the plan.
+
+Google lists every bar here except the Rum House as taking reservations, but the St. Regis dining page offers no booking for the King Cole Bar. Book the others on their sites or by phone.
+
+Dizzy's Club needs a ticket and lists its [set times on its own page](https://jazz.org/dizzys/). Arrive before the set starts. A set also gives a first date a fixed length. When it ends, either of you can call it a night or suggest a second stop.
 
 ![](jazz-at-lincoln-center-entrance-west-60th-street.jpg)
 
-For Smoke, ask about seating, dinner and the music charge together. A ticket price is only part of what you'll spend. Settle the evening's budget before either of you books.
+Check the dress code too. The St. Regis lists smart casual for the King Cole Bar on its [dining page](https://www.marriott.com/en-us/hotels/nycxr-the-st-regis-new-york/dining/).
 
-## Is a rooftop worth planning around?
+## How late can you stay out and still get home?
 
-Yes, when the view is the reason you want to go. Find 70 Pine Street in daylight and keep the address handy for the person coming straight from work. Ask what happens to your reservation in poor weather.
+Check the closing time and the late-night trains together. Some of these bars close at 10 or 11 p.m., and some lines don't run late at night.
+
+When the first bar closes early, plan a second stop. In Midtown, the King Cole Bar closes at 11 p.m., and the Rum House stays open later.
+
+Late at night, fewer trains stop near these bars:
+
+- The 1 runs all night, so Employees Only, Dizzy's Club, Bin 71 and Smoke all keep a train home.
+- Near Overstory, the Wall St station on the 2 and 3 has only the 2. At Fulton St, near the Beekman, the 2, 4, A and J keep running.
+- At 49 St, near the Rum House, the N and Q stop, but the R and W don't.
+- At 5 Av/53 St, near the King Cole Bar, only the E stops.
 
 ![](70-pine-street-crown-dusk-financial-district.jpg)
 
-On an evening when one of you can't promise an arrival time, [a walk around Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot) gives you more leeway. Pick the next stop once you're together.
-
-## How late is too late for the second bar?
-
-Look up both trips home while you're still at the first one. A downtown date near [World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html) can be wonderfully short for a PATH rider. Moving uptown for one more round changes the calculation.
-
-The [late-night map](https://www.mta.info/map/5336) shows the routes to look for. Check [service changes](https://www.mta.info/alerts) as well. For more evenings built around a neighborhood, see [New York](/blog/new-york) and [dinner in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner).
+The MTA's [late-night subway map](https://www.mta.info/map/5336) shows every line that runs overnight, and its [service changes](https://www.mta.info/alerts) page shows weekend track work.
 
 ## How to do it in Where2Meet
 
-Use [Where2Meet](/) to put the Beekman and a Midtown hotel bar side by side. If you're leaving from two different offices, check who can arrive before the dinner reservation starts to feel close.
+Choose the **Date night** chip on [Where2Meet](/) and text your date the link, and each of you adds a cross street if you'd rather not share an address. Compare both trips to Overstory, Dizzy's Club or Employees Only on the map. You vote together, and whoever made the plan picks the bar.
 
 ## Common questions
 
-### Do we need to reserve for a single drink?
+### Is a bar a good first date spot?
 
-At a destination like Overstory, book ahead. At the Rum House, be ready to walk in and wait.
+It is when the trip is easy for both of you. One drink can end the night or turn into dinner.
 
-### Where can we meet after a Broadway show?
+### Where should we meet if one of us lives in Brooklyn and the other in New Jersey?
 
-Try West 47th Street. Pick a door outside the theater first so you can get through the crowd together.
+Try Lower Manhattan. PATH trains from New Jersey stop at World Trade Center, and the 2, 3, 4, A, C and J at Fulton St run to Brooklyn. The 2, 4, A and J also run all night.
 
-### What if one of us wants an early night?
+### Which corner should we meet at?
 
-Agree on one drink. You can always walk another block together on the way to the train.
+Name a corner, not just a station. Fulton St and 59 St-Columbus Circle each have many entrances, so say which street you'll come up on, or meet at the bar's door.

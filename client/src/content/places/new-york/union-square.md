@@ -3,10 +3,10 @@ name: Union Square
 center:
   lat: 40.7356
   lng: -73.9906
-updated_at: 2026-12-12
+updated_at: 2026-10-13
 seo:
-  title: Where to meet near Union Square, New York
-  description: Pick the right end of Union Square Park for a date, a coffee or a walk through the Greenmarket. Find your friends above the 14th Street platforms.
+  title: Where to meet up near Union Square, NYC
+  description: Eight subway lines meet under the park at 14th Street. Find the corner to name on Greenmarket days and which lines skip this stop late at night.
 image:
   file_name: union-square-subway-entrance-night.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Union_Square_%2853262425868%29.jpg/1280px-Union_Square_%2853262425868%29.jpg
@@ -20,12 +20,21 @@ image:
   cropped: false
 ---
 
-Four short words can save a good deal of wandering around Union Square. Try "north end, 17th Street." Pick a corner too if you're coming on a [Greenmarket day](https://grownyc.org/locations/union-square-greenmarket/).
+Union Square works when a group is spread across downtown and both sides of Manhattan. The park runs from 14th Street to 17th Street, between Union Square West and Union Square East, and several neighborhoods meet around it. The Flatiron District is to the north, Gramercy to the east, the East Village to the southeast, Greenwich Village to the southwest and Chelsea to the west.
 
-Head east toward Irving Place for [a date over coffee](/blog/new-york/union-square/how-to-pick-a-date-spot) or west toward Chelsea for a drink. The park also puts you close to a few [places to study](/blog/new-york/where-to-study-with-friends-new-york) when you want to spend an hour over the same page.
+The station under the park has eight lines, and the L runs straight here from Williamsburg and Bushwick in Brooklyn. To meet at the station, name the plaza at the south end of the park, along 14th Street, where the subway entrances are.
+
+Plan around the market. The [Union Square Greenmarket](https://grownyc.org/locations/union-square-greenmarket/) runs on Mondays, Wednesdays, Fridays and Saturdays from 8 a.m. to 6 p.m., along 17th Street and Union Square West. GrowNYC says it draws up to 60,000 visitors on market days, so name an exact corner or entrance on those days.
 
 ## Getting around
 
-The 4, 5, 6, L, N, Q, R and W serve 14 St-Union Sq on different schedules. PATH stops farther west at [14th and Sixth](https://www.panynj.gov/path/en/stations/14-street-station.html).
+- **14 St-Union Sq** has the 4, 5, 6, L, N, Q, R and W.
+- **One stop west on the L** is 6 Av. There you can change to the F and M under Sixth Avenue or the 1, 2 and 3 under Seventh Avenue, all at 14th Street. The MTA counts the three as one station complex.
+- **PATH** trains to Hoboken and Jersey City stop at [14 St](https://www.panynj.gov/path/en/stations/14-street-station.html), at West 14th Street and Sixth Avenue.
 
-On a weekend, check [service changes](https://www.mta.info/alerts). The W runs on weekdays.
+Late at night and on weekends, fewer trains stop here:
+
+- On weekends, the W doesn't run.
+- Late at night, the 5, R and W don't stop at Union Square. The 4, 6, L, N and Q still do. The N and Q run local in Manhattan at that hour.
+- At 6 Av, the M runs on weekdays only, and the 3 doesn't stop late at night.
+- See the MTA's [late-night subway map](https://www.mta.info/map/5336) and [planned service changes](https://www.mta.info/alerts) before a late or weekend plan.

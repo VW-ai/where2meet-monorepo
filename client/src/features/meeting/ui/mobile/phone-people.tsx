@@ -1,15 +1,14 @@
 'use client';
 
-import { CatAvatar } from '@/components/cat/cat-avatar';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link2, LocateFixed, MapPin, Navigation, Plus, UserRound, X } from 'lucide-react';
 import type { Participant } from '@/entities';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { hasStartingPoint } from '@/features/meeting/lib/person-routes';
 import { shouldPromptInvite } from '@/features/meeting/lib/participant-rights';
-import { analyticsEvents } from '@/lib/analytics/events';
-import { getMutedHexColor, nextParticipantColor } from '@/features/meeting/lib/participant-colors';
-import { initials, offsetPoint } from '@/features/meeting/lib/phone-plan';
+import { analyticsEvents, type ShareSource } from '@/lib/analytics/events';
+import { nextParticipantColor } from '@/features/meeting/lib/participant-colors';
+import { avatarTint, initials, offsetPoint } from '@/features/meeting/lib/phone-plan';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import {
   draftAsksName,
@@ -20,47 +19,51 @@ import {
   type PersonDraft,
   type RecentPerson,
 } from '@/features/meeting/model/phone-plan-store';
-import { useUIStore } from '@/features/meeting/model/ui-store';
+import { useToastStore } from '@/features/meeting/model/toast-store';
 import { cn } from '@/shared/lib/cn';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import { searchPlaceSuggestions } from '@/shared/lib/map-provider';
 import type { PlacePrediction } from '@/shared/lib/google-maps/places-autocomplete';
-import { StartProgress } from '../start-progress';
 import { ClaimList } from '../sidebar/claim-list';
 import { PICKER_MODES, pickerMode } from '../sidebar/transport-parts';
 import { travelModeMessages } from '../sidebar/travel-type-filter';
 import { Avatar, Cta } from './phone-parts';
+import { meetingShareUrl } from '@/shared/lib/meeting-link';
 
 const messages = defineMessages({
   en: {
-    who: "Who's in?",
+    who: "Who's coming?",
     invite: 'Invite',
+    addSelfHint:
+      'Send the link so each friend adds their own start. You can add someone yourself too.',
+    everyoneHint: 'Everyone adds their own start.',
+    linkReady: 'Link ready. Their pin lands here when they join.',
     add: 'Add someone',
     join: 'Join this meeting',
     you: 'You',
     addYourStart: 'Add your start',
     noStart: 'No start yet',
-    seePlaces: 'Find places',
+    seePlaces: 'See places near everyone',
     backToPlaces: 'Back to places',
-    inviteFriends: 'Invite friends',
+    oneMore: 'Add one more to see places',
+    sendLink: 'Send the link to your group',
     remove: 'Remove',
     removed: (name: string) => `${name} removed`,
     yourRemoved: 'Your start removed',
     undo: 'Undo',
     removeFailed: "Couldn't remove that. Try again.",
-    whereStart: 'Where from?',
+    whereStart: 'Where are you starting?',
     change: (name: string) => `Change ${name}'s start`,
     cancel: 'Cancel',
     name: 'Name',
-    startingFrom: 'Starting point',
-    search: 'Address or place',
+    startingFrom: 'Starting from',
     addNamed: (name: string) => `Add “${name}”`,
     usually: (address: string) => `Usually from ${address}`,
     myLocation: 'Use my location',
     locating: 'Finding you…',
     noLocation: "Couldn't get your location.",
-    onMap: 'Choose on map',
-    nameWho: 'Enter a name',
+    onMap: 'Set it on the map',
+    nameWho: 'Name who starts here',
     addNow: (name: string) => `Add ${name}`,
     joinAs: (name: string) => `Join as ${name}`,
     finding: 'Finding this spot…',
@@ -74,32 +77,35 @@ const messages = defineMessages({
   zh: {
     who: '谁会来？',
     invite: '邀请',
+    addSelfHint: '把链接发给朋友，每个人自己填出发地。你也可以替朋友填。',
+    everyoneHint: '每个人都填自己的出发地。',
+    linkReady: '链接已准备好。他们加入后，位置会出现在这里。',
     add: '添加一个人',
     join: '加入这次见面',
     you: '我',
     addYourStart: '填写你的出发地',
     noStart: '还没有出发地',
-    seePlaces: '找地点',
+    seePlaces: '看看大家附近的地点',
     backToPlaces: '回到地点',
-    inviteFriends: '邀请朋友',
+    oneMore: '再加一个人就能看地点',
+    sendLink: '把链接发到群里',
     remove: '移除',
     removed: (name: string) => `已移除${name}`,
     yourRemoved: '已移除你的出发地',
     undo: '撤销',
     removeFailed: '没能移除，请重试。',
-    whereStart: '从哪出发？',
+    whereStart: '你从哪里出发？',
     change: (name: string) => `修改${name}的出发地`,
     cancel: '取消',
     name: '名字',
     startingFrom: '出发地',
-    search: '地址或地名',
     addNamed: (name: string) => `添加“${name}”`,
     usually: (address: string) => `常从 ${address} 出发`,
     myLocation: '使用我的位置',
     locating: '正在定位…',
     noLocation: '没能获取你的位置。',
     onMap: '在地图上选',
-    nameWho: '填写名字',
+    nameWho: '填写这位朋友的名字',
     addNow: (name: string) => `添加${name}`,
     joinAs: (name: string) => `以${name}的身份加入`,
     finding: '正在查找这个位置…',
@@ -121,6 +127,7 @@ function useViewer() {
 export function RosterPanel() {
   const t = useMessages(messages);
   const event = useMeetingStore((state) => state.currentEvent);
+  const invited = usePhonePlanStore((state) => state.invited);
   const searchedArea = usePhonePlanStore((state) => state.searchedArea);
   const { myId, isOrganizer } = useViewer();
   const [recents, setRecents] = useState<RecentPerson[]>([]);
@@ -133,6 +140,13 @@ export function RosterPanel() {
     ? recents.filter((recent) => !people.some((person) => person.name === recent.name)).slice(0, 3)
     : [];
   const canAdd = isOrganizer || !myId;
+  const hint = invited
+    ? t.linkReady
+    : people.length >= 2
+      ? null
+      : isOrganizer
+        ? t.addSelfHint
+        : t.everyoneHint;
   const ready = located.length >= 2;
   const entry = isOrganizer ? 'add' : null;
   const promptInvite = !event?.publishedAt && shouldPromptInvite(entry, located.length);
@@ -146,22 +160,22 @@ export function RosterPanel() {
     <>
       <div className="pp-panel-head">
         <h2>{t.who}</h2>
-        {promptInvite ? (
-          <small>
-            <StartProgress count={located.length} />
-          </small>
-        ) : (
-          <button
-            type="button"
-            className="pp-invite"
-            onClick={() => useUIStore.getState().openShareModal()}
-          >
-            <Link2 size={15} aria-hidden="true" />
-            {t.invite}
-          </button>
-        )}
+        <button
+          type="button"
+          className="pp-invite"
+          onClick={() => void shareMeeting(event?.id, event?.title)}
+        >
+          <Link2 size={15} aria-hidden="true" />
+          {t.invite}
+        </button>
       </div>
       <div className="pp-body" data-pp-scroll>
+        {hint && (
+          <p className="pp-hint">
+            {invited && <span className="pp-breath" />}
+            {hint}
+          </p>
+        )}
         {canAdd && (
           <div className="pp-add-row">
             <button
@@ -180,10 +194,8 @@ export function RosterPanel() {
                 className="pp-quick"
                 onClick={() => void phonePlan.quickAdd(recent)}
               >
-                <span className="pp-quick-avatar">
-                  <CatAvatar size={46} fill="var(--pp-wash)">
-                    {initials(recent.name)}
-                  </CatAvatar>
+                <span className="pp-quick-circle">
+                  {initials(recent.name)}
                   <Plus size={10} strokeWidth={3} aria-hidden="true" />
                 </span>
                 <span className="pp-quick-name">{recent.name}</span>
@@ -199,21 +211,13 @@ export function RosterPanel() {
       </div>
       <div className="pp-footer">
         {promptInvite ? (
-          <Cta onClick={() => useUIStore.getState().openSharePrompt()}>
+          <Cta onClick={() => void shareMeeting(event?.id, event?.title, 'prompt')}>
             <Link2 size={17} aria-hidden="true" />
-            {t.inviteFriends}
+            {t.sendLink}
           </Cta>
         ) : (
           <Cta disabled={!ready} onClick={ready ? phonePlan.seePlaces : undefined}>
-            {!ready ? (
-              <>
-                <StartProgress count={located.length} /> · {t.seePlaces}
-              </>
-            ) : searchedArea !== null ? (
-              t.backToPlaces
-            ) : (
-              t.seePlaces
-            )}
+            {!ready ? t.oneMore : searchedArea !== null ? t.backToPlaces : t.seePlaces}
           </Cta>
         )}
       </div>
@@ -327,6 +331,34 @@ function PersonRow({
   );
 }
 
+export async function shareMeeting(
+  eventId: string | undefined,
+  title: string | undefined,
+  source?: ShareSource
+) {
+  if (!eventId) return;
+  const url = meetingShareUrl(window.location.origin, eventId);
+  phonePlan.invite();
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title, url });
+      analyticsEvents.shareEvent(eventId, 'social', source);
+      return;
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    analyticsEvents.shareEvent(eventId, 'link', source);
+    useToastStore.getState().showToast({
+      message: document.documentElement.lang === 'zh' ? '链接已复制' : 'Link copied',
+    });
+  } catch {
+    useToastStore.getState().showToast({ message: url });
+  }
+}
+
 const SUGGEST_DELAY = 250;
 
 function useSuggestions(query: string, enabled: boolean): PlacePrediction[] {
@@ -372,7 +404,7 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
   const suggestions = useSuggestions(draft.chosen ? '' : draft.startText, draft.focus === 'start');
   const recents = asksName && kind.type === 'other' ? readRecents() : [];
   const name = draft.name.trim();
-  const dotColor = getMutedHexColor(nextParticipantColor(event?.participants ?? []));
+  const dotColor = avatarTint(nextParticipantColor(event?.participants ?? []));
   const myId = useAuthStore((state) => state.organizerParticipantId || state.currentParticipantId);
 
   useEffect(() => {
@@ -455,7 +487,7 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
             <input
               ref={startRef}
               value={draft.startText}
-              placeholder={editing?.address || t.search}
+              placeholder={editing?.address || t.startingFrom}
               aria-label={t.startingFrom}
               enterKeyHint="search"
               autoComplete="off"
@@ -531,9 +563,7 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
                     phonePlan.choose({ label: recent.address, address: recent.address });
                   }}
                 >
-                  <CatAvatar size={32} fill="var(--pp-wash)">
-                    {initials(recent.name)}
-                  </CatAvatar>
+                  <span className="pp-suggestion-avatar">{initials(recent.name)}</span>
                   <span>
                     {recent.name}
                     <small>{t.usually(recent.address)}</small>

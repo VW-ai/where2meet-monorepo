@@ -1,5 +1,5 @@
 import type { Participant } from '@/entities';
-import { CatAvatar } from '@/components/cat/cat-avatar';
+import { CAT_HEAD_PATH } from '@/features/meeting/lib/cat-head';
 import { getMutedHexColor } from '@/features/meeting/lib/participant-colors';
 import { cn } from '@/shared/lib/cn';
 
@@ -42,14 +42,29 @@ export function ParticipantAvatar({
   large?: boolean;
 }) {
   return (
-    <CatAvatar
-      size={small ? 18 : large ? 32 : 24}
-      fill={ghost ? '#ebe8e3' : getMutedHexColor(participant.color)}
-      className={ghost ? 'text-[#a9a7a2]' : 'text-white'}
+    <span
+      className={cn(
+        'relative grid flex-none place-items-center font-bold',
+        small ? 'size-[18px] text-[9px]' : large ? 'size-8 text-[13px]' : 'size-6 text-[10.5px]',
+        ghost ? 'text-[#a9a7a2]' : 'text-white'
+      )}
       title={participant.name}
     >
-      {initialOf(participant.name)}
-    </CatAvatar>
+      <svg
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+        className="absolute inset-0 size-full overflow-visible"
+      >
+        <path
+          d={CAT_HEAD_PATH}
+          fill={ghost ? '#ebe8e3' : getMutedHexColor(participant.color)}
+          stroke="var(--color-v2-paper)"
+          strokeWidth={small ? 12 : 8}
+          paintOrder="stroke"
+        />
+      </svg>
+      <span className="relative mt-[14%]">{initialOf(participant.name)}</span>
+    </span>
   );
 }
 

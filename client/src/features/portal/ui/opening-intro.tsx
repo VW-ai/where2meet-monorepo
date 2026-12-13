@@ -16,6 +16,8 @@ export interface IntroConfig {
   frames: IntroKeyframe[];
   anchor: { x: number; y: number };
   logoWidth: number;
+  /** The logo files letterbox the 1024×840 cat in a square viewBox starting at y = -92. */
+  logoTop: number;
   size: typeof INTRO_SIZE;
   holeRadius: number;
 }
@@ -36,6 +38,7 @@ export function OpeningIntro() {
     ...introKeyframes(),
     anchor: LOGO_POINTS.betweenEyes,
     logoWidth: LOGO_WIDTH,
+    logoTop: -92,
     size: INTRO_SIZE,
     holeRadius: INTRO_HOLE_RADIUS,
   };
@@ -43,13 +46,7 @@ export function OpeningIntro() {
   return (
     <div className="opening-intro" aria-hidden="true">
       <div className="opening-intro__cover" />
-      <img
-        className="opening-intro__cat"
-        src={catLogo.src}
-        alt=""
-        width={LOGO_WIDTH}
-        height={LOGO_WIDTH}
-      />
+      <img className="opening-intro__cat" src={catLogo.src} alt="" width={1024} height={1024} />
       <script
         dangerouslySetInnerHTML={{ __html: `(${playIntro.toString()})(${JSON.stringify(config)})` }}
       />
@@ -78,11 +75,11 @@ export function playIntro(c: IntroConfig) {
   const kWait = (width >= 768 ? c.size.wide : c.size.phone) / c.logoWidth;
   // Where the anchor rests, matching the portal's waiting cat.
   const x = width / 2 + (c.anchor.x - c.logoWidth / 2) * kWait;
-  const y = height * 0.46 + (c.anchor.y - c.logoWidth / 2) * kWait;
+  const y = height * 0.46 + (c.anchor.y - 420) * kWait;
   const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
   const ratio = (1.1 * reach) / c.holeRadius / kWait;
   const ax = c.anchor.x;
-  const ay = c.anchor.y;
+  const ay = c.anchor.y - c.logoTop;
 
   const cat: Keyframe[] = [];
   const hole: Keyframe[] = [];

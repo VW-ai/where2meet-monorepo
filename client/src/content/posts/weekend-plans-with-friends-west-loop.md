@@ -1,6 +1,6 @@
 ---
 title: Weekend plans with friends in the West Loop
-description: Try a Saturday in Chicago that friends can join for an hour or stay for all day. Make weekend plans with friends around one West Loop lunch.
+description: Seven picks for weekend plans with friends, from 8 a.m. coffee to bowling and arcade games, plus a food market by the Ogilvie Metra station.
 main_keyword: weekend plans with friends
 occasion: weekend-hangout
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: chicago
 town: west-loop
 published_at: 2026-11-26
-updated_at: 2026-12-12
+updated_at: 2026-11-26
 places:
-  - place_id: ChIJocgPPdAsDogRw7G2LZnxz-I
-    label: Beatrix
-    note: Book the table that brings the morning and evening crowds together. Morgan is about five minutes away.
   - place_id: ChIJ6ZFu2tosDogRPqdBeBkX6IU
     label: Sawada Coffee
-    note: Give the early risers a place to get coffee. From Morgan the walk takes about seven minutes.
-  - place_id: ChIJs3TzE9AsDogRBxcP9xfz7h8
-    label: Emporium Arcade Bar
-    note: A handful of arcade games keeps someone arriving early busy. Try it after noon on the weekend.
+    note: Start here if the group wants coffee before anything else. It opens at 8 a.m. on Saturday and Sunday and closes at 4 p.m., so treat it as a morning stop. It's about a 7-minute walk from the Morgan station.
   - place_id: ChIJkeTIjdwsDogR7ltfbuZpU-M
     label: Bartelme (Mary) Park
-    note: Take a dog for a walk while everyone wakes up. Choose a corner of the park where latecomers can find you.
+    note: Free and open from 6 a.m. to 11 p.m., this 1.4-acre park gives early arrivals somewhere outside to wait for the rest. It has a dog park, so it works when a friend brings a dog. It's about a 10-minute walk south of the Morgan station.
   - place_id: ChIJD-dqScYsDogRF6FSDLxT3H8
     label: Chicago French Market
-    note: Meet a Saturday Metra train with lunch just outside Ogilvie. Each person can order and pay separately.
+    note: Pick this indoor food market when friends arrive on Metra, since it is about a 1-minute walk from the Ogilvie Transportation Center. The stalls are inexpensive, so everyone buys their own lunch. It's open 9 a.m. to 4 p.m. on Saturday and closed on Sunday.
   - place_id: ChIJ1SgOPdAsDogRSDKlM1oEOnY
     label: Punch Bowl Social
-    note: For a lively afternoon, ask about bowling, karaoke or bocce with your table. Check age limits before booking.
+    note: Book this one for a group that wants something to do besides talk, with bowling, karaoke and bocce next to a full menu. It's mid-range, takes reservations and stays open until 1 a.m. on Friday and Saturday. Walk about 6 minutes from the Morgan station.
+  - place_id: ChIJs3TzE9AsDogRBxcP9xfz7h8
+    label: Emporium Arcade Bar
+    note: Suits a loose plan where people drift in at different times, because the arcade games keep early arrivals busy. It's inexpensive, opens at noon on weekends and closes at 3 a.m. on Saturday night. It's about a 5-minute walk from the Morgan station.
   - place_id: ChIJgwIq-pAtDogRYRwi-mN7-NA
     label: Recess
-    note: Stretch a warm afternoon over a board game on the patio. Allow about nine minutes heading north from Morgan.
+    note: Choose it for a slow afternoon, since it has board games and a large patio for warm weekends. It opens at 11 a.m. on Saturday and Sunday, takes reservations and is closed on Mondays. Walk about 9 minutes north from the Morgan station toward Kinzie Street.
+  - place_id: ChIJocgPPdAsDogRw7G2LZnxz-I
+    label: Beatrix
+    note: Use this all-day restaurant as the meal that fits any hour, from an 8 a.m. brunch to dinner. It's good for groups, mid-range and takes reservations. It closes at 10 p.m. on Saturday and 9 p.m. on Sunday, about a 5-minute walk from the Morgan station.
 images:
   - file_name: sawada-coffee-counter-green-street-west-loop.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Sawada_Coffee%2C_West_Loop%2C_Chicago_%2846963747835%29.jpg/1280px-Sawada_Coffee%2C_West_Loop%2C_Chicago_%2846963747835%29.jpg
@@ -66,52 +66,64 @@ images:
     cropped: false
 ---
 
-Saturday is a lot easier to say yes to when lunch is the only appointment. For weekend plans with friends in [Chicago's West Loop](/blog/chicago/west-loop), put Beatrix on the calendar. Coffee at Sawada can come first. A game at Emporium can follow.
+Good weekend plans with friends in the West Loop start near the Morgan station, where coffee, bowling, arcade games and an all-day restaurant sit within a 10-minute walk. The Green and Pink lines stop there, and Metra riders are a short walk east, which makes it a convenient base for a group coming from all over. You want a weekend day that is more than one dinner. Maybe some friends live on the North Side, one lives in Pilsen, and someone is coming in from the suburbs.
 
-One friend has a dog to walk. Another has exactly ninety minutes between a train arriving and a shift starting. Both can tell you, right now, which part of the day they'll be there for.
+This post picks a home base, matches the games spots to your group, covers the friends on Metra and says what changes on a Sunday. It's part of our guide to the [West Loop](/blog/chicago/west-loop).
 
-## How do you make weekend plans with friends who have different hours?
+## What are good weekend plans with friends in the West Loop?
 
-Send the lunch address and time first. You can add a morning walk and an afternoon game in the same message. Make it easy to reply with a single word, even if that word is just "lunch."
+Pick one games spot near Green Street and Fulton Market, then add coffee or a park before it and a meal after. Every pick below is open on Saturday.
 
 :::places
 
 The hours, price levels, reservation details and group suitability on these cards come from Google Maps as of November 2026. Walk times are Google Maps walking estimates.
 
-## What could a whole Saturday look like?
+## Which games spot suits your group?
 
-At ten, meet for coffee. If somebody has brought the dog, take a turn around Mary Bartelme Park. At half past twelve, sit down to the meal everyone has been invited to.
+Book ahead for a set group, and walk in for a loose one. The three games picks differ mostly in how much planning they need.
+
+- **A fixed headcount.** Punch Bowl Social takes reservations, so a group of eight can book a set time instead of waiting for space.
+- **People arriving at different times.** Emporium opens at noon on weekends and runs late, so early arrivals can play while the rest are still on the train.
+- **A slower afternoon.** Recess suits a group that would rather sit for three hours than move around.
+
+Punch Bowl Social, Emporium and Beatrix are within about two blocks of each other around Green Street and Fulton Market. A group can switch plans there without anyone looking up a new route.
 
 ![](randolph-street-near-green-street-2011.jpg)
 
-At three, see who has an appetite for an arcade game. Leave the evening open. If the last four people are still deep in conversation, they can decide on dinner in about thirty seconds.
+## What if some friends come in on Metra?
 
-## What if someone is coming by Metra?
+Meet them at the Chicago French Market, then walk west together. Union Pacific North, Northwest and West trains stop at Ogilvie, right beside it.
 
-Look up the [arrival at Ogilvie](https://metra.com/schedules) and consider moving Saturday lunch to Chicago French Market. Choose a specific stall to meet beside. Give the person with the shortest visit the easiest walk.
+Friends on the Milwaukee District or BNSF lines arrive at Union Station instead, about a 6-minute walk from the market. From the market, Punch Bowl Social is about a 14-minute walk west. Weekend trains run on different timetables than weekday ones, so check the Saturday or Sunday schedule on [Metra's schedules page](https://metra.com/schedules) before you set a start time. Look up the last train home before you plan the evening, not after.
+
+## Does the plan change on a Sunday?
+
+Yes. The Chicago French Market is closed on Sunday, and two of the meal picks close earlier.
+
+- Meet Metra riders at Sawada Coffee instead. It opens at 8 a.m. on Sunday and is about a 10-minute walk from Ogilvie.
+- Recess closes at 10 p.m. on Sunday and Beatrix at 9 p.m., so move dinner earlier.
+- Emporium stays open until 2 a.m. on Sunday night if the group wants a late finish.
+
+For the ride home, the Blue Line runs all night from Clinton, next to Union Station. The Green and Pink lines at Morgan stop for a few hours overnight, as the [Green Line page](https://www.transitchicago.com/greenline/) shows. Check [CTA alerts](https://www.transitchicago.com/alerts/) the day before for weekend track work.
 
 ![](morgan-station-lake-street-west-loop.jpg)
 
-For friends getting off at Morgan, check [CTA alerts](https://www.transitchicago.com/alerts/). A delayed train is a good reason to send the current address again. It's a miserable reason to send fifteen messages about where everybody used to be.
-
-## How do we change the plan for Sunday?
-
-Skip the market and try brunch at Beatrix. Save the afternoon for Recess if the weather suits the patio. For a bigger dinner, consider [restaurants in the Loop](/blog/chicago/the-loop/restaurants-for-large-groups-loop-chicago). For a few hours together as a pair, try [a Chicago date](/blog/chicago/date-night-ideas-chicago).
+For a big dinner across the river, see our [restaurants for large groups in the Loop](/blog/chicago/the-loop/restaurants-for-large-groups-loop-chicago). For a daytime plan in another city, read our [daytime things to do with friends in Back Bay](/blog/boston/back-bay/things-to-do-with-friends-back-bay).
 
 ## How to do it in Where2Meet
 
-Use [Where2Meet](/) to choose between the table near Morgan and lunch near Ogilvie. Share one link for that meal. Add the optional stops to the chat with a time beside each one.
+Send a [Where2Meet](/) link and ask each friend to add the station they'll ride from, whether that's a Metra stop in the suburbs or a Blue Line stop on the Northwest Side. Compare everyone's transit time to Morgan and to Ogilvie, and start at the French Market if Ogilvie is quicker for most of the group. Then vote between Punch Bowl Social, Emporium and Recess, and the organizer books the winner.
 
 ## Common questions
 
-### Should we book every stop?
+### Is the West Loop good for a weekend with friends?
 
-Reserve the meal and anything that requires a ticket. Keep a casual stop or two for the people who decide to stay.
+Yes, for a group that wants food and games close together. Most picks here are within a 10-minute walk of the Morgan station, so the group can change plans on foot.
 
-### How do we know how many seats to reserve?
+### Do we need reservations on a Saturday?
 
-Count only the people who said yes to lunch. Ask the restaurant how late you can change the number.
+Punch Bowl Social, Recess and Beatrix all take reservations, so book ahead for six or more. The park and the coffee shop are the easy stops that need no plan.
 
-### Can someone join after lunch?
+### How late can we stay out in the West Loop?
 
-Of course. Text a specific place when you're on your way and have one person watch for them at the door.
+Emporium is open until 3 a.m. on Saturday night. After the Green and Pink lines stop, take the Blue Line from Clinton or a rideshare home.

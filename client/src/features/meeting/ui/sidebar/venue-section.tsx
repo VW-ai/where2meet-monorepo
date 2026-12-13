@@ -26,7 +26,7 @@ const messages = defineMessages({
   en: {
     placeLoadFailed: (name: string) => `Couldn’t load “${name}”. Try searching for it instead.`,
     noEvent: 'No event selected',
-    noCenter: 'Add starting points to search.',
+    noCenter: 'No search center available. Add participants with locations first.',
     searchFailed: 'Failed to load venues',
     likedTitle: 'Liked Venues',
     title: 'Venues',
@@ -34,15 +34,20 @@ const messages = defineMessages({
     foundCount: (n: number) => `${n} found`,
     searching: 'Searching venues...',
     findPlaces: 'Find places to meet',
-    joinToSearch: 'Join to search for places',
+    findPlacesHint:
+      'Search a type of place like "ramen" or "coffee", or a specific spot by name. Tap the heart to add it to the group\'s shortlist.',
+    joinToSearch: 'Join the event to search for venues',
     noResults: (query: string) => `No venues found for "${query}"`,
-    noVotes: 'No votes',
+    tryDifferent: 'Try a different search term',
+    noVotes: 'No venues were voted for in this event',
     noLiked: 'No liked venues yet',
+    publishedNoVotes: 'The event was published without any votes',
+    likeHint: 'Like venues to see them here',
   },
   zh: {
     placeLoadFailed: (name: string) => `没能加载“${name}”，试试直接搜索它。`,
     noEvent: '没有选中的见面',
-    noCenter: '请先添加出发地。',
+    noCenter: '还没有搜索中心。请先添加带出发地点的参与者。',
     searchFailed: '地点加载失败',
     likedTitle: '已喜欢的地点',
     title: '地点',
@@ -50,10 +55,15 @@ const messages = defineMessages({
     foundCount: (n: number) => `找到 ${n} 个`,
     searching: '正在搜索地点…',
     findPlaces: '找个地方见面',
+    findPlacesHint:
+      '搜索地点类型，比如“火锅”或“咖啡”，也可以直接搜店名。点爱心就能加入大家的候选清单。',
     joinToSearch: '加入见面后即可搜索地点',
     noResults: (query: string) => `没有找到“${query}”相关的地点`,
-    noVotes: '暂无投票',
+    tryDifferent: '换个关键词试试',
+    noVotes: '这次见面没有地点获得投票',
     noLiked: '还没有喜欢的地点',
+    publishedNoVotes: '地点确定时还没有任何投票',
+    likeHint: '喜欢的地点会显示在这里',
   },
 });
 
@@ -403,6 +413,7 @@ export function VenueSection() {
           venues.length === 0 && (
             <div className="py-8 text-center">
               <p className="text-sm text-muted-foreground">{t.findPlaces}</p>
+              <p className="text-xs text-muted-foreground mt-1">{t.findPlacesHint}</p>
             </div>
           )}
 
@@ -417,6 +428,7 @@ export function VenueSection() {
         {!loading && !error && executedSearchQuery && venues.length === 0 && !showLikedOnly && (
           <div className="py-8 text-center">
             <p className="text-sm text-muted-foreground">{t.noResults(executedSearchQuery)}</p>
+            <p className="text-xs text-muted-foreground mt-1">{t.tryDifferent}</p>
           </div>
         )}
 
@@ -424,6 +436,9 @@ export function VenueSection() {
         {!loading && !error && showLikedOnly && savedVenues.length === 0 && (
           <div className="py-8 text-center">
             <p className="text-sm text-muted-foreground">{isPublished ? t.noVotes : t.noLiked}</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              {isPublished ? t.publishedNoVotes : t.likeHint}
+            </p>
           </div>
         )}
 

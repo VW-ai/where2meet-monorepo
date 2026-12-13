@@ -1,6 +1,6 @@
 ---
-title: A Boston holiday party venue for the whole crew
-description: Pick a holiday party venue in Boston for a weekday lunch, a round of darts or a December dinner that lets the early train crowd stay for dessert.
+title: Where to book a holiday party venue in Boston
+description: Darts, ping-pong and bowling in the Seaport, plus dinner downtown. Eight picks with closing days, and how to book a holiday party venue in December.
 main_keyword: holiday party venue
 occasion: holiday-party
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: boston
 town: null
 published_at: 2026-10-31
-updated_at: 2026-12-12
+updated_at: 2026-10-31
 places:
   - place_id: ChIJS3HCSgNx44kRR5e2TK-zI2E
     label: Flight Club Boston
-    note: A minute from Courthouse, darts gives people something to do while they wait for colleagues to arrive.
-  - place_id: ChIJXwQss4Rw44kRHit4Nd0i2Bk
-    label: Carrie Nation Cocktail Club
-    note: Start with lunch on Beacon Street for people due home by five. Park Street is about five minutes away.
-  - place_id: ChIJEU121HZx44kRCj6Kq9xcz5s
-    label: Prima Boston
-    note: Plan for a more expensive Italian meal in Charlestown. A weekend morning start is worth asking about.
+    note: Book this darts bar when the team wants a game that everyone can play, not just a long dinner. It takes reservations for groups, is moderately priced and stays open to 1 a.m. on Friday and Saturday. Courthouse on the Silver Line is about a 1-minute walk.
   - place_id: ChIJdf0UqX9w44kRX6coI6Z8XpM
     label: Kings Dining & Entertainment
-    note: Book lanes and food together. Check afternoon opening times if you're planning to let everyone out of work early.
+    note: Bowling and a full menu under one roof make this a strong pick for an office party with a mixed crowd. Reserve ahead, since it's moderately priced and good for groups. It opens at 3 p.m. Monday to Wednesday and earlier later in the week.
   - place_id: ChIJjTd23X9644kRRcFC4A99DOc
     label: SPIN Boston
-    note: Try ping pong for a lively hour after work near South Station. Leave Sunday and Monday out of the vote.
+    note: Ping-pong tables give a big team something to do between rounds of drinks. Plan around its days off, because it's closed Sunday and Monday and opens at 4 p.m. on weekdays. South Station on the Red Line is about an 8-minute walk.
   - place_id: ChIJXVzAD39w44kRTJTWoWyNvXs
     label: Empire
-    note: Dinner near Courthouse suits the Seaport crowd who would prefer to keep both hands free for eating.
+    note: For a sit-down dinner near the Seaport game bars, this restaurant takes reservations and suits groups. It opens at 5 p.m. every day and stays open until 2 a.m. on Friday and Saturday. Courthouse station is about a 2-minute walk.
   - place_id: ChIJJVaXYH1w44kR8ToNTIv56Qs
     label: Central Wharf Co.
-    note: A short walk from Aquarium works well for a midweek gathering. Aim for Wednesday or later in the week.
+    note: Downtown teams near the Financial District can walk to this moderately priced restaurant after work. It takes reservations and suits groups, but it's closed Sunday, Monday and Tuesday. Aquarium on the Blue Line is about a 3-minute walk.
+  - place_id: ChIJXwQss4Rw44kRHit4Nd0i2Bk
+    label: Carrie Nation Cocktail Club
+    note: Pick this cocktail bar on Beacon Street when the party starts at lunch, since it opens at 11 a.m. on weekdays and runs to 2 a.m. It's moderately priced and takes group bookings. Park Street, on the Red and Green lines, is about a 5-minute walk.
+  - place_id: ChIJEU121HZx44kRCj6Kq9xcz5s
+    label: Prima Boston
+    note: Save this Italian restaurant in Charlestown for a splurge dinner, as it's expensive. It takes reservations, suits groups and opens at 10 a.m. on weekends for a daytime party. Community College on the Orange Line is about a 12-minute walk.
   - place_id: ChIJ7xtdKop644kRuwVQK1AYbyg
     label: Capo Restaurant & Supper Club
-    note: Gather South Boston friends for a weekend lunch near home. Allow about sixteen minutes on foot from Broadway.
+    note: Friends who live in South Boston can host the party close to home at this moderately priced Italian restaurant. It takes reservations, suits groups and opens at noon on weekends. Broadway on the Red Line is about a 16-minute walk.
 images:
   - file_name: central-wharf-company-milk-street-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/160_Milk_Street_-_Boston_MA_-_DSC08285.jpg/1280px-160_Milk_Street_-_Boston_MA_-_DSC08285.jpg
@@ -79,54 +79,66 @@ images:
     cropped: false
 ---
 
-A holiday party venue in [Boston](/blog/boston) earns its keep in the first half hour. Try Flight Club for a team still learning names, Carrie Nation for a weekday lunch or Prima for a long weekend dinner.
+The best holiday party venue in Boston for most groups is a place that books tables for a crowd and sits a short walk from a T station. For an office party, that often means the Seaport, where three game bars and a dinner spot sit within a 10-minute walk of Courthouse station. You have a head count, a budget and a date in December, and half the guests leave from a desk downtown while the rest come in from Cambridge or the South Shore.
 
-Think of the colleague who started last Tuesday. At a table of twenty, they can spend all night trying to remember two names. A game of darts gives them a reason to meet a few more people.
+This post lists eight places, then covers games versus dinner, when to book, and how guests get there and home. It's part of our guide to [Boston](/blog/boston).
 
-## Which holiday party venue works for people who skip the games?
+## Which holiday party venue in Boston suits your group?
 
-At Kings, ask how close the dinner tables are to the lanes. At Empire, make dinner the main event and let anyone who wants to play arrange an earlier game nearby.
+Pick the area first, then the format. Four picks cluster in the Seaport, two are downtown, and two serve guests who live in Charlestown or South Boston.
 
 :::places
 
 Hours, price levels, reservations and group details on these cards come from Google Maps as of October 2026. Walk times are Google Maps walking directions from each MBTA station the note names.
 
-## Is the Seaport worth the trip in December?
+## Should an office holiday party venue have games or just dinner?
 
-Start with the walk from the station. A minute or two outdoors can make the trip easier for someone carrying a tray of cookies in one hand and a bag of gifts in the other.
+Choose games when coworkers don't all know each other. Choose dinner when the group is small enough to talk across one table.
+
+A game gives people from different teams something to do together in the first hour. Flight Club and Kings are both at 60 Seaport Boulevard, so a group can book one and move to the other if the night runs long. SPIN is in Fort Point, about a 10-minute walk from Courthouse.
+
+For a dinner, ask each restaurant whether it has a private room and what the minimum spend is. If the group is bigger than ten, see our tips on a [restaurant for a big group in Boston](/blog/boston/restaurant-big-group-boston).
 
 ![](seaport-boulevard-autumn-trees-boston.jpg)
 
-Check the [Silver Line routes](https://www.mbta.com/schedules/741/line) to Courthouse. Give guests a street address and a door to aim for, especially if they're coming from several offices.
+## When should you book a December party?
+
+Book in October or early November. Other teams want the same December Fridays, so hold a Wednesday or Thursday if your date can move.
+
+Check closing days before you pick a date. Central Wharf Co. is closed Sunday to Tuesday, and SPIN is closed Sunday and Monday. A Thursday works at all eight picks.
+
+A lunch party avoids the evening rush. Carrie Nation opens at 11 a.m. on weekdays, and Flight Club opens at noon.
+
+## How do guests get there and home?
+
+Start from the station most guests pass through. For the Seaport picks, that is South Station.
+
+- **To the Seaport.** The Seaport has no subway station. Take the Red Line to South Station, then any [Silver Line SL1, SL2 or SL3 bus](https://www.mbta.com/schedules/741/line) one stop to Courthouse.
+- **To downtown.** Central Wharf Co. is near Aquarium on the Blue Line. Carrie Nation is near Park Street on the Red and Green lines.
+- **To Charlestown and South Boston.** Prima is a walk from the Orange Line, and Capo is a walk from the Red Line at Broadway.
 
 ![](courthouse-station-silver-line-bus-boston.jpg)
 
-## Could we do lunch instead?
-
-Yes, and the person who has to pick up a child by six may be grateful. For a work party, take the time out of the workday. Move the standing afternoon meeting while you're at it.
-
-Try Beacon Street for a weekday gathering. For a group of friends spread across the city, a weekend lunch in Charlestown or South Boston opens up a different set of dates.
+Plan the trip home before the last toast. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) says to reach a downtown transfer station by 12:35 a.m. Sunday to Thursday, or by 1:30 a.m. on Friday and Saturday.
 
 ![](boston-skyline-from-west-broadway-dusk.jpg)
 
-## What should the price cover?
-
-Ask for food, room charges, games, service and tax on one estimate. Make sure a guest ordering ginger ale can have something special too. For a private room, see [office parties in Back Bay](/blog/boston/back-bay/office-holiday-party-venue-back-bay) and [restaurants for a big group](/blog/boston/restaurant-big-group-boston).
+Hosting friends rather than coworkers? See [where to hang out with friends in Boston](/blog/boston/where-to-hang-out-with-friends-boston). For a work event that isn't a party, see [where to meet for a team meeting in Boston](/blog/boston/where-to-meet-team-meeting-boston).
 
 ## How to do it in Where2Meet
 
-In [Where2Meet](/), compare a lunchtime table by Park Street with evening darts near Courthouse. Tell the team when each gathering would finish before they vote on a venue.
+Whoever plans the party sends one [Where2Meet](/) link in the team channel, and coworkers open it without signing up. Each person adds the station they leave from after work, such as South Station, Kendall or Quincy Center. Put the Seaport game bars next to Central Wharf Co. on the map, compare transit times, let the team vote on the format, and the planner books the winner.
 
 ## Common questions
 
-### Can we bring a cake?
+### What is a good office holiday party venue in Boston?
 
-Ask the venue before ordering. Check for a cutting fee and a place to store it during the games.
+For a mixed team, a game bar such as Flight Club, Kings or SPIN gives people something to do together. For a smaller team that wants to talk, a reserved table at Central Wharf Co. or Empire works.
 
-### What if we can't find a Thursday?
+### How early should you book a holiday party in Boston?
 
-Try a Wednesday lunch. Ask about the room minimum for that hour before changing the invitation.
+Book eight weeks ahead if you want a Friday in December. Weeknights and lunch slots leave you more choice closer to the date.
 
-### How do we handle a gift exchange?
+### Which picks are open on a Sunday?
 
-Set a modest limit and make it optional. Hold it early enough for people leaving before dinner to join.
+Flight Club, Kings, Empire, Prima and Capo open on Sundays, and Carrie Nation opens until 5 p.m. SPIN and Central Wharf Co. are closed.

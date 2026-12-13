@@ -6,7 +6,7 @@ export interface PlanSeed {
   time?: string;
 }
 
-export const TITLE_MAX = 100;
+const TITLE_MAX = 100;
 const PLACE_ID = /^[A-Za-z0-9_-]{20,255}$/;
 const SRC = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const ISO_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/;

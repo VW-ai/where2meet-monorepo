@@ -1,101 +1,110 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import type { CuratedPlace } from '../lib/catalog';
-import { dataProviders, type PlaceSummary } from '../lib/places';
-import { PlaceCard, PlacesCredits } from './place-card';
-import type { PlanSeed } from '@/features/landing/model/plan-seed';
-import styles from './places.module.css';
+import Link from 'next/link';
+import { fetchPlaces } from '@/features/blog/lib/google-places';
+import { dataProviders, type PlaceSummary } from '@/features/blog/lib/places';
+import {
+  PlaceCard,
+  PlaceFacts,
+  PlaceFactsSkeleton,
+  PlacesCredits,
+  cardList,
+  focusRing,
+} from '@/features/blog/ui/place-card';
+import type { CuratedPlace } from '@/features/blog/lib/catalog';
+import { planHref, type PlanSeed } from '@/features/landing/model/plan-seed';
 
-interface Picks {
-  places: readonly CuratedPlace[];
-  seed: PlanSeed;
-}
+/** Google's details by place ID once it answers. A missing ID means Google had nothing. */
+type Lookup = { status: 'waiting' } | { status: 'done'; found: ReadonlyMap<string, PlaceSummary> };
 
-const PREVIEW = 3;
-
-export function CuratedPlaces({ title, places, seed }: Picks & { title: string }) {
-  const headingId = useId();
-  const [requested, requestMore] = useState(false);
-  return (
-    <section aria-labelledby={headingId} className={styles.places}>
-      <h2 id={headingId}>{title}</h2>
-      <PlaceList places={places} seed={seed} start={0} end={PREVIEW} active />
-      {places.length > PREVIEW && (
-        <details
-          className={styles.more}
-          onToggle={(event) => {
-            if (event.currentTarget.open) requestMore(true);
-          }}
-        >
-          <summary>
-            <span>See all {places.length} places</span>
-            <span>Show fewer places</span>
-            <ChevronDown size={17} aria-hidden />
-          </summary>
-          <PlaceList places={places} seed={seed} start={PREVIEW} active={requested} />
-        </details>
-      )}
-    </section>
-  );
-}
-
-/** Keep every note and link in the server HTML. Request Google's data only for
- * visible rows, once per group, and leave the list usable without a Maps key. */
-function PlaceList({
+/**
+ * The editor's picks for a post. Labels and notes render on the server; each card's
+ * photo, type, rating, address and Maps link load live from Google near the viewport
+ * and are never stored, per Google's terms. Each card links to a plan that starts at its place.
+ */
+export function CuratedPlaces({
+  title,
   places,
   seed,
-  start,
-  end,
-  active,
-}: Picks & { start: number; end?: number; active: boolean }) {
-  const list = useRef<HTMLOListElement>(null);
-  const [found, setFound] = useState<ReadonlyMap<string, PlaceSummary>>();
+}: {
+  title: string;
+  places: readonly CuratedPlace[];
+  seed: PlanSeed;
+}) {
+  const headingId = useId();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [lookup, setLookup] = useState<Lookup>({ status: 'waiting' });
+
   useEffect(() => {
-    const node = list.current;
-    if (
-      !node ||
-      !active ||
-      !process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ||
-      !('IntersectionObserver' in window)
-    )
-      return;
+    const section = sectionRef.current;
+    if (!section) return;
     let mounted = true;
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
-        const ids = places.slice(start, end).map((p) => p.placeId);
-        import('../lib/google-places')
-          .then(({ fetchPlaces }) => fetchPlaces(ids))
-          .then((results) => {
-            if (mounted) setFound(results);
+        fetchPlaces(places.map((place) => place.placeId))
+          .catch((error) => {
+            console.error('[CuratedPlaces] Google Maps failed:', error);
+            return new Map<string, PlaceSummary>();
           })
-          .catch((error) => console.error('[CuratedPlaces] Google Maps failed:', error));
+          .then((found) => mounted && setLookup({ status: 'done', found }));
       },
       { rootMargin: '200px' }
     );
-    observer.observe(node);
+    observer.observe(section);
     return () => {
       mounted = false;
       observer.disconnect();
     };
-  }, [places, start, end, active]);
+  }, [places]);
+
+  const found = lookup.status === 'done' ? lookup.found : null;
+  const shown = found ? places.flatMap((place) => found.get(place.placeId) ?? []) : [];
+
   return (
-    <>
-      <ol start={start + 1} ref={list}>
-        {places.slice(start, end).map((place, index) => (
-          <PlaceCard
-            key={place.placeId}
-            place={place}
-            details={found?.get(place.placeId)}
-            index={start + index}
-            seed={seed}
-          />
-        ))}
-      </ol>
-      {found && found.size > 0 && <PlacesCredits providers={dataProviders([...found.values()])} />}
-    </>
+    <section
+      ref={sectionRef}
+      aria-labelledby={headingId}
+      className="-mx-5 my-8 bg-[#f4f6f8] px-5 py-6 sm:-mx-8 sm:px-8 sm:py-7"
+    >
+      <h2
+        id={headingId}
+        className="text-lg font-bold leading-snug tracking-[-0.3px] text-[#21252b] sm:text-xl"
+      >
+        {title}
+      </h2>
+      <p className="mt-1 text-sm leading-relaxed text-[#666b73]">
+        Chosen by the Where2Meet team. Photos, ratings and addresses load live from Google Maps.
+      </p>
+      <ul className={cardList}>
+        {places.map((place) => {
+          const details = found?.get(place.placeId) ?? null;
+          return (
+            <PlaceCard
+              key={place.placeId}
+              title={place.label}
+              titleAs="h3"
+              href={details?.mapsUrl ?? null}
+              photo={found ? (details?.photo ?? null) : 'loading'}
+            >
+              {details ? <PlaceFacts place={details} /> : !found && <PlaceFactsSkeleton />}
+              {place.note && (
+                <p className="mt-2 text-sm leading-relaxed text-[#3a3f46]">{place.note}</p>
+              )}
+              <Link
+                href={planHref({ ...seed, placeId: place.placeId })}
+                className={`relative z-10 mt-auto self-start pt-3 text-sm font-semibold text-[#bc3942] hover:underline ${focusRing}`}
+              >
+                Plan with friends here
+                <span className="sr-only">: {place.label}</span>
+              </Link>
+            </PlaceCard>
+          );
+        })}
+      </ul>
+      <PlacesCredits providers={dataProviders(shown)} />
+    </section>
   );
 }

@@ -1,25 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { NYC_PATH } from '@/features/nyc-map/model/themes';
 import { ThemeIcon } from '@/features/nyc-map/ui/icons';
 
 /** The home page's one link to the NYC theme maps. */
-export function NycEntry({ compact = false }: { compact?: boolean }) {
-  if (compact) {
-    return (
-      <Link
-        href={NYC_PATH}
-        title="Duck ponds, indoor days and study spots"
-        className="flex min-h-11 shrink-0 items-center gap-1.5 hover:text-[#ad2838] focus-visible:outline-[#ad2838]"
-        data-leave="0"
-      >
-        <span>
-          NYC maps<span className="hidden sm:inline"> by theme</span>
-        </span>
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </Link>
-    );
-  }
+export function NycEntry() {
   return (
     <Link
       href={NYC_PATH}

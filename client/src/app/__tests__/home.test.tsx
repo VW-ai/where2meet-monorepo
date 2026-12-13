@@ -91,12 +91,12 @@ describe('the homepage', () => {
   it('keeps the create form first, then shows only the city guides', async () => {
     const main = await renderMain();
     const outline = [
-      ...main.matchAll(/<(h[123])>(.*?)<\/\1>|<button[^>]*>(Start a plan)<\/button>/g),
+      ...main.matchAll(/<(h[123])>(.*?)<\/\1>|<button[^>]*>(Create Meeting)<\/button>/g),
     ];
 
     expect(outline.map(([, tag, heading, button]) => button ?? `${tag} ${text(heading)}`)).toEqual([
-      'h1 Compare travel times and vote on where to meet.',
-      'Start a plan',
+      'h1 Plan where to meet, together',
+      'Create Meeting',
       'h2 Guides by city',
       'h3 New York',
     ]);
@@ -105,29 +105,13 @@ describe('the homepage', () => {
     );
   });
 
-  it('server-renders a single plan editor for phones and desktops, including the presets', async () => {
-    const main = await renderMain();
-    expect(main.match(/<textarea /g)).toHaveLength(1);
-    expect(main).toContain('aria-label="Plan name"');
-    expect(main).toContain('aria-label="Choose a day"');
-    expect(main).toContain('aria-label="Choose a time"');
-    expect(main).toContain(
-      'aria-label="Dinner with friends" title="Dinner with friends" aria-pressed="true"'
-    );
-    expect(main).toContain('aria-label="Pickup basketball"');
-    expect(main).toContain('aria-label="A day at the museum"');
-    expect(main).toContain('aria-label="Custom plan"');
-    expect(main).toContain('href="/auth/signin"');
-    expect(text(main)).toContain('Open an invitation');
-    expect(main.match(/href="\/nyc"/g)).toHaveLength(1);
-    expect(text(main)).toContain('NYC maps by theme');
-  });
+  it('server-renders the phone home with its heading, date card and start button', async () => {
+    const html = renderToStaticMarkup(await LandingPage()).replaceAll('&#x27;', "'");
+    const phone = html.match(/<section class="pp-create-home"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
 
-  it('keeps the three steps available on demand without repeating them in the form', async () => {
-    const main = await renderMain();
-    expect(main).toContain('aria-label="How it works"');
-    expect(text(main)).not.toContain('Invite friends');
-    expect(text(main)).not.toContain('Vote on a place');
+    expect(phone).toContain('<h1>Plan where to meet, together.</h1>');
+    expect(text(phone)).toContain('When are you meeting?');
+    expect(text(phone)).toContain('Name your event to start');
   });
 
   it("links each city that has guides, with its photo and its guides' occasions", async () => {

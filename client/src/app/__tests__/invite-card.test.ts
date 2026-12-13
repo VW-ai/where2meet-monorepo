@@ -1,7 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import jsQR from 'jsqr';
-import sharp from 'sharp';
-import { SITE_CONFIG } from '@/lib/seo/metadata';
 import { GET } from '@/app/meet/[id]/invite.png/route';
 import type { Event, Venue } from '@/entities';
 import { eventClient, venueClient } from '@/features/meeting/api';
@@ -97,23 +94,6 @@ describe('GET /meet/[id]/invite.png', { timeout: 30_000 }, () => {
     expect(await pngSize(await invite(published.id, '?format=portrait'))).toEqual([1080, 1350]);
     expect(await pngSize(await invite(published.id, '?format=square'))).toEqual([1200, 630]);
   });
-
-  it.each(['', '?format=portrait'])(
-    'prints the same case-sensitive URL as Copy link in %s',
-    async (query) => {
-      const id = 'evt_1702000000000_a8K3mX2pQrS7nBvW';
-      vi.mocked(eventClient.get).mockResolvedValue({ ...published, id });
-      const response = await invite(id, query);
-      const { data, info } = await sharp(Buffer.from(await response.arrayBuffer()))
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      const code = jsQR(new Uint8ClampedArray(data), info.width, info.height);
-      expect(code?.data).toBe(
-        (process.env.NEXT_PUBLIC_APP_URL ?? SITE_CONFIG.url) + '/m/a8K3mX2pQr'
-      );
-    }
-  );
 
   it('asks Google Fonts for the Chinese characters, and still draws when that fails', async () => {
     vi.mocked(eventClient.get).mockResolvedValue({

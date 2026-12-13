@@ -2,11 +2,10 @@
  * Generate the app icons from the cat logo.
  *
  * Outputs:
- *   - public/logo.png         512x512  Organization logo
  *   - public/icon-192.png     192x192  PWA icon (white background, maskable-safe)
  *   - public/icon-512.png     512x512  PWA icon (white background, maskable-safe)
  *   - src/app/apple-icon.png  180x180  Apple touch icon
- *   - src/app/favicon.ico     16, 32 and 48 px, the cat in a white circle for dark tabs
+ *   - src/app/favicon.ico     16, 32 and 48 px, the cat in a white circle like the site header
  *
  * Usage:  node scripts/generate-icons.mjs
  *
@@ -60,9 +59,9 @@ function appIcon({ logoSrc, size, logoScale }) {
   );
 }
 
-/** Keep the ears inside the white background on dark tabs. */
+/** Favicon: the white circle the site header draws behind the logo, so it shows on dark tabs too. */
 function faviconIcon({ logoSrc, size }) {
-  const logoSize = Math.round(size * 0.78);
+  const logoSize = Math.round(size * 0.75);
   return h(
     'div',
     {
@@ -132,12 +131,6 @@ async function main() {
     appIcon({ logoSrc, size: 180, logoScale: 0.78 }),
     { width: 180, height: 180 },
     path.join(ROOT, 'src/app/apple-icon.png')
-  );
-
-  await render(
-    h('img', { src: logoSrc, width: 512, height: 512 }),
-    { width: 512, height: 512 },
-    path.join(PUBLIC_DIR, 'logo.png')
   );
 
   const sizes = [16, 32, 48];

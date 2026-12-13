@@ -3,10 +3,10 @@ name: West Loop
 center:
   lat: 41.8835
   lng: -87.6480
-updated_at: 2026-12-12
+updated_at: 2026-10-23
 seo:
-  title: Where to meet in Chicago's West Loop
-  description: Find the right West Loop stop for a Saturday on Randolph Street, time between trains at Ogilvie or a late dinner near Fulton Market.
+  title: Where to meet up in the West Loop
+  description: Fulton Market and Randolph Street suit a group dinner, and Union Station and Ogilvie suit anyone on Metra. The Green, Pink and Blue lines stop nearby.
 image:
   file_name: fulton-market-district-sign-west-loop.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fulton_Market%2C_West_Loop_%2847090474824%29.jpg/1280px-Fulton_Market%2C_West_Loop_%2847090474824%29.jpg
@@ -20,12 +20,22 @@ image:
   cropped: false
 ---
 
-A Saturday in the West Loop can start with a coffee on the way from Morgan and finish several hours later within a few blocks of the same platform. Let the morning crowd wander down Randolph Street.
+The West Loop lies just west of the Loop, across the Chicago River. Its old warehouse blocks along Randolph Street and Fulton Market now hold many restaurants, so it suits a group dinner, a weekend brunch or a team outing. Union Station and the Ogilvie Transportation Center are on its east edge, which helps when some of the group rides Metra in from the suburbs.
 
-For friends arriving by train, give lunch a firm time and a door to look for. Try [a day built around one meal](/blog/chicago/west-loop/weekend-plans-with-friends-west-loop) or walk back over the river to [a bigger table downtown](/blog/chicago/the-loop/restaurants-for-large-groups-loop-chicago).
+Places that work as a meeting point:
+
+- the Fulton Market District sign that spans Fulton Market street
+- the restaurant blocks of Randolph Street west of Halsted Street
+- the Great Hall of Union Station, on Canal Street
+- the Morgan station on Lake Street, between Randolph Street and Fulton Market
 
 ## Getting around
 
-[Morgan](https://www.transitchicago.com/travel-information/rail-station/?StopId=148) and [Clinton on Lake Street](https://www.transitchicago.com/travel-information/rail-station/?StopId=46) serve Green and Pink Line riders. [Clinton on the Blue Line](https://www.transitchicago.com/travel-information/rail-station/?StopId=45) is another station farther south, near Union Station.
+- **The Green and Pink lines** run above Lake Street, with stops at [Clinton](https://www.transitchicago.com/travel-information/rail-station/?StopId=46), at 540 W. Lake St., and [Morgan](https://www.transitchicago.com/travel-information/rail-station/?StopId=148), at 958 W. Lake St. Morgan has a second exit at Sangamon Street.
+- **The Blue Line** stops at [Clinton](https://www.transitchicago.com/travel-information/rail-station/?StopId=45), at 426 S. Clinton St. next to Union Station, where Amtrak trains stop, and at [UIC-Halsted](https://www.transitchicago.com/travel-information/rail-station/?StopId=132), at 430 S. Halsted St.
+- **Metra** uses two stations here, as its [rider FAQ](https://metra.com/riding-metra-faqs) says. The Union Pacific North, Northwest and West lines stop at Ogilvie, at Madison Street and Canal Street. The Milwaukee District, North Central Service, BNSF, SouthWest Service and Heritage Corridor lines stop at Union Station.
 
-Check the [Green](https://www.transitchicago.com/greenline/) or [Pink](https://www.transitchicago.com/pinkline/) Line schedule at the end of the evening. For a train out to the suburbs, check [Metra](https://metra.com/riding-metra-faqs).
+At night and on weekends:
+
+- The Blue Line runs at all hours, every day, as the [Blue Line page](https://www.transitchicago.com/blueline/) says.
+- The Green and Pink lines stop overnight. Their timetables on the [Green Line](https://www.transitchicago.com/greenline/) and [Pink Line](https://www.transitchicago.com/pinkline/) pages end service around 1 a.m. and start again around 4 a.m. on weekdays and 5 a.m. on weekends.
