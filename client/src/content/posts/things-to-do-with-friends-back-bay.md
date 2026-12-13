@@ -79,9 +79,9 @@ images:
     cropped: false
 ---
 
-Three things to do with friends in [Back Bay](/blog/boston/back-bay) make a lovely Saturday. Stand inside a glass globe, eat lunch at the Prudential Center and walk east to the Public Garden.
+You can walk across the world before lunch at the Mapparium. Put the glass globe first on a short list of things to do with friends in [Back Bay](/blog/boston/back-bay) on Saturday.
 
-You can fit a great deal more between those points. Try leaving one stretch of sidewalk unaccounted for. It's often where the conversation you've been meaning to have finally starts.
+Have lunch at the Prudential Center and walk east to the Public Garden. Leave one stretch of sidewalk unaccounted for. It's often where the conversation you've been meaning to have finally starts.
 
 ## Which things to do with friends need a ticket?
 

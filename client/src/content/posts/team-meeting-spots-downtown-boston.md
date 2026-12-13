@@ -76,9 +76,9 @@ images:
     cropped: false
 ---
 
-Choose between team meeting spots in [Downtown Boston](/blog/boston/downtown) by looking at the ten minutes before the meeting. A train into South Station puts Loft on Two in reach, while riders coming through State can walk straight to a boardroom on State Street.
+Ten minutes is plenty of time to get from a train to a meeting if you know which door to use. Two team meeting spots in [Downtown Boston](/blog/boston/downtown) keep the walk short for people coming in through South Station or State.
 
-You can spare a colleague the small humiliation of arriving out of breath, coat half off, while a client is halfway through an introduction. Send the right address down to the floor.
+Look at Loft on Two for South Station and a boardroom on State Street for riders coming through State. Send the floor number, too. Nobody likes to arrive out of breath, coat half off, while a client is halfway through an introduction.
 
 ## Which team meeting spots are closest to State?
 

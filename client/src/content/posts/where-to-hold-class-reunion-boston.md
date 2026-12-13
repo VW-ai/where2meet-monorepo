@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-Choosing where to hold a class reunion in [Boston](/blog/boston) gets easier if you know who still lives nearby. A Friday at Lovejoy Wharf can suit classmates off the train. For a year scattered across the country, look at a private dinner and rooms upstairs at the College Club.
+How many classmates could get to Lovejoy Wharf after work on Friday? That's a useful number to have when you start talking about where to hold a class reunion in [Boston](/blog/boston).
 
-You may have a grand total of three reliable addresses from a class of two hundred. That's enough to begin. Ask each of those people to find one more person they'd be glad to see.
+If most of the class is flying in, look at a private dinner with rooms upstairs at the College Club. If you have just three reliable addresses from a class of two hundred, ask each person to find one more classmate they'd be glad to see.
 
 ## How do we choose where to hold a class reunion before we know the count?
 

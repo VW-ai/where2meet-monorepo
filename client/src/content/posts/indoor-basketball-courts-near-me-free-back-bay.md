@@ -73,9 +73,9 @@ images:
     cropped: false
 ---
 
-If you typed "indoor basketball courts near me free" from [Back Bay](/blog/boston/back-bay), start with Boston's community centers. Blackstone is a walk from the station, and Quincy is a short Orange Line ride away in Chinatown.
+A gym can be open for eight hours on Saturday and have exactly zero minutes for your game. If you searched for "indoor basketball courts near me free" from [Back Bay](/blog/boston/back-bay), look for the open gym schedule at a Boston community center.
 
-A gym can be open for eight hours on Saturday and have exactly zero minutes for your game. The calendar you want is the one taped to the gym door.
+Start with Blackstone, a walk from the station, or Quincy, a short Orange Line ride away in Chinatown. The schedule you want is often the one taped to the gym door.
 
 ## Are indoor basketball courts near me free for adults?
 

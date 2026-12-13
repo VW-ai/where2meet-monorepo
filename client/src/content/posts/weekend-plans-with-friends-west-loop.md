@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-For weekend plans with friends in [Chicago's West Loop](/blog/chicago/west-loop), put lunch at Beatrix on the calendar and let the rest of Saturday grow around it. Coffee at Sawada can come first. A game at Emporium can follow.
+Saturday is a lot easier to say yes to when lunch is the only appointment. For weekend plans with friends in [Chicago's West Loop](/blog/chicago/west-loop), put Beatrix on the calendar. Coffee at Sawada can come first. A game at Emporium can follow.
 
-One friend sends a thumbs-up. Another has a dog to walk. A third has exactly ninety minutes between a train arriving and a shift starting. A good Saturday has a door each of them can come through.
+One friend has a dog to walk. Another has exactly ninety minutes between a train arriving and a shift starting. Both can tell you, right now, which part of the day they'll be there for.
 
 ## How do you make weekend plans with friends who have different hours?
 

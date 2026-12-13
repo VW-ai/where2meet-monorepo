@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-For date night bars in Manhattan where you'll have time to talk, start with Bin 71 for an early glass or the Beekman for an easy meeting downtown. If you've been talking all week and would happily sit beside someone listening to a trumpet, go to Dizzy's.
+A wonderful place to hear a trumpet can be a terrible place to ask how the interview went. Two Manhattan date night bars where you can settle in for a conversation are Bin 71, for an early glass, and the Beekman, for an evening downtown.
 
-It's useful to settle that question first. A wonderful place to listen can be a terrible place to ask how the interview went.
+If you've been talking all week and would happily spend an hour sitting side by side listening to somebody else, go to Dizzy's.
 
 ## Which date night bars work before dinner?
 

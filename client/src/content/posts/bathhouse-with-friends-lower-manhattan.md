@@ -63,9 +63,9 @@ images:
     cropped: false
 ---
 
-For a bathhouse with friends in [Lower Manhattan](/blog/new-york/lower-manhattan), start with Spa 88 on Fulton Street if the guest list is still moving. For two people who want a particular hour to themselves, reserve a session in Tribeca.
+The tricky part of going to a bathhouse with friends in [Lower Manhattan](/blog/new-york/lower-manhattan) is getting everyone into the same pool at the same time. Try Spa 88 on Fulton Street while the head count is changing. For two people who can commit to an hour, look at a session in Tribeca.
 
-There's a question worth asking before anyone puts a card down. Are you hoping to catch up in the water, or would you be just as happy to meet for dumplings afterward?
+Before anyone puts a card down, ask what you'd like to do together. Catch up in the water? Or meet for dumplings afterward?
 
 ## How do you pick a bathhouse with friends?
 

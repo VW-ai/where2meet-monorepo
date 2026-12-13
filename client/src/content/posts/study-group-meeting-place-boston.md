@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-Choose a study group meeting place in [Boston](/blog/boston) by deciding how loud you plan to be. Try Bates Hall for quiet work, a table near State for a short quiz or a library study room for a presentation.
+Someone brought flash cards and someone else has a paper due at midnight. Before you settle on a study group meeting place in [Boston](/blog/boston), agree on how loud you plan to be.
 
-The person who turns up with a stack of flash cards and the person who comes to finish a paper have two very different afternoons in mind. Ask in the group chat before either one leaves home.
+Try Bates Hall for quiet work, a table near State for a short quiz or a library study room for a presentation. Settle it in the group chat before either person leaves home.
 
 ## Which study group meeting place works for quiet reading?
 

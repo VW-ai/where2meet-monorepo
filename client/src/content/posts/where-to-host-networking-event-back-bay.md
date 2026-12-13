@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-To decide where to host a networking event in [Back Bay](/blog/boston/back-bay), count the minutes when you need the whole room to listen. For a panel, pay for a room at Workbar. For introductions over breakfast, reserve a table at Willow & Ivy.
+A speaker who can't be heard six feet away is having a worse evening than anybody else in the building. Before you settle on where to host a networking event in [Back Bay](/blog/boston/back-bay), count the minutes when you need the whole room to listen.
 
-A speaker who can't be heard six feet away is having a worse evening than anybody else in the building. Spare them the experience. Try standing where they'll stand while somebody at the far end talks at a normal volume.
+For a panel, look at Workbar. For introductions over breakfast, reserve a table at Willow & Ivy. On a visit, stand at one end of the room and ask someone at the other end to speak at a normal volume.
 
 ## How do we pick where to host a networking event with a speaker?
 

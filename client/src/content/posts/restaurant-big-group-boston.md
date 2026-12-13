@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-When you need a restaurant for a big group in [Boston](/blog/boston), try Peach Farm in Chinatown for shared plates or Time Out Market in Fenway for separate bills. The difference comes down to how well you know the people at the table.
+Twelve friends can probably agree on three pizzas. Finding a restaurant for a big group in [Boston](/blog/boston) gets trickier when two people have never met, one has already eaten and someone is quietly checking the price of a side salad.
 
-Twelve friends can probably agree on three pizzas. Twelve colleagues might include two people you've never met, someone who has already eaten and a person nervously checking the price of a side salad.
+Try Peach Farm in Chinatown for shared plates or Time Out Market in Fenway if everyone wants to order and pay separately.
 
 ## What makes a restaurant for a big group easy to order from?
 

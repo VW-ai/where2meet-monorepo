@@ -66,7 +66,7 @@ images:
     cropped: false
 ---
 
-To decide where to have a family reunion in [Boston](/blog/boston), find out who needs to disappear for an hour in the afternoon. A room upstairs at the Copley Plaza is a gift to the parent of a toddler and quite possibly to the toddler's grandfather.
+A room upstairs at the Copley Plaza is a gift to the parent of a toddler and quite possibly to the toddler's grandfather. When the family starts talking about where to have a family reunion in [Boston](/blog/boston), find out who would like to disappear for an hour after lunch.
 
 Some families want a whole weekend of organized activities. Others have an uncle who can turn a single photograph of the old neighborhood into a perfectly good afternoon.
 

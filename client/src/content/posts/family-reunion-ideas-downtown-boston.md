@@ -76,9 +76,9 @@ images:
     cropped: false
 ---
 
-For family reunion ideas in [Downtown Boston](/blog/boston/downtown), build the day around a lunch by the harbor that everyone can reach. The cousins can visit the aquarium in the morning, and relatives who want a shorter day can come straight to the table.
+Your uncle has no intention of going near a penguin. Of all the family reunion ideas in [Downtown Boston](/blog/boston/downtown), a long lunch by the harbor gives him the best chance of seeing the cousins who spent the morning at the aquarium.
 
-Try writing the lunch invitation first. If it makes sense to someone who has no intention of going near a penguin, the plan is in good shape.
+Write the lunch invitation first. Put the name of the restaurant, the time and the nearest station in a message that will make sense to someone who skipped the first forty messages in the family chat.
 
 ## Which family reunion ideas work for three generations?
 

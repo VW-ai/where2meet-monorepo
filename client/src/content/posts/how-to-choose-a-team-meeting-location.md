@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-Deciding where to hold a team meeting in [Midtown](/blog/new-york/midtown) gets easier once you know what needs to stay in the room. For a confidential conversation, rent the room. For two colleagues comparing notes between appointments, try Culture Espresso.
+Imagine the couple at the next table can hear every word of your agenda. How that feels should tell you where to hold a team meeting in [Midtown](/blog/new-york/midtown).
 
-A useful test is to read the first line of your agenda out loud. Now imagine the next table can hear it just as clearly as your new hire can.
+For a confidential conversation, rent a room. For two colleagues comparing notes between appointments, try Culture Espresso.
 
 ## How do you choose where to hold a team meeting?
 

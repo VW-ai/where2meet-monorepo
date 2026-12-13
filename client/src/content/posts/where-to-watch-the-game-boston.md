@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-If you're choosing where to watch the game in [Boston](/blog/boston), the sport gets the first vote. Call Durty Nelly's for rugby, ask The Point about a table for basketball or hockey and look at F1 Arcade for a race in the Seaport.
+Rugby at Durty Nelly's, basketball or hockey at The Point, a race at F1 Arcade in the Seaport. The sport gets the first vote on where to watch the game in [Boston](/blog/boston).
 
-The second vote belongs to whoever has to catch the train back. A game that looks certain to finish by ten has a way of finding overtime when somebody's got a ten fifteen departure.
+The second vote belongs to whoever has to catch the train home. A game that looks certain to finish by ten has a way of finding overtime when somebody has a 10:15 departure.
 
 ## How do we decide where to watch the game near the Garden?
 

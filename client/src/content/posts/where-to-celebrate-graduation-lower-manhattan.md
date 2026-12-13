@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-When choosing where to celebrate graduation in [Lower Manhattan](/blog/new-york/lower-manhattan), start with the people in town for just one meal. For a short walk after the train, try Paros near Franklin Street. For an afternoon by the Seaport, book Il Brigante.
+Graduation is one of the few mornings when every friend you're looking for is wearing the same hat. While the graduate rounds everybody up for a picture, let the relatives in town for just one meal choose where to celebrate graduation in [Lower Manhattan](/blog/new-york/lower-manhattan).
 
-The rest of the day belongs largely to the graduate. They've just spent a few years making the friends they'll be trying to find in a sea of identical hats.
+Try Paros near Franklin Street for a short walk from the train or Il Brigante for an afternoon by the Seaport.
 
 ## How do we decide where to celebrate graduation with family?
 

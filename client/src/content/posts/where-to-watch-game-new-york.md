@@ -63,9 +63,9 @@ images:
     cropped: false
 ---
 
-For an early soccer kickoff, start deciding where to watch the game in [New York](/blog/new-york) with the fixture lists at Legends and Smithfield Hall. A place that opens for your match can be a better bet than a bar with a dozen screens.
+There's a peculiar pleasure in stepping out of the subway on a quiet Saturday morning and seeing three people in the shirt of a team from several thousand miles away. For an early soccer kickoff, check the schedules at Legends and Smithfield Hall before deciding where to watch the game in [New York](/blog/new-york).
 
-There is a peculiar pleasure in stepping out of the subway on a quiet Saturday morning and finding three people in the shirt of a team from several thousand miles away. Follow them if you like. Check the address first.
+A place that opens for your match is worth a dozen screens behind a locked door. By all means follow the shirts. Check the address first.
 
 ## How do we know where to watch the game live?
 

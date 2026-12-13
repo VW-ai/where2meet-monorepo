@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-To decide where to study with friends in [New York](/blog/new-york), work out whether you need to hear each other. Try the reading room at Jefferson Market for a quiet afternoon or a cafe near Union Square for a conversation about what you just read.
+There's something reassuring about looking up from a very difficult page and seeing a friend still on it too. The question of where to study with friends in [New York](/blog/new-york) comes down to whether you want to talk about that page.
 
-There is something reassuring about looking up from a very difficult page and seeing a friend still on it too. You can share that small comfort in a library without saying a word.
+Try the reading room at Jefferson Market for a quiet afternoon together. Take the conversation to a café near Union Square.
 
 ## How do we pick where to study with friends for free?
 

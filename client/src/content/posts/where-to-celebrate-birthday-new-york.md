@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-A good clue to where to celebrate a birthday in [New York](/blog/new-york) is the guest list. Try doubles at SPIN for friends from several chapters of your life, a rooftop brunch for a close few or a bubble show for a child who loves a little spectacle.
+Your former roommate, your new colleague and your cousin from out of town have exactly one person in common. When you're figuring out where to celebrate a birthday in [New York](/blog/new-york), give them something to do together while you're at the door saying hello.
 
-Some birthdays bring together a former roommate, a new colleague and a cousin from out of town. The only person they all know is the one spending the evening at the door saying hello.
+Try doubles at SPIN for a crowd like that, a rooftop brunch for a close few or a bubble show for a child who loves a little spectacle.
 
 ## How do you decide where to celebrate a birthday with a mixed crowd?
 

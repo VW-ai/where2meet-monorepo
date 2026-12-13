@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-A useful question when deciding where to host a book club in [Boston](/blog/boston) is what usually happens after the first half hour. If everyone gets hungry, try dinner at Trident. If someone starts reading whole pages aloud, get a room at the library.
+The person who hated the ending is sitting at the far end of the table, waiting for a chance to say so. Give that reader a vote on where to host a book club in [Boston](/blog/boston).
 
-A book club needs space for the person who hated the ending. Especially if that person is a little shy and sitting all the way down at the other end of the table.
+Think about what usually happens after the first half hour. If everyone gets hungry, try dinner at Trident. If somebody starts reading whole pages aloud, book a room at the library.
 
 ## How do we choose where to host a book club for the first time?
 

@@ -69,7 +69,7 @@ images:
     cropped: false
 ---
 
-For graduation celebration ideas in [Downtown Boston](/blog/boston/downtown), look at the gap on either side of the ceremony. Two hours in the morning fit breakfast at Grana. Give a long harbor lunch the better part of an afternoon.
+A ceremony at noon and a ceremony at four call for quite different graduation celebration ideas in [Downtown Boston](/blog/boston/downtown). Two hours in the morning leave time for breakfast at Grana. Give a long lunch by the harbor the better part of an afternoon.
 
 Somewhere in the middle of all the speeches, the graduate will get a text from a friend standing beside the wrong statue. Leave time for the two of them to find each other.
 

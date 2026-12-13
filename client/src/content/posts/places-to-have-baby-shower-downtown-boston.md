@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-To narrow down places to have a baby shower in [Downtown Boston](/blog/boston/downtown), ask the guest of honor which two hours of the day feel best. Parker's works for an early start, Silver Dove for afternoon tea and Artisan Bistro for an evening.
+"Which two hours of the day feel best?" Ask the guest of honor before you send over a list of places to have a baby shower in [Downtown Boston](/blog/boston/downtown).
 
-That question is easier to answer than a forwarded list of seven menus. It can also save somebody from smiling through a three-hour brunch at the precise time they'd most like a nap.
+Parker's works for an early start, Silver Dove for afternoon tea and Artisan Bistro for dinner. A quick call can save somebody from smiling through a three-hour brunch at the precise time they'd most like a nap.
 
 ## Which places to have a baby shower serve breakfast?
 

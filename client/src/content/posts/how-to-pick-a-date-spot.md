@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-If you're wondering where to go on a date near [Union Square](/blog/new-york/union-square), give yourselves a choice between a walk to Irving Place for coffee and a booked table on East 19th. One suits a spare afternoon hour. The other gives you a reason to clear the evening.
+How long can you comfortably stand together in a subway entrance while deciding where to go on a date? Near [Union Square](/blog/new-york/union-square), a coffee on Irving Place fits into a spare afternoon hour. A table on East 19th is a reason to clear the evening.
 
-There are very few people you can comfortably stand next to in a subway entrance while deciding what to do. It usually takes a few dates to get there.
+Choose before you get on the train. Then the first thing you get to say when you see each other is hello.
 
 ## How do you pick where to go on a date with someone new?
 

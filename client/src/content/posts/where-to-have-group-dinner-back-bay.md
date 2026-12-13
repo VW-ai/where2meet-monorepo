@@ -66,7 +66,7 @@ images:
     cropped: false
 ---
 
-If you're deciding where to have a group dinner in [Back Bay](/blog/boston/back-bay), start with the twenty-first person. At Deuxave, that extra yes can change the kind of booking you need. At Atlantic Fish Company, a room for twenty-two still has a spare chair.
+Twenty people have said yes, and here comes one more. That last reply might settle where to have a group dinner in [Back Bay](/blog/boston/back-bay). At Deuxave it can change the kind of booking you need. At Atlantic Fish Company, a room for twenty-two still has a spare chair.
 
 Ask the person keeping the guest list to count the hosts. It's easy to get to twenty replies and forget the two people who sent the invitation.
 

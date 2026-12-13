@@ -66,7 +66,7 @@ images:
     cropped: false
 ---
 
-To choose a graduation party venue in [Boston](/blog/boston), count the people who'll sit down at once. A guest list of a hundred could mean lunch for a hundred or an open house with forty people in the room.
+A guest list of a hundred could mean lunch for a hundred or an open house with forty people in the room. Before you book a graduation party venue in [Boston](/blog/boston), count the people who'll sit down at once.
 
 Imagine the ten minutes after the graduate arrives. Will somebody be tapping a glass to get everyone's attention? Or will the grandparents be halfway through a piece of cake when the first classmates walk in?
 

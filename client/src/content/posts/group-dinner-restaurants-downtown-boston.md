@@ -66,7 +66,7 @@ images:
     cropped: false
 ---
 
-Among group dinner restaurants in [Downtown Boston](/blog/boston/downtown), try Trade for the South Station crowd, Filippo for North Station or The Merchant if nearly everyone changes trains downtown. Start with the friend whose train runs least often.
+Give the friend whose train runs least often the first pick of group dinner restaurants in [Downtown Boston](/blog/boston/downtown). Try Trade for the South Station crowd, Filippo for North Station or The Merchant if nearly everyone changes trains downtown.
 
 Missing a subway by a minute can mean an extra few minutes of conversation. Missing a commuter train by a minute can mean finishing an entire paperback in the station.
 

@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-Deciding where to hang out with friends in [Boston](/blog/boston) can be as simple as asking which train everyone is already on. Try a board game near Roxbury Crossing on the Orange Line or a round of candlepin bowling in South Boston off the Red.
+A free Saturday afternoon has a funny way of disappearing into a discussion of what to do on Saturday afternoon. If you're still working out where to hang out with friends in [Boston](/blog/boston), ask which train everybody is already on.
 
-A Saturday afternoon with nothing on the calendar has a funny way of disappearing into a discussion of what to do on Saturday afternoon. Choose the train first. That takes care of half the conversation.
+Try a board game near Roxbury Crossing on the Orange Line or a round of candlepin bowling in South Boston off the Red. Picking a train takes care of half the conversation.
 
 ## How do we pick where to hang out with friends on different lines?
 

@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-Of the family reunion restaurants around [Union Square](/blog/san-francisco/union-square), start with Sears for an early breakfast or R & G Lounge for dinner in Chinatown. The choice depends on which meal will actually put the whole family at one table.
+The cousins fly in Friday night and Grandma leaves Sunday morning. That narrows the list of family reunion restaurants around [Union Square](/blog/san-francisco/union-square) to the ones that can seat you all on Saturday.
 
-Draw a line on a piece of paper for each household's time in San Francisco. The cousins fly in Friday evening. A grandparent leaves Sunday morning. The few inches where all those lines overlap are yours to plan.
+Try Sears for an early breakfast or R & G Lounge for dinner in Chinatown. If the flights are still up in the air, draw a line on paper for each household's time in San Francisco. The few inches where all those lines overlap are yours to plan.
 
 ## Which family reunion restaurants suit an early crowd?
 

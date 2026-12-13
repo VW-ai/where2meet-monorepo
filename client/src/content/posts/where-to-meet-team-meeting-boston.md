@@ -73,9 +73,9 @@ images:
     cropped: false
 ---
 
-If you're deciding where to meet for a team meeting around [Boston](/blog/boston), ask where people will actually start that morning. A room in Central Square can beat the downtown office for a Cambridge team, and ten people from Jamaica Plain may be happiest staying on Centre Street.
+Somewhere on an old calendar invitation is the address of an office nobody works in anymore. Delete it before you ask where to meet for a team meeting around [Boston](/blog/boston).
 
-Somewhere on an old calendar invitation is the address of an office nobody works in anymore. Delete it before you duplicate the meeting.
+Find out where people will actually start that morning. A room in Central Square can save the Cambridge team a trip downtown. Ten people from Jamaica Plain may be happiest staying on Centre Street.
 
 ## How do we decide where to meet for a team meeting on the Red Line?
 

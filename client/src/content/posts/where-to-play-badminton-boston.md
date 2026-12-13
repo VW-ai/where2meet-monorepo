@@ -73,9 +73,9 @@ images:
     cropped: false
 ---
 
-The quickest way to work out where to play badminton around [Boston](/blog/boston) is to count rackets. Two players near the T might buy campus day passes. Four with a car should price a court in Belmont.
+Two rackets or four? When you're working out where to play badminton around [Boston](/blog/boston), that fourth player can make a court in Belmont worth the drive.
 
-The fourth person can be the difference between an evening spent waiting to rotate in and an hour with a net all to yourselves. Get a definite yes before anybody pays.
+Two players near the T might try campus day passes. With four, compare the cost of a court for an hour. Get a definite yes from the last player before anybody pays.
 
 ## How do we choose where to play badminton for one night?
 

@@ -63,7 +63,7 @@ images:
     cropped: false
 ---
 
-To decide where to have a team meeting in [Downtown LA](/blog/los-angeles/downtown), ask the person taking the earliest train when they arrive. For a conversation between connections, book Traxx inside Union Station. For a longer stretch of work, take a room at CENTRL.
+A visitor with an hour between trains has already settled the question of where to have a team meeting in [Downtown LA](/blog/los-angeles/downtown). Meet at [Traxx](https://traxxunion.com/) inside Union Station. For a longer stretch of work, take a room at CENTRL.
 
 A colleague who has just spent an hour on a train may have a different idea of "ten minutes away" from the person already sitting in the restaurant.
 

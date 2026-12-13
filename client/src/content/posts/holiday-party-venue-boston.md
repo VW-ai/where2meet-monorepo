@@ -79,7 +79,7 @@ images:
     cropped: false
 ---
 
-A Boston holiday party venue earns its keep in the first half hour. Try Flight Club for a team that hardly knows one another, Carrie Nation for a weekday lunch or Prima for a long weekend meal in [Boston](/blog/boston).
+A holiday party venue in [Boston](/blog/boston) earns its keep in the first half hour. Try Flight Club for a team still learning names, Carrie Nation for a weekday lunch or Prima for a long weekend dinner.
 
 Think of the colleague who started last Tuesday. At a table of twenty, they can spend all night trying to remember two names. A game of darts gives them a reason to meet a few more people.
 

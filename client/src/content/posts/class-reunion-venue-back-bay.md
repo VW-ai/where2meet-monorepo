@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-Choose a class reunion venue in [Back Bay](/blog/boston/back-bay) by the thing you'd most regret having to cancel. For a performance, call the Red Room. For a full weekend with people flying in, ask the Lenox about sleeping rooms first.
+A reunion committee can spend weeks debating chicken or fish and arrive with a laptop full of class pictures and nowhere to plug it in. Take the laptop along when you tour a class reunion venue in [Back Bay](/blog/boston/back-bay).
 
-A committee can spend weeks debating chicken or fish and find out on the day that there's nowhere to plug in the laptop with the class pictures. Bring the laptop to the walk-through.
+For a performance, call the Red Room first. For a full weekend with people flying in, ask the Lenox about a block of rooms. Either way, find out how you'll show the pictures.
 
 ## What should a class reunion venue have ready?
 

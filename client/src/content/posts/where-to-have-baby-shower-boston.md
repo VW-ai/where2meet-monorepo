@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-A useful way to choose where to have a baby shower around [Boston](/blog/boston) is to picture the last fifteen minutes. At Upstairs at Bow you can take presents down in the elevator. At the Charles Hotel you can arrange for someone to pull up after brunch.
+Picture the guest of honor holding flowers, a piece of cake and something enormous wrapped in tissue paper. Those last fifteen minutes are worth thinking about when you choose where to have a baby shower around [Boston](/blog/boston).
 
-There's a moment when the guest of honor is holding flowers, a piece of cake and something enormous wrapped in tissue paper. Give one friend the job of making sure they get home with empty hands.
+At Upstairs at Bow you can take presents down in the elevator. At the Charles Hotel you can arrange for someone to pull up after brunch. Give one friend the job of getting the guest of honor home with empty hands.
 
 ## How do you decide where to have a baby shower near home?
 

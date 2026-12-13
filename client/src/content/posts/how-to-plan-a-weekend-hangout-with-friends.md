@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-For a weekend hangout on the [Upper West Side](/blog/new-york/upper-west-side), start at Levain on West 74th Street and walk up to the American Museum of Natural History. If someone has only an hour, spend it on the walk.
+A cookie makes a good excuse to walk a few extra blocks with a friend. For a weekend hangout on the [Upper West Side](/blog/new-york/upper-west-side), start at Levain on West 74th Street and walk up to the American Museum of Natural History.
 
-A cookie makes a good excuse to walk a few extra blocks with a friend. By the time you've caught up on the thing you couldn't get into over text, you may have walked right past the museum.
+If someone has only an hour, spend it on the walk. By the time you've caught up on the thing you couldn't get into over text, you may have walked right past the museum.
 
 ## Where can people join a weekend hangout at different times?
 

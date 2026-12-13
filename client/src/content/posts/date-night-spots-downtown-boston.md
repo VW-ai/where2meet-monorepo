@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-For two date night spots in [Downtown Boston](/blog/boston/downtown) you can walk between without looking at your phone, start on Boston Common and book dinner on Winter Place. Leave Park Street station on the Common side.
+Start on Boston Common and walk over to Winter Place for dinner. These two date night spots in [Downtown Boston](/blog/boston/downtown) are close enough together that you can spend the walk looking at each other instead of your phones.
 
-A restaurant reservation has a small drawback on a date. You walk in, someone shows you a chair, and now you have to sit quite still and be interesting. Give yourselves a block or two side by side first.
+Leave Park Street station on the Common side. You get a few minutes to catch up before the part of a date when somebody shows you a chair and suddenly you have to sit quite still and be interesting.
 
 ## Which date night spots are close to the Common?
 

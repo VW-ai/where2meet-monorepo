@@ -69,9 +69,9 @@ images:
     cropped: false
 ---
 
-Some of the best places for a family reunion in [Wicker Park](/blog/chicago/wicker-park) are within three minutes of Damen station. Welcome the Friday arrivals at Big Star, take a picture at the fountain on Saturday and get everybody together over pizza at Piece.
+An out-of-town cousin ought to be able to get a slice of pizza without asking for a lift. Three places for a family reunion in [Wicker Park](/blog/chicago/wicker-park) are within a short walk of Damen station.
 
-A useful measure of a reunion weekend is how often an out-of-town relative has to ask for a lift. Give them one station to remember and you can spend a little more time at the table.
+Welcome the Friday arrivals at Big Star, take a picture at the fountain on Saturday and get everybody together over pizza at Piece. Give the family one station to remember.
 
 ## Which places for a family reunion are easiest from O'Hare?
 

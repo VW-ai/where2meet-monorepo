@@ -66,9 +66,9 @@ images:
     cropped: false
 ---
 
-For group activities in [SoMa](/blog/san-francisco/soma), let the ride home break a tie. Lucky Strike sits close to Caltrain, SPIN works well from Yerba Buena/Moscone and Sandbox VR puts you within a short walk of Powell Street.
+At eleven, with one eye on the last train, another round of bowling starts to look expensive. When two group activities in [SoMa](/blog/san-francisco/soma) sound equally good, let the ride home break the tie.
 
-It's easy to agree to another game at eleven. It's harder to enjoy it with one eye on the little blue dot inching toward the station on your phone.
+Lucky Strike sits close to Caltrain. For SPIN, get off at Yerba Buena/Moscone. Sandbox VR is a short walk from Powell Street.
 
 ## Which group activities work on a Saturday afternoon?
 

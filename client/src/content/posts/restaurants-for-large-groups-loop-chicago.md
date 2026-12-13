@@ -76,9 +76,9 @@ images:
     cropped: false
 ---
 
-For restaurants for large groups in [the Loop](/blog/chicago/the-loop), match the table to the next place everyone needs to be. Petterinos works before a play at the Goodman, Seville before a train from Union Station and The Gage for an evening with no particular end.
+Chicago looks quite small from the train and quite large from the back of a party of fourteen waiting to cross State Street. The best restaurants for large groups in [the Loop](/blog/chicago/the-loop) are often the ones a block from wherever you have to be next.
 
-The city shrinks quite a bit when you're looking down from the train. From the back of a party of fourteen waiting to cross State Street, it grows again.
+Try [Petterino's](https://petterinos.com/) before a play at the Goodman, Seville before a train from Union Station and The Gage for an evening with no particular end.
 
 ## Which restaurants for large groups suit visiting relatives?
 
@@ -92,7 +92,7 @@ The hours, reservations, price levels and walk times on these cards come from Go
 
 ## How early is dinner on a theater night?
 
-Start with the time you want to be in your seat. Leave a stretch for the walk and a line at the door, then ask Petterinos how much time to allow at the table. Mention any ticket pickup.
+Start with the time you want to be in your seat. Leave a stretch for the walk and a line at the door, then ask Petterino's how much time to allow at the table. Mention any ticket pickup.
 
 A later meal at Exchequer might suit a matinee crowd. Ask whether everyone can sit together and tell visitors to look for the tracks at Adams/Wabash.
 

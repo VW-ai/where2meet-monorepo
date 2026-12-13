@@ -76,9 +76,9 @@ images:
     cropped: false
 ---
 
-One way to decide where to take a date in [San Francisco](/blog/san-francisco) is to ask what you'd like to be looking at in an hour. Each other over dinner on Valencia, a puzzle in the Mission or the last patch of sun on a downtown window?
+An hour from now, would you like to be looking at each other across a dinner table, a puzzle in the Mission or the last patch of sun on a downtown window? That ought to narrow down where to take a date in [San Francisco](/blog/san-francisco).
 
-The answer can be as simple as "anything but my laptop." In that case, a walk from the train to a table sounds like a fine beginning.
+Then again, the answer might be as simple as "anything but my laptop." In that case, a walk from the train to a table on Valencia sounds like a fine beginning.
 
 ## How do you choose where to take a date when you're both a little shy?
 
