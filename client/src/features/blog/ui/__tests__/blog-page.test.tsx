@@ -55,14 +55,14 @@ describe('BlogPageView', () => {
     );
     expect(outline(html)).toEqual([
       'h1 Quiet places for a small team meeting in Midtown',
-      'figure /_next/image?url=/blog/images/new-york-public-library-lion-midtown.jpg&w=3840&q=75 "The stone lion outside the New York Public Library\'s main branch" | The library\'s stone lion on Fifth Avenue. Photo by John Dillenbeck (CC0) via Wikimedia Commons',
+      'figure /blog/images/new-york-public-library-lion-midtown.jpg "The stone lion outside the New York Public Library\'s main branch" | The library\'s stone lion on Fifth Avenue. Photo by John Dillenbeck (CC0) via Wikimedia Commons',
       'h2 Where can a small team meet quietly in Midtown?',
-      'figure /_next/image?url=/blog/images/bryant-park-from-one-vanderbilt.jpg&w=3840&q=75 "Bryant Park and the library seen from the top of One Vanderbilt" | Bryant Park from above. Photo by Larry D. Moore (CC BY 4.0, cropped) via Wikimedia Commons',
+      'figure /blog/images/bryant-park-from-one-vanderbilt.jpg "Bryant Park and the library seen from the top of One Vanderbilt" | Bryant Park from above. Photo by Larry D. Moore (CC BY 4.0, cropped) via Wikimedia Commons',
       'h2 Which places take bookings?',
       'places: Our picks in Midtown',
       'plan: Plan this with your group',
       'h2 When is Midtown quietest?',
-      'figure /_next/image?url=/blog/images/grand-central-concourse-windows.jpg&w=3840&q=75 "Light through the tall windows of Grand Central\'s main concourse" | Grand Central\'s main concourse at midday. Photo by Warren LeMay (CC0) via Wikimedia Commons',
+      'figure /blog/images/grand-central-concourse-windows.jpg "Light through the tall windows of Grand Central\'s main concourse" | Grand Central\'s main concourse at midday. Photo by Warren LeMay (CC0) via Wikimedia Commons',
       'h2 How to do it in Where2Meet',
       'h2 Common questions',
     ]);
@@ -104,11 +104,11 @@ describe('BlogPageView', () => {
     expect(html).not.toContain('<h1>How to plan a team welcome lunch</h1><ul>');
     expect(outline(html).map((line) => line.split(' | ')[0])).toEqual([
       'h1 How to plan a team welcome lunch',
-      'figure /_next/image?url=/blog/images/grand-central-main-concourse-new-york.jpg&w=3840&q=75 "Grand Central Terminal\'s main concourse with its clock and ticket windows"',
+      'figure /blog/images/grand-central-main-concourse-new-york.jpg "Grand Central Terminal\'s main concourse with its clock and ticket windows"',
       'h2 Where should a team welcome lunch be?',
       'h2 How far ahead should you book a team welcome lunch?',
-      'figure /_next/image?url=/blog/images/rockefeller-center-concourse.jpg&w=3840&q=75 "The underground concourse at Rockefeller Center with shops on both sides"',
-      'figure /_next/image?url=/blog/images/rockefeller-center-lights-at-sunset.jpg&w=3840&q=75 "Rockefeller Center\'s towers lit up at sunset"',
+      'figure /blog/images/rockefeller-center-concourse.jpg "The underground concourse at Rockefeller Center with shops on both sides"',
+      'figure /blog/images/rockefeller-center-lights-at-sunset.jpg "Rockefeller Center\'s towers lit up at sunset"',
       'places: Our picks',
       'plan: Plan this with your group',
       'h2 How long should the lunch take?',
@@ -192,7 +192,7 @@ describe('BlogPageView', () => {
     expect(outline(html.replace(/^.*?<h1>/s, '<article><h1>') + '</article>')).toEqual(
       expect.arrayContaining([
         'h1 Where to meet in New York',
-        'figure /_next/image?url=/blog/images/midtown-manhattan-skyline-new-york.jpg&w=3840&q=75 "The Midtown Manhattan skyline with the Empire State Building" | The Midtown Manhattan skyline. Photo by CommunistSquared (CC0) via Wikimedia Commons',
+        'figure /blog/images/midtown-manhattan-skyline-new-york.jpg "The Midtown Manhattan skyline with the Empire State Building" | The Midtown Manhattan skyline. Photo by CommunistSquared (CC0) via Wikimedia Commons',
       ])
     );
     expect(html).toContain('<h2>Getting around</h2>');

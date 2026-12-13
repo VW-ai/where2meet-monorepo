@@ -3,7 +3,14 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { BLOG_PATH, IMAGES_SEGMENT, catalogImages, type Catalog } from './catalog';
-import { USER_AGENT, type CommonsImage } from './photos';
+import sharp from 'sharp';
+import {
+  USER_AGENT,
+  photoFileNames,
+  sizedPhotoPath,
+  sizedWidths,
+  type CommonsImage,
+} from './photos';
 
 const PHOTOS_DIR = path.join('public', BLOG_PATH, IMAGES_SEGMENT);
 const DOWNLOADS_DIR = path.join('.next', 'cache', 'blog-photos');
@@ -47,14 +54,40 @@ export async function writePhotoFiles(
   return { written: images.size, fetched };
 }
 
+/**
+ * Writes the WebP copies that photoSrcSet lists, after writePhotoFiles. A copy is kept in
+ * `.next/cache` under its JPEG's hash, so a later build resizes only new or changed photos.
+ */
+export async function writePhotoSizes(catalog: Catalog, root = process.cwd()): Promise<number> {
+  const photosDir = path.join(root, PHOTOS_DIR);
+  const downloadsDir = path.join(root, DOWNLOADS_DIR);
+  let resized = 0;
+  for (const image of catalogImages(catalog).values()) {
+    const jpeg = await readFile(path.join(photosDir, image.fileName));
+    const hash = sha256(jpeg);
+    for (const width of sizedWidths(image)) {
+      const cached = path.join(downloadsDir, `${hash}-${width}w.webp`);
+      const kept = await readFile(cached).catch(() => null);
+      const webp = kept ?? (await sharp(jpeg).resize({ width }).webp({ quality: 75 }).toBuffer());
+      if (!kept) {
+        await writeFile(`${cached}.part`, webp);
+        await rename(`${cached}.part`, cached);
+        resized += 1;
+      }
+      await writeFile(path.join(photosDir, sizedPhotoPath(image.fileName, width)), webp);
+    }
+  }
+  return resized;
+}
+
 /** Fails the build when the photo step didn't run, before a page links to a photo that 404s. */
 export async function requirePhotoFiles(images: readonly CommonsImage[]): Promise<void> {
   const present = new Set(
     await readdir(path.join(process.cwd(), PHOTOS_DIR)).catch((): string[] => [])
   );
-  const missing = images.filter(({ fileName }) => !present.has(fileName));
+  const missing = images.flatMap(photoFileNames).filter((name) => !present.has(name));
   if (missing.length > 0) {
-    const names = missing.map(({ fileName }) => fileName).join(', ');
+    const names = missing.join(', ');
     throw new Error(`${PHOTOS_DIR} is missing ${names}. Run npm run blog-photos.`);
   }
 }
@@ -72,7 +105,7 @@ async function readJpeg(file: string): Promise<Buffer | null> {
   return whole ? bytes : null;
 }
 
-function sha256(text: string): string {
+function sha256(text: string | Buffer): string {
   return createHash('sha256').update(text).digest('hex');
 }
 

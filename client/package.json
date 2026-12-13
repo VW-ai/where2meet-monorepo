@@ -71,6 +71,7 @@
     "eslint": "^9.39.1",
     "fast-check": "^4.11.0",
     "prettier": "^3.6.2",
+    "sharp": "^0.34.5",
     "vitest": "^4.0.13"
   },
   "lint-staged": {

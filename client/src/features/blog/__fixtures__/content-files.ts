@@ -10,6 +10,7 @@ import {
   type ContentFile,
 } from '../lib/content-file';
 import { catalogImages } from '../lib/catalog';
+import { photoFileNames } from '../lib/photos';
 import { parseCatalog, type RepoContent } from '../lib/parse';
 
 export interface FixtureFile {
@@ -55,8 +56,10 @@ export function markdownFile(
 
 /** The files `npm run blog-photos` writes for the fixtures, so route tests find their photos. */
 export const FIXTURE_PHOTO_FILES: readonly FixtureFile[] = [
-  ...catalogImages(parseCatalog(fixtureContent()).catalog).keys(),
-].map((name) => ({ path: `public/blog/images/${name}`, text: '' }));
+  ...catalogImages(parseCatalog(fixtureContent()).catalog).values(),
+]
+  .flatMap(photoFileNames)
+  .map((name) => ({ path: `public/blog/images/${name}`, text: '' }));
 
 /** Lists only the fixture files, so a test sees the same content whatever the repo publishes. */
 export function withContentFiles(

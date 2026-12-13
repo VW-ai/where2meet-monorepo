@@ -33,6 +33,37 @@ export interface Photo {
   credit: PhotoCredit;
 }
 
+/**
+ * Smaller WebP copies the build writes beside each photo, so pages never call Vercel's image
+ * optimizer, whose Hobby quota answers 402 once spent and leaves the photo blank.
+ */
+export const PHOTO_WIDTHS = [640, 960] as const;
+
+export function sizedPhotoPath(path: string, width: number): string {
+  return path.replace(/\.jpg$/, `-${width}w.webp`);
+}
+
+/** The widths the build writes a WebP copy at: those narrower than the photo. */
+export function sizedWidths({ width }: { width: number }): number[] {
+  return PHOTO_WIDTHS.filter((size) => size < width);
+}
+
+/** Every copy of the photo for an <img> srcset, the full-size JPEG last. */
+export function photoSrcSet(photo: Photo): string {
+  return [
+    ...sizedWidths(photo).map((size) => `${sizedPhotoPath(photo.src, size)} ${size}w`),
+    `${photo.src} ${photo.width}w`,
+  ].join(', ');
+}
+
+/** The JPEG and its WebP copies, as named in public/blog/images. */
+export function photoFileNames(image: CommonsImage): string[] {
+  return [
+    image.fileName,
+    ...sizedWidths(image).map((size) => sizedPhotoPath(image.fileName, size)),
+  ];
+}
+
 export interface CommonsImage extends Photo {
   fileName: string;
   sourceUrl: string;
