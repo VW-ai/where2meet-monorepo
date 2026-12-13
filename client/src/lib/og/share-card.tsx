@@ -4,6 +4,7 @@ import type { ReactElement } from 'react';
 import { ImageResponse } from 'next/og';
 import { Check, UserRound, type IconNode } from 'lucide';
 import { BigWord, Ticket, TicketBackdrop, ticketMessages } from '@/features/invitation/ui/ticket';
+import { invitationQr, QUIET_MODULES } from '@/features/invitation/model/qr';
 import { VENUE_KINDS, type Invitation } from '@/features/invitation/model/invitation';
 import { SHARE_IMAGE } from '@/lib/seo/metadata';
 
@@ -412,6 +413,9 @@ export async function renderInvitation({
     invitationFonts(invitation),
   ]);
   const portrait = format === 'portrait';
+  const qr = invitationQr(invitation.url);
+  const unit = portrait ? 7 : 6;
+  const edge = (qr.getModuleCount() + 2 * QUIET_MODULES) * unit;
   return new ImageResponse(
     <div
       lang={invitation.locale === 'zh' ? 'zh-CN' : 'en-US'}
@@ -431,10 +435,19 @@ export async function renderInvitation({
         style={{
           display: 'flex',
           justifyContent: 'center',
-          ...(portrait ? { marginBottom: 44 } : { flex: 1, minWidth: 0, paddingRight: 40 }),
+          alignItems: 'center',
+          ...(portrait
+            ? { marginBottom: 40, gap: 46 }
+            : { flex: 1, minWidth: 0, paddingRight: 40, flexDirection: 'column', gap: 46 }),
         }}
       >
-        <BigWord invitation={invitation} size={portrait ? 210 : 150} />
+        <BigWord invitation={invitation} size={portrait ? 158 : 143} />
+        <img
+          src={svgDataUri(qr.createSvgTag(unit, QUIET_MODULES * unit))}
+          alt=""
+          width={edge}
+          height={edge}
+        />
       </div>
       <div style={{ display: 'flex', flexShrink: 0 }}>
         <Ticket

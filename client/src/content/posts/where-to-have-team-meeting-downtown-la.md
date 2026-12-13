@@ -1,6 +1,6 @@
 ---
 title: Where to have a team meeting in Downtown LA
-description: Hourly rooms in Little Tokyo, a hotel at 7th St/Metro Center and lunch inside Union Station. Where to have a team meeting when some ride Metrolink.
+description: Keep a short visit close to Union Station or take a room in the Arts District. Choose where to have a team meeting in LA by the hour you start.
 main_keyword: where to have a team meeting
 occasion: team-meeting
 time: null
@@ -10,26 +10,26 @@ budget: null
 city: los-angeles
 town: downtown
 published_at: 2026-11-21
-updated_at: 2026-11-21
+updated_at: 2026-12-12
 places:
-  - place_id: ChIJQd2i-PPHwoARPFWfgouuACA
-    label: CENTRL Office Downtown Los Angeles
-    note: Book a room here when the meeting needs a screen, a whiteboard and a door. Rooms seat from 4 up to 20 and rent by the hour or the day, weekdays from 9 a.m. to 5 p.m. It's on the 8th floor at 2nd Street and Central Avenue, about a 9-minute walk from the Little Tokyo/Arts District station.
-  - place_id: ChIJmRr_HrTHwoARjigvltPYgzo
-    label: Sheraton Grand Los Angeles
-    note: Pick this hotel for a full-day session or a group too big for a coworking room. It has 12 event rooms with Wi-Fi and AV, and its events team plans the day from an inquiry form, so ask a few weeks ahead. The 7th St/Metro Center station is about a 1-minute walk.
   - place_id: ChIJyUY-akTGwoARL9Tyux-Vpb0
     label: Traxx Restaurant
-    note: Reserve a table here when part of the team arrives on Metrolink or Amtrak, because the restaurant is inside Union Station by the Alameda Street entrance. It's good for groups and moderately priced, and it takes reservations Monday through Saturday. Food service ends at 8 p.m. on weekdays.
+    note: A table inside Union Station saves visitors a second trip. Give them the Alameda Street entrance as a landmark.
+  - place_id: ChIJQd2i-PPHwoARPFWfgouuACA
+    label: CENTRL Office Downtown Los Angeles
+    note: Ask for a screen and a whiteboard on the eighth floor. Rooms range from four to twenty seats.
   - place_id: ChIJd9NcMVvGwoARpVcjtJfZBQo
     label: Philippe The Original
-    note: Use this sandwich counter for a 6 a.m. start on any day of the week, about a 7-minute walk from Union Station. It's inexpensive and good for groups, but it takes no reservations, so keep the agenda short.
+    note: Get an early start over sandwiches near the station. A few people can find seats more easily than a whole department.
+  - place_id: ChIJmRr_HrTHwoARjigvltPYgzo
+    label: Sheraton Grand Los Angeles
+    note: For a company gathering near 7th Street, get a quote from the hotel that includes the equipment.
   - place_id: ChIJq0IHewzHwoARYMG4rYVPFlY
     label: BADMAASH Downtown LA
-    note: Keep this Indian gastropub on West 2nd Street for a working lunch with the whole team. Weekday lunch runs from 11:30 a.m. to 3 p.m., it takes reservations and suits groups, and it's moderately priced. The Historic Broadway station is about a 3-minute walk.
+    note: Plan a weekday lunch on West Second Street near Historic Broadway. Book ahead for a bigger group.
   - place_id: ChIJFRNhXwDHwoARU2SXa4L_cY8
     label: Lontra Coffee
-    note: Try this coffee shop in the North Tower at 333 South Grand for a one-on-one before the workday on Bunker Hill. It opens at 7 a.m. on weekdays, closes at 3 p.m., shuts on weekends and takes no reservations. The Grand Av Arts/Bunker Hill station is about a 2-minute walk.
+    note: For a morning conversation on Bunker Hill, use the North Tower address. Weekdays suit these short coffee hours.
 images:
   - file_name: metro-a-line-metrolink-trains-union-station-la.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/LA_Metro_A_Line_%26_Metrolink_Trains_at_Union_Station.jpg/1280px-LA_Metro_A_Line_%26_Metrolink_Trains_at_Union_Station.jpg
@@ -63,63 +63,52 @@ images:
     cropped: false
 ---
 
-Where to have a team meeting in Downtown LA depends on how the team gets there. Pick a place near the station most of the team rides to, then match it to the kind of meeting. Your team is spread across the county. Two people ride Metrolink in from Orange County or the Valley, a few take the B or D Line, and someone always drives.
+A visitor with an hour between trains has already settled the question of where to have a team meeting in [Downtown LA](/blog/los-angeles/downtown). Meet at [Traxx](https://traxxunion.com/) inside Union Station. For a longer stretch of work, take a room at CENTRL.
 
-This post lists six places, then covers which station to plan around, rooms versus tables, and how late the trains run. It's part of our guide to [Downtown LA](/blog/los-angeles/downtown), in [Los Angeles](/blog/los-angeles).
+A colleague who has just spent an hour on a train may have a different idea of "ten minutes away" from the person already sitting in the restaurant.
 
-## Where can a team meet in Downtown LA?
+## How do you choose where to have a team meeting before nine?
 
-Start with the room, then add the food. A meeting with slides needs a bookable room, a working lunch needs a reservation, and a quick check-in needs only coffee.
+Try Philippe for an early start within walking distance of Union Station. For a pair of colleagues on Bunker Hill, look at Lontra Coffee on a weekday morning. Keep the first conversation short and the agenda suitable for a public table.
 
 :::places
 
 The hours, reservations, price levels and walk times on these cards come from Google Maps as of November 2026, with walks timed from each Metro station. Room sizes come from the [CENTRL Office Downtown page](https://centrloffice.com/locations/california-los-angeles-downtown/), the event rooms from the [Sheraton Grand events page](https://www.marriott.com/en-us/hotels/laxgr-sheraton-grand-los-angeles/events/), and the reservation days from [Traxx](https://traxxunion.com/).
 
-## Which station should the team plan around?
-
-Count who comes in on which train. Metrolink and Amtrak riders all arrive at Union Station, while most Metro riders can reach 7th St/Metro Center without a transfer.
-
-- **Metrolink riders** arrive at Union Station on the Antelope Valley, Ventura County, San Bernardino, Riverside, Orange County and 91 lines. Traxx is inside the station and Philippe is a short walk north.
-- **Metro riders** on the A, B, D or E Line can all reach 7th St/Metro Center, which puts the Sheraton Grand a minute away.
-- **A and E Line riders** can also stop at Little Tokyo/Arts District for CENTRL Office, or at Historic Broadway for BADMAASH.
-- **Drivers** do better at Union Station, because Metro lists [parking](https://www.metro.net/riding/parking/) there and not at 7th St/Metro Center.
-
-When most of the team comes by Metrolink, hold the meeting near Union Station and let the Metro riders make the short trip. Check [Metro's alerts](https://alerts.metro.net/) the day before.
-
 ![](philippe-the-original-alameda-street-entrance.jpg)
 
-## Do you need a meeting room or a restaurant table?
+## Is it worth leaving Union Station?
 
-Book a room when there's an agenda and a screen. Book a table when the meeting is mostly talk, or when lunch is the reward at the end.
+Look at the [Metrolink schedule](https://metrolinktrains.com/schedules/) and do the arithmetic for the return trip as well. If you've got an hour between trains, stay at Traxx and tell your visitor which entrance to look for.
 
-An hourly room keeps a two-hour planning session from costing a full day. It closes at 5 p.m. and is shut on weekends, so a Saturday meeting moves to the Sheraton Grand or a restaurant. The hotel suits a bigger group or a full day, because one inquiry can cover the room, the AV and the meals.
-
-Restaurants work for smaller teams. Traxx and BADMAASH both take reservations, so book a table once the group is past four.
+With a longer morning, head for Little Tokyo and the Arts District. Leave time for the trip upstairs. Give the person carrying supplies the name of the host at the desk.
 
 ![](little-tokyo-arts-district-station-canopy-2025.jpg)
 
-## How late can Metrolink riders stay?
+## How much room should we book?
 
-Not as late as Metro riders. Metrolink runs on fixed timetables for each line, so the last train home sets the end time for anyone who rides it.
+Count chairs with everyone seated at once. Ask about room layouts for a group of twenty at CENTRL. A table for twenty leaves surprisingly little room for twenty laptops and the boxes that lunch comes in.
 
-Before you fix the end time, check each rider's line on [Metrolink's schedules](https://metrolinktrains.com/schedules/). The Metro lines run later, and the [Downtown LA page](/blog/los-angeles/downtown) lists each line's last train out.
+For a full day with several sessions, ask the Sheraton Grand what happens between them. Find out where guests can take a call and whether lunch requires another room.
 
-For team meetings in other cities, see [where to meet for a team meeting in Boston](/blog/boston/where-to-meet-team-meeting-boston) and [places for a team meeting in River North](/blog/chicago/river-north/places-for-team-meeting-river-north).
+## Where can we take a real break?
+
+Book lunch at BADMAASH near Historic Broadway and leave the laptops behind. Check [Metro alerts](https://alerts.metro.net/) before a second appointment. If colleagues are staying overnight, plan [dinner before a show](/blog/los-angeles/hollywood/group-dinner-before-show-hollywood) or [a few songs in Koreatown](/blog/los-angeles/koreatown/karaoke-with-friends-koreatown-la).
 
 ## How to do it in Where2Meet
 
-Open a **Team meeting** plan in [Where2Meet](/) and have the Metrolink riders enter Union Station as their starting point, while drivers enter a cross street near home. Check car and transit times to CENTRL Office in Little Tokyo against the Sheraton Grand at 7th St/Metro Center, then let everyone vote. The organizer books the winning room.
+Compare Union Station and 7th Street in [Where2Meet](/) using your colleagues' arrival points. Choose a room with enough time on either side for the trip and send the floor number alongside the link.
 
 ## Common questions
 
-### Can you rent a meeting room by the hour in Downtown LA?
+### Where can we meet a visitor with heavy bags?
 
-Yes. CENTRL Office in Little Tokyo rents rooms for 4 to 20 people by the hour or the day, on weekdays from 9 a.m. to 5 p.m. Each room has a TV and a whiteboard.
+Stay inside Union Station for a short conversation. For a hotel meeting, ask about luggage storage before the guest arrives.
 
-### Is there a restaurant inside Union Station for a group?
+### Is parking included?
 
-Yes. Traxx is inside the station near the Alameda Street entrance and takes reservations Monday through Saturday. On Sundays it serves walk-ins in the bar area.
+Check with your host and look at [Metro parking](https://www.metro.net/riding/parking/) if you're riding part of the way. Get the validation terms in advance.
 
-### Where can a team meet early in the morning downtown?
+### Can we work over lunch?
 
-Philippe The Original opens at 6 a.m. every day, and Lontra Coffee on Bunker Hill opens at 7 a.m. on weekdays. Neither takes reservations, so keep an early meeting small.
+You can talk through a shared question. Reserve a private space for confidential work or anything that needs a screen.

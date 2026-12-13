@@ -1,6 +1,6 @@
 ---
-title: Bathhouse with friends in Lower Manhattan
-description: Six saunas, thermal baths and spas from Fulton Street to Canal Street for a bathhouse with friends, with walk-in rules, group rooms and what to book.
+title: A bathhouse with friends in Lower Manhattan
+description: Want time to talk, a swim or an hour to yourself? Choose a bathhouse with friends in mind, from a walk-in on Fulton Street to a private suite.
 main_keyword: bathhouse with friends
 occasion: bathhouse-visit
 time: null
@@ -10,26 +10,26 @@ budget: null
 city: new-york
 town: lower-manhattan
 published_at: 2026-10-16
-updated_at: 2026-10-16
+updated_at: 2026-12-12
 places:
   - place_id: ChIJw0iarSJawokRYslMIjGxy1o
     label: Wall Street Bath & Spa 88
-    note: Decide on the day, since day passes at this bathhouse on Fulton Street are walk-in only. It has a stone-heated sauna, a steam room, a cold plunge and a pool. From the Fulton St station, it is about a 3-minute walk.
+    note: Keep the head count loose for a walk-in day at Spa 88. The Fulton Street entrance is about three minutes from the station.
   - place_id: ChIJ63NebSBawokRnDuPylB7t38
     label: AIRE Ancient Baths New York · Tribeca
-    note: Book a time ahead for these thermal baths in a restored 1883 textile building on Franklin Street, and pick one of its experiences for two if it's just a pair. It's open until 11 p.m. Friday to Sunday and 10 p.m. on other days, about a 1-minute walk from the Franklin St station on the 1.
+    note: Pick a timed visit for two on Franklin Street. The 1 stops about a minute away on foot, a help on a cold evening.
   - place_id: ChIJkQxhg_VZwokRu69-xykT-IE
     label: Shibui Spa
-    note: Swim and steam at the spa in the Greenwich Hotel on Greenwich Street. It has a heated pool and steam showers, takes bookings by phone and is open from 9 a.m. to 9 p.m. every day. The Franklin St station on the 1 is about a 3-minute walk away.
+    note: Call the Greenwich Hotel to ask which bookings include the heated pool. Leave a few minutes for the walk from Franklin Street.
   - place_id: ChIJK9Is4xhawokRM9cdEltMbdk
     label: The Spa at Four Seasons Hotel New York Downtown
-    note: Friends who want to swim book a treatment at this hotel spa on Barclay Street, then add a day at its 75-foot lap pool. It also offers an infrared sauna session. From the Park Place station on the 2 and 3, it is about a 3-minute walk.
+    note: Look at the treatment menu before promising anyone a swim. Ask which appointments include access to the lap pool on Barclay Street.
   - place_id: ChIJbwsKYcZbwokRpiaJ6WfJ6Uc
     label: Clean Market
-    note: After work, reserve an infrared sauna session at this wellness center on the second floor of Brookfield Place. It is open until 8 p.m. every day, and the World Trade Center station on the E is about a 6-minute walk away.
+    note: Meeting after work at Brookfield Place? Send the second-floor location with the appointment so nobody waits at a street entrance.
   - place_id: ChIJE4Zm12FZwokRujB68vExqV8
     label: Remedy Place SoHo
-    note: Private infrared sauna suites and guided ice baths suit two friends at this wellness club on Greene Street. Book online. It's open until 8 p.m. on weekdays and 7 p.m. on weekends, and the Canal St station on the N, Q, R and W is about a 1-minute walk away.
+    note: For a pair who want a private suite, compare the available sessions on Greene Street. Walk over from Canal Street together.
 images:
   - file_name: winter-garden-atrium-brookfield-place.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Winter_Garden_Atrium_189.jpg/1280px-Winter_Garden_Atrium_189.jpg
@@ -63,64 +63,54 @@ images:
     cropped: false
 ---
 
-A bathhouse with friends in Lower Manhattan is easiest to plan near Fulton St, the World Trade Center or Franklin St, where trains from Brooklyn, Queens and New Jersey stop. Pick the place first by how the group wants to soak, then by who has the shortest trip. Maybe you want a sauna and a cold plunge after work, and nobody wants to cross the city to get there.
+The tricky part of going to a bathhouse with friends in [Lower Manhattan](/blog/new-york/lower-manhattan) is getting everyone into the same pool at the same time. Try Spa 88 on Fulton Street while the head count is changing. For two people who can commit to an hour, look at a session in Tribeca.
 
-This post suggests six bathhouses, saunas and spas from Fulton Street to Canal Street. Then it covers group size, booking and getting home. It is part of our guide to [Lower Manhattan](/blog/new-york/lower-manhattan).
+Before anyone puts a card down, ask what you'd like to do together. Catch up in the water? Or meet for dumplings afterward?
 
-## Where can you go to a bathhouse with friends in Lower Manhattan?
+## How do you pick a bathhouse with friends?
 
-Each of these six places is within a 6-minute walk of a subway station. Pick the one on a line most of the group rides.
+Look for shared space if the afternoon is the occasion. A row of individual appointments can mean spending most of a friend's birthday apart.
 
 :::places
 
-We checked the details on these cards against Google Maps and each place's own site in October 2026. Walk times come from Google Maps.
+The venue details and walks use the October 2026 listings from the individual spas and Google Maps. Confirm access with the spa when booking.
 
-The picks fall into three areas. Fulton Street suits friends coming from Brooklyn, since the 2, 3, 4, 5, A, C and J stop at Fulton St. Park Place and Brookfield Place are close to the PATH trains at [World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html). Tribeca and Canal Street suit friends on the 1 or the Broadway lines.
+## Can you leave the number open?
+
+Keep a walk-in plan small. Give everyone a time to be on Fulton Street and agree how long you'll wait if the house is busy.
 
 ![](delury-square-fulton-gold-street-snow.jpg)
 
-## How many friends can go together?
+For a larger gathering, ask about the [private room at Spa 88](https://spa88.com/vip-room). Check what the room charge covers, how long you have it and what each person owes at the door. Put the full amount in the group message while people can still bow out.
 
-A shared bathhouse takes the whole group in one visit. Sauna suites and treatment rooms are private, so a bigger group splits up and meets again after.
+## When is a hotel spa worth booking?
 
-Spa 88 also rents a private VIP room, with its own jacuzzi, for up to 20 people. Its [VIP room page](https://spa88.com/vip-room) lists a 3-hour minimum, a $100 deposit to hold it and a private sauna option for groups of up to 6. Each guest still pays a day admission.
-
-For two people, a booked bath session or a couples experience works better than a crowded day pass.
-
-## Should you book or walk in?
-
-Book anything with a time slot, and book the whole group for one start time. Walk in only where the place says it takes walk-ins.
-
-Spa 88 sells day passes to walk-ins only. Its VIP page lists admission at $65 per guest on weekdays and $70 on weekends and holidays.
-
-The Four Seasons spa adds pool access only to a booked treatment, as its [spa page](https://www.fourseasons.com/newyorkdowntown/spa/) says. So everyone in the group books a treatment, not just a swim.
+When everybody actually wants the treatment. At the Four Seasons, look at the [spa's pool arrangements](https://www.fourseasons.com/newyorkdowntown/spa/) before choosing a time. Ask when a guest can arrive and how long they can stay afterward.
 
 ![](30-park-place-tower-lower-manhattan.jpg)
 
-Ask each place what to bring, such as a swimsuit or sandals, and how early to arrive.
+Somebody who only wants to come for dinner deserves a real invitation, too. Give them a restaurant and a time, with a little extra room for changing. These [downtown dinner options](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner) work even when the number keeps changing.
 
-## How do you get home after a late soak?
+## Where do you meet once the phones go away?
 
-Check the closing time and the late trains together. After a long sauna, nobody wants a transfer at midnight.
+Choose a dry meeting point and a clock time. The lobby of the place you've booked is better than a vague promise to find each other somewhere inside Brookfield Place.
 
-Late at night, the 3, 5, C, W and Z don't run in Lower Manhattan. The 2, 4, A, E, J and 1 run all night. The MTA's [late-night subway map](https://www.mta.info/map/5336) shows every line that runs overnight.
-
-If the group wants dinner after, see our [group dinner spots in Lower Manhattan](/blog/new-york/lower-manhattan/how-to-pick-a-restaurant-for-a-group-dinner). Brookfield Place also has places to eat around its Winter Garden.
+For the ride home, check the [late-night subway map](https://www.mta.info/map/5336) or [PATH at World Trade Center](https://www.panynj.gov/path/en/stations/world-trade-center-station.html). If two of you want to stay out, take a look at [Manhattan bars for a last drink](/blog/new-york/date-night-bars-manhattan).
 
 ## How to do it in Where2Meet
 
-Plan the soak together on [Where2Meet](/) as a **Bathhouse visit**, and share the link with the friends who want to go. Once each friend adds a cross street, open Spa 88, AIRE and Clean Market to compare their routes and transit times. After the vote, the organizer chooses the place, and the group books one start time there.
+Put Spa 88 and the Franklin Street baths into [Where2Meet](/). Ask friends coming from New Jersey to compare the walk from the PATH train before voting on a bathhouse.
 
 ## Common questions
 
-### Can you go to a bathhouse with friends without booking?
+### Can the whole group book separate treatments?
 
-Yes, at Spa 88, where day passes are walk-in only. The other places here book by time, so plan ahead for a group.
+Ask for the finishing times before paying. A friend with a short appointment may be ready to leave an hour before you are.
 
-### Which bathhouse suits two people?
+### Is a sauna suite big enough for six?
 
-A place that books a set time works best for two. AIRE offers experiences for couples, and Remedy Place has private sauna suites. For more ideas, see [where to go on a date near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot).
+Ask the operator for its actual capacity. A booking page that accepts six guests might be dividing you across several rooms.
 
-### Which station is closest for friends from New Jersey?
+### What should we bring?
 
-Try World Trade Center. PATH trains from Newark stop there at all hours, and Clean Market and the Four Seasons spa are a short walk away.
+Check the house rules for swimwear, footwear and towels. Send the answer to the group the night before so everyone can pack for work.

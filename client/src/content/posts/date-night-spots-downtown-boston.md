@@ -1,6 +1,6 @@
 ---
-title: Date night spots in Downtown Boston
-description: From a State Street rooftop bar to a supper club on Winter Place, seven date night spots with the walk from each T stop and the nights they close.
+title: Date night spots in Downtown Boston for a walk
+description: Leave Park Street with twenty minutes to spare. These date night spots in Downtown Boston pair a walk on the Common with a table just off Tremont.
 main_keyword: date night spots
 occasion: date-night
 time: null
@@ -10,29 +10,29 @@ budget: null
 city: boston
 town: downtown
 published_at: 2026-11-09
-updated_at: 2026-11-09
+updated_at: 2026-12-12
 places:
-  - place_id: ChIJWceaK4Nw44kR3HDuPVX0acU
-    label: Yvonne's
-    note: Book this supper club on Winter Place for a dressed-up dinner that can run late. It's expensive and takes reservations. It stays open until 1 a.m. most nights and 2 a.m. on Friday and Saturday, and Downtown Crossing is about a 2-minute walk.
-  - place_id: ChIJ9_XEdA5x44kRzNhHmxwoDR4
-    label: Estella Restaurant
-    note: Reserve a table at this American restaurant on Temple Place when you want dinner with a bar a few doors away for after. It opens at 4 p.m. every day, stays open until 2 a.m. on Friday and Saturday, and is about a 2-minute walk from Downtown Crossing.
-  - place_id: ChIJ956_6ANx44kRMisUAy-XHog
-    label: Hobgoblin
-    note: Meet here for a first drink at a moderate price, since it opens at 3 p.m. every day. It closes at midnight Sunday to Wednesday, 1 a.m. on Thursday and 2 a.m. on Friday and Saturday. It takes reservations, and Park Street is about a 3-minute walk.
-  - place_id: ChIJVyWAIfFx44kRCRdrX9pSCdM
-    label: Fete
-    note: Try this Caribbean restaurant on Kingston Street for a date that doesn't keep to usual dinner hours. It's open from 11 a.m. to 2 a.m. Wednesday to Sunday and closed on Monday and Tuesday. It takes reservations, and Downtown Crossing is about a 4-minute walk.
-  - place_id: ChIJ2XHkQoZw44kRuMIaSkTas9E
-    label: Apex Rooftop Bar and Lounge
-    note: Save this rooftop bar on State Street for a date who rides the Blue or Orange Line, since State station is about a 4-minute walk. It's moderately priced and takes reservations. It's closed on Mondays and opens at 1 p.m. on Saturday and Sunday.
-  - place_id: ChIJTWBMW9F744kRZ3xXlkIrhMo
-    label: OFFSUIT
-    note: Choose this cocktail bar on Utica Street in the Leather District when one of you arrives at South Station, about a 5-minute walk. It's moderately priced and takes reservations. It's closed on Sunday and Monday and open until 1 a.m. the other nights.
   - place_id: ChIJKyNuvJ1w44kRBE-pe_yDhj8
     label: Boston Common
-    note: Walk here before or after dinner, because the park costs nothing and starts right at the Park Street station. It closes at 11:30 p.m. every night. The Temple Place and Winter Place picks are about a 2-minute walk from its Tremont Street edge.
+    note: Spend the first twenty minutes outside without buying anything. Start by Park Street and come back to Tremont for your table.
+  - place_id: ChIJWceaK4Nw44kR3HDuPVX0acU
+    label: Yvonne's
+    note: Reserve on Winter Place for the evening you both want to dress up. It's a short walk from Downtown Crossing.
+  - place_id: ChIJ9_XEdA5x44kRzNhHmxwoDR4
+    label: Estella Restaurant
+    note: Go for a Temple Place dinner with a few more doors to try afterward. Ask for the kitchen's last seating.
+  - place_id: ChIJ956_6ANx44kRMisUAy-XHog
+    label: Hobgoblin
+    note: An early drink near Park Street leaves room to walk before dinner. Allow about three minutes from the station on foot.
+  - place_id: ChIJVyWAIfFx44kRCRdrX9pSCdM
+    label: Fete
+    note: Planning lunch at three or supper after a show? Check the kitchen hours for the day you want on Kingston Street.
+  - place_id: ChIJ2XHkQoZw44kRuMIaSkTas9E
+    label: Apex Rooftop Bar and Lounge
+    note: Try a rooftop near State if you're coming on the Blue and Orange lines. Confirm outdoor seating for the evening you book.
+  - place_id: ChIJTWBMW9F744kRZ3xXlkIrhMo
+    label: OFFSUIT
+    note: A drink on Utica Street can fit between dinner and a train. The walk to South Station takes about five minutes.
 images:
   - file_name: frog-pond-skating-rink-boston-common.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Boston_Common_Frog_Pond_-_IMG_8279.JPG/1280px-Boston_Common_Frog_Pond_-_IMG_8279.JPG
@@ -66,64 +66,54 @@ images:
     cropped: false
 ---
 
-The best date night spots in Downtown Boston are a few minutes on foot from Park Street or Downtown Crossing, where the Red, Green and Orange lines meet. Temple Place and Winter Place, two short streets off Washington Street, hold three of the picks below. You and your date may ride different lines, and one of you has to suggest a place that is easy for both and easy to leave.
+Start on Boston Common and walk over to Winter Place for dinner. These two date night spots in [Downtown Boston](/blog/boston/downtown) are close enough together that you can spend the walk looking at each other instead of your phones.
 
-This post suggests seven places, from a rooftop bar to a walk on Boston Common. Then it covers which station to meet at, how to plan two stops in one night, and when to leave for the last train. It's part of our guide to [Downtown Boston](/blog/boston/downtown), and [date spot ideas in Boston near the T](/blog/boston/date-spot-ideas-boston) covers the rest of the city.
+Leave Park Street station on the Common side. You get a few minutes to catch up before the part of a date when somebody shows you a chair and suddenly you have to sit quite still and be interesting.
 
-## Which date night spots in Downtown Boston should you pick?
+## Which date night spots are close to the Common?
 
-Pick by where each of you starts. Five of the seven are within about a 4-minute walk of Downtown Crossing, and the two bars farther out suit a date who arrives at State or South Station.
+Temple Place and Winter Place are both close to the Tremont Street edge. Estella works for dinner with a drink nearby. Yvonne's gives the meal itself a little more ceremony.
 
 :::places
 
 The hours, reservations, price levels and walk times on these cards come from Google Maps as of November 2026. Walk times start at each MBTA station.
 
-Plan around the closed nights. On a Monday, Apex, Fete and OFFSUIT are all closed, so Yvonne's, Estella and Hobgoblin are your indoor choices. On a Sunday, only OFFSUIT is closed.
+## Where exactly should you meet?
 
-## Which T stop should you meet at?
+Try the corner of Park and Tremont, outside the station. Agree on the Common side of the street. Whoever gets there first can see the other person coming.
 
-Meet at Downtown Crossing if one of you rides the Red Line and the other the Orange, since both lines stop there. A Green Line rider gets off at Park Street, the next Red Line stop.
-
-Name a corner rather than a station. Tremont Street at Temple Place, across the street from Boston Common, is a short walk from Park Street, and Estella and Hobgoblin are on Temple Place itself.
-
-A Blue Line rider has a shorter trip to Apex, near State station, where the Orange Line also stops. Someone coming in by commuter rail or the Red Line from the south can start at OFFSUIT, near South Station.
-
-![](custom-house-tower-night-state-street-boston.jpg)
-
-## How do you plan a date night with two stops?
-
-Keep both stops on foot and agree on the first one. Estella and Hobgoblin are about 30 meters apart on Temple Place, so a drink at one can turn into dinner at the other.
-
-Yvonne's is about a 3-minute walk from both. It's in the Winter Place building that held [Locke-Ober](https://en.wikipedia.org/wiki/Locke-Ober), a Boston restaurant that closed in 2012.
+If it's raining sideways, skip that part. Use the name of the reservation and go straight inside. The [city's Common page](https://www.boston.gov/parks/boston-common) is useful for another evening when you have time to explore.
 
 ![](locke-ober-building-winter-place-downtown-boston.jpg)
 
-A walk on Boston Common works as the first stop or the last. In winter, the Frog Pond in the middle of the Common is a skating rink, as the [City of Boston's page for the Common](https://www.boston.gov/parks/boston-common) says. Check the rink's hours on the day before you plan around it.
+## What goes well with a late table?
 
-## How late can you stay and still catch the T?
+Have something small to eat before heading out. If your reservation is at nine, an empty stomach can turn choosing a first drink into an urgent search for French fries.
 
-Be at Park Street, Downtown Crossing, State or Government Center by 12:35 a.m. Sunday to Thursday, or 1:30 a.m. on Friday and Saturday. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) gives those times for the last connections between lines.
+A bar near Park Street keeps you close to dinner. For a longer walk, start over by State and come back past the old buildings along the way. Tell the person wearing new shoes what you have in mind.
 
-Fete, Estella, Hobgoblin, Yvonne's and Apex all stay open until 2 a.m. on Friday and Saturday, so the bar won't end the night before the trains do. Boston Common closes at 11:30 p.m., so walk there first if it's part of the plan.
+![](custom-house-tower-night-state-street-boston.jpg)
 
-Commuter rail runs on its own timetable. If one of you rides it home from South Station, check the [MBTA commuter rail schedules](https://www.mbta.com/schedules/commuter-rail) before you pick a late stop.
+## What if one of you is leaving from South Station?
 
-For more ideas, see [first date spot picks in Back Bay](/blog/boston/back-bay/first-date-spot-back-bay), [date night bars in Manhattan](/blog/new-york/date-night-bars-manhattan) and [where to go on a date near Union Square](/blog/new-york/union-square/how-to-pick-a-date-spot).
+End on the station side of downtown. Look up the [departure board](https://www.mbta.com/schedules/commuter-rail) before asking for another round. An hour together at OFFSUIT can be a good evening all on its own.
+
+If you'd both rather stay on your own lines, try [matching two T stops to a date](/blog/boston/date-spot-ideas-boston). For a first meeting with an easy finish, see [afternoon dates in Back Bay](/blog/boston/back-bay/first-date-spot-back-bay).
 
 ## How to do it in Where2Meet
 
-Open a **Date night** plan in [Where2Meet](/) and text your date the link, which works without an account. Each of you enters the station you'll ride from, such as Park Street or South Station, and the map shows your transit times to Apex, Yvonne's and OFFSUIT. Vote between those three, and the person who opened the plan settles it.
+Put Winter Place and Utica Street in [Where2Meet](/). Start from the two places you'll actually be at six and see how long each person has to walk after getting off the train.
 
 ## Common questions
 
-### Which Downtown Boston date spots are open on a Monday?
+### Can we walk on the Common after a late dinner?
 
-Yvonne's, Estella and Hobgoblin all open on Mondays, along with Boston Common. Apex, Fete and OFFSUIT are closed that night.
+Check the park hours first. For a late seating, take the walk before you eat.
 
-### Is there a free date night idea in Downtown Boston?
+### Is a rooftop a good place to meet in winter?
 
-Yes. A walk on Boston Common costs nothing, and it's at the Park Street station. The park closes at 11:30 p.m.
+Ask about the indoor room and the view from the table. If the roof is the whole attraction, save it for better weather.
 
-### How do I get to Downtown Crossing from Cambridge?
+### How do we keep the evening inexpensive?
 
-Take the Red Line toward Ashmont or Braintree from Harvard, Central or Kendall/MIT. Downtown Crossing is the stop after Park Street, so you don't have to change trains.
+Take the walk and choose just one place to sit down. Look at its menu together before making a reservation.

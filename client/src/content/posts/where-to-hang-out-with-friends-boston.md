@@ -1,6 +1,6 @@
 ---
-title: Where to hang out with friends across Boston
-description: Eight picks in eight neighborhoods, from candlepin in Southie to cider in East Boston, sorted by T line, for where to hang out with friends.
+title: Where to hang out with friends in Boston
+description: Give candlepin bowling a spin or spend a whole afternoon on a board game. Decide where to hang out with friends in Boston from the T line you share.
 main_keyword: where to hang out with friends
 occasion: weekend-hangout
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: boston
 town: null
 published_at: 2026-10-30
-updated_at: 2026-11-25
+updated_at: 2026-12-12
 places:
-  - place_id: ChIJgTg86kN744kRcSUXmnlUjdo
-    label: Puttshack - Boston
-    note: Book a round ahead for a Saturday, because this indoor mini golf course in the Seaport asks groups to pre-book on nights and weekends and doesn't guarantee walk-ins. It's 21+ after 9 p.m. on Friday and Saturday, with the last tee time at 8 p.m. Courthouse on the Silver Line is about a 5-minute walk.
-  - place_id: ChIJX9gQ4hx644kRT6GRnKaqK6Y
-    label: Lucky Strike Fenway
-    note: Fenway is the Green Line choice, and this bowling alley has 16 lanes and takes reservations. It turns 21+ at night, so a group with younger friends should bowl in the afternoon. It opens at 11 a.m. on Saturday and Sunday. Kenmore is about an 8-minute walk.
   - place_id: ChIJRf1zPn9544kR_3xDhk0Ty-U
-    label: "Tavern of Tales: Café & Bar"
-    note: Orange Line riders can settle in at this Mission Hill cafe and bar for one long board game with food and drinks. It takes reservations, suits groups and is moderately priced. It opens at 10 a.m. on weekends and closes at 10 p.m. Saturday and 9 p.m. Sunday. Roxbury Crossing is about a 3-minute walk.
-  - place_id: ChIJeRyjfXt544kRdjPWKIshi2A
-    label: Samuel Adams Boston Brewery - Jamaica Plain
-    note: Book a brewery tour on its site, then stay in the taproom afterward. This Jamaica Plain brewery runs from 11 a.m. to 9 p.m. on Saturday and to 7 p.m. on Sunday, so plan it for the afternoon. Stony Brook on the Orange Line is about a 5-minute walk.
-  - place_id: ChIJz2210k9644kRB7kfHVqJVkU
-    label: Dorchester Brewing Company
-    note: Red Line riders from Dorchester, Quincy or Braintree get a short trip to this brewery with 20 draft lines. It's open from 11:30 a.m. to midnight on Saturday and to 9 p.m. on Sunday, so it suits a late start. JFK/UMass is about a 13-minute walk.
+    label: 'Tavern of Tales: Café & Bar'
+    note: Spread out a long game and order lunch near Roxbury Crossing. A reservation helps on a busy weekend.
   - place_id: ChIJZVYyoI5644kRnr6Tlu1Ob6M
     label: South Boston Candlepin
-    note: Candlepin is the New England form of bowling, with small balls and thin pins, and this family-run alley lets you reserve a lane on its site. It's open until midnight on Saturday and 8 p.m. on Sunday. From Broadway on the Red Line, take the 9 bus to H Street or walk about 21 minutes.
+    note: Give visitors a turn with the small balls and narrow pins. Check the 9 bus from Broadway to shorten the walk.
+  - place_id: ChIJX9gQ4hx644kRT6GRnKaqK6Y
+    label: Lucky Strike Fenway
+    note: Take the Green Line to Kenmore for an afternoon of bowling. Reserve enough lanes for the people actually playing.
+  - place_id: ChIJgTg86kN744kRcSUXmnlUjdo
+    label: Puttshack - Boston
+    note: Book a tee time before crossing to the Seaport. Younger players should check the weekend evening cutoff.
+  - place_id: ChIJeRyjfXt544kRdjPWKIshi2A
+    label: Samuel Adams Boston Brewery - Jamaica Plain
+    note: Pair an afternoon brewery tour with time to talk afterward. Stony Brook is about five minutes away.
+  - place_id: ChIJz2210k9644kRB7kfHVqJVkU
+    label: Dorchester Brewing Company
+    note: Try a later start in Dorchester if friends are riding up from Quincy. Leave time to walk from JFK/UMass.
   - place_id: ChIJgVOgb-lx44kRmcClp8gxvnQ
     label: Urban Wild Boston
-    note: Charlestown friends can walk to this bar with bowling and live music at Hood Park. It takes reservations, suits groups and is moderately priced. Hours run from 11 a.m. to 1 a.m. on Saturday and to 10 p.m. on Sunday, and it's closed on Monday. Sullivan Square on the Orange Line is about a 9-minute walk.
+    note: A bowling lane near Sullivan Square works for the Charlestown crew. Check the live music calendar before choosing a night.
   - place_id: ChIJg7qhofhw44kRDTmjYufuamE
     label: Downeast Cider House
-    note: Save this East Boston cider house for a Friday evening or the weekend, because it's closed Monday to Thursday. Tasting flights let a group try several ciders. Saturday runs from 11 a.m. to 9 p.m. and Sunday from noon to 7 p.m. Maverick on the Blue Line is about an 11-minute walk.
+    note: Meet East Boston friends for a weekend tasting flight. Maverick station is about eleven minutes away on foot.
 images:
   - file_name: orange-line-train-stony-brook-station-jamaica-plain.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Inbound_MBTA_Orange_Line_train_departing_Stony_Brook_July_2025.jpg/1280px-Inbound_MBTA_Orange_Line_train_departing_Stony_Brook_July_2025.jpg
@@ -69,67 +69,52 @@ images:
     cropped: false
 ---
 
-Where to hang out with friends in Boston depends on which T lines your friends ride, so choose the neighborhood first and the place second. A spot one ride from most people's homes beats a famous spot that needs two transfers. Your group is spread out, from Charlestown to Dorchester, and every suggestion so far has been near one person's apartment.
+A free Saturday afternoon has a funny way of disappearing into a discussion of what to do on Saturday afternoon. If you're still working out where to hang out with friends in [Boston](/blog/boston), ask which train everybody is already on.
 
-This guide gives one pick with something to do in each of eight neighborhoods outside the downtown core, grouped by line. It then covers how to choose between them, what to book and how the weekend changes the hours. For more on the city, see our [Boston guide](/blog/boston).
+Try a board game near Roxbury Crossing on the Orange Line or a round of candlepin bowling in South Boston off the Red. Picking a train takes care of half the conversation.
 
-## Where to hang out with friends in Boston beyond downtown?
+## How do we pick where to hang out with friends on different lines?
 
-Pick the neighborhood on the line most of the group already rides, then book the activity there. Each of these eight has a game, a tour or a tasting, so the plan isn't only a table.
+Decide how long you want to stay. For a quick catch-up, make the trip as short as possible. For an afternoon of games, somebody might happily ride a little farther. Give them a choice.
 
 :::places
 
 The hours, reservations, price levels and walk times on these cards come from Google Maps and each venue's own site as of November 2026. Walk times start at the MBTA station named in each note.
 
-## Which neighborhood is easiest for the whole group?
+## What if we want to play something?
 
-The one most people reach without changing trains. Write down each friend's home line, then match the picks to it.
-
-- **Orange Line.** Jamaica Plain, Mission Hill and Charlestown all have a pick near Stony Brook, Roxbury Crossing or Sullivan Square. A group with friends on both ends of the line can still ride one train.
-- **Red Line.** Dorchester and South Boston suit friends from Quincy, Braintree, Ashmont or Cambridge.
-- **Green Line.** Fenway suits friends on the B, C and D branches, which all stop at Kenmore.
-- **Blue and Silver lines.** East Boston and the Seaport work for friends near the airport or downtown. Everyone else changes once, at State or Government Center for the Blue Line and at South Station for the Silver Line.
-
-![](orange-line-train-stony-brook-station-jamaica-plain.jpg)
-
-If the count is a tie, pick the line with the most friends who would otherwise face two transfers. One change each is easier for the group than three changes for one person.
-
-## What should the group book before Saturday?
-
-Book the activity and walk in for food. Games and tours have fixed start times, and a late friend can join at the bar.
-
-1. Puttshack, Lucky Strike, South Boston Candlepin, Urban Wild and Tavern of Tales all take bookings.
-2. The Samuel Adams brewery sells tours on its [own site](https://www.samueladams.com/taprooms/sam-adams-boston-brewery).
-3. Dorchester Brewing and Downeast Cider House suit a walk-in plan.
-
-Ask about age rules first if anyone is under 21. Puttshack and Lucky Strike both turn 21+ at night.
+For a group coming from Kenmore, try Lucky Strike in Fenway. For a Boston game that may be new to your visitors, reserve a lane at South Boston Candlepin. Everybody gets to be a beginner at once.
 
 ![](fenway-park-scoreboard-lansdowne-street-autumn.jpg)
 
-## How do Sunday and the T change the plan?
+If a long strategy game sounds better, take the Orange Line to Tavern of Tales. Check [other board game tables](/blog/boston/board-game-bar-boston) for a particular game or [Back Bay game nights](/blog/boston/back-bay/game-night-spots-back-bay) for a little competition.
 
-Start earlier on Sunday. Five of the eight close by 9 p.m. that day, and South Boston Candlepin closes at 8.
+## Where can we talk for a few hours?
 
-Downeast Cider House opens only Friday evening to Sunday, so keep East Boston for the weekend itself. Check the MBTA's [subway alerts](https://www.mbta.com/alerts/subway) on Friday for weekend changes. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) lists the last trips, which leave downtown earlier on Sunday night than on Saturday night.
+Try an afternoon at a neighborhood brewery. Check the [Samuel Adams tour calendar](https://www.samueladams.com/taprooms/sam-adams-boston-brewery) to give the day a starting point. Dorchester Brewing is worth a look if people are coming up the Red Line.
 
 ![](boston-harbor-shipyard-marina-east-boston-skyline.jpg)
 
-For a sit-down game night, see our [board game bar ideas in Boston](/blog/boston/board-game-bar-boston). For a bigger dinner, see [a restaurant for a big group](/blog/boston/restaurant-big-group-boston). For planning advice that works in any city, read [weekend hangout spots on the Upper West Side](/blog/new-york/upper-west-side/how-to-plan-a-weekend-hangout-with-friends).
+Across the harbor, a cider flight near Maverick can be a good reason to visit a friend who's usually the one traveling to see everybody else.
+
+## What do we need to settle before leaving?
+
+Confirm a booking if you're counting on a lane or a tee time. Ask about age restrictions for the whole visit. Look at [T alerts](https://www.mbta.com/alerts/subway) and settle on a door to meet outside.
 
 ## How to do it in Where2Meet
 
-Open a [Where2Meet](/) plan and ask every friend to add their home T stop, such as Malden Center, Ashmont or Cleveland Circle. Search the eight picks by name and compare transit times, since the neighborhoods sit on five different lines. Put the two with the shortest trips to a vote, and the organizer picks the winner and books it.
+In [Where2Meet](/), compare the ride to Fenway with the ride to Roxbury Crossing. Let the person with the longest trip weigh in before booking a table or a lane.
 
 ## Common questions
 
-### Where can friends hang out in Boston on the Orange Line?
+### What works with a mixed-age group?
 
-Samuel Adams Boston Brewery is about 5 minutes from Stony Brook, and Tavern of Tales is about 3 minutes from Roxbury Crossing. Urban Wild is about 9 minutes from Sullivan Square.
+Start in the afternoon and check the venue's age cutoff in advance. Ask if you can finish a game after the policy changes.
 
-### What is there to do with friends in Boston besides a bar?
+### Can we just show up for mini golf?
 
-Bowl at Lucky Strike, Urban Wild or South Boston Candlepin, or play mini golf at Puttshack. The Samuel Adams brewery runs tours, and Tavern of Tales has board games.
+Book first on weekends. A trip across the harbor is a long way to go for a spot on a waiting list.
 
-### Which of these places stay open late on Saturday?
+### Where can a friend join late?
 
-Urban Wild and Puttshack stay open until 1 a.m. on Saturday, and Lucky Strike until 2 a.m. Dorchester Brewing and South Boston Candlepin close at midnight.
+An open table for food and conversation usually works best. Send the address again when they leave home.

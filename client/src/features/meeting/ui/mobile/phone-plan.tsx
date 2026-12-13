@@ -1,13 +1,14 @@
 'use client';
 
+import { CatAvatar } from '@/components/cat/cat-avatar';
 import './phone-plan.css';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { LocateFixed, MapPin, Share } from 'lucide-react';
-import { nextParticipantColor } from '@/features/meeting/lib/participant-colors';
+import { getMutedHexColor, nextParticipantColor } from '@/features/meeting/lib/participant-colors';
 import catLogo from '@/components/cat/logo.svg';
 import { useAuthStore } from '@/features/auth/model/auth-store';
-import { offsetPoint, avatarTint, whenShort } from '@/features/meeting/lib/phone-plan';
+import { offsetPoint, whenShort } from '@/features/meeting/lib/phone-plan';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import {
   draftAsksName,
@@ -17,12 +18,12 @@ import {
   useSearchAreaMoved,
 } from '@/features/meeting/model/phone-plan-store';
 import { defineMessages, useLocale, useMessages } from '@/shared/lib/i18n';
-import { AimPanel, RosterPanel, RouteCard, pointUnderPin, shareMeeting } from './phone-people';
+import { AimPanel, RosterPanel, RouteCard, pointUnderPin } from './phone-people';
 import { LockedPanel, PlacesPanel } from './phone-places';
 import { AvatarStack, PhoneToast } from './phone-parts';
 import { PhoneMenu } from './phone-menu';
 import { PhoneSheet } from './phone-sheet';
-import { PhoneTicket } from './phone-ticket';
+import { useUIStore } from '@/features/meeting/model/ui-store';
 import { CatLoader } from '@/components/cat/cat-loader';
 
 const messages = defineMessages({
@@ -30,7 +31,7 @@ const messages = defineMessages({
     menu: 'Meeting menu',
     people: 'People',
     share: 'Share',
-    ticket: 'Show the ticket',
+    ticket: 'View invitation',
     lockedIn: (name: string) => `Locked in · ${name}`,
     searchArea: 'Search this area',
     finding: 'Finding places',
@@ -41,7 +42,7 @@ const messages = defineMessages({
     menu: '见面菜单',
     people: '参与的人',
     share: '分享',
-    ticket: '查看票面',
+    ticket: '查看请柬',
     lockedIn: (name: string) => `已确定 · ${name}`,
     searchArea: '搜索这片区域',
     finding: '正在找地点',
@@ -107,11 +108,7 @@ function TopBar() {
         type="button"
         className="pp-topbar-share"
         aria-label={locked ? t.ticket : t.share}
-        onClick={() =>
-          locked
-            ? usePhonePlanStore.setState({ ticketShown: true })
-            : void shareMeeting(event.id, event.title)
-        }
+        onClick={() => useUIStore.getState().openShareModal()}
       >
         <Share size={21} aria-hidden="true" />
       </button>
@@ -123,9 +120,9 @@ function AimPin({ color }: { color: string }) {
   const lifted = usePhonePlanStore((state) => state.pinLifted);
   return (
     <div className="pp-aim-pin" data-lifted={lifted || undefined}>
-      <span className="pp-aim-head" style={{ background: color }}>
+      <CatAvatar size={42} fill={color} className="pp-aim-head">
         <MapPin size={20} strokeWidth={2.5} color="#fff" aria-hidden="true" />
-      </span>
+      </CatAvatar>
       <span className="pp-aim-stem" />
       <span className="pp-aim-dot" />
     </div>
@@ -213,7 +210,6 @@ export function PhonePlan() {
   const isOrganizer = useAuthStore((state) => !!state.organizerParticipantId);
   const mode = usePanelMode();
   const draft = usePhonePlanStore((state) => state.draft);
-  const ticketShown = usePhonePlanStore((state) => state.ticketShown);
   const menuOpen = usePhonePlanStore((state) => state.menuOpen);
   const userMoved = usePhonePlanStore((state) => state.userMovedMap);
   const searching = usePhonePlanStore((state) => state.searching);
@@ -284,7 +280,7 @@ export function PhonePlan() {
           <AimPin
             color={
               draft && draftAsksName(draft)
-                ? avatarTint(nextParticipantColor(event?.participants ?? []))
+                ? getMutedHexColor(nextParticipantColor(event?.participants ?? []))
                 : INK
             }
           />
@@ -298,7 +294,6 @@ export function PhonePlan() {
         {mode === 'aim' && draft && <AimPanel draft={draft} />}
       </PhoneSheet>
       {menuOpen && <PhoneMenu />}
-      {ticketShown && <PhoneTicket />}
       <PhoneToast />
     </div>
   );

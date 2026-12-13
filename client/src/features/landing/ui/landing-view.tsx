@@ -25,8 +25,9 @@ import type { MapProvider } from '@/shared/types/map';
 import { useUiVersionSwitch } from '@/features/meeting/hooks/useUiVersionSwitch';
 import { useUiVersion } from '@/features/meeting/model/ui-version-store';
 import { NycEntry } from './nyc-entry';
-import { PhoneCreate } from './phone-create';
+import { OpenInvitation, PlanComposer } from './plan-composer';
 import { SiteFooter } from './site-footer';
+import styles from './planner.module.css';
 import { RecentPlans } from '@/features/meeting/ui/recent-plans';
 import { LANGUAGE_TAGS, LocaleProvider, defineMessages, localeFor } from '@/shared/lib/i18n';
 
@@ -56,6 +57,7 @@ export function LandingView({ children }: { children: ReactNode }) {
   const [createError, setCreateError] = useState<string | null>(null);
   const [triedToCreate, setTriedToCreate] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [now, setNow] = useState<Date | null>(null);
   const [seed, setSeed] = useState<PlanSeed>({});
   // Browsers in mainland China get Amap, and the form and meeting are in Chinese
   const locale = localeFor(mapProvider);
@@ -80,7 +82,9 @@ export function LandingView({ children }: { children: ReactNode }) {
   // can't know the visitor's time zone, and the home page renders without its query.
   useEffect(() => {
     if (isMainlandChinaTimeZone(browserTimeZone())) setMapProvider('amap');
-    const next = readPlanSeed(new URLSearchParams(window.location.search));
+    const today = new Date();
+    setNow(today);
+    const next = readPlanSeed(new URLSearchParams(window.location.search), today);
     setSeed(next);
     if (next.title) setTitle(next.title);
     if (next.time) setMeetingTime(next.time);
@@ -121,7 +125,96 @@ export function LandingView({ children }: { children: ReactNode }) {
     }
   };
 
-  const handleCreateEvent = async () => {
+  const createPlan = async (draft: { title: string; when: Date; placeId?: string }) => {
+    if (isLoading || leaving) return;
+    setIsLoading(true);
+    setCreateError(null);
+    const portal = usePortalStore.getState();
+    const logo = logoRef.current?.getBoundingClientRect();
+    portal.start(
+      logo ? { left: logo.left, top: logo.top, width: logo.width, height: logo.height } : null,
+      locale
+    );
+
+    try {
+      const event = await eventClient.create({
+        title: draft.title.trim(),
+        meetingTime: draft.when.toISOString(),
+        meetingTimeZone: browserTimeZone(),
+        mapProvider,
+      });
+      const { id, participantToken, organizerParticipantId } = event;
+      let hasPin = false;
+      let seededPlace: boolean | undefined;
+      if (participantToken && organizerParticipantId) {
+        useAuthStore.getState().setOrganizerInfo(id, participantToken, organizerParticipantId);
+        if (version === 'classic') {
+          hasPin = await saveOrganizerDetails(id, organizerParticipantId, participantToken);
+        } else if (user?.name) {
+          await participantClient
+            .update(id, organizerParticipantId, { name: user.name }, participantToken)
+            .catch((error) => console.error('Could not save the organizer name:', error));
+        }
+        if (draft.placeId) {
+          seededPlace = await voteForSeedPlace(
+            id,
+            organizerParticipantId,
+            participantToken,
+            draft.placeId
+          );
+        }
+        if (isAuthenticated) {
+          try {
+            const { userClient } = await import('@/features/user/api');
+            await userClient.claimEvent({ eventId: id, participantToken });
+          } catch (error) {
+            console.error('Could not claim the meeting:', error);
+          }
+        }
+      }
+      analyticsEvents.createEvent(id, { src: seed.src, seededPlace });
+      portal.created(id, hasPin);
+      router.push(`/meet/${id}`);
+    } catch (error) {
+      console.error('Could not create the meeting:', error);
+      portal.fail();
+      setCreateError(t.createFailed);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (version === 'v2') {
+    return (
+      <LocaleProvider locale={locale}>
+        <div data-portal-leaving={leaving || undefined} className="bg-[#faf8f3] text-[#211d18]">
+          <main>
+            <PlanComposer
+              key={now ? 'ready' : 'initial'}
+              now={now}
+              seed={seed}
+              logoRef={logoRef}
+              onCreate={createPlan}
+              busy={isLoading || leaving}
+              error={createError}
+              onDismissError={() => setCreateError(null)}
+            />
+            <div className="mx-auto w-full max-w-6xl px-5 pt-7 sm:px-8">
+              <RecentPlans className="mb-5" />
+              <div className={styles.links}>
+                <OpenInvitation />
+                <NycEntry compact />
+              </div>
+              <div className={styles.discover}>{children}</div>
+            </div>
+          </main>
+          <SiteFooter className="mx-auto max-w-6xl px-4 py-10" data-leave="0" />
+        </div>
+      </LocaleProvider>
+    );
+  }
+
+  const handleCreateEvent = () => {
     if (missingDetails) {
       setTriedToCreate(true);
       return;
@@ -132,110 +225,7 @@ export function LandingView({ children }: { children: ReactNode }) {
       return;
     }
 
-    setIsLoading(true);
-    setCreateError(null);
-    const logo = logoRef.current?.getBoundingClientRect();
-    usePortalStore
-      .getState()
-      .start(
-        logo ? { left: logo.left, top: logo.top, width: logo.width, height: logo.height } : null
-      );
-    let hasPin = false;
-    let seededPlace: boolean | undefined;
-
-    try {
-      // Calls backend directly, returns event with UUID from backend
-      const event = await eventClient.create({
-        title,
-        meetingTime: new Date(meetingTime).toISOString(),
-        meetingTimeZone: browserTimeZone(),
-        mapProvider,
-      });
-
-      console.warn('[LandingPage] Event created:', {
-        eventId: event.id,
-        hasParticipantToken: !!event.participantToken,
-        tokenPrefix: event.participantToken?.substring(0, 3),
-        isAuthenticated,
-      });
-
-      // Store organizer token and participant ID for organizer actions
-      if (event.participantToken && event.organizerParticipantId) {
-        console.warn('[LandingPage] Storing organizer credentials:', {
-          eventId: event.id,
-          hasToken: !!event.participantToken,
-          hasParticipantId: !!event.organizerParticipantId,
-        });
-        const { setOrganizerInfo } = useAuthStore.getState();
-        setOrganizerInfo(event.id, event.participantToken, event.organizerParticipantId);
-        console.warn('[LandingPage] Auth store after setOrganizerInfo:', {
-          isOrganizerMode: useAuthStore.getState().isOrganizerMode,
-          hasOrganizerToken: !!useAuthStore.getState().organizerToken,
-        });
-
-        hasPin = await saveOrganizerDetails(
-          event.id,
-          event.organizerParticipantId,
-          event.participantToken
-        );
-        if (seed.placeId) {
-          seededPlace = await voteForSeedPlace(
-            event.id,
-            event.organizerParticipantId,
-            event.participantToken,
-            seed.placeId
-          );
-        }
-
-        // Auto-claim event if user is authenticated
-        if (isAuthenticated) {
-          console.warn('[LandingPage] User is authenticated, attempting auto-claim...');
-          try {
-            const { userClient } = await import('@/features/user/api');
-            console.warn('[LandingPage] Claiming with token:', {
-              eventId: event.id,
-              tokenPrefix: event.participantToken.substring(0, 10),
-              tokenLength: event.participantToken.length,
-            });
-
-            const result = await userClient.claimEvent({
-              eventId: event.id,
-              participantToken: event.participantToken,
-            });
-
-            console.warn('[LandingPage] ✅ Auto-claim successful:', result);
-          } catch (claimError) {
-            // Non-fatal: event was created successfully, claiming is optional
-            console.error('[LandingPage] ❌ Auto-claim failed:', claimError);
-            if (claimError instanceof Error) {
-              console.error('[LandingPage] Error details:', {
-                message: claimError.message,
-                stack: claimError.stack,
-              });
-            }
-          }
-        } else {
-          console.warn('[LandingPage] User NOT authenticated, skipping auto-claim');
-        }
-      } else {
-        console.error('[LandingPage] Missing credentials in event response:', {
-          hasParticipantToken: !!event.participantToken,
-          hasOrganizerParticipantId: !!event.organizerParticipantId,
-        });
-      }
-
-      // Track event creation in analytics
-      analyticsEvents.createEvent(event.id, { src: seed.src, seededPlace });
-
-      usePortalStore.getState().created(event.id, hasPin);
-      router.push(`/meet/${event.id}`);
-    } catch (error) {
-      console.error('Error creating event:', error);
-      usePortalStore.getState().fail();
-      setCreateError(t.createFailed);
-    } finally {
-      setIsLoading(false);
-    }
+    void createPlan({ title, when: new Date(meetingTime), placeId: seed.placeId });
   };
 
   return (
@@ -243,11 +233,8 @@ export function LandingView({ children }: { children: ReactNode }) {
       className="flex min-h-screen flex-col text-[#21252b]"
       data-portal-leaving={leaving || undefined}
     >
-      {version === 'v2' && <PhoneCreate />}
       <LandingBackdrop />
-      <header
-        className={`${version === 'v2' ? 'pp-desktop-landing-first ' : ''}mx-auto flex w-full max-w-xl items-center justify-between px-4 pt-4 sm:pt-5 lg:max-w-5xl lg:px-8 lg:pt-6`}
-      >
+      <header className="mx-auto flex w-full max-w-xl items-center justify-between px-4 pt-4 sm:pt-5 lg:max-w-5xl lg:px-8 lg:pt-6">
         <div
           className="rounded-full bg-white p-1.5 shadow-[0_3px_16px_rgba(23,37,45,0.15)]"
           data-leave="60"
@@ -279,9 +266,7 @@ export function LandingView({ children }: { children: ReactNode }) {
 
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-8 lg:max-w-5xl lg:px-8 lg:py-10">
         {/* On wide screens the form fills the first view, so the sections below it start under the fold. */}
-        <div
-          className={`${version === 'v2' ? 'pp-desktop-landing-first ' : ''}lg:grid lg:min-h-[calc(100svh-10rem)] lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:content-center lg:items-stretch lg:gap-10`}
-        >
+        <div className="lg:grid lg:min-h-[calc(100svh-10rem)] lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:content-center lg:items-stretch lg:gap-10">
           <div className="flex flex-col">
             <h1
               data-leave="140"

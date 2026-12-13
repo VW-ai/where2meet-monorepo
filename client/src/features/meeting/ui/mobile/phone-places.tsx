@@ -1,5 +1,6 @@
 'use client';
 
+import { getMutedHexColor } from '@/features/meeting/lib/participant-colors';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import Image from 'next/image';
 import { Check, Coffee, Heart, Navigation, Search, Utensils, Wine, X } from 'lucide-react';
@@ -9,12 +10,8 @@ import { useAuthStore } from '@/features/auth/model/auth-store';
 import { useVenueTrips } from '@/features/meeting/hooks/useVenueTrips';
 import { formatTripTime, tripClaim } from '@/features/meeting/lib/route-summary';
 import { slideLocks, slideOffset } from '@/features/meeting/lib/slide-to-lock';
-import {
-  CATEGORY_QUERY,
-  avatarTint,
-  whenShort,
-  type PlaceCategory,
-} from '@/features/meeting/lib/phone-plan';
+import { CATEGORY_QUERY, whenShort, type PlaceCategory } from '@/features/meeting/lib/phone-plan';
+import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useMapStore } from '@/features/meeting/model/map-store';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { phonePlan, usePhonePlanStore } from '@/features/meeting/model/phone-plan-store';
@@ -61,7 +58,7 @@ const messages = defineMessages({
     lockedIn: 'Locked in',
     changePlace: 'Change place',
     reopened: (name: string) => `${name} reopened for the group`,
-    showTicket: 'Show the ticket',
+    showTicket: 'View invitation',
     you: 'You',
   },
   zh: {
@@ -99,7 +96,7 @@ const messages = defineMessages({
     lockedIn: '已确定',
     changePlace: '更换地点',
     reopened: (name: string) => `${name}已重新开放给大家`,
-    showTicket: '查看票面',
+    showTicket: '查看请柬',
     you: '我',
   },
 });
@@ -424,7 +421,7 @@ function TripBarRow({ trip, longest }: { trip: FoundTrip; longest: number }) {
             <i
               style={{
                 width: `${(trip.seconds / longest) * 100}%`,
-                background: avatarTint(trip.person.color),
+                background: getMutedHexColor(trip.person.color),
               }}
             />
           </span>
@@ -742,7 +739,7 @@ export function LockedPanel() {
             <Navigation size={20} aria-hidden="true" />
           </a>
         )}
-        <Cta onClick={() => usePhonePlanStore.setState({ ticketShown: true })}>{t.showTicket}</Cta>
+        <Cta onClick={() => useUIStore.getState().openShareModal()}>{t.showTicket}</Cta>
       </div>
     </>
   );

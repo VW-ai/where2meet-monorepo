@@ -3,10 +3,10 @@ name: The Loop
 center:
   lat: 41.8826
   lng: -87.6278
-updated_at: 2026-10-23
+updated_at: 2026-12-12
 seo:
-  title: Where to meet up in the Loop
-  description: Cloud Gate, the Picasso and the Chicago Theatre marquee are easy to name in a plan. Clark/Lake has six lines, and the Red and Blue lines run all night.
+  title: Where to meet in the Chicago Loop
+  description: Choose a corner near State Street, a table before the theater or a station by the park. Get friends to the same part of the Loop on time.
 image:
   file_name: chicago-theatre-marquee-state-street-loop.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/State_Street_and_Chicago_Theater_Marquee.jpg/1280px-State_Street_and_Chicago_Theater_Marquee.jpg
@@ -20,25 +20,12 @@ image:
   cropped: false
 ---
 
-The Loop is Chicago's main business district, inside the ring of elevated 'L' tracks. It suits plans that start at the office, like a team lunch, a client meeting or drinks after work. The theaters on State Street and Randolph Street make it a good choice for dinner before a show, and the Art Institute and Millennium Park suit a weekend afternoon.
+There are two perfectly good reasons to meet in the Loop. One is that so many trains come here. The other is that a short walk can take you from the clang of the tracks to the relative hush of an art gallery.
 
-Landmarks that are easy to name in a plan:
-
-- the Chicago Theatre marquee on State Street, just south of Lake Street
-- Cloud Gate, the mirrored sculpture in Millennium Park off Michigan Avenue
-- the Picasso sculpture in Daley Plaza, on Washington Street at Dearborn Street
-- the lion statues in front of the Art Institute on Michigan Avenue
+Start by the Art Institute for [an afternoon together](/blog/chicago/date-night-ideas-chicago). For [dinner before a play](/blog/chicago/the-loop/restaurants-for-large-groups-loop-chicago), use the theater entrance as your landmark and tell friends how far they'll be walking from it.
 
 ## Getting around
 
-- **Clark/Lake**, at 124 W. Lake St., has the Blue Line in the subway and five elevated lines above it. Its [station page](https://www.transitchicago.com/travel-information/rail-station/?StopId=43) lists three entrances on Lake Street that stay open 24 hours.
-- **The Red Line** runs under State Street, with stops at [Lake](https://www.transitchicago.com/station/lake), Monroe and Jackson. **The Blue Line** runs under Dearborn Street, with stops at [Washington](https://www.transitchicago.com/travel-information/rail-station/?StopId=134), Monroe and Jackson.
-- **On Wabash Avenue**, the Brown, Green, Orange, Pink and Purple lines stop at Washington/Wabash and [Adams/Wabash](https://www.transitchicago.com/station/adam/).
-- **State/Lake** is closed for reconstruction into 2029. Its [station page](https://www.transitchicago.com/station/stlk/) points riders to Clark/Lake or Washington/Wabash, and says to change between the Red Line and the elevated lines at Washington/Wabash.
-- **Metra** stops at two stations inside the Loop, as its [rider FAQ](https://metra.com/riding-metra-faqs) says. Metra Electric trains use Millennium Station at Randolph Street and Michigan Avenue, and Rock Island trains use LaSalle Street Station at LaSalle Street and Van Buren Street.
+Try [Lake](https://www.transitchicago.com/station/lake) on the Red Line for State Street, [Washington](https://www.transitchicago.com/travel-information/rail-station/?StopId=134) on the Blue Line for Dearborn or [Adams/Wabash](https://www.transitchicago.com/station/adam/) for the elevated tracks.
 
-At night and on weekends:
-
-- The Red and Blue lines run at all hours, every day, as the [Red Line page](https://www.transitchicago.com/redline/) says. For a late plan, pick a spot near a Red or Blue stop.
-- The elevated lines stop overnight. The [Brown Line timetable](https://www.transitchicago.com/brownline/) has its last trains leaving the Loop around 2 a.m. on weekdays and Saturdays, and earlier on Sundays.
-- The Purple Line runs to the Loop only during weekday rush periods, as the [Purple Line page](https://www.transitchicago.com/purpleline/) says.
+For a late performance, check the [Brown Line schedule](https://www.transitchicago.com/brownline/). Look up the downtown terminal as well as the hour for a [Metra trip](https://metra.com/riding-metra-faqs).

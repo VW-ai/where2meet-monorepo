@@ -3,10 +3,10 @@ name: Back Bay
 center:
   lat: 42.3503
   lng: -71.0790
-updated_at: 2026-10-23
+updated_at: 2026-12-12
 seo:
-  title: Where to meet up in Back Bay
-  description: Trinity Church's plaza at Copley Square and Newbury Street are easy to find, a short Green Line ride from Park Street, with the Orange Line nearby.
+  title: Where to meet in Back Bay, Boston
+  description: Choose a meeting point in Back Bay within sight of Copley Square. Walk to Newbury Street, find a dinner table or head toward the Public Garden.
 image:
   file_name: copley-square-trinity-church-back-bay.jpg
   source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Copley_Square_Park_August_2026_1.jpg/1280px-Copley_Square_Park_August_2026_1.jpg
@@ -20,20 +20,12 @@ image:
   cropped: false
 ---
 
-Back Bay runs west from the Public Garden along Boylston Street, Newbury Street and Commonwealth Avenue. Copley Square is its center, with Trinity Church on one side and the Boston Public Library across Dartmouth Street. Shops, restaurants and office towers line the main streets, so Back Bay suits a weekend brunch, an afternoon of shopping with friends, or dinner and drinks after work.
+You can see the Boston Public Library and Trinity Church from the same spot in Copley Square. Pick one of those two front doors and let the slowest train decide when the walk begins.
 
-Meeting points that people can find without directions:
-
-- the plaza in front of Trinity Church at Copley Square
-- the Boston Public Library, facing the square
-- Newbury Street, one block north of Boylston Street
-- the Prudential Center, a mall and office complex on Boylston Street
+For [a Saturday with friends](/blog/boston/back-bay/things-to-do-with-friends-back-bay), follow Newbury Street for a while and head back toward the Public Garden along Commonwealth Avenue. For [a first date](/blog/boston/back-bay/first-date-spot-back-bay), give the walk a destination and an easy finish.
 
 ## Getting around
 
-- **[Copley](https://www.mbta.com/stops/place-coecl)** has all four Green Line branches, B, C, D and E. Park Street is three stops east, after Arlington and Boylston.
-- **Arlington**, by the Public Garden, has the same four branches.
-- West of Copley the branches split. The B, C and D stop at **Hynes Convention Center**, and the E stops at **Prudential**.
-- **[Back Bay](https://www.mbta.com/stops/place-bbsta)** station, on the south side of the neighborhood, has the Orange Line and commuter rail trains on the Framingham/Worcester, Franklin/Foxboro, Needham and Providence/Stoughton lines.
+All four Green Line branches stop at [Copley](https://www.mbta.com/stops/place-coecl). Farther west, the B, C and D go to Hynes while the E serves Prudential. Orange Line and commuter trains stop at [Back Bay](https://www.mbta.com/stops/place-bbsta).
 
-Late at night, plan the trip home around the downtown transfer stations. The MBTA's [subway guide](https://www.mbta.com/guides/subway-guide) says to reach Park Street, Downtown Crossing, Government Center, Haymarket, North Station or State by 12:35 a.m. Sunday to Thursday, or by 1:30 a.m. on Friday and Saturday, to make the last connections. None of them are in Back Bay, so leave a little earlier. The same guide gives typical subway hours of 5 a.m. to 1 a.m. on weeknights, until 2 a.m. on Friday and Saturday, and from 6 a.m. on Sunday.
+Leaving after dinner? Check the [last transfers](https://www.mbta.com/guides/subway-guide) before heading for the nearest entrance.

@@ -32,7 +32,7 @@ describe('/blog', () => {
         card.match(
           /<img alt="([^"]*)" (.*?) width="(\d+)" height="(\d+)" sizes="([^"]+)" src="([^"]+)"/
         ) ?? [];
-      const href = card.match(/<h2><a href="([^"]+)">/)?.[1];
+      const href = card.match(/<h3><a href="([^"]+)">/)?.[1];
       const credit = card.match(/<p>(Photo by .*?)<\/p><\/div>$/)?.[1];
       return [
         href,
@@ -44,7 +44,8 @@ describe('/blog', () => {
         credit,
       ].join(' | ');
     });
-    const sizes = '(min-width: 896px) 864px, calc(100vw - 32px)';
+    const sizes =
+      '(min-width: 1120px) 350px, (min-width: 760px) 31vw, (min-width: 540px) 46vw, 100vw';
 
     expect(cards).toEqual([
       `/blog/new-york/midtown/a-team-welcome-lunch-in-bryant-park | The carousel in Bryant Park with Midtown towers behind it | fetchPriority="high" loading="eager" | 1280x960 | ${sizes} | /_next/image?url=/blog/images/bryant-park-carousel-midtown.jpg&w=3840&q=75 | Photo by Mathieu Brossais (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped) via <a href="https://commons.wikimedia.org/wiki/File:Carrousel_de_Bryant_Park_%C3%A0_Manhattan.jpg">Wikimedia Commons</a>`,

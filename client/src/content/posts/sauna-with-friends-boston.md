@@ -1,6 +1,6 @@
 ---
-title: Sauna with friends in Boston
-description: Six saunas, steam baths and spa lounges from South Boston to Everett for a sauna with friends, plus which places split men and women and what to book.
+title: A sauna with friends in Boston
+description: Decide who shares the room before booking a sauna with friends. Compare a South Boston social session, a private suite for two and a Chelsea steam bath.
 main_keyword: sauna with friends
 occasion: bathhouse-visit
 time: null
@@ -10,26 +10,26 @@ budget: null
 city: boston
 town: null
 published_at: 2026-11-03
-updated_at: 2026-11-03
+updated_at: 2026-12-12
 places:
   - place_id: ChIJTUPtJOp744kRJ4oRMmwfP-M
     label: Moki Sauna South Boston
-    note: Wood-fired saunas and cedar barrel cold plunges make this the pick for a mixed group that wants to sweat together. Book a social session or rent the sauna privately online. It opens at 5 p.m. Monday to Thursday, about an 8-minute walk from Andrew station on the Red Line.
+    note: Try the wood-fired sauna near Andrew with other guests or ask about renting it for your group alone.
   - place_id: ChIJww3REgl744kRIrWw4czvbAQ
     label: Remedy Place Boston
-    note: Its communal contrast suite, with a sauna, a steam room and ice baths, holds 10 people, so a whole group can go in at one time. Ask the club about a group booking ahead. It's open until 8 p.m. on weekdays and about a 7-minute walk from the World Trade Center stop on the Silver Line.
+    note: A communal suite with steam and ice baths has room for ten. Confirm how many spots you can reserve together.
   - place_id: ChIJi6uwbGV744kR9qXMiDvIKhc
     label: SweatHouz South Boston Contrast Therapy Studio
-    note: Two friends who want privacy can share one of the studio's suites, each with an infrared sauna and a cold plunge. Book the session ahead. It's open from 6 a.m. to 9 p.m. every day, and Broadway station on the Red Line is about a 17-minute walk.
+    note: Two friends can share an infrared sauna in a private suite. Leave time for the longer walk from Broadway.
   - place_id: ChIJjcC1Vaxx44kRfGu482Zd54g
     label: Dillon's Russian Steam Bath
-    note: This old Chelsea steam bath keeps separate days for women and men, so check the day before you invite anyone. Monday is for women and the rest of the week is for men. Bring cash, since it takes no credit cards. Chelsea station on the SL3 is about a 9-minute walk.
+    note: Check the Chelsea bathhouse calendar for admission days and bring cash. The SL3 stop is about nine minutes away.
   - place_id: ChIJN4U7XZ5x44kRfUySQmr9VmM
     label: The Spa at Encore Boston Harbor
-    note: Each friend books a treatment and arrives at least 30 minutes early to use the lounge's steam room, sauna and hot and cold plunge pools. Lounges are separate for men and women. It closes at 6 p.m. on most days and 7 p.m. on Saturday.
+    note: Allow time before individual treatments to use the separate lounges. Confirm who can use each space.
   - place_id: ChIJkyC4UA5644kRy7D5cLrhqiI
     label: The Spa at Mandarin Oriental, Boston
-    note: For two friends, request the Mandarin Suite, which has its own stone sauna, a soaking tub and two treatment tables. The spa also has steam rooms. It's open until 8 p.m. Thursday to Sunday, about a 5-minute walk from Copley station on the Green Line.
+    note: Request the Mandarin Suite if sharing a stone sauna matters. Check that both treatments fit the same appointment.
 images:
   - file_name: encore-boston-harbor-riverwalk-everett.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Encore_Boston_Harbor_September_2024_from_Riverwalk.jpg/1280px-Encore_Boston_Harbor_September_2024_from_Riverwalk.jpg
@@ -73,60 +73,54 @@ images:
     cropped: false
 ---
 
-A sauna with friends in Boston works best at a place that lets the whole group heat up and cool down at one time. South Boston and the Seaport have the most choice, and Chelsea and Everett add an old steam bath and a resort spa. Maybe one friend wants a cold plunge, another wants to talk in the steam, and nobody wants to book four separate trips across the city.
+Booking a sauna with friends in [Boston](/blog/boston) starts with a surprisingly literal question. Will you and your friends actually be in the same room?
 
-This post suggests six saunas, steam baths and spa lounges. It then covers mixed groups, booking and the T. It's part of our guide to [Boston](/blog/boston).
+At Moki you can share a wood-fired sauna. At a hotel spa you might spend two hours in the same building and meet again only when somebody comes out looking for the coat check.
 
-## Where can you go to a sauna with friends in Boston?
+## Where can a group book a sauna with friends?
 
-Pick by group size first. Remedy Place and Moki take a group in one room, while SweatHouz and the Mandarin Suite suit a pair.
+Ask Moki about the difference between a social session and a private rental. For a group of up to ten, ask Remedy Place about reserving its communal suite. For two, consider a suite at SweatHouz.
 
 :::places
 
-We checked the hours and walk times on these cards on Google Maps in November 2026, and the facilities and rules on each place's own site or in its press coverage.
-
-The picks sit in three areas. South Boston and the Seaport suit friends on the Red Line or the Silver Line. Chelsea is a short SL3 ride from South Station. Everett and the Mandarin Oriental in Back Bay work for friends who want a longer spa visit.
+Hours and walking estimates come from Google Maps, November 2026. Facilities and booking rules come from the venues and [local reporting](https://www.bostonglobe.com/2026/04/03/lifestyle/saunas-new-social-hot-spot/). Confirm admission details for your party.
 
 ![](andrew-station-red-line-entrance-boston.jpg)
 
-## Can men and women go together?
+## What kind of visit do you want?
 
-Yes at Moki, Remedy Place and SweatHouz, which sell sessions the whole group shares. At Dillon's and the Encore spa, a mixed group splits up.
+A social session means other people may be there too. If the point is to talk through the events of a spectacularly bad week, you might like a private room. If the point is simply to be together, a quiet session can do the job.
 
-[Dillon's](https://dillonsrussiansteambath.com/) opens to women on Monday afternoon and to men the rest of the week. Its site lists two hours of admission at $40. The Encore spa has separate lounges for men and women, each with its own steam room, sauna and plunge pools, as the [Forbes Travel Guide listing](https://forbestravelguide.com/spas/boston-massachusetts/the-spa-at-encore-boston-harbor) says. So plan to meet again after, in the spa's shared spaces or at a meal.
+## When do admission rules matter?
+
+Look at [Dillon's schedule](https://dillonsrussiansteambath.com/) before agreeing on Chelsea. The bathhouse sets different visiting days for women and men. Check the current calendar and cash price for the session you want.
 
 ![](sl3-bus-chelsea-station.jpg)
 
-## Should you book a session or walk in?
+At [Encore](https://forbestravelguide.com/spas/boston-massachusetts/the-spa-at-encore-boston-harbor), ask which spaces are shared and how early you can arrive for a treatment. A reservation for two treatments can still mean separate lounges. For a private visit, compare the Mandarin Suite.
 
-Book. Every pick here sells timed sessions, treatments or group bookings, so one person books for everyone.
+## Where will everyone meet afterward?
 
-Moki sells social sessions, where you share the sauna with other guests, and private rentals for your group alone. A private rental keeps the conversation inside the group. At Remedy Place, the [Boston Globe](https://www.bostonglobe.com/2026/04/03/lifestyle/saunas-new-social-hot-spot/) reports group bookings for birthdays and work outings. Book the same start time for everyone, and ask each place what to bring, such as a swimsuit or flip-flops.
-
-## How do you get there and home on the T?
-
-Pick the place on the line most of the group rides, then check the last train. Every pick closes by 9 p.m., so the subway is still running when you leave.
-
-Moki is closest to Andrew on the Red Line. Remedy Place is closest to World Trade Center on the Silver Line, two stops from South Station. For Dillon's, ride the SL3 from South Station to Chelsea. Encore's [directions page](https://encorebostonharbor.com/transportation/directions) lists a shuttle from 209 Essex Street near South Station and buses from Sullivan Square.
+Choose a spot in the lobby and a time that leaves room for changing. At Remedy Place, friends heading back to World Trade Center station can walk together. Check [directions to Encore](https://encorebostonharbor.com/transportation/directions) separately.
 
 ![](silver-line-world-trade-center-station-boston.jpg)
 
-The [MBTA subway guide](https://www.mbta.com/guides/subway-guide) has the hours for the ride home. If the group wants dinner after, see [where to hang out with friends in Boston](/blog/boston/where-to-hang-out-with-friends-boston).
+Consider [a casual meal in Boston](/blog/boston/where-to-hang-out-with-friends-boston) if you want more time together. For a trip south, compare [bathhouses in Lower Manhattan](/blog/new-york/lower-manhattan/bathhouse-with-friends-lower-manhattan).
 
 ## How to do it in Where2Meet
 
-Start a [Where2Meet](/) plan as a **Bathhouse visit** and send the link to the friends who want to sweat. Each friend adds the station they leave from, such as Andrew, Chelsea or Copley, so you can compare transit times to Moki, Remedy Place and Dillon's side by side. The group votes, and the organizer picks the place and books one session for everyone.
+Have each friend check the trip to Andrew and World Trade Center in [Where2Meet](/). Check availability at both saunas before you ask the group to vote on a location.
 
 ## Common questions
 
-### Where can a big group take a sauna together in Boston?
+### Can a friend skip the cold plunge?
 
-Remedy Place has a communal contrast suite for 10 people. Moki also rents its sauna to a private group. Ask both about group size when you book.
+Ask what the booking includes and let each person decide which parts they want to use. Nobody owes the group a turn.
 
-### Is there a bathhouse in Boston that men and women can use together?
+### Do we bring towels?
 
-Yes. Moki, Remedy Place and SweatHouz let a mixed group share a session. Dillon's and the Encore spa split men and women.
+Check the confirmation for towels, lockers, swimwear and footwear. Requirements differ from one place to another.
 
-### Is there a bathhouse like this in other cities?
+### Should one person pay?
 
-Yes. For New York, see our guide to a [bathhouse with friends in Lower Manhattan](/blog/new-york/lower-manhattan/bathhouse-with-friends-lower-manhattan), with walk-in day passes and private rooms.
+Ask whether the venue can hold a group reservation with separate payments. Agree on the cancellation deadline before someone puts down a deposit.

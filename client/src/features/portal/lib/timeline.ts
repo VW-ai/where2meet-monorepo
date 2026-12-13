@@ -142,7 +142,7 @@ export function mapTarget(width: number, height: number): Point {
 export function portalGeometry(
   viewport: { width: number; height: number },
   from: Rect | null,
-  kEnd = 4.5
+  kEnd = Math.hypot(viewport.width, viewport.height) / 20
 ): PortalGeometry {
   const { width, height } = viewport;
   const wide = width >= WIDE_MIN;
@@ -153,16 +153,15 @@ export function portalGeometry(
   const kWait = waitSize / LOGO_WIDTH;
   const center = { x: width / 2, y: height * 0.46 };
   const wait = {
-    x: center.x + (anchor.x - 512) * kWait,
-    y: center.y + (anchor.y - 420) * kWait,
+    x: center.x + (anchor.x - LOGO_WIDTH / 2) * kWait,
+    y: center.y + (anchor.y - LOGO_WIDTH / 2) * kWait,
     k: kWait,
   };
 
   let start: Placement;
   if (from && from.width > 0) {
-    // The logo image is letterboxed in a square box, like an <img> of the SVG.
     const k = from.width / LOGO_WIDTH;
-    const top = from.top + (from.height - 840 * k) / 2;
+    const top = from.top + (from.height - LOGO_WIDTH * k) / 2;
     start = { x: from.left + anchor.x * k, y: top + anchor.y * k, k };
   } else {
     start = { x: wait.x, y: wait.y, k: kWait * 0.3 };
@@ -176,7 +175,7 @@ export function portalGeometry(
     wait,
     arc: { x: start.x + (wait.x - start.x) * 1.2, y: start.y + 0.06 * (wait.y - start.y) },
     target: mapTarget(width, height),
-    waitBottom: center.y + 420 * kWait,
+    waitBottom: center.y + waitSize / 2,
     waitSize,
     kEnd,
   };
@@ -204,13 +203,9 @@ export interface CatPose {
   sy: number;
   rotate: number;
   opacity: number;
-  /** Opacity of the black head and hat. */
   fill: number;
-  /** Opacity of the eyes, mouth and brim. */
   features: number;
-  /** 0 while on the white badge, 1 once over the cover. */
   featureTint: number;
-  hatRotate: number;
   blink: number;
 }
 
@@ -263,15 +258,13 @@ function fullFrame(t: number, plan: PortalPlan, geo: PortalGeometry): PortalFram
   let sx = 1 + 0.05 * landing;
   let sy = 1 - 0.07 * landing;
 
-  // Wait: bob, hat wiggle and blink, easing out before Open.
+  // Wait: bob and blink, easing out before Open.
   const idle = t - land;
   const rest = openAt === null ? 1 : clamp((openAt - t) / D.idleRest);
   const envelope = t < (openAt ?? Infinity) ? clamp(idle / 260) * rest : 0;
-  let hatRotate = 0;
   let blink = 1;
   if (envelope > 0) {
     y += -4 * (geo.waitSize / 112) * Math.sin((2 * Math.PI * idle) / 1100) * envelope;
-    hatRotate = 9 * Math.sin((2 * Math.PI * idle) / 760) * envelope;
     const phase = (idle - 700) % 1800;
     if (idle > 700 && phase < 180) blink = 1 - 0.92 * Math.sin((Math.PI * phase) / 180);
   }
@@ -325,7 +318,6 @@ function fullFrame(t: number, plan: PortalPlan, geo: PortalGeometry): PortalFram
       fill,
       features,
       featureTint: clamp(pf * 4),
-      hatRotate,
       blink,
     },
     shadow,
@@ -361,7 +353,6 @@ function reducedFrame(t: number, plan: PortalPlan, geo: PortalGeometry): PortalF
       fill: 1,
       features: 1,
       featureTint: 1,
-      hatRotate: 0,
       blink: 1,
     },
     shadow: 0,

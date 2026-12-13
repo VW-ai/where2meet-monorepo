@@ -1,6 +1,6 @@
 ---
-title: Outdoor basketball courts in Boston, by T line
-description: Eight outdoor courts from East Boston to Cambridge, each with its closest stop and walk. Basketball courts near me for a pickup group on different lines.
+title: Outdoor basketball courts in Boston by T stop
+description: Searching for basketball courts near me? Start with the player carrying the ball. Eight Boston and Cambridge courts, from Maverick to Harvard.
 main_keyword: basketball courts near me
 occasion: pickup-basketball
 time: null
@@ -10,32 +10,32 @@ budget: null
 city: boston
 town: null
 published_at: 2026-11-03
-updated_at: 2026-11-19
+updated_at: 2026-12-12
 places:
-  - place_id: ChIJYZCJ4l1w44kRJepl5BZnZpQ
-    label: LoPresti Park
-    note: Blue Line riders have the shortest trip on this list, about a 5-minute walk from Maverick station. The courts sit on the East Boston waterfront, got lights in the park's rebuild, and close at 11:30 p.m.
-  - place_id: ChIJq--ZqNhx44kRFxxydzXZGyE
-    label: Langone Park Basketball Court
-    note: On the North End waterfront, this single court suits a run of 10 that comes in on the Orange Line, the Green Line or commuter rail. North Station is about a 12-minute walk, and the park closes at 11:30 p.m.
-  - place_id: ChIJP-BpOulw44kR7VK02NQBV2E
-    label: Edwards Playground
-    note: Charlestown players can walk to this neighborhood court, which shares the park with a street hockey rink. From the Orange Line it's about 15 minutes on foot from Community College station. It's open 6 a.m. to 11:30 p.m.
   - place_id: ChIJySri7YB544kRU8ru4RcRpFI
     label: Jackson Square Playground
-    note: Step off the Orange Line at Jackson Square and the courts are about a minute away, in the state's Southwest Corridor Park. That makes it the easiest pick for players from Jamaica Plain, Roxbury and Forest Hills.
+    note: A one-minute walk from Jackson Square station saves you a long warm-up with a gym bag. Good for a quick Orange Line game.
+  - place_id: ChIJYZCJ4l1w44kRJepl5BZnZpQ
+    label: LoPresti Park
+    note: Bring a ball on the Blue Line and get off at Maverick. The waterfront courts are about five minutes away on foot.
   - place_id: ChIJv3UiyxB544kRhRkIK-EqPNY
     label: Mission Hill Playground
-    note: Since its 2022 rebuild, this playground has a full court, so it works for a game of 10 from both the Orange and Green lines. Roxbury Crossing is about a 6-minute walk and Brigham Circle on the E branch about 8.
+    note: Bring the E branch and Orange Line players here for full court. Allow about eight minutes from Brigham Circle on foot.
+  - place_id: ChIJq--ZqNhx44kRFxxydzXZGyE
+    label: Langone Park Basketball Court
+    note: Ten coming through North Station? Allow a 12-minute walk to the single court and a little time to wait your turn.
+  - place_id: ChIJP-BpOulw44kR7VK02NQBV2E
+    label: Edwards Playground
+    note: For a Charlestown game, meet by the basketball hoop. This playground also has a street hockey rink that can confuse a new arrival.
   - place_id: ChIJ72v2YkZ744kRGh5K-Qa0tJE
     label: Joe Moakley Park Basketball Courts
-    note: Choose these South Boston courts when most of the group rides the Red Line from Dorchester or Quincy. Andrew is about a 10-minute walk and JFK/UMass about 14, and the courts close at 11:30 p.m.
+    note: Red Line riders coming from Quincy can walk from Andrew in about ten minutes. Name the basketball courts when you send the pin.
   - place_id: ChIJ0zpihlJ344kRCAOlne5GEoc
     label: Sennott Park
-    note: Cambridge and Somerville players can walk here from Central on the Red Line in about 7 minutes. Plan an earlier tip-off, because the park closes at 10 p.m., earlier than the Boston parks.
+    note: Try an early evening game near Central. The seven-minute walk back to the Red Line is handy if somebody has an early shift.
   - place_id: ChIJN6O6XhV344kRK59D-KnAebQ
     label: Corporal Burns Basketball Courts
-    note: Near the river on Memorial Drive, these courts suit players from Harvard Square and Allston. Harvard station on the Red Line is about a 12-minute walk, so meet at the station and walk over together.
+    note: For a riverside game, have the first pair meet at Harvard and walk the twelve minutes to Memorial Drive together.
 images:
   - file_name: boston-skyline-sunset-lopresti-park-east-boston.jpg
     source_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Boston_sunset_skyline_from_LoPresti_Park%2C_East_Boston%2C_November_2015.jpg/1280px-Boston_sunset_skyline_from_LoPresti_Park%2C_East_Boston%2C_November_2015.jpg
@@ -79,66 +79,56 @@ images:
     cropped: false
 ---
 
-The best basketball courts near me in Boston, for a pickup group that lives all over the city, are the outdoor park courts a short walk from a T station. LoPresti Park sits by the Blue Line, Jackson Square Playground by the Orange Line, and Sennott Park by the Red Line. Your group has players in Eastie, Jamaica Plain and Cambridge, and nobody wants to ride three lines to shoot around.
+The trouble with searching "basketball courts near me" in [Boston](/blog/boston) is that the person with the ball might be three trains away. If the whole group rides the Orange Line, try Jackson Square. For a Blue Line game, get off at Maverick.
 
-This post sorts eight outdoor courts in seven neighborhoods by the line that reaches them. Then it covers how to pick a line when the group is split, which courts work after dark, and the last train home. It's part of our guide to [Boston](/blog/boston).
+Start with the two people who can definitely play. Four maybes and a perfectly located court still leave you shooting around by yourself.
 
-## Which basketball courts near me can the whole group reach on the T?
+## Which outdoor courts are closest to the T?
 
-Pick the court on the line most of your players already ride, so nobody makes two transfers to play.
+Jackson Square is the easy one to squeeze in before supper. LoPresti is a good reason to stay on the Blue Line all the way to East Boston.
 
 :::places
 
-We checked the hours on these cards on Google Maps in November 2026, and the walk times are Google Maps walking directions from each station. The court and lighting details come from the City of Boston, the City of Cambridge and the East Boston Times.
-
-### Blue and Orange lines
-
-East Boston has one easy pick, and the Orange Line has four, from Charlestown down to Jackson Square. The [East Boston Times](https://eastietimes.com/?p=9258) reported new basketball courts with lighting when LoPresti Park's rebuild was finished. The city's [Mission Hill Playground page](https://www.boston.gov/departments/parks-and-recreation/improvements-mission-hill-playground) lists sports courts in its 2022 renovation.
+Walking estimates and park hours come from Google Maps, November 2026. Court details come from Boston, Cambridge and the East Boston Times.
 
 ![](maverick-blue-line-platform-east-boston.jpg)
 
-### Red Line
+## What if half the players live in Cambridge?
 
-The Red Line reaches three picks. Corporal Burns and Sennott Park serve Cambridge, and Moakley Park serves Dorchester and the South Shore. The City of Cambridge lists its public courts on its [athletic courts page](https://www.cambridgema.gov/iwantto/findanathleticcourt).
+Suggest Sennott Park first. A game there can start while the last Red Line rider is still walking up from Central. The [Cambridge court list](https://www.cambridgema.gov/iwantto/findanathleticcourt) gives you a second possibility if someone gets there early and finds the hoops occupied.
 
 ![](sennott-park-lawn-cambridge.jpg)
 
-## How do you pick a line when the group is split?
+When the split is between the Green and Orange lines, look at [Mission Hill Playground](https://www.boston.gov/departments/parks-and-recreation/improvements-mission-hill-playground). Give each half of the group its own walking directions. Making everyone change trains to arrive at the same station costs you daylight.
 
-Count where each player boards, then choose a court on the line with the most riders. Then check that nobody else needs more than one transfer.
+## How do you get a game going with six people?
 
-For example, a group of four Orange Line riders, three Red Line riders and three Blue Line riders could play at Langone Park. The Orange riders go straight to North Station. The Red riders change once at Park Street and the Blue riders once at Government Center, then take the Green Line to North Station. The next week, rotate to Moakley Park or LoPresti Park so the same people don't make the long trip every time.
+Play three on three on one basket. Agree on the score you're playing to before the first shot. If two more show up, work them into the next game.
 
-The city is redesigning Moakley Park in phases, so check the [Moakley Park page](https://www.boston.gov/moakley) before you invite a crowd there.
+The first person to arrive has one useful job. Send a photo of the right hoop or a message that there's a wait. A park pin can cover several blocks, especially at [Moakley](https://www.boston.gov/moakley).
 
-## Which courts work for a game after dark?
+## Is there time for a second game?
 
-The Boston parks on this list stay open until 11:30 p.m., and LoPresti Park has lights. Sennott Park closes at 10 p.m., so a Cambridge run starts earlier.
-
-Cambridge's court rules ask players to limit play to one hour when others are waiting. The city also gives its own and school events priority. A group of 12 at Sennott Park or Corporal Burns may end up sharing the court.
-
-## How does everyone get home after a late game?
-
-Take the T. The [MBTA subway guide](https://www.mbta.com/guides/subway-guide) lists typical service until 1 a.m., and 2 a.m. on Friday and Saturday. Riders who need a connection should reach a downtown transfer station by about 12:35 a.m., or 1:30 a.m. on Friday and Saturday.
+Ask the player going farthest home. Someone heading to Dorchester from South Boston might be happy to stay. Someone changing at Downtown Crossing may already be counting trains.
 
 ![](jfk-umass-red-line-platforms-dorchester.jpg)
 
-From Moakley Park, check which Red Line branch you need before you walk to Andrew. The Ashmont and Braintree trains split at JFK/UMass. Check the [MBTA subway alerts](https://www.mbta.com/alerts/subway) the day of the game, too. If the group wants a game on TV after playing, see [where to watch the game in Boston](/blog/boston/where-to-watch-the-game-boston).
+Check [T service](https://www.mbta.com/alerts/subway) while you're getting water. For a wet evening, look into [indoor gym access](/blog/boston/back-bay/indoor-basketball-courts-near-me-free-back-bay) before crossing town. There's also the option of [watching a game together](/blog/boston/where-to-watch-the-game-boston) while your shoes dry.
 
 ## How to do it in Where2Meet
 
-Open a **Pickup basketball game** plan in [Where2Meet](/) and ask each player to enter the station where they board, such as Maverick, Jackson Square or Central. Search two courts on different lines by name, for example LoPresti Park and Mission Hill Playground, and look at whose transit time grows the most. Let the players vote, and the organizer picks this week's court.
+Send a [Where2Meet](/) link to the player on the E branch and the one coming from Forest Hills. Put Mission Hill and Jackson Square up for a vote once both players can see their trips.
 
 ## Common questions
 
-### Are Boston's outdoor basketball courts free?
+### Can we count on getting a full court?
 
-Yes. These are public park courts, so nobody pays and nobody books. Pickup games run on a first come, first served basis.
+Public courts can already have a game running. Bring a ball and decide whether you'll wait for the next game or take a free basket.
 
-### Can you play outdoors in Boston in winter?
+### What's a good court for a visitor arriving by commuter rail?
 
-The courts keep the same hours all year, but a snowstorm can leave one covered. Ask a player who lives nearby to look at it before you send the invite, and keep an indoor option in mind for the coldest weeks.
+Langone Park works from North Station. Allow time for the walk to the waterfront after the train pulls in.
 
-### Where else can I play pickup basketball?
+### Does a late park closing mean we'll have lights?
 
-For New York, see [where to play pickup basketball in New York](/blog/new-york/pickup-basketball-new-york), with courts sorted by subway line.
+Check the court itself before arranging a night game. [LoPresti's renovation](https://eastietimes.com/?p=9258) included lights, but a posted gate time alone won't tell you when they go off.

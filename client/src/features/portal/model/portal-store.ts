@@ -1,10 +1,12 @@
 import { create } from 'zustand';
+import type { Locale } from '@/shared/lib/locale';
 import type { Rect } from '../lib/timeline';
 
 export type PortalStatus = 'idle' | 'running' | 'failed';
 
 interface PortalState {
   status: PortalStatus;
+  locale: Locale;
   /** performance.now() when the user pressed Create Meeting. */
   startedAt: number;
   /** Where the header logo was, so the cat can lift off it. */
@@ -17,7 +19,7 @@ interface PortalState {
   mapReadyAt: number | null;
   failedAt: number | null;
 
-  start: (from: Rect | null) => void;
+  start: (from: Rect | null, locale?: Locale) => void;
   created: (eventId: string, hasPin: boolean) => void;
   /** Called by the meeting map once it has settled on the meeting. */
   mapReady: (eventId: string) => void;
@@ -32,6 +34,7 @@ const prefersReducedMotion = () =>
 
 const initial = {
   status: 'idle' as PortalStatus,
+  locale: 'en' as Locale,
   startedAt: 0,
   from: null,
   reduced: false,
@@ -46,9 +49,10 @@ const initial = {
 export const usePortalStore = create<PortalState>((set, get) => ({
   ...initial,
 
-  start: (from) =>
+  start: (from, locale = 'en') =>
     set({
       ...initial,
+      locale,
       status: 'running',
       startedAt: performance.now(),
       from,

@@ -14,12 +14,10 @@ const messages = defineMessages({
   en: {
     whereYou: 'Where are you coming from?',
     whereThem: (name: string) => `Where is ${name} coming from?`,
-    whyYou: 'Add it so your travel time counts too.',
-    whyThem: 'Add it so their travel time counts too.',
     name: 'Name',
     yourName: 'Your name',
     startingLocation: 'Starting location',
-    nameRequired: 'Add a name so the group knows who this is.',
+    nameRequired: 'Enter a name.',
     addressRequired: 'Add a starting location.',
     pickSuggestion: 'Pick an address from the suggestions.',
     saveFailed: "We couldn't save that. Try another address.",
@@ -30,12 +28,10 @@ const messages = defineMessages({
   zh: {
     whereYou: '你从哪里出发？',
     whereThem: (name: string) => `${name}从哪里出发？`,
-    whyYou: '填上它，你的路程时间也会算进去。',
-    whyThem: '填上它，TA 的路程时间也会算进去。',
     name: '名字',
     yourName: '你的名字',
     startingLocation: '出发地点',
-    nameRequired: '填一下名字，让大家知道这是谁。',
+    nameRequired: '请填写名字。',
     addressRequired: '填一下出发地点。',
     pickSuggestion: '请从建议列表中选择一个地址。',
     saveFailed: '没能保存，换个地址试试。',
@@ -123,12 +119,9 @@ export function PersonDetailsEditor({
       className="col-span-full grid cursor-default gap-2"
     >
       {!person.address && (
-        <div>
-          <label htmlFor={fieldId} className="block text-[13.5px] font-semibold text-v2-ink">
-            {isSelf ? t.whereYou : t.whereThem(person.name)}
-          </label>
-          <p className="text-xs text-v2-ink-2">{isSelf ? t.whyYou : t.whyThem}</p>
-        </div>
+        <label htmlFor={fieldId} className="block text-[13.5px] font-semibold text-v2-ink">
+          {isSelf ? t.whereYou : t.whereThem(person.name)}
+        </label>
       )}
       {showName && (
         <input

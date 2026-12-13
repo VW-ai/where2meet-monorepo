@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { ShareSource } from '@/lib/analytics/events';
 import type { VenueListScope } from '@/features/meeting/lib/venue-list';
 
 export type ActiveView = 'participant' | 'venue';
@@ -42,6 +43,8 @@ interface UIStore {
 
   // Modals
   isShareModalOpen: boolean;
+  shareSource?: ShareSource;
+  openSharePrompt: () => void;
   isEditEventModalOpen: boolean;
   isDeleteConfirmationOpen: boolean;
   isPublishModalOpen: boolean;
@@ -131,8 +134,9 @@ export const useUIStore = create<UIStore>((set) => ({
   isDeleteConfirmationOpen: false,
   isPublishModalOpen: false,
 
-  openShareModal: () => set({ isShareModalOpen: true }),
-  closeShareModal: () => set({ isShareModalOpen: false }),
+  openSharePrompt: () => set({ isShareModalOpen: true, shareSource: 'prompt' }),
+  openShareModal: () => set({ isShareModalOpen: true, shareSource: undefined }),
+  closeShareModal: () => set({ isShareModalOpen: false, shareSource: undefined }),
 
   openEditEventModal: () => set({ isEditEventModalOpen: true }),
   closeEditEventModal: () => set({ isEditEventModalOpen: false }),
