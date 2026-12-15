@@ -243,7 +243,7 @@ export function LandingView({ children }: { children: ReactNode }) {
       className="flex min-h-screen flex-col text-[#21252b]"
       data-portal-leaving={leaving || undefined}
     >
-      {version === 'v2' && <PhoneCreate />}
+      {version === 'v2' && <PhoneCreate aside={<StoryPreview />} />}
       <LandingBackdrop />
       <header
         className={`${version === 'v2' ? 'pp-desktop-landing-first ' : ''}mx-auto flex w-full max-w-xl items-center justify-between px-4 pt-4 sm:pt-5 lg:max-w-5xl lg:px-8 lg:pt-6`}

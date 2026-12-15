@@ -1493,14 +1493,99 @@
   inset: 0;
   opacity: 0;
 }
-.pp-create-home {
+.pp-desktop-landing-first,
+.pp-create-aside {
   display: none;
 }
-@media (max-width: 767px) {
-  .pp-create-home {
-    display: block;
+
+/* Wide screens: the same ticket, laid out next to the how-it-works scene. */
+@media (min-width: 768px) {
+  .pp-create {
+    height: auto;
+    min-height: min(100svh, 920px);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 32px 48px;
+    display: grid;
+    column-gap: 64px;
+    row-gap: 16px;
+    overflow: visible;
   }
-  .pp-desktop-landing-first {
+  .pp-create-top {
+    display: contents;
+  }
+  .pp-create-line {
+    grid-area: line;
+    padding-bottom: 8px;
+  }
+  .pp-create-line h1 {
+    font-size: 15px;
+  }
+  .pp-create-word {
+    grid-area: word;
+    flex: none;
+    min-height: 120px;
+  }
+  .pp-draft {
+    grid-area: draft;
+    align-self: start;
+  }
+  .pp-create > .pp-tray {
+    grid-area: tray;
+    align-self: start;
+    padding: 0;
+  }
+  .pp-create-aside {
+    grid-area: aside;
+    display: block;
+    min-height: 0;
+  }
+
+  /* b: ticket on the left, the scene on the right */
+  [data-desk='b'] .pp-create {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    grid-template-rows: auto 160px auto 1fr;
+    grid-template-areas:
+      'line line'
+      'word aside'
+      'draft aside'
+      'tray aside';
+  }
+
+  /* a: a poster word on the left, the ticket on the right, the scene below */
+  [data-desk='a'] .pp-create {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'line line'
+      'word draft'
+      'word tray';
+    align-content: start;
+  }
+  [data-desk='a'] .pp-create-word {
+    min-height: 420px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  [data-desk='a'] .pp-create-aside {
+    display: none;
+  }
+
+  /* c: one centered column, like the phone, wider */
+  [data-desk='c'] .pp-create {
+    max-width: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'line'
+      'word'
+      'draft'
+      'tray';
+    align-content: start;
+  }
+  [data-desk='c'] .pp-create-word {
+    min-height: 200px;
+  }
+  [data-desk='c'] .pp-create-aside {
     display: none;
   }
 }

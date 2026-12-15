@@ -2,7 +2,7 @@
 
 import '@fontsource/anton/400.css';
 import '@/features/meeting/ui/mobile/phone-plan.css';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { CalendarDays, Pencil, UserRound } from 'lucide-react';
@@ -110,15 +110,28 @@ const messages = defineMessages({
 });
 
 const WORD_SIZES = [84, 72, 62, 54, 46, 38, 32, 26];
+const WIDE_WORD_SIZES = [168, 144, 120, 104, ...WORD_SIZES];
 const SHORT_SCREEN = 740;
 const TITLE_MAX = 40;
 /** How much the visual viewport shrinks, in px, before we call it an open keyboard. */
 const KEYBOARD_MIN = 120;
 
+// Prototype only: ?desk=a|b|c picks the wide-screen layout.
+function useDeskVariant() {
+  const [wide, setWide] = useState(false);
+  const [desk, setDesk] = useState('b');
+  useEffect(() => {
+    setWide(window.matchMedia('(min-width: 768px)').matches);
+    const value = new URLSearchParams(window.location.search).get('desk');
+    if (value === 'a' || value === 'b' || value === 'c') setDesk(value);
+  }, []);
+  return [desk, wide] as const;
+}
+
 function useTicker(running: boolean, locale: 'en' | 'zh') {
   const [ticker, setTicker] = useState<Ticker>({ index: 0, count: 0, deleting: false });
   useEffect(() => {
-    if (!running || !window.matchMedia('(max-width: 767px)').matches) return;
+    if (!running) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTicker({ index: 0, count: 99, deleting: false });
       return;
@@ -277,8 +290,8 @@ function GradientDash({ radius }: { radius: number }) {
   );
 }
 
-/** The first screen on a phone: the invitation you are about to send, as in the app. */
-export function PhoneCreate() {
+/** The first screen: the invitation you are about to send, as in the app. On wide screens `aside` sits next to it. */
+export function PhoneCreate({ aside }: { aside?: ReactNode }) {
   const router = useRouter();
   const { isAuthenticated, user } = useAuthStore();
   const [mapProvider, setMapProvider] = useState<MapProvider>('google');
@@ -295,7 +308,11 @@ export function PhoneCreate() {
   const inputRef = useRef<HTMLInputElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
   const trimmed = title.trim();
-  const [wordRef, wordSize] = useFittedWord<HTMLButtonElement>(trimmed || 'GAME NIGHT', WORD_SIZES);
+  const [desk, wide] = useDeskVariant();
+  const [wordRef, wordSize] = useFittedWord<HTMLButtonElement>(
+    trimmed || 'GAME NIGHT',
+    wide ? WIDE_WORD_SIZES : WORD_SIZES
+  );
   const idea = useTicker(!trimmed, locale);
   const kind = planKind(title);
   const KindIcon = KIND_ICON[kind];
@@ -397,7 +414,7 @@ export function PhoneCreate() {
 
   return (
     <LocaleProvider locale={locale}>
-      <section className="pp-create-home" lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+      <section className="pp-create-home" data-desk={desk} lang={locale === 'zh' ? 'zh-CN' : 'en'}>
         <div className="pp-create">
           <div className="pp-create-top">
             <div className="pp-create-line">
@@ -459,7 +476,7 @@ export function PhoneCreate() {
                     onBlur={() => {
                       setFocused(false);
                       // Safari scrolls the page to keep the field above the keyboard and leaves it there.
-                      window.scrollTo(0, 0);
+                      if (window.matchMedia('(max-width: 767px)').matches) window.scrollTo(0, 0);
                     }}
                     onChange={(event) => setTitle(event.target.value)}
                     onKeyDown={(event) => {
@@ -509,6 +526,7 @@ export function PhoneCreate() {
               onStart={() => void start()}
             />
           )}
+          {aside && <div className="pp-create-aside">{aside}</div>}
         </div>
       </section>
     </LocaleProvider>
