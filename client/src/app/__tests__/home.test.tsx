@@ -96,12 +96,12 @@ describe('the homepage', () => {
     expect(outline.map(([, tag, heading, link]) => link ?? `${tag} ${text(heading)}`)).toEqual([
       'h1 Plan it together. Find the spot.',
       'Plan a meetup',
+      // The scroll story on a wide screen, then the same two steps on a phone.
       "h2 Drop where you're coming from",
       'h2 Pick the place together',
-      "h2 One link. Everyone's in.",
-      'h3 Make the invite',
-      "h3 Friends add where they're coming from",
-      'h3 Pick the place together',
+      'Plan a meetup',
+      "h2 Drop where you're coming from",
+      'h2 Pick the place together',
       'Plan a meetup',
       'h2 Guides by city',
       'h3 New York',

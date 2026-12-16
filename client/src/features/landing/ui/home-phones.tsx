@@ -1,3 +1,6 @@
+import Link from 'next/link';
+import { risingProgress, useScrollProgress } from '@/features/landing/hooks/use-scroll-progress';
+import { CREATE_PATH } from '@/features/landing/model/plan-seed';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 
 export const PEOPLE_COLORS: Record<string, string> = {
@@ -10,7 +13,7 @@ export const PEOPLE_COLORS: Record<string, string> = {
   Ben: '#f4a31d',
 };
 
-const messages = defineMessages({
+export const storyMessages = defineMessages({
   en: {
     dropTitle: "Drop where you're coming from",
     dropText: 'Everyone adds their spot from one link. No app, no sign-up.',
@@ -63,6 +66,7 @@ function MapScreen() {
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeDasharray="1 6"
+              style={{ transformOrigin: `${x}px ${y}px` }}
             />
           ))}
           {PLACES.map(({ x, y }) => (
@@ -150,24 +154,29 @@ function ActivityScreen() {
 }
 
 /** Two phone screens that show the product, on small screens only. */
-export function HomePhones() {
-  const t = useMessages(messages);
+export function HomePhones({ start }: { start: string }) {
+  const t = useMessages(storyMessages);
+  const mapRef = useScrollProgress<HTMLDivElement>(risingProgress);
+  const feedRef = useScrollProgress<HTMLDivElement>(risingProgress);
   return (
     <section className="home-phones">
-      <div>
+      <div ref={mapRef}>
         <div aria-hidden="true">
           <MapScreen />
         </div>
         <h2>{t.dropTitle}</h2>
         <p>{t.dropText}</p>
       </div>
-      <div>
+      <div ref={feedRef}>
         <div aria-hidden="true">
           <ActivityScreen />
         </div>
         <h2>{t.pickTitle}</h2>
         <p>{t.pickText}</p>
       </div>
+      <Link href={CREATE_PATH} className="home-cta">
+        {start}
+      </Link>
     </section>
   );
 }

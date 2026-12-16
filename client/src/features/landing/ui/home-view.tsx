@@ -10,6 +10,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import Link from 'next/link';
 import { CreditLine } from '@/features/blog/ui/photo-figure';
 import { useHomeMapProvider } from '@/features/landing/hooks/use-home-map-provider';
+import { pinnedProgress, useScrollProgress } from '@/features/landing/hooks/use-scroll-progress';
 import { CREATE_PATH } from '@/features/landing/model/plan-seed';
 import { RecentPlans } from '@/features/meeting/ui/recent-plans';
 import { findPoster, POSTERS, type PosterId } from '@/features/poster/model/posters';
@@ -21,7 +22,7 @@ import {
   LocaleProvider,
   useMessages,
 } from '@/shared/lib/i18n';
-import { HomePhones, PEOPLE_COLORS } from './home-phones';
+import { HomePhones, PEOPLE_COLORS, storyMessages } from './home-phones';
 import { NycEntry } from './nyc-entry';
 import { OpenInvitation } from './open-invitation';
 import { SiteFooter } from './site-footer';
@@ -35,16 +36,6 @@ const messages = defineMessages({
     start: 'Plan a meetup',
     guides: 'Explore NYC guides',
     plan: (name: string) => `Plan: ${name}`,
-    band: "One link. Everyone's in.",
-    steps: [
-      ['Make the invite', 'Name it, pick a poster. Time is optional.'],
-      [
-        "Friends add where they're coming from",
-        'They open the link in any browser. No app, no sign-up.',
-      ],
-      ['Pick the place together', 'Vote on spots near everyone and lock it in.'],
-    ],
-    takes: 'Takes 30 seconds',
     mapData: 'Map data',
   },
   zh: {
@@ -54,13 +45,6 @@ const messages = defineMessages({
     start: '计划一次见面',
     guides: '看看纽约指南',
     plan: (name: string) => `计划：${name}`,
-    band: '一个链接，大家都在。',
-    steps: [
-      ['做一张邀请', '起个名字，选张海报。时间可以之后再定。'],
-      ['朋友填上从哪里出发', '用任何浏览器打开链接就行，不用下载，不用注册。'],
-      ['一起选地方', '给离大家都近的地方投票，然后定下来。'],
-    ],
-    takes: '只要 30 秒',
     mapData: '地图数据',
   },
 });
@@ -161,27 +145,63 @@ function Cursor({ name, color, className }: { name: string; color: string; class
   );
 }
 
-/** The map behind the headline on a wide screen: friends, places and two live cursors. */
+/** Where the friends end up, in % of the hero. It sits on Union Square on the map. */
+const SPOT = { x: 50, y: 62 };
+
+function Pin({ x, y, className = '' }: { x: number; y: number; className?: string }) {
+  return (
+    <svg
+      className={`home-pin ${className}`}
+      viewBox="0 0 18 24"
+      style={{ left: `${x}%`, top: `${y}%` }}
+    >
+      <path d="M9 24C3 16 0 13 0 9a9 9 0 0 1 18 0c0 4-3 7-9 15Z" fill="#d63d47" />
+      <circle cx="9" cy="9" r="3.2" fill="#fff" />
+    </svg>
+  );
+}
+
+/**
+ * The map behind the headline on a wide screen. As the page scrolls, each friend's route
+ * draws itself to one spot, and then the friends walk there.
+ */
 function HeroMap() {
   return (
     <div className="home-canvas" aria-hidden="true">
+      <div className="home-map" />
+      <svg className="home-routes" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+        {PEOPLE.map(([name, , x, y]) => (
+          <g key={name} style={{ transformOrigin: `${SPOT.x}px ${SPOT.y}px` }}>
+            <path
+              d={`M${x} ${y}L${SPOT.x} ${SPOT.y}`}
+              stroke={PEOPLE_COLORS[name]}
+              style={{ transformOrigin: `${x}px ${y}px` }}
+            />
+          </g>
+        ))}
+      </svg>
       {PINS.map(([x, y]) => (
-        <svg
-          key={x}
-          className="home-pin"
-          viewBox="0 0 18 24"
-          style={{ left: `${x}%`, top: `${y}%` }}
-        >
-          <path d="M9 24C3 16 0 13 0 9a9 9 0 0 1 18 0c0 4-3 7-9 15Z" fill="#d63d47" />
-          <circle cx="9" cy="9" r="3.2" fill="#fff" />
-        </svg>
+        <Pin key={x} x={x} y={y} />
       ))}
-      {PEOPLE.map(([name, minutes, x, y]) => (
+      <Pin {...SPOT} className="home-spot" />
+      <div className="home-vote" style={{ left: `${SPOT.x}%`, top: `${SPOT.y}%` }}>
+        Union Sq Greenmarket
+        <small>Everyone&apos;s in</small>
+      </div>
+      {PEOPLE.map(([name, minutes, x, y], index) => (
         <div
           key={name}
           className="home-person"
           data-flip={x > 50 || undefined}
-          style={{ left: `${x}%`, top: `${y}%` }}
+          style={
+            {
+              left: `${x}%`,
+              top: `${y}%`,
+              '--dx': SPOT.x - x,
+              '--dy': SPOT.y - y,
+              '--seat': index - (PEOPLE.length - 1) / 2,
+            } as CSSProperties
+          }
         >
           <i style={{ background: PEOPLE_COLORS[name] }}>{name[0]}</i>
           <span>
@@ -199,6 +219,8 @@ function HeroMap() {
 export function HomeView({ children }: { children: ReactNode }) {
   const locale = localeFor(useHomeMapProvider());
   const t = messages[locale];
+  const story = storyMessages[locale];
+  const storyRef = useScrollProgress<HTMLDivElement>(pinnedProgress);
   return (
     <LocaleProvider locale={locale}>
       <div className="home" lang={LANGUAGE_TAGS[locale]}>
@@ -206,67 +228,69 @@ export function HomeView({ children }: { children: ReactNode }) {
           <SiteNav />
         </header>
         <main>
-          <section className="home-hero">
-            <HeroMap />
-            <div className="home-pitch">
-              <h1>
-                {t.headline} <span>{t.headlineAccent}</span>
-              </h1>
-              <p>{t.sub}</p>
-              <Link href={CREATE_PATH} className="home-cta">
-                {t.start}
-              </Link>
-              <Link href="/blog/new-york" className="home-alt">
-                {t.guides} <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            <div className="home-floats">
-              {FLOATS.map(([id, left, top, width]) => (
-                <PosterCard
-                  key={id}
-                  id={id}
-                  className="home-poster"
-                  style={{ left: `${left}%`, top: `${top}%`, width }}
-                />
-              ))}
-            </div>
-            <div className="home-fan">
-              {FAN.map(([id, offset, width, tilt]) => (
-                <PosterCard
-                  key={id}
-                  id={id}
-                  className="home-poster"
-                  style={{
-                    left: `calc(50% + ${offset}px)`,
-                    width,
-                    zIndex: 10 - Math.abs(tilt),
-                    transform: `translateY(${Math.abs(tilt) * 3.5}px) rotate(${tilt}deg)`,
-                  }}
-                />
-              ))}
-            </div>
-          </section>
-
-          <HomePhones />
-
-          <section className="home-band">
-            <div>
-              <h2>{t.band}</h2>
-              <ol>
-                {t.steps.map(([title, text], index) => (
-                  <li key={title}>
-                    <span aria-hidden="true">{index + 1}</span>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </li>
+          <div ref={storyRef} className="home-story">
+            <section className="home-hero">
+              <HeroMap />
+              <div className="home-pitch">
+                <h1>
+                  {t.headline} <span>{t.headlineAccent}</span>
+                </h1>
+                <p>{t.sub}</p>
+                <Link href={CREATE_PATH} className="home-cta">
+                  {t.start}
+                </Link>
+                <Link href="/blog/new-york" className="home-alt">
+                  {t.guides} <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <div className="home-floats">
+                {FLOATS.map(([id, left, top, width]) => (
+                  <PosterCard
+                    key={id}
+                    id={id}
+                    className="home-poster"
+                    style={
+                      {
+                        left: `${left}%`,
+                        top: `${top}%`,
+                        width,
+                        '--dx': left - 45,
+                        '--dy': top - 45,
+                      } as CSSProperties
+                    }
+                  />
                 ))}
-              </ol>
-              <Link href={CREATE_PATH} className="home-cta">
+              </div>
+              <div className="home-fan">
+                {FAN.map(([id, offset, width, tilt]) => (
+                  <PosterCard
+                    key={id}
+                    id={id}
+                    className="home-poster"
+                    style={{
+                      left: `calc(50% + ${offset}px)`,
+                      width,
+                      zIndex: 10 - Math.abs(tilt),
+                      transform: `translateY(${Math.abs(tilt) * 3.5}px) rotate(${tilt}deg)`,
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="home-scene-text home-scene-drop">
+                <h2>{story.dropTitle}</h2>
+                <p>{story.dropText}</p>
+              </div>
+              <div className="home-scene-text home-scene-pick">
+                <h2>{story.pickTitle}</h2>
+                <p>{story.pickText}</p>
+              </div>
+              <Link href={CREATE_PATH} className="home-cta home-scene-cta">
                 {t.start}
               </Link>
-              <small>{t.takes}</small>
-            </div>
-          </section>
+            </section>
+          </div>
+
+          <HomePhones start={t.start} />
 
           <div className="home-more">
             <RecentPlans className="lg:max-w-md" />
