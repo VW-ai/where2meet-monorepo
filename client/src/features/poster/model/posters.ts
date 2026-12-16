@@ -28,8 +28,8 @@ interface PosterBase {
   size: number;
   color: string;
   textCase?: 'uppercase' | 'lowercase';
-  /** The create page's background while this poster is chosen. */
-  theme: string;
+  /** The create page's background while this poster is chosen. Light, because its text is dark. */
+  wash: string;
 }
 
 export interface PhotoPoster extends PosterBase {
@@ -57,7 +57,7 @@ const POSTER_LIST = [
     color: '#ffd23f',
     background: '#d2342c',
     art: 'bowl',
-    theme: '#7a1a16',
+    wash: '#ffd3c4',
   },
   {
     id: 'book',
@@ -73,7 +73,7 @@ const POSTER_LIST = [
       pageUrl: 'https://commons.wikimedia.org/wiki/File:Union_Square_Distance_(50014229868).jpg',
       cropped: true,
     },
-    theme: '#1d2433',
+    wash: '#cddaf5',
   },
   {
     id: 'date',
@@ -85,7 +85,7 @@ const POSTER_LIST = [
     color: '#ffc1d4',
     background: '#3b1236',
     art: 'moon',
-    theme: '#2a0d27',
+    wash: '#f7cfe2',
   },
   {
     id: 'kbbq',
@@ -102,7 +102,7 @@ const POSTER_LIST = [
       pageUrl: 'https://commons.wikimedia.org/wiki/File:Koreatown,_Manhattan_(51877264332).jpg',
       cropped: true,
     },
-    theme: '#2b1a22',
+    wash: '#f8d6c6',
   },
   {
     id: 'lunch',
@@ -114,7 +114,7 @@ const POSTER_LIST = [
     color: '#0f3d2e',
     background: '#bfe8d2',
     art: 'grid',
-    theme: '#123d30',
+    wash: '#c9efdb',
   },
   {
     id: 'run',
@@ -126,7 +126,7 @@ const POSTER_LIST = [
     color: '#16301b',
     background: '#d4f25c',
     art: 'route',
-    theme: '#26401a',
+    wash: '#e3f79a',
   },
   {
     id: 'hoops',
@@ -142,7 +142,7 @@ const POSTER_LIST = [
       pageUrl: 'https://commons.wikimedia.org/wiki/File:Rucker_Park.jpg',
       cropped: true,
     },
-    theme: '#1e2a1f',
+    wash: '#d3e8c6',
   },
   {
     id: 'bday',
@@ -153,7 +153,7 @@ const POSTER_LIST = [
     color: '#fff4e0',
     background: '#f0631f',
     art: 'confetti',
-    theme: '#7a2c0b',
+    wash: '#ffd7a8',
   },
   {
     id: 'games',
@@ -165,7 +165,7 @@ const POSTER_LIST = [
     color: '#fff',
     background: '#2c5fd6',
     art: 'dice',
-    theme: '#14306f',
+    wash: '#cbdaff',
   },
   {
     id: 'coffee',
@@ -182,7 +182,7 @@ const POSTER_LIST = [
       pageUrl: 'https://commons.wikimedia.org/wiki/File:Herald_Square_wts.jpg',
       cropped: true,
     },
-    theme: '#2a2520',
+    wash: '#eedfc9',
   },
 ] as const satisfies readonly Poster[];
 

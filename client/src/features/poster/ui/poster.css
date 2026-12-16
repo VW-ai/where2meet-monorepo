@@ -28,6 +28,9 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+  /* The clamp clips at the box, so leave room for a g or p on the last line. */
+  margin-bottom: -0.18em;
+  padding-bottom: 0.18em;
   line-height: 1;
   overflow-wrap: anywhere;
   text-wrap: balance;

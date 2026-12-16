@@ -5,7 +5,7 @@ import '@fontsource/inter/latin-500.css';
 import './site-nav.css';
 import './create.css';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { Crown, MapPin } from 'lucide-react';
+import { CalendarDays, MapPinned, UserRound } from 'lucide-react';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { CreditLine } from '@/features/blog/ui/photo-figure';
 import { useCreateMeetup } from '@/features/landing/hooks/use-create-meetup';
@@ -16,11 +16,13 @@ import {
   DEFAULT_POSTER,
   findPoster,
   FONTS,
+  parseTitleFont,
   POSTERS,
   TITLE_FONTS,
+  type FontId,
   type TitleFont,
 } from '@/features/poster/model/posters';
-import { Poster } from '@/features/poster/ui/poster';
+import { Poster, titleScale } from '@/features/poster/ui/poster';
 import { defineMessages, LANGUAGE_TAGS, localeFor, LocaleProvider } from '@/shared/lib/i18n';
 import { browserTimeZone } from '@/shared/lib/meeting-times';
 import { AppointmentPicker } from '@/shared/ui/appointment-picker';
@@ -29,22 +31,39 @@ import { SiteNav } from './site-nav';
 
 const TITLE_MAX = 100;
 
+/** Size of the name field's text per font, so a wide font fits as many letters as a narrow one. */
+const FIELD_WIDTH: Record<FontId, number> = {
+  classic: 0.92,
+  serif: 1.2,
+  bold: 1.1,
+  fun: 0.95,
+  fancy: 0.9,
+  soft: 0.95,
+  block: 0.66,
+};
+
 const messages = defineMessages({
   en: {
     heading: 'Plan a meetup',
-    untitled: 'Untitled meetup',
     title: 'Meetup name',
     fonts: 'Title font',
-    fontNames: { classic: 'Classic', serif: 'Serif', bold: 'Bold', fun: 'Fun', fancy: 'Fancy' },
-    date: 'Set a date…',
-    noDate: "Can't decide when? Leave it empty and set it later.",
+    fontNames: {
+      classic: 'Classic',
+      serif: 'Serif',
+      bold: 'Bold',
+      fun: 'Fun',
+      fancy: 'Fancy',
+      soft: 'Soft',
+      block: 'Block',
+    },
+    date: 'Set a date, or decide later',
     clearDate: 'Decide later',
-    where: 'Where: decide together',
-    whereHint: "Everyone adds where they're coming from, then you pick a place on the map.",
+    where: 'Pick the place together',
+    whereHint: 'Once everyone adds a starting point',
     host: 'Your name',
-    hostPlaceholder: 'Hosted by (optional)',
+    hostPlaceholder: 'Your name (optional)',
     from: 'Where are you coming from?',
-    fromPlaceholder: 'Where are you coming from? (optional)',
+    fromPlaceholder: 'Coming from (optional)',
     pickAddress: 'Pick an address from the suggestions, or clear it to add it later.',
     posters: 'Poster',
     start: 'Start and share the link',
@@ -53,19 +72,25 @@ const messages = defineMessages({
   },
   zh: {
     heading: '计划一次见面',
-    untitled: '未命名的见面',
     title: '见面名称',
     fonts: '标题字体',
-    fontNames: { classic: '经典', serif: '衬线', bold: '粗体', fun: '有趣', fancy: '花体' },
-    date: '选个日期…',
-    noDate: '还没定时间？先空着，之后再定。',
+    fontNames: {
+      classic: '经典',
+      serif: '衬线',
+      bold: '粗体',
+      fun: '有趣',
+      fancy: '花体',
+      soft: '柔和',
+      block: '方块',
+    },
+    date: '选个日期，或者之后再定',
     clearDate: '之后再定',
-    where: '地点：一起决定',
-    whereHint: '每个人填上从哪里出发，再一起在地图上选地方。',
+    where: '一起选地方',
+    whereHint: '等大家填好从哪里出发',
     host: '你的名字',
-    hostPlaceholder: '发起人（选填）',
+    hostPlaceholder: '你的名字（选填）',
     from: '你从哪里出发？',
-    fromPlaceholder: '你从哪里出发？（选填）',
+    fromPlaceholder: '从哪里出发（选填）',
     pickAddress: '请从建议里选一个地址，或者先清空，之后再添加。',
     posters: '海报',
     start: '开始并分享链接',
@@ -113,7 +138,10 @@ export function CreateView() {
     }
   }, [user]);
 
-  const shownTitle = title.trim() || t.untitled;
+  // Left empty, the plan takes the poster's name, which the field and the poster already show.
+  const shownTitle = title.trim() || poster.name;
+  const titleFont = font ?? poster.font;
+  const fonts = [poster.font, ...TITLE_FONTS.filter((id) => id !== poster.font)];
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -142,73 +170,70 @@ export function CreateView() {
         className="create"
         lang={LANGUAGE_TAGS[locale]}
         data-portal-leaving={leaving || undefined}
-        style={{ '--theme': poster.theme } as CSSProperties}
+        style={{ '--wash': poster.wash } as CSSProperties}
       >
-        <div className="create-glow" aria-hidden="true">
-          <Poster poster={poster} title="" />
-        </div>
         <SiteNav logoRef={logoRef} />
         <main>
           <h1 className="sr-only">{t.heading}</h1>
-          <form id="create-form" onSubmit={submit} data-leave="40">
-            <div className="create-box create-title">
-              <input
-                value={title}
-                aria-label={t.title}
-                placeholder={t.untitled}
-                maxLength={TITLE_MAX}
-                enterKeyHint="done"
-                autoComplete="off"
-                style={{
-                  fontFamily: FONTS[font ?? 'classic'].family,
-                  fontWeight: FONTS[font ?? 'classic'].weight,
-                }}
-                onChange={(event) => setTitle(event.target.value)}
-                onKeyDown={(event) => {
-                  // Enter finishes the name; it shouldn't send the invite. An IME uses it to commit.
-                  if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
-                  event.preventDefault();
-                  event.currentTarget.blur();
-                }}
-              />
-              <div className="create-fonts" role="group" aria-label={t.fonts}>
-                {TITLE_FONTS.map((id) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={font === id}
-                    style={{ fontFamily: FONTS[id].family, fontWeight: FONTS[id].weight }}
-                    onClick={() => setFont(font === id ? null : id)}
-                  >
-                    {t.fontNames[id]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="create-box create-date">
-              <AppointmentPicker date={when} onDateTimeChange={setWhen} placeholder={t.date} />
-            </div>
-            <p className="create-hint">
-              {when ? (
-                <button type="button" onClick={() => setWhen(undefined)}>
-                  {t.clearDate}
+          <form onSubmit={submit} data-leave="40">
+            <input
+              className="create-title"
+              value={title}
+              aria-label={t.title}
+              placeholder={poster.name}
+              maxLength={TITLE_MAX}
+              enterKeyHint="done"
+              autoComplete="off"
+              style={
+                {
+                  fontFamily: FONTS[titleFont].family,
+                  fontWeight: FONTS[titleFont].weight,
+                  '--fit': FIELD_WIDTH[titleFont] * titleScale(shownTitle),
+                } as CSSProperties
+              }
+              onChange={(event) => setTitle(event.target.value)}
+              onKeyDown={(event) => {
+                // Enter finishes the name; it shouldn't send the invite. An IME uses it to commit.
+                if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+                event.preventDefault();
+                event.currentTarget.blur();
+              }}
+            />
+            <div className="create-fonts" role="group" aria-label={t.fonts}>
+              {fonts.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-label={t.fontNames[id]}
+                  title={t.fontNames[id]}
+                  aria-pressed={id === titleFont}
+                  style={{ fontFamily: FONTS[id].family, fontWeight: FONTS[id].weight }}
+                  onClick={() => setFont(parseTitleFont(id === poster.font ? null : id))}
+                >
+                  Aa
                 </button>
-              ) : (
-                t.noDate
-              )}
-            </p>
+              ))}
+            </div>
 
-            <div className="create-box create-rows">
-              <div className="create-where">
-                <MapPin size={18} aria-hidden="true" />
+            <div className="create-rows">
+              <div className="create-row create-date">
+                <CalendarDays aria-hidden="true" />
+                <AppointmentPicker date={when} onDateTimeChange={setWhen} placeholder={t.date} />
+                {when && (
+                  <button type="button" className="create-clear" onClick={() => setWhen(undefined)}>
+                    {t.clearDate}
+                  </button>
+                )}
+              </div>
+              <div className="create-row">
+                <MapPinned aria-hidden="true" />
                 <p>
-                  <b>{t.where}</b>
-                  {t.whereHint}
+                  {t.where}
+                  <small>{t.whereHint}</small>
                 </p>
               </div>
-              <label className="create-host">
-                <Crown size={18} aria-hidden="true" />
+              <label className="create-row create-host">
+                <UserRound aria-hidden="true" />
                 <input
                   value={name}
                   aria-label={t.host}
@@ -241,6 +266,9 @@ export function CreateView() {
                 {fromError ?? t.failed}
               </p>
             )}
+            <button type="submit" className="create-start" disabled={busy}>
+              {busy ? t.starting : t.start}
+            </button>
           </form>
 
           <aside data-leave="0">
@@ -267,15 +295,6 @@ export function CreateView() {
             )}
           </aside>
         </main>
-        <button
-          type="submit"
-          form="create-form"
-          className="create-start"
-          disabled={busy}
-          data-leave="0"
-        >
-          {busy ? t.starting : t.start}
-        </button>
       </div>
     </LocaleProvider>
   );
