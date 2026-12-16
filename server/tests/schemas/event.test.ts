@@ -42,6 +42,17 @@ describe("Event Schemas", () => {
     });
   });
 
+  describe("CreateEventSchema poster and titleFont", () => {
+    it("rejects anything but a short lowercase name", () => {
+      for (const name of ["", "Ramen", "../ramen", "https://evil.test/x.png", "x".repeat(33)]) {
+        expect(CreateEventSchema.safeParse({ title: "Dinner", poster: name }).success).toBe(false);
+        expect(CreateEventSchema.safeParse({ title: "Dinner", titleFont: name }).success).toBe(
+          false
+        );
+      }
+    });
+  });
+
   describe("CreateEventSchema", () => {
     it("accepts valid input with all fields", () => {
       const input = {
