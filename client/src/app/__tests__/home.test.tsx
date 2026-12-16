@@ -6,6 +6,7 @@ import {
   markdownFile,
   type FixtureFile,
 } from '@/features/blog/__fixtures__/content-files';
+import { POSTERS } from '@/features/poster/model/posters';
 
 const disk = vi.hoisted(() => ({ files: [] as FixtureFile[] }));
 vi.mock('node:fs/promises', async (importOriginal) => {
@@ -88,15 +89,20 @@ async function cityTiles() {
 }
 
 describe('the homepage', () => {
-  it('keeps the create form first, then shows only the city guides', async () => {
+  it('leads with the way to plan a meetup, then how it works, then the city guides', async () => {
     const main = await renderMain();
-    const outline = [
-      ...main.matchAll(/<(h[123])>(.*?)<\/\1>|<button[^>]*>(Create Meeting)<\/button>/g),
-    ];
+    const outline = [...main.matchAll(/<(h[123])>(.*?)<\/\1>|<a href="\/create">(.*?)<\/a>/g)];
 
-    expect(outline.map(([, tag, heading, button]) => button ?? `${tag} ${text(heading)}`)).toEqual([
-      'h1 Plan where to meet, together',
-      'Create Meeting',
+    expect(outline.map(([, tag, heading, link]) => link ?? `${tag} ${text(heading)}`)).toEqual([
+      'h1 Plan it together. Find the spot.',
+      'Plan a meetup',
+      "h2 Drop where you're coming from",
+      'h2 Pick the place together',
+      "h2 One link. Everyone's in.",
+      'h3 Make the invite',
+      "h3 Friends add where they're coming from",
+      'h3 Pick the place together',
+      'Plan a meetup',
       'h2 Guides by city',
       'h3 New York',
     ]);
@@ -105,13 +111,10 @@ describe('the homepage', () => {
     );
   });
 
-  it('server-renders the phone home with its heading, date card and start button', async () => {
-    const html = renderToStaticMarkup(await LandingPage()).replaceAll('&#x27;', "'");
-    const phone = html.match(/<section class="pp-create-home"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+  it('starts a plan from each poster around the headline', async () => {
+    const posters = [...(await renderMain()).matchAll(/href="\/create\?poster=([^"]+)"/g)];
 
-    expect(phone).toContain('<h1>Plan where to meet, together.</h1>');
-    expect(text(phone)).toContain('When are you meeting?');
-    expect(text(phone)).toContain('Name your event to start');
+    expect(new Set(posters.map(([, id]) => id))).toEqual(new Set(POSTERS.map(({ id }) => id)));
   });
 
   it("links each city that has guides, with its photo and its guides' occasions", async () => {

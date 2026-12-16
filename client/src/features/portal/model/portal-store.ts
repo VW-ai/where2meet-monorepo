@@ -5,7 +5,7 @@ export type PortalStatus = 'idle' | 'running' | 'failed';
 
 interface PortalState {
   status: PortalStatus;
-  /** performance.now() when the user pressed Create Meeting. */
+  /** performance.now() when the user started the plan. */
   startedAt: number;
   /** Where the header logo was, so the cat can lift off it. */
   from: Rect | null;

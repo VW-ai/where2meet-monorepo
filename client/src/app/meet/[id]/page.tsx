@@ -59,7 +59,7 @@ export default function MeetPage() {
   } = useAuthStore();
   const { setParticipants } = useParticipantStore();
   const { hasSeenOrganizerTutorial, startTutorial } = useTutorialStore();
-  // Arriving from Create Meeting, the tutorial waits for the transition to finish.
+  // Arriving from the create page, the tutorial waits for the transition to finish.
   const arriving = usePortalStore((state) => state.status !== 'idle');
 
   // Get authentication token (prefer organizer token, fallback to participant token)

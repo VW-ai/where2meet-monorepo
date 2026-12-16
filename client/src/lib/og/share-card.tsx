@@ -96,7 +96,7 @@ const glows = [
   { color: '#6BCB77', x: 560, y: 760 },
 ];
 
-/** The landing backdrop: faint city blocks under three participant-colored glows. */
+/** The card backdrop: faint city blocks under three participant-colored glows. */
 const backdrop = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 <defs>
 <pattern id="tiles" width="288" height="288" x="-60" y="-40" patternUnits="userSpaceOnUse">
@@ -321,7 +321,7 @@ export async function renderArticleCover({
 }
 
 /**
- * Draws a 1200x630 share card: the landing backdrop, the cat logo above `text`
+ * Draws a 1200x630 share card: the backdrop, the cat logo above `text`
  * on the left, and `card` on the right.
  */
 export async function renderShareCard({ text, card }: { text: ReactElement; card: ReactElement }) {

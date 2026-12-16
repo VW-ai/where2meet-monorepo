@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Plus } from 'lucide-react';
+import { CREATE_PATH } from '@/features/landing/model/plan-seed';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import type { UserEventResponse } from '@/features/auth/types';
 import { AccountShell, accountStyles as s } from '@/features/auth/ui/account-shell';
@@ -71,7 +72,7 @@ export default function DashboardPage() {
             {firstName ? `Hi ${firstName}. ` : ''}Everything you&apos;ve planned or joined.
           </p>
         </div>
-        <Link href="/" className={s.primaryButton}>
+        <Link href={CREATE_PATH} className={s.primaryButton}>
           <Plus size={18} strokeWidth={2.5} />
           New meeting
         </Link>
@@ -109,7 +110,7 @@ export default function DashboardPage() {
           <p className="mt-1 max-w-xs text-sm text-[#666b73]">
             Plan one and share the link. Meetings you create or join show up here.
           </p>
-          <Link href="/" className={`mt-5 ${s.primaryButton}`}>
+          <Link href={CREATE_PATH} className={`mt-5 ${s.primaryButton}`}>
             Plan a meeting
           </Link>
         </div>

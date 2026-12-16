@@ -95,6 +95,13 @@ const nextConfig = {
         destination: `${CANONICAL_ORIGIN}/:path*`,
         permanent: true,
       })),
+      // Plans start on /create now; links that carry a draft to the old home page form still exist.
+      ...['title', 'place', 'time'].map((key) => ({
+        source: '/',
+        has: [{ type: 'query', key }],
+        destination: '/create',
+        permanent: false,
+      })),
       // Pages retired by the visual-story landing. The blog replaced the scenario pages.
       { source: '/how-it-works', destination: '/', permanent: true },
       { source: '/scenarios', destination: '/blog', permanent: true },

@@ -57,11 +57,11 @@ describe('/blog', () => {
 
   it('puts the call to plan and the city pages under the intro, then each city’s newest posts with a link to all of them', async () => {
     const html = await render();
-    const outline = [...html.matchAll(/<section><h2>(.*?)<\/h2>|<a href="(\/|\/blog[^"]*)"/g)].map(
-      ([, heading, href]) => (heading ? `## ${heading}` : href)
-    );
+    const outline = [
+      ...html.matchAll(/<section><h2>(.*?)<\/h2>|<a href="(\/create|\/blog[^"]*)"/g),
+    ].map(([, heading, href]) => (heading ? `## ${heading}` : href));
     expect(outline).toEqual([
-      '/',
+      '/create',
       '## Guides by city',
       '/blog/new-york',
       '## Newest guides in New York',

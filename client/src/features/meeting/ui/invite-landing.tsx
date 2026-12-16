@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import type { Event } from '@/entities';
 import { useAuthStore } from '@/features/auth/model/auth-store';
@@ -8,10 +9,15 @@ import { userClient } from '@/features/user/api';
 import { phonePlan } from '@/features/meeting/model/phone-plan-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
+import { CreditLine } from '@/features/blog/ui/photo-figure';
+import { findPoster, parseTitleFont } from '@/features/poster/model/posters';
 import { trackEvent } from '@/lib/analytics/events';
 import { defineMessages, useLocale, useMessages, LANGUAGE_TAGS } from '@/shared/lib/i18n';
 import { AvatarStack, ParticipantAvatar } from './sidebar/venue-v2-parts';
 import catLogo from '@/components/cat/logo.svg';
+
+// Most plans have no poster yet, so its fonts load only with one.
+const Poster = dynamic(() => import('@/features/poster/ui/poster').then((m) => m.Poster));
 
 const messages = defineMessages({
   en: {
@@ -154,6 +160,7 @@ export function InviteLanding({ eventId, phone }: { eventId: string; phone: bool
   const people = event.participants.filter((p) => p.name.trim());
   const faces = people.slice(0, MAX_FACES);
   const when = whenText(event, tag);
+  const poster = findPoster(event.poster);
   const canJoin = !event.publishedAt || event.settings?.allowParticipantsAfterPublish !== false;
 
   return (
@@ -162,9 +169,25 @@ export function InviteLanding({ eventId, phone }: { eventId: string; phone: bool
         role="dialog"
         aria-modal="true"
         aria-labelledby="invite-title"
-        className="w-full rounded-t-[28px] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-[#21252b] shadow-[0_-8px_32px_rgba(23,37,45,0.16)] md:max-w-[400px] md:rounded-[28px] md:pb-6 md:shadow-[0_8px_32px_rgba(23,37,45,0.2)]"
+        className="max-h-full w-full overflow-y-auto rounded-t-[28px] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-[#21252b] shadow-[0_-8px_32px_rgba(23,37,45,0.16)] md:max-w-[400px] md:rounded-[28px] md:pb-6 md:shadow-[0_8px_32px_rgba(23,37,45,0.2)]"
       >
-        <Image src={catLogo} alt="" width={44} height={44} className="h-11 w-11" />
+        {poster ? (
+          <>
+            <div
+              aria-hidden="true"
+              className="aspect-square w-40 overflow-hidden [@media(max-height:640px)]:w-24 rounded-[20px] shadow-[0_12px_32px_rgba(23,37,45,0.22)]"
+            >
+              <Poster poster={poster} title={event.title} font={parseTitleFont(event.titleFont)} />
+            </div>
+            {poster.kind === 'photo' && (
+              <p className="mt-2 text-[11px] text-[#666b73]">
+                <CreditLine credit={poster.credit} />
+              </p>
+            )}
+          </>
+        ) : (
+          <Image src={catLogo} alt="" width={44} height={44} className="h-11 w-11" />
+        )}
         <p className="mt-4 text-[15px] text-[#666b73]">
           {organizer ? t.invitedBy(organizer.name) : t.invited}
         </p>
