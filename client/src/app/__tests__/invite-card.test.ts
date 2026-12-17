@@ -137,7 +137,11 @@ describe('GET /meet/[id]/invite.png', { timeout: 30_000 }, () => {
 
   it("draws the poster of a draft, in its title's font and without a venue lookup", async () => {
     const draft = { ...published, publishedAt: null, publishedVenueId: null };
-    for (const look of [{ poster: 'ramen' }, { poster: 'coffee', titleFont: 'fancy' }]) {
+    for (const look of [
+      { poster: 'ramen' },
+      { poster: 'coffee', titleFont: 'fancy' },
+      { poster: 'cat-picnic' },
+    ]) {
       vi.mocked(eventClient.get).mockResolvedValueOnce({ ...draft, ...look });
       expect(await pngSize(await invite())).toEqual([1200, 630]);
     }
