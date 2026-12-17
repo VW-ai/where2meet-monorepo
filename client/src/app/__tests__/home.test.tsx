@@ -6,6 +6,7 @@ import {
   markdownFile,
   type FixtureFile,
 } from '@/features/blog/__fixtures__/content-files';
+import { findPoster } from '@/features/poster/model/posters';
 
 const disk = vi.hoisted(() => ({ files: [] as FixtureFile[] }));
 vi.mock('node:fs/promises', async (importOriginal) => {
@@ -88,15 +89,20 @@ async function cityTiles() {
 }
 
 describe('the homepage', () => {
-  it('keeps the create form first, then shows only the city guides', async () => {
+  it('leads with the way to plan a meetup, then how it works, then the city guides', async () => {
     const main = await renderMain();
-    const outline = [
-      ...main.matchAll(/<(h[123])>(.*?)<\/\1>|<button[^>]*>(Create Meeting)<\/button>/g),
-    ];
+    const outline = [...main.matchAll(/<(h[123])>(.*?)<\/\1>|<a href="\/create">(.*?)<\/a>/g)];
 
-    expect(outline.map(([, tag, heading, button]) => button ?? `${tag} ${text(heading)}`)).toEqual([
-      'h1 Plan where to meet, together',
-      'Create Meeting',
+    expect(outline.map(([, tag, heading, link]) => link ?? `${tag} ${text(heading)}`)).toEqual([
+      'h1 Plan it together. Find the spot.',
+      'Plan a meetup',
+      // The scroll story on a wide screen, then the same two steps on a phone.
+      "h2 Drop where you're coming from",
+      'h2 Pick the place together',
+      'Plan a meetup',
+      "h2 Drop where you're coming from",
+      'h2 Pick the place together',
+      'Plan a meetup',
       'h2 Guides by city',
       'h3 New York',
     ]);
@@ -105,13 +111,15 @@ describe('the homepage', () => {
     );
   });
 
-  it('server-renders the phone home with its heading, date card and start button', async () => {
-    const html = renderToStaticMarkup(await LandingPage()).replaceAll('&#x27;', "'");
-    const phone = html.match(/<section class="pp-create-home"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+  it('starts a plan from every poster and ticket around the headline', async () => {
+    const links = [...(await renderMain()).matchAll(/href="\/create\?(poster|title)=([^"]+)"/g)];
+    const values = (kind: string) => links.filter((m) => m[1] === kind).map((m) => m[2]);
 
-    expect(phone).toContain('<h1>Plan where to meet, together.</h1>');
-    expect(text(phone)).toContain('When are you meeting?');
-    expect(text(phone)).toContain('Name your event to start');
+    expect(values('poster').length).toBeGreaterThan(0);
+    expect(values('poster').filter((id) => !findPoster(id))).toEqual([]);
+    expect(new Set(values('title').map(decodeURIComponent))).toEqual(
+      new Set(['Birthday dinner', 'After work', 'Pickup game'])
+    );
   });
 
   it("links each city that has guides, with its photo and its guides' occasions", async () => {

@@ -113,7 +113,11 @@ export function AppointmentPicker({
             )}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0" align="start" aria-label={t.dialog}>
+        <PopoverContent
+          className="w-auto overflow-hidden rounded-2xl p-0"
+          align="start"
+          aria-label={t.dialog}
+        >
           <div className="rounded-lg border border-gray-200 overflow-hidden bg-white">
             <div className="flex max-sm:flex-col">
               <Calendar

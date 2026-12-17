@@ -27,6 +27,9 @@ const ZONE_WITHOUT_TIME = {
   path: ["meetingTimeZone"],
 };
 
+/** A name from the client's poster or font list. The client ignores one it doesn't know. */
+const LookNameSchema = z.string().regex(/^[a-z0-9-]{1,32}$/, "Must be a short lowercase name");
+
 /**
  * Schema for creating a new event.
  */
@@ -39,6 +42,8 @@ export const CreateEventSchema = z
     meetingTimeZone: MeetingTimeZoneSchema.optional(),
     // Not updatable later: venue IDs and votes belong to the provider that found them.
     mapProvider: z.enum(MapProvider).optional(),
+    poster: LookNameSchema.optional(),
+    titleFont: LookNameSchema.optional(),
   })
   .refine(zoneHasTime, ZONE_WITHOUT_TIME);
 

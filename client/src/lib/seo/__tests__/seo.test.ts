@@ -147,7 +147,7 @@ describe('sitemap', () => {
   it('lists every public page once, and /blog undated before anything is published', async () => {
     const entries = await sitemap();
     expect(entries.map(({ url, lastModified, images }) => [url, lastModified, images])).toEqual([
-      [CANONICAL_ORIGIN, '2026-11-25', undefined],
+      [CANONICAL_ORIGIN, '2026-12-16', undefined],
       [`${CANONICAL_ORIGIN}/faq`, '2026-10-19', undefined],
       [`${CANONICAL_ORIGIN}/about`, '2026-11-16', undefined],
       [`${CANONICAL_ORIGIN}/contact`, '2026-10-21', undefined],
@@ -216,11 +216,11 @@ describe('sitemap', () => {
       file.path.endsWith(`/${slug}.md`)
         ? { ...file, text: file.text.replace(/(published_at|updated_at): \S+/g, `$1: ${date}`) }
         : file;
-    disk.files = FIXTURE_FILES.map(redated('quiet-places-for-a-small-team-meeting', '2026-12-01'))
-      .map(redated('group-dinner-spots-near-herald-square', '2026-12-10'))
-      .map(redated('a-team-welcome-lunch-in-bryant-park', '2026-12-10'));
+    disk.files = FIXTURE_FILES.map(redated('quiet-places-for-a-small-team-meeting', '2027-01-01'))
+      .map(redated('group-dinner-spots-near-herald-square', '2027-01-10'))
+      .map(redated('a-team-welcome-lunch-in-bryant-park', '2027-01-10'));
     const home = (await sitemap()).find(({ url }) => url === CANONICAL_ORIGIN);
-    expect(home?.lastModified).toBe('2026-12-01');
+    expect(home?.lastModified).toBe('2027-01-01');
   });
 
   it('lists the place pages and leaves out /blog/content.json, which is data', async () => {

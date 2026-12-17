@@ -1,0 +1,51 @@
+.poster {
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+}
+.poster img,
+.poster svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Keeps a white title readable over any photo. */
+.poster[data-kind='photo']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.68), transparent 66%);
+}
+.poster-title {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 8cqw;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  /* The clamp clips at the box, so leave room for a g or p on the last line. */
+  margin-bottom: -0.18em;
+  padding-bottom: 0.18em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.poster[data-kind='drawn'] .poster-title {
+  top: 8cqw;
+}
+.poster[data-kind='photo'] .poster-title {
+  bottom: 20cqw;
+}
+.poster[data-kind='photo']:not(:has(.poster-foot)) .poster-title {
+  bottom: 8cqw;
+}
+.poster-foot {
+  position: absolute;
+  z-index: 1;
+  inset: auto 6cqw 6cqw;
+}

@@ -1,0 +1,718 @@
+.home {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: #fff;
+  color: #131517;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+}
+.home > header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+}
+.home-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.home-pitch {
+  position: relative;
+  z-index: 3;
+  max-width: 600px;
+  padding: 0 24px;
+  text-align: center;
+}
+.home-pitch h1 {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.home-pitch h1 span {
+  display: block;
+  color: #d63d47;
+}
+.home-pitch p {
+  max-width: 30rem;
+  margin: 20px auto 0;
+  color: #5f646c;
+  font-size: 19px;
+  line-height: 28px;
+  text-wrap: balance;
+}
+.home-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  margin-top: 28px;
+  border-radius: 99px;
+  background: #131517;
+  padding: 0 24px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+.home-cta:hover {
+  background: #33363b;
+}
+.home-alt {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  color: #666b73;
+  font-size: 15px;
+  line-height: 28px;
+}
+.home-alt:hover {
+  color: #131517;
+}
+.home a:focus-visible {
+  outline: 2px solid #b73540;
+  outline-offset: 3px;
+}
+
+.home-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  container-type: size;
+}
+.home-map {
+  position: absolute;
+  inset: 0;
+  background: #efede7 url('/home/map-usq.svg') calc(50% - 80px) 50% no-repeat;
+  background-size: max(1640px, 115vw) auto;
+  transform: scale(calc(1 + 0.2 * var(--walk)));
+  transform-origin: 50% 62%;
+}
+/* Clears the map behind the headline, then behind the captions above the meeting spot. */
+.home-canvas::before,
+.home-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.home-canvas::after {
+  background: linear-gradient(rgb(255 255 255 / 0.95) 24%, rgb(255 255 255 / 0) 48%);
+  opacity: var(--leave);
+}
+.home-canvas::before {
+  opacity: calc(1 - var(--leave));
+  background: radial-gradient(
+    34% 40% at 50% 51%,
+    rgb(255 255 255 / 0.92) 60%,
+    rgb(255 255 255 / 0) 100%
+  );
+}
+.home-pin {
+  position: absolute;
+  width: 18px;
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.2));
+}
+.home-person {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-14px, -50%);
+}
+.home-person[data-flip] {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 14px), -50%);
+}
+.home-person i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+  color: #fff;
+  font:
+    700 11px/1 Inter,
+    sans-serif;
+}
+.home-person span {
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+  padding: 3px 9px;
+  color: #3a3d42;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.home-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.home-cursor svg {
+  position: absolute;
+}
+.home-cursor b {
+  position: absolute;
+  left: 14px;
+  top: 18px;
+  border-radius: 6px 99px 99px;
+  padding: 3px 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+/* The cursor layers are as big as the hero, so their % moves are % of the hero. */
+.home-cursor-you {
+  transform: translate(26%, 57%);
+  animation: home-you 19s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+.home-cursor-priya {
+  transform: translate(74%, 62%);
+  animation: home-priya 23s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+@keyframes home-you {
+  0%,
+  8%,
+  100% {
+    transform: translate(26%, 57%);
+  }
+  22%,
+  30% {
+    transform: translate(29%, 74%);
+  }
+  44%,
+  55% {
+    transform: translate(26%, 31%);
+  }
+  72%,
+  84% {
+    transform: translate(39%, 80%);
+  }
+}
+@keyframes home-priya {
+  0%,
+  6%,
+  100% {
+    transform: translate(74%, 62%);
+  }
+  20%,
+  33% {
+    transform: translate(79%, 77%);
+  }
+  48%,
+  58% {
+    transform: translate(72%, 30%);
+  }
+  74%,
+  88% {
+    transform: translate(62%, 79%);
+  }
+}
+
+.home-floats {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.home-card {
+  position: absolute;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.04),
+    0 16px 40px rgb(0 0 0 / 0.12);
+  padding: 6px;
+  pointer-events: auto;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-card:hover {
+  translate: 0 -4px;
+}
+.home-card .poster {
+  border-radius: 13px;
+}
+.home-card[data-ticket] {
+  border-radius: 17px;
+  padding: 0;
+}
+.home-ticket {
+  position: relative;
+  overflow: hidden;
+}
+.home-minutes {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqw;
+  border-radius: 99px;
+  background: #fff;
+  padding: 1.8cqw 3.4cqw;
+  color: #21252b;
+  font:
+    600 6cqw/1 Inter,
+    sans-serif;
+  white-space: nowrap;
+}
+.home-minutes i {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 50%;
+}
+.home-minutes i:not(:first-child) {
+  margin-left: 1cqw;
+}
+.home-fan,
+.home-phones {
+  display: none;
+}
+
+.home-more {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 16px 24px;
+}
+.home-credits {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  color: #666b73;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Between a phone and a laptop there is room for the map but not for every poster beside the text. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .home-canvas::before {
+    background: radial-gradient(
+      52% 34% at 50% 51%,
+      rgb(255 255 255 / 0.92) 60%,
+      rgb(255 255 255 / 0) 100%
+    );
+  }
+  .home-floats .home-card:nth-child(3),
+  .home-floats .home-card:nth-child(7),
+  .home-floats .home-card:nth-child(8) {
+    display: none;
+  }
+  .home-cursor,
+  .home-pin:not(.home-spot) {
+    display: none;
+  }
+}
+/*
+ * The scroll story on a wide screen. The hero stays on screen while the page scrolls through
+ * .home-story, and --p goes from 0 to 1. Each step below takes its share of that.
+ */
+.home-story {
+  --p: 0;
+  --leave: clamp(0, var(--p) / 0.22, 1);
+  --draw: clamp(0, (var(--p) - 0.16) / 0.26, 1);
+  /* Friends only step into line once they are almost there, so they stay on their routes. */
+  --line: calc(var(--walk) * var(--walk) * var(--walk) * var(--walk));
+  --walk: clamp(0, (var(--p) - 0.5) / 0.28, 1);
+  --pick: clamp(0, (var(--p) - 0.76) / 0.1, 1);
+}
+.home-routes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: calc(min(1, var(--draw) * 8) * (1 - var(--pick)));
+}
+.home-routes g {
+  transform: scale(calc(1 - var(--walk)));
+}
+.home-routes path {
+  stroke-width: 3;
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transform: scale(var(--draw));
+}
+/* Above the haze, which is on layer 1. */
+.home-canvas .home-pin {
+  z-index: 2;
+  opacity: calc(1 - var(--leave));
+}
+.home-canvas .home-spot {
+  z-index: 2;
+  width: 30px;
+  opacity: var(--draw);
+  transform: translate(-50%, -100%) scale(calc(0.4 + 0.6 * var(--draw)));
+  transform-origin: 50% 100%;
+}
+.home-canvas .home-person {
+  z-index: 2;
+  transform: translate(
+      calc(var(--dx) * var(--walk) * 1cqw + var(--seat) * var(--line) * 34px),
+      calc(var(--dy) * var(--walk) * 1cqh + var(--line) * 30px)
+    )
+    translate(-14px, -50%);
+}
+.home-canvas .home-person[data-flip] {
+  transform: translate(
+      calc(var(--dx) * var(--walk) * 1cqw + var(--seat) * var(--line) * 34px),
+      calc(var(--dy) * var(--walk) * 1cqh + var(--line) * 30px)
+    )
+    translate(calc(-100% + 14px), -50%);
+}
+.home-canvas .home-person span {
+  opacity: calc(1 - 3 * var(--walk));
+}
+/* The plan's ticket comes out of the pin once everyone is there. */
+.home-result {
+  --fit: 1;
+  position: absolute;
+  z-index: 3;
+  margin-top: -34px;
+  opacity: var(--pick);
+  filter: drop-shadow(0 18px 36px rgb(0 0 0 / 0.28));
+  transform: translate(-50%, -100%) scale(calc(var(--fit) * (0.6 + 0.4 * var(--pick))));
+  transform-origin: 50% 100%;
+}
+.home-cursor {
+  z-index: 2;
+  opacity: calc(1 - 2 * var(--leave));
+}
+.home-pitch {
+  opacity: calc(1 - 1.3 * var(--leave));
+  transform: translateY(calc(-80px * var(--leave))) scale(calc(1 - 0.08 * var(--leave)));
+}
+.home-floats .home-card {
+  opacity: calc(1.2 - 1.2 * var(--leave));
+  transform: translate(calc(var(--dx) * var(--leave) * 1vw), calc(var(--dy) * var(--leave) * 1vh));
+}
+/* Out of sight also means out of reach of clicks and the Tab key. */
+.home-story:not([data-scene='0'], :not([data-scene])) :is(.home-pitch, .home-floats) {
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+.home-scene-text {
+  position: absolute;
+  z-index: 3;
+  top: clamp(76px, 13vh, 130px);
+  inset-inline: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+.home-scene-text h2 {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.home-scene-text p {
+  margin-top: 12px;
+  color: #5f646c;
+  font-size: 19px;
+  line-height: 28px;
+}
+.home-scene-drop {
+  --in: clamp(0, (var(--p) - 0.2) / 0.1, 1);
+  --out: clamp(0, (var(--p) - 0.52) / 0.08, 1);
+  opacity: calc(var(--in) - var(--out));
+  transform: translateY(calc(32px * (1 - var(--in)) - 32px * var(--out)));
+}
+.home-scene-pick {
+  --in: clamp(0, (var(--p) - 0.61) / 0.1, 1);
+  opacity: var(--in);
+  transform: translateY(calc(32px * (1 - var(--in))));
+}
+.home-pitch .home-cta,
+.home-phones .home-cta {
+  justify-self: center;
+}
+.home-scene-cta {
+  position: absolute;
+  z-index: 3;
+  top: calc(62% + 62px);
+  opacity: var(--pick);
+}
+.home-story:not([data-scene='2']) .home-scene-cta {
+  visibility: hidden;
+}
+.home-vote {
+  position: absolute;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.12),
+    0 6px 16px rgb(0 0 0 / 0.1);
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+}
+.home-vote small {
+  display: block;
+  color: #666b73;
+  font-size: 12px;
+  font-weight: 500;
+}
+@media (max-height: 1000px) {
+  .home-result {
+    --fit: 0.88;
+  }
+}
+@media (max-height: 860px) {
+  .home-result {
+    --fit: 0.74;
+  }
+}
+@media (max-height: 720px) {
+  .home-result {
+    --fit: 0.56;
+  }
+}
+@media (min-width: 768px) {
+  .home-story {
+    height: 340svh;
+  }
+  .home-story .home-hero {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Below this the posters would cover the friends' names, so they wait for the posters to leave. */
+@media (min-width: 768px) and (max-width: 1359px) {
+  /* Full-size tickets would reach the headline. */
+  .home-floats .home-card[data-ticket] {
+    scale: 0.8;
+    transform-origin: 0 0;
+  }
+  .home-canvas .home-person {
+    opacity: var(--leave);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-hero {
+    place-items: normal;
+    height: auto;
+    min-height: 0;
+    padding-top: calc(max(14px, env(safe-area-inset-top)) + 86px);
+  }
+  .home-canvas,
+  .home-floats,
+  .home-scene-text,
+  .home-scene-cta {
+    display: none;
+  }
+  .home-pitch h1 {
+    font-size: clamp(38px, 11vw, 46px);
+  }
+  /* Extra room inside the box, so the gradient doesn't clip the g and p below the line. */
+  .home-pitch h1 span {
+    width: fit-content;
+    margin: 0 auto;
+    background: linear-gradient(90deg, #d63d47, #f08a24);
+    background-clip: text;
+    padding: 0 4px 0.12em;
+    color: transparent;
+  }
+  .home-pitch p {
+    max-width: 20rem;
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .home-fan {
+    position: relative;
+    display: block;
+    height: 128px;
+    margin-top: 32px;
+    overflow: hidden;
+  }
+  .home-fan .home-card {
+    top: 12px;
+    border-radius: 16px;
+    padding: 5px;
+  }
+  .home-fan .poster {
+    border-radius: 11px;
+  }
+  .home-phones {
+    display: grid;
+    gap: 64px;
+    background: #f6f6f4;
+    padding: 56px 20px 64px;
+    text-align: center;
+  }
+  .home-phones h2 {
+    margin-top: 24px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .home-phones > div > p {
+    max-width: 18rem;
+    margin: 6px auto 0;
+    color: #5f646c;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .home-phone {
+    width: 272px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 9px solid #17181b;
+    border-radius: 42px;
+    background: #fff;
+    box-shadow: 0 24px 50px rgb(0 0 0 / 0.16);
+    text-align: left;
+  }
+  .home-phone-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 16px 12px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .home-phone-bar small {
+    display: block;
+    margin-top: 2px;
+    color: #666b73;
+    font-size: 12px;
+  }
+  .home-faces {
+    display: flex;
+  }
+  .home-faces i,
+  .home-feed i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .home-faces i {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    font-size: 9px;
+  }
+  .home-faces i + i {
+    margin-left: -7px;
+  }
+  /* Drawn at 390px wide, then shrunk into the 254px screen. */
+  .home-scene {
+    position: relative;
+    width: 390px;
+    height: 380px;
+    overflow: hidden;
+    background: #efede7 url('/home/map-usq.svg') -705px -430px no-repeat;
+    zoom: 0.6513;
+  }
+  .home-scene .home-person span {
+    font-size: 13px;
+  }
+  /* Each phone's --p goes from 0 to 1 as it rises to the middle of the screen. */
+  .home-phones > div {
+    --draw: clamp(0, (var(--p, 1) - 0.35) / 0.4, 1);
+    --pop: clamp(0, (var(--p, 1) - 0.75) / 0.12, 1);
+  }
+  .home-scene path[stroke-dasharray] {
+    vector-effect: non-scaling-stroke;
+    transform: scale(var(--draw));
+  }
+  .home-scene .home-vote {
+    opacity: var(--pop);
+    scale: calc(0.7 + 0.3 * var(--pop));
+    text-align: left;
+  }
+  .home-phone-foot {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px 18px;
+    font-size: 13px;
+  }
+  .home-phone-foot span {
+    color: #666b73;
+  }
+  .home-feed {
+    padding: 0 14px 18px;
+  }
+  .home-feed li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    color: #3a3d42;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .home-feed li {
+    --in: clamp(0, (var(--p, 1) - var(--from)) / 0.14, 1);
+    opacity: var(--in);
+    transform: translateY(calc(24px * (1 - var(--in))));
+  }
+  .home-feed li:nth-child(1) {
+    --from: 0.3;
+  }
+  .home-feed li:nth-child(2) {
+    --from: 0.45;
+  }
+  .home-feed li:nth-child(3) {
+    --from: 0.6;
+  }
+  .home-feed li:nth-child(4) {
+    --from: 0.75;
+  }
+  .home-feed li + li {
+    border-top: 1px solid #f0f0f0;
+  }
+  .home-feed i {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .home-feed b {
+    color: #131517;
+  }
+  .home-reactions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .home-reactions span {
+    border-radius: 99px;
+    background: #f1f1ef;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+  .home-more {
+    padding-top: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-cursor {
+    animation: none;
+  }
+  .home-card {
+    transition: none;
+  }
+}

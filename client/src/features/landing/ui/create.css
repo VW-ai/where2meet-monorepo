@@ -1,0 +1,301 @@
+.create {
+  min-height: 100svh;
+  overflow-x: clip;
+  background: radial-gradient(90% 70% at 72% 8%, rgb(255 255 255 / 0.7), transparent) var(--wash);
+  color: #131517;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  transition: background-color 0.4s;
+}
+.create .site-nav-account {
+  background: #fff;
+}
+.create main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-content: center;
+  align-items: center;
+  gap: 72px;
+  max-width: 1080px;
+  min-height: calc(100svh - 66px);
+  margin: 0 auto;
+  padding: 8px 24px 56px;
+}
+.create input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+}
+.create input::placeholder {
+  color: #666b73;
+  opacity: 1;
+}
+.create .create-title {
+  height: 84px;
+  font-size: calc(60px * var(--fit));
+  line-height: 84px;
+  letter-spacing: -0.01em;
+}
+.create .create-title::placeholder {
+  color: rgb(19 21 23 / 0.36);
+}
+.create-fonts {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 28px;
+}
+.create-fonts button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.6);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.create-fonts button:hover {
+  background: #fff;
+}
+.create-fonts button[aria-pressed='true'] {
+  background: #131517;
+  color: #fff;
+}
+.create button:focus-visible {
+  outline: 2px solid #131517;
+  outline-offset: 2px;
+}
+.create-rows {
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 18px 44px rgb(0 0 0 / 0.07);
+}
+.create-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.create-row > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #43474e;
+}
+.create-row small {
+  display: block;
+  color: #666b73;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.create-row + .create-row,
+.create-from {
+  position: relative;
+}
+/* The line starts at the text, not at the icon. */
+.create-row + .create-row::before,
+.create-from::before {
+  content: '';
+  position: absolute;
+  inset: 0 20px auto 54px;
+  height: 1px;
+  background: #ececee;
+}
+.create-host {
+  cursor: text;
+}
+.create-host input {
+  height: 64px;
+}
+.create-rows:has(input:focus-visible) {
+  box-shadow: 0 0 0 2px #131517;
+}
+.create-date button {
+  justify-content: flex-start;
+  height: 64px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  color: #131517;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: normal;
+  box-shadow: none;
+}
+.create-date button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -2px 0 #131517;
+}
+.create-date button > svg {
+  display: none;
+}
+.create-date .create-clear {
+  flex: none;
+  color: #666b73;
+  font-size: 14px;
+  cursor: pointer;
+}
+.create-date .create-clear:hover {
+  color: #131517;
+}
+.create-from input {
+  height: 64px;
+  border-radius: 0 0 24px 24px;
+  box-shadow: none;
+  padding: 0 56px 0 54px;
+  font-size: 16px;
+  font-weight: 500;
+  backdrop-filter: none;
+}
+.create-from input ~ svg {
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  color: #43474e;
+}
+.create-error {
+  margin-top: 12px;
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px 16px;
+  color: #b3261e;
+  font-size: 14px;
+  font-weight: 500;
+}
+.create-start {
+  width: 100%;
+  height: 56px;
+  margin-top: 16px;
+  border-radius: 99px;
+  background: #131517;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.create-start:hover {
+  background: #33363b;
+}
+.create-start:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+/* The same white frame the posters have on the home page. */
+.create-poster {
+  border-radius: 32px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.04),
+    0 28px 64px rgb(0 0 0 / 0.16);
+  padding: 10px;
+}
+.create-poster .poster {
+  border-radius: 23px;
+}
+.create-pick {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.create-pick button {
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+.create-pick button:hover {
+  scale: 1.04;
+}
+.create-pick button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 3px var(--wash),
+    0 0 0 5px #131517;
+}
+.create-credit {
+  margin-top: 12px;
+  color: #5f646c;
+  font-size: 12px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .create main {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+  }
+  .create .create-title {
+    font-size: calc(42px * var(--fit));
+  }
+}
+@media (max-width: 767px) {
+  .create main {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 16px;
+    padding: 4px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+  .create aside {
+    order: -1;
+    min-width: 0;
+  }
+  .create-poster {
+    width: min(232px, 60vw);
+    margin: 0 auto;
+    border-radius: 26px;
+    padding: 8px;
+  }
+  .create-poster .poster {
+    border-radius: 19px;
+  }
+  .create-pick {
+    display: flex;
+    margin: 12px -16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 6px 16px;
+  }
+  .create-pick button {
+    flex: none;
+    width: 56px;
+  }
+  .create-credit {
+    margin-top: 6px;
+    text-align: center;
+  }
+  .create .create-title {
+    height: 60px;
+    font-size: calc(42px * var(--fit));
+    line-height: 60px;
+    text-align: center;
+  }
+  .create-fonts {
+    justify-content: center;
+    margin: 4px 0 20px;
+  }
+  .create-start {
+    position: fixed;
+    z-index: 30;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 16px;
+    width: auto;
+    margin: 0;
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .create,
+  .create-pick button {
+    transition: none;
+  }
+}

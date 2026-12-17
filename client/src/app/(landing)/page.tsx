@@ -1,7 +1,7 @@
 import { loadCatalog } from '@/features/blog/lib/source';
 import { homeCities } from '@/features/landing/lib/home-cities';
 import { CityTiles } from '@/features/landing/ui/city-tiles';
-import { LandingView } from '@/features/landing/ui/landing-view';
+import { HomeView } from '@/features/landing/ui/home-view';
 import { OpeningIntro } from '@/features/portal/ui/opening-intro';
 
 export default async function LandingPage() {
@@ -9,9 +9,9 @@ export default async function LandingPage() {
   return (
     <>
       <OpeningIntro />
-      <LandingView>
+      <HomeView>
         <CityTiles cities={cities} />
-      </LandingView>
+      </HomeView>
     </>
   );
 }
