@@ -13,7 +13,7 @@ import { useHomeMapProvider } from '@/features/landing/hooks/use-home-map-provid
 import { pinnedProgress, useScrollProgress } from '@/features/landing/hooks/use-scroll-progress';
 import { CREATE_PATH } from '@/features/landing/model/plan-seed';
 import { RecentPlans } from '@/features/meeting/ui/recent-plans';
-import { findPoster, POSTERS, type PosterId } from '@/features/poster/model/posters';
+import { findPoster, type PosterId } from '@/features/poster/model/posters';
 import { Poster } from '@/features/poster/ui/poster';
 import {
   defineMessages,
@@ -23,6 +23,7 @@ import {
   useMessages,
 } from '@/shared/lib/i18n';
 import { HomePhones, PEOPLE_COLORS, storyMessages } from './home-phones';
+import { HomeTicket, TICKETS, type TicketId } from './home-ticket';
 import { NycEntry } from './nyc-entry';
 import { OpenInvitation } from './open-invitation';
 import { SiteFooter } from './site-footer';
@@ -49,26 +50,29 @@ const messages = defineMessages({
   },
 });
 
-/** Posters around the headline on a wide screen: left and top in %, width in px. */
-const FLOATS: readonly [PosterId, number, number, number][] = [
-  ['book', 15, 12, 150],
+/**
+ * Around the headline on a wide screen: left and top in %, width in px. Posters are plans
+ * still looking for a place; tickets are plans that have one.
+ */
+const FLOATS: readonly [PosterId | TicketId, number, number, number][] = [
+  ['dinner', 15, 10, 176],
   ['ramen', 32, -3, 170],
   ['date', 4, 40, 118],
-  ['kbbq', 13, 62, 160],
-  ['lunch', 22, 86, 140],
+  ['hoops', 14.5, 56, 176],
+  ['lunch', 28, 86, 140],
   ['run', 67, -1, 150],
-  ['hoops', 83, 8, 140],
-  ['bday', 78, 38, 128],
-  ['games', 86, 64, 150],
+  ['games', 83, 8, 140],
+  ['bday', 75, 38, 128],
+  ['drinks', 82, 59, 176],
   ['coffee', 66, 84, 150],
 ];
 
 /** The fan under the phone headline: offset from the middle and width in px, tilt in degrees. */
-const FAN: readonly [PosterId, number, number, number][] = [
+const FAN: readonly [PosterId | TicketId, number, number, number][] = [
   ['date', -225, 112, -9],
-  ['book', -133, 124, -4],
+  ['dinner', -133, 124, -4],
   ['ramen', -62, 124, 0],
-  ['bday', 9, 124, 4],
+  ['hoops', 9, 124, 4],
   ['games', 111, 112, 9],
 ];
 
@@ -89,30 +93,52 @@ const PINS: readonly [number, number][] = [
   [37.2, 84.5],
 ];
 
-const PHOTO_CREDITS = POSTERS.flatMap((poster) => (poster.kind === 'photo' ? [poster] : []));
-
-function posterHref(id: PosterId) {
-  return `${CREATE_PATH}?poster=${id}`;
+function isTicket(id: PosterId | TicketId): id is TicketId {
+  return Object.hasOwn(TICKETS, id);
 }
 
-function PosterCard({
+const PHOTO_CREDITS = [
+  ...Object.values(TICKETS).map(({ venue, credit }) => ({ name: venue, credit })),
+  ...FLOATS.flatMap(([id]) => {
+    const poster = isTicket(id) ? null : findPoster(id);
+    return poster?.kind === 'photo' ? [poster] : [];
+  }),
+];
+
+/** A plan around the headline. It opens the create page with the same poster or name. */
+function PlanCard({
   id,
-  className,
+  width,
   style,
 }: {
-  id: PosterId;
-  className: string;
+  id: PosterId | TicketId;
+  width: number;
   style: CSSProperties;
 }) {
   const t = useMessages(messages);
+  if (isTicket(id)) {
+    const { title } = TICKETS[id];
+    return (
+      <Link
+        href={`${CREATE_PATH}?title=${encodeURIComponent(title)}`}
+        prefetch={false}
+        aria-label={t.plan(title)}
+        className="home-card"
+        data-ticket=""
+        style={style}
+      >
+        <HomeTicket id={id} width={width} colors={PEOPLE_COLORS} />
+      </Link>
+    );
+  }
   const poster = findPoster(id)!;
   return (
     <Link
-      href={posterHref(id)}
+      href={`${CREATE_PATH}?poster=${id}`}
       prefetch={false}
       aria-label={t.plan(poster.name)}
-      className={className}
-      style={style}
+      className="home-card"
+      style={{ ...style, width }}
     >
       <Poster poster={poster}>
         <span className="home-minutes" aria-hidden="true">
@@ -184,9 +210,8 @@ function HeroMap() {
         <Pin key={x} x={x} y={y} />
       ))}
       <Pin {...SPOT} className="home-spot" />
-      <div className="home-vote" style={{ left: `${SPOT.x}%`, top: `${SPOT.y}%` }}>
-        Union Sq Greenmarket
-        <small>Everyone&apos;s in</small>
+      <div className="home-result" style={{ left: `${SPOT.x}%`, top: `${SPOT.y}%` }}>
+        <HomeTicket id="picnic" width={200} colors={PEOPLE_COLORS} />
       </div>
       {PEOPLE.map(([name, minutes, x, y], index) => (
         <div
@@ -245,15 +270,14 @@ export function HomeView({ children }: { children: ReactNode }) {
               </div>
               <div className="home-floats">
                 {FLOATS.map(([id, left, top, width]) => (
-                  <PosterCard
+                  <PlanCard
                     key={id}
                     id={id}
-                    className="home-poster"
+                    width={width}
                     style={
                       {
                         left: `${left}%`,
                         top: `${top}%`,
-                        width,
                         '--dx': left - 45,
                         '--dy': top - 45,
                       } as CSSProperties
@@ -263,13 +287,12 @@ export function HomeView({ children }: { children: ReactNode }) {
               </div>
               <div className="home-fan">
                 {FAN.map(([id, offset, width, tilt]) => (
-                  <PosterCard
+                  <PlanCard
                     key={id}
                     id={id}
-                    className="home-poster"
+                    width={width}
                     style={{
                       left: `calc(50% + ${offset}px)`,
-                      width,
                       zIndex: 10 - Math.abs(tilt),
                       transform: `translateY(${Math.abs(tilt) * 3.5}px) rotate(${tilt}deg)`,
                     }}
@@ -303,9 +326,9 @@ export function HomeView({ children }: { children: ReactNode }) {
         <p className="home-credits">
           {t.mapData} ©{' '}
           <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.{' '}
-          {PHOTO_CREDITS.map((poster) => (
-            <span key={poster.id}>
-              {poster.name}: <CreditLine credit={poster.credit} />.{' '}
+          {PHOTO_CREDITS.map(({ name, credit }) => (
+            <span key={name}>
+              {name}: <CreditLine credit={credit} />.{' '}
             </span>
           ))}
         </p>

@@ -6,7 +6,7 @@ import {
   markdownFile,
   type FixtureFile,
 } from '@/features/blog/__fixtures__/content-files';
-import { POSTERS } from '@/features/poster/model/posters';
+import { findPoster } from '@/features/poster/model/posters';
 
 const disk = vi.hoisted(() => ({ files: [] as FixtureFile[] }));
 vi.mock('node:fs/promises', async (importOriginal) => {
@@ -111,10 +111,15 @@ describe('the homepage', () => {
     );
   });
 
-  it('starts a plan from each poster around the headline', async () => {
-    const posters = [...(await renderMain()).matchAll(/href="\/create\?poster=([^"]+)"/g)];
+  it('starts a plan from every poster and ticket around the headline', async () => {
+    const links = [...(await renderMain()).matchAll(/href="\/create\?(poster|title)=([^"]+)"/g)];
+    const values = (kind: string) => links.filter((m) => m[1] === kind).map((m) => m[2]);
 
-    expect(new Set(posters.map(([, id]) => id))).toEqual(new Set(POSTERS.map(({ id }) => id)));
+    expect(values('poster').length).toBeGreaterThan(0);
+    expect(values('poster').filter((id) => !findPoster(id))).toEqual([]);
+    expect(new Set(values('title').map(decodeURIComponent))).toEqual(
+      new Set(['Birthday dinner', 'After work', 'Pickup game'])
+    );
   });
 
   it("links each city that has guides, with its photo and its guides' occasions", async () => {

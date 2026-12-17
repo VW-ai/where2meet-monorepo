@@ -200,3 +200,11 @@ export function findPoster(id: string | null | undefined) {
 export function parseTitleFont(value: string | null | undefined): TitleFont | null {
   return TITLE_FONTS.find((font) => font === value) ?? null;
 }
+
+/** Long titles step down so they stay on the poster. */
+export function titleScale(title: string): number {
+  if (title.length > 60) return 0.45;
+  if (title.length > 36) return 0.58;
+  if (title.length > 20) return 0.75;
+  return 1;
+}

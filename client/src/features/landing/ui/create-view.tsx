@@ -17,12 +17,13 @@ import {
   findPoster,
   FONTS,
   parseTitleFont,
+  titleScale,
   POSTERS,
   TITLE_FONTS,
   type FontId,
   type TitleFont,
 } from '@/features/poster/model/posters';
-import { Poster, titleScale } from '@/features/poster/ui/poster';
+import { Poster } from '@/features/poster/ui/poster';
 import { defineMessages, LANGUAGE_TAGS, localeFor, LocaleProvider } from '@/shared/lib/i18n';
 import { browserTimeZone } from '@/shared/lib/meeting-times';
 import { AppointmentPicker } from '@/shared/ui/appointment-picker';
