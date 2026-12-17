@@ -17,7 +17,10 @@ export const FONTS: Record<FontId, { family: string; weight: number }> = {
 export const TITLE_FONTS = ['classic', 'serif', 'bold', 'fun', 'fancy'] as const;
 export type TitleFont = (typeof TITLE_FONTS)[number];
 
-export type PosterArt = 'bowl' | 'moon' | 'grid' | 'route' | 'confetti' | 'dice';
+/** What the cat carries on its head. */
+export type CatProp = 'party' | 'ramen' | 'drinks' | 'hoops' | 'book' | 'coffee' | 'picnic';
+
+export type PosterArt = 'bowl' | 'moon' | 'grid' | 'route' | 'confetti' | 'dice' | `cat-${CatProp}`;
 
 interface PosterBase {
   id: string;
@@ -28,7 +31,7 @@ interface PosterBase {
   size: number;
   color: string;
   textCase?: 'uppercase' | 'lowercase';
-  /** The create page's background while this poster is chosen. Light, because its text is dark. */
+  /** The link preview's background. Light, because its text is dark. */
   wash: string;
 }
 
@@ -190,11 +193,72 @@ export type PosterId = (typeof POSTER_LIST)[number]['id'];
 
 export const POSTERS: readonly (Poster & { id: PosterId })[] = POSTER_LIST;
 
-export const DEFAULT_POSTER = POSTERS[0];
+export interface CatPoster extends DrawnPoster {
+  prop: CatProp;
+}
+
+function catPoster(
+  prop: CatProp,
+  name: string,
+  font: FontId,
+  size: number,
+  background: string,
+  wash: string
+): CatPoster {
+  return {
+    id: `cat-${prop}`,
+    kind: 'drawn',
+    art: `cat-${prop}`,
+    prop,
+    name,
+    font,
+    size,
+    color: '#1a161b',
+    background,
+    wash,
+    ...(font === 'bold' && { textCase: 'uppercase' }),
+  };
+}
+
+const PARTY = catPoster('party', 'Party', 'fancy', 14, '#ffc93c', '#ffeab3');
+
+/** The create page gives every plan one of these, so a saved event can name any of them. */
+export const CAT_POSTERS: readonly CatPoster[] = [
+  PARTY,
+  catPoster('ramen', 'Ramen night', 'bold', 18, '#ff6b4a', '#ffd5c9'),
+  catPoster('drinks', 'Friday drinks', 'serif', 17, '#f7a3c0', '#fcdde8'),
+  catPoster('hoops', 'Pickup game', 'bold', 18, '#ff9f43', '#ffe0bf'),
+  catPoster('book', 'Book club', 'soft', 14, '#a9cdf5', '#dceafb'),
+  catPoster('coffee', 'Coffee catch-up', 'fun', 14, '#e6c39c', '#f5e6d5'),
+  catPoster('picnic', 'Picnic in the park', 'fun', 14, '#93d17c', '#dbf0d3'),
+];
+
+/** Checked in this order, so a birthday dinner is a birthday. */
+const PLAN_WORDS: readonly [CatProp, RegExp][] = [
+  ['party', /\b(birthday|bday|b-day|party)\b|生日|派对/i],
+  ['coffee', /\b(coffee|caf[eé]|tea|boba|catch[- ]?up)(?![a-z])|咖啡|喝茶|奶茶|下午茶/i],
+  [
+    'drinks',
+    /\b(drinks?|cocktails?|bars?|wine|beers?|happy hour|after work|date night)\b|喝酒|酒吧|小酌|约会/i,
+  ],
+  [
+    'ramen',
+    /\b(ramen|noodles?|dinner|lunch|brunch|breakfast|supper|food|eat|eats|hot ?pot|sushi|k?-?bbq|pho|pizza|tacos?|dumplings?|dim sum)\b|拉面|吃|饭|火锅|烧烤|聚餐|早午餐/i,
+  ],
+  ['hoops', /\b(basketball|hoops|pickup|b-?ball)\b|篮球|打球/i],
+  ['book', /\b(books?|read|reading|study|library)\b|读书|看书|自习|图书馆/i],
+  ['picnic', /\b(picnic|park|beach|hike|hiking)\b|野餐|公园|海边|爬山/i],
+];
+
+/** The cat that suits a plan's title. A title that says nothing special gets the party hat. */
+export function catPosterFor(title: string): CatPoster {
+  const prop = PLAN_WORDS.find(([, words]) => words.test(title))?.[0];
+  return CAT_POSTERS.find((poster) => poster.prop === prop) ?? PARTY;
+}
 
 /** The poster with this ID, or undefined for one this build doesn't have. */
-export function findPoster(id: string | null | undefined) {
-  return POSTERS.find((poster) => poster.id === id);
+export function findPoster(id: string | null | undefined): Poster | undefined {
+  return [...POSTERS, ...CAT_POSTERS].find((poster) => poster.id === id);
 }
 
 export function parseTitleFont(value: string | null | undefined): TitleFont | null {
