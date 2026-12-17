@@ -124,6 +124,21 @@ occasions:
     times: [after-work, weekend-afternoon]
     venue_types: [badminton-court]
     group_sizes: [two, small]
+  - key: holiday-lights
+    label: Holiday lights outing
+    times: [after-work, late-night, weekend-afternoon]
+    venue_types: []
+    group_sizes: []
+  - key: holiday-market
+    label: Holiday market trip
+    times: [after-work, weekend-afternoon]
+    venue_types: []
+    group_sizes: []
+  - key: ice-skating
+    label: Ice skating
+    times: [after-work, weekend-afternoon]
+    venue_types: []
+    group_sizes: []
 times:
   - key: weekday-lunch
     label: Weekday lunch
