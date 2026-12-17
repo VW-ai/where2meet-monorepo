@@ -4,6 +4,7 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import './site-nav.css';
 import './create.css';
+import './christmas.css';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { CalendarDays, MapPinned, UserRound } from 'lucide-react';
 import { useAuthStore } from '@/features/auth/model/auth-store';
@@ -13,12 +14,11 @@ import { useHomeMapProvider } from '@/features/landing/hooks/use-home-map-provid
 import { readPlanSeed, type PlanSeed } from '@/features/landing/model/plan-seed';
 import { usePortalStore } from '@/features/portal/model/portal-store';
 import {
-  DEFAULT_POSTER,
   findPoster,
   FONTS,
   parseTitleFont,
   titleScale,
-  POSTERS,
+  posterChoices,
   TITLE_FONTS,
   type FontId,
   type TitleFont,
@@ -101,7 +101,8 @@ const messages = defineMessages({
 });
 
 /** The invite editor: what you fill in here is the invite your friends open. */
-export function CreateView() {
+export function CreateView({ christmas = false }: { christmas?: boolean }) {
+  const posters = posterChoices(christmas);
   const mapProvider = useHomeMapProvider();
   const locale = localeFor(mapProvider);
   const t = messages[locale];
@@ -113,7 +114,7 @@ export function CreateView() {
   const [seed, setSeed] = useState<PlanSeed>({});
   const [title, setTitle] = useState('');
   const [font, setFont] = useState<TitleFont | null>(null);
-  const [poster, setPoster] = useState(DEFAULT_POSTER);
+  const [poster, setPoster] = useState(posters[0]);
   const [when, setWhen] = useState<Date>();
   const [name, setName] = useState('');
   const [from, setFrom] = useState({ address: '', placeId: '' });
@@ -173,7 +174,7 @@ export function CreateView() {
         data-portal-leaving={leaving || undefined}
         style={{ '--wash': poster.wash } as CSSProperties}
       >
-        <SiteNav logoRef={logoRef} />
+        <SiteNav logoRef={logoRef} hat={christmas} />
         <main>
           <h1 className="sr-only">{t.heading}</h1>
           <form onSubmit={submit} data-leave="40">
@@ -277,7 +278,7 @@ export function CreateView() {
               <Poster poster={poster} title={shownTitle} font={font} />
             </div>
             <div className="create-pick" role="group" aria-label={t.posters}>
-              {POSTERS.map((option) => (
+              {posters.map((option) => (
                 <button
                   key={option.id}
                   type="button"

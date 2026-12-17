@@ -2,9 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-/** The two holiday looks of the home page. */
-export type Look = 'snow' | 'night';
-
 export function SantaHat() {
   return (
     <svg className="xmas-hat" viewBox="0 0 34 28" aria-hidden="true">

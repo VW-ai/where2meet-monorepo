@@ -9,25 +9,21 @@
   transform: rotate(16deg);
   overflow: visible;
 }
-.home[data-look='snow'] {
-  --map: url('/home/map-usq-snow.svg');
-  --ground: #e6eef5;
-}
-.home[data-look='night'] {
+.home[data-christmas] {
   --map: url('/home/map-usq-night.svg');
   --ground: #10263f;
 }
-.home[data-look] .home-hero {
+.home[data-christmas] .home-hero {
   background: var(--ground);
 }
-.home[data-look] .home-map {
+.home[data-christmas] .home-map {
   background-color: var(--ground);
   background-image: var(--map);
 }
-.home[data-look] .home-cta {
+.home[data-christmas] .home-cta {
   background: #c8283a;
 }
-.home[data-look] .home-cta:hover {
+.home[data-christmas] .home-cta:hover {
   background: #ad1f30;
 }
 .xmas-snow {
@@ -43,22 +39,22 @@
 }
 
 /* Each route is a string of lights: a wire, then bulbs in the friend's color and gold. */
-.home[data-look] .home-routes path {
+.home[data-christmas] .home-routes path {
   stroke-width: 1.5;
   stroke-dasharray: none;
   stroke-opacity: 0.55;
 }
-.home[data-look] .home-routes .xmas-bulb,
-.home[data-look] .home-routes .xmas-bulb-gold,
-.home[data-look] .home-routes .xmas-glow {
+.home[data-christmas] .home-routes .xmas-bulb,
+.home[data-christmas] .home-routes .xmas-bulb-gold,
+.home[data-christmas] .home-routes .xmas-glow {
   stroke-width: 8;
   stroke-dasharray: 0.1 44;
   stroke-opacity: 1;
 }
-.home[data-look] .home-routes .xmas-bulb-gold {
+.home[data-christmas] .home-routes .xmas-bulb-gold {
   stroke-dashoffset: 22;
 }
-.home[data-look] .home-routes .xmas-glow {
+.home[data-christmas] .home-routes .xmas-glow {
   stroke-width: 22;
   stroke-opacity: 0.28;
 }
@@ -77,17 +73,17 @@
 .xmas-star {
   opacity: calc(0.35 + 0.65 * var(--walk, 1));
 }
-.home[data-look] .home-result {
+.home[data-christmas] .home-result {
   z-index: 3;
   margin-top: 0;
   margin-left: calc(104px * var(--fit));
 }
-.home[data-look] .home-person {
+.home[data-christmas] .home-person {
   z-index: 4;
 }
 
 /* Snow that settled on the plans. */
-.home[data-look] .home-card::before {
+.home[data-christmas] .home-card::before {
   content: '';
   position: absolute;
   z-index: 2;
@@ -110,50 +106,39 @@
   pointer-events: none;
 }
 
-.home[data-look='snow'] .home-canvas::before {
-  background: radial-gradient(
-    34% 40% at 50% 51%,
-    rgb(247 250 253 / 0.94) 60%,
-    rgb(247 250 253 / 0) 100%
-  );
-}
-.home[data-look='snow'] .home-canvas::after {
-  background: linear-gradient(rgb(247 250 253 / 0.95) 24%, rgb(247 250 253 / 0) 48%);
-}
-
-.home[data-look='night'] .home-canvas::before {
+.home[data-christmas] .home-canvas::before {
   background: radial-gradient(34% 40% at 50% 51%, rgb(12 28 48 / 0.9) 55%, rgb(12 28 48 / 0) 100%);
 }
-.home[data-look='night'] .home-canvas::after {
+.home[data-christmas] .home-canvas::after {
   background: linear-gradient(rgb(12 28 48 / 0.94) 24%, rgb(12 28 48 / 0) 48%);
 }
-.home[data-look='night'] :is(.home-pitch h1, .home-scene-text h2) {
+.home[data-christmas] :is(.home-pitch h1, .home-scene-text h2) {
   color: #fff8ea;
 }
-.home[data-look='night'] .home-pitch h1 span {
+.home[data-christmas] .home-pitch h1 span {
   color: #ffd06a;
 }
-.home[data-look='night'] :is(.home-pitch p, .home-scene-text p, .home-alt) {
+.home[data-christmas] :is(.home-pitch p, .home-scene-text p, .home-alt) {
   color: #c3d2e2;
 }
-.home[data-look='night'] .home-alt:hover {
+.home[data-christmas] .home-alt:hover {
   color: #fff;
 }
-.home[data-look='night'] .home-cursor-you path {
+.home[data-christmas] .home-cursor-you path {
   fill: #fff;
   stroke: #10263f;
 }
-.home[data-look='night'] .home-cursor-you b {
+.home[data-christmas] .home-cursor-you b {
   background: #fff !important;
   color: #131517;
 }
-.home[data-look='night'] .site-nav-logo {
+.home[data-christmas] .site-nav-logo {
   color: #fff;
 }
-.home[data-look='night'] .site-nav-logo img {
+.home[data-christmas] .site-nav-logo img {
   filter: invert(1);
 }
-.home[data-look='night'] .site-nav-account {
+.home[data-christmas] .site-nav-account {
   background: rgb(255 255 255 / 0.14);
   color: #fff;
 }
@@ -177,34 +162,30 @@
   .xmas-snow {
     mask-image: radial-gradient(62% 26% at 50% 38%, transparent 75%, #000 100%);
   }
-  .home[data-look='snow'] .home-pitch h1 span {
-    background: linear-gradient(90deg, #c8283a, #d63d47);
-    background-clip: text;
-  }
-  .home[data-look='night'] .home-pitch h1 span {
+  .home[data-christmas] .home-pitch h1 span {
     background: none;
     color: #ffd06a;
   }
-  .home[data-look] .home-hero {
+  .home[data-christmas] .home-hero {
     padding-bottom: 44px;
   }
-  .home[data-look] .home-fan {
+  .home[data-christmas] .home-fan {
     height: 150px;
     padding-top: 12px;
     overflow: visible;
   }
-  .home[data-look] .home-phones {
+  .home[data-christmas] .home-phones {
     background: #fff;
   }
   .xmas-bank {
     height: 40px;
     margin-top: -39px;
   }
-  .home[data-look] .home-scene {
+  .home[data-christmas] .home-scene {
     background-color: var(--ground);
     background-image: var(--map);
   }
-  .home[data-look] .home-scene path[stroke-dasharray] {
+  .home[data-christmas] .home-scene path[stroke-dasharray] {
     stroke-width: 7;
     stroke-dasharray: 0.1 15;
   }

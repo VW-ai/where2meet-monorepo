@@ -49,7 +49,8 @@ export interface DrawnPoster extends PosterBase {
 
 export type Poster = PhotoPoster | DrawnPoster;
 
-const POSTER_LIST = [
+/** Offered only in the season. Plans keep theirs after it, so don't delete one. */
+const CHRISTMAS_POSTER_LIST = [
   {
     id: 'tree',
     kind: 'drawn',
@@ -131,6 +132,9 @@ const POSTER_LIST = [
     art: 'disco',
     wash: '#dcd2f5',
   },
+] as const satisfies readonly Poster[];
+
+const POSTER_LIST = [
   {
     id: 'ramen',
     kind: 'drawn',
@@ -270,15 +274,20 @@ const POSTER_LIST = [
   },
 ] as const satisfies readonly Poster[];
 
-export type PosterId = (typeof POSTER_LIST)[number]['id'];
+export type PosterId = (typeof POSTER_LIST | typeof CHRISTMAS_POSTER_LIST)[number]['id'];
+type PosterEntry = Poster & { id: PosterId };
 
-export const POSTERS: readonly (Poster & { id: PosterId })[] = POSTER_LIST;
+const POSTERS: readonly PosterEntry[] = POSTER_LIST;
+const CHRISTMAS_POSTERS: readonly PosterEntry[] = [...CHRISTMAS_POSTER_LIST, ...POSTER_LIST];
 
-export const DEFAULT_POSTER = POSTERS[0];
+/** The posters to choose from. The first is the default. */
+export function posterChoices(christmas: boolean): readonly PosterEntry[] {
+  return christmas ? CHRISTMAS_POSTERS : POSTERS;
+}
 
 /** The poster with this ID, or undefined for one this build doesn't have. */
 export function findPoster(id: string | null | undefined) {
-  return POSTERS.find((poster) => poster.id === id);
+  return CHRISTMAS_POSTERS.find((poster) => poster.id === id);
 }
 
 export function parseTitleFont(value: string | null | undefined): TitleFont | null {

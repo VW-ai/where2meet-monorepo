@@ -24,7 +24,7 @@ import {
   useMessages,
 } from '@/shared/lib/i18n';
 import { HomePhones, PEOPLE_COLORS, storyMessages } from './home-phones';
-import { ChristmasTree, SnowBank, Snowfall, type Look } from './christmas';
+import { ChristmasTree, SnowBank, Snowfall } from './christmas';
 import { HomeTicket, TICKETS, type TicketId } from './home-ticket';
 import { NycEntry } from './nyc-entry';
 import { OpenInvitation } from './open-invitation';
@@ -222,7 +222,7 @@ function Pin({ x, y, className = '' }: { x: number; y: number; className?: strin
  * The map behind the headline on a wide screen. As the page scrolls, each friend's route
  * draws itself to one spot, and then the friends walk there.
  */
-function HeroMap({ look }: { look: Look | null }) {
+function HeroMap({ christmas }: { christmas: boolean }) {
   return (
     <div className="home-canvas" aria-hidden="true">
       <div className="home-map" />
@@ -230,11 +230,11 @@ function HeroMap({ look }: { look: Look | null }) {
         {PEOPLE.map(([name, , x, y]) => (
           <g key={name} style={{ transformOrigin: `${SPOT.x}px ${SPOT.y}px` }}>
             <path
-              d={look ? wire(x, y) : `M${x} ${y}L${SPOT.x} ${SPOT.y}`}
+              d={christmas ? wire(x, y) : `M${x} ${y}L${SPOT.x} ${SPOT.y}`}
               stroke={PEOPLE_COLORS[name]}
               style={{ transformOrigin: `${x}px ${y}px` }}
             />
-            {look &&
+            {christmas &&
               ['glow', 'bulb', 'bulb-gold'].map((part) => (
                 <path
                   key={part}
@@ -250,9 +250,13 @@ function HeroMap({ look }: { look: Look | null }) {
       {PINS.map(([x, y]) => (
         <Pin key={x} x={x} y={y} />
       ))}
-      {look ? <ChristmasTree x={SPOT.x} y={SPOT.y} /> : <Pin {...SPOT} className="home-spot" />}
+      {christmas ? (
+        <ChristmasTree x={SPOT.x} y={SPOT.y} />
+      ) : (
+        <Pin {...SPOT} className="home-spot" />
+      )}
       <div className="home-result" style={{ left: `${SPOT.x}%`, top: `${SPOT.y}%` }}>
-        <HomeTicket id={look ? 'market' : 'picnic'} width={200} colors={PEOPLE_COLORS} />
+        <HomeTicket id={christmas ? 'market' : 'picnic'} width={200} colors={PEOPLE_COLORS} />
       </div>
       {PEOPLE.map(([name, minutes, x, y], index) => (
         <div
@@ -281,28 +285,34 @@ function HeroMap({ look }: { look: Look | null }) {
   );
 }
 
-/** The home page. `children` are the city guides, rendered on the server. */
-export function HomeView({ children, look = null }: { children: ReactNode; look?: Look | null }) {
+/** The home page, in its holiday look with `christmas`. `children` are the city guides, rendered on the server. */
+export function HomeView({
+  children,
+  christmas = false,
+}: {
+  children: ReactNode;
+  christmas?: boolean;
+}) {
   const locale = localeFor(useHomeMapProvider());
   const t = messages[locale];
   const story = storyMessages[locale];
   const storyRef = useScrollProgress<HTMLDivElement>(pinnedProgress);
   return (
     <LocaleProvider locale={locale}>
-      <div className="home" data-look={look ?? undefined} lang={LANGUAGE_TAGS[locale]}>
+      <div className="home" data-christmas={christmas || undefined} lang={LANGUAGE_TAGS[locale]}>
         <header>
-          <SiteNav hat={look !== null} />
+          <SiteNav hat={christmas} />
         </header>
         <main>
           <div ref={storyRef} className="home-story">
             <section className="home-hero">
-              <HeroMap look={look} />
-              {look && <Snowfall />}
+              <HeroMap christmas={christmas} />
+              {christmas && <Snowfall />}
               <div className="home-pitch">
                 <h1>
                   {t.headline} <span>{t.headlineAccent}</span>
                 </h1>
-                <p>{look ? t.xmasSub : t.sub}</p>
+                <p>{christmas ? t.xmasSub : t.sub}</p>
                 <Link href={CREATE_PATH} className="home-cta">
                   {t.start}
                 </Link>
@@ -311,7 +321,7 @@ export function HomeView({ children, look = null }: { children: ReactNode; look?
                 </Link>
               </div>
               <div className="home-floats">
-                {(look ? XMAS_FLOATS : FLOATS).map(([id, left, top, width]) => (
+                {(christmas ? XMAS_FLOATS : FLOATS).map(([id, left, top, width]) => (
                   <PlanCard
                     key={id}
                     id={id}
@@ -328,7 +338,7 @@ export function HomeView({ children, look = null }: { children: ReactNode; look?
                 ))}
               </div>
               <div className="home-fan">
-                {(look ? XMAS_FAN : FAN).map(([id, offset, width, tilt]) => (
+                {(christmas ? XMAS_FAN : FAN).map(([id, offset, width, tilt]) => (
                   <PlanCard
                     key={id}
                     id={id}
@@ -355,8 +365,8 @@ export function HomeView({ children, look = null }: { children: ReactNode; look?
             </section>
           </div>
 
-          {look && <SnowBank />}
-          <HomePhones start={t.start} look={look} />
+          {christmas && <SnowBank />}
+          <HomePhones start={t.start} christmas={christmas} />
 
           <div className="home-more">
             <RecentPlans className="lg:max-w-md" />
