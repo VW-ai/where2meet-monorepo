@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import type { PosterArt } from '../model/posters';
+import { CHRISTMAS_DRAWINGS } from './christmas-art';
 
 /* Each drawing keeps the top 45% calm, because the title sits there. */
 /** Drawn by the browser and by the server's PNGs (satori), so only plain SVG shapes. */
 export const DRAWINGS: Record<PosterArt, ReactNode> = {
+  ...CHRISTMAS_DRAWINGS,
   bowl: (
     <g>
       <circle cx="50" cy="72" r="46" fill="#e34a35" />

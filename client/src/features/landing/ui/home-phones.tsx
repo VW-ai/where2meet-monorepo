@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { risingProgress, useScrollProgress } from '@/features/landing/hooks/use-scroll-progress';
 import { CREATE_PATH } from '@/features/landing/model/plan-seed';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
+import { ChristmasTree, type Look } from './christmas';
 
 export const PEOPLE_COLORS: Record<string, string> = {
   Sam: '#ff6b6b',
@@ -42,13 +43,13 @@ function Face({ name }: { name: string }) {
   return <i style={{ background: PEOPLE_COLORS[name] }}>{name[0]}</i>;
 }
 
-function MapScreen() {
+function MapScreen({ look }: { look: Look | null }) {
   return (
     <div className="home-phone">
       <div className="home-phone-bar">
         <p>
-          <b>Ramen night</b>
-          <small>Fri · 7:30 PM</small>
+          <b>{look ? 'Holiday market' : 'Ramen night'}</b>
+          <small>{look ? 'Wed, Dec 23 · 6:00 PM' : 'Fri · 7:30 PM'}</small>
         </p>
         <div className="home-faces">
           {FRIENDS.map(([name]) => (
@@ -69,7 +70,7 @@ function MapScreen() {
               style={{ transformOrigin: `${x}px ${y}px` }}
             />
           ))}
-          {PLACES.map(({ x, y }) => (
+          {PLACES.slice(look ? 1 : 0).map(({ x, y }) => (
             <g key={x} transform={`translate(${x} ${y})`}>
               <path d="M0 0c-5-7-8-9-8-13a8 8 0 0 1 16 0c0 4-3 6-8 13z" fill="#d63d47" />
               <circle cy="-13" r="2.8" fill="#fff" />
@@ -89,8 +90,12 @@ function MapScreen() {
             </span>
           </div>
         ))}
-        <div className="home-vote" style={{ left: VOTED.x, top: VOTED.y - 30 }}>
-          Union Sq Greenmarket
+        {look && <ChristmasTree x={(VOTED.x / 390) * 100} y={(VOTED.y / 380) * 100} />}
+        <div
+          className="home-vote"
+          style={look ? { left: VOTED.x + 92, top: 92 } : { left: VOTED.x, top: VOTED.y - 30 }}
+        >
+          {look ? 'Union Sq Holiday Market' : 'Union Sq Greenmarket'}
           <small>Mia, Leo, Jay voted</small>
         </div>
       </div>
@@ -102,7 +107,7 @@ function MapScreen() {
   );
 }
 
-function ActivityScreen() {
+function ActivityScreen({ look }: { look: Look | null }) {
   return (
     <div className="home-phone">
       <div className="home-phone-bar">
@@ -112,10 +117,10 @@ function ActivityScreen() {
         <li>
           <Face name="Mia" />
           <div>
-            <b>Mia</b> voted <b>Union Sq Greenmarket</b>
+            <b>Mia</b> voted <b>{look ? 'Union Sq Holiday Market' : 'Union Sq Greenmarket'}</b>
             <p className="home-reactions">
               <span>🙌 3</span>
-              <span>🥬 1</span>
+              <span>{look ? '🎄 4' : '🥬 1'}</span>
             </p>
           </div>
         </li>
@@ -123,7 +128,7 @@ function ActivityScreen() {
           <Face name="Leo" />
           <div>
             <b>Leo</b> is in
-            <p>I can be there by 7:15</p>
+            <p>I can be there by {look ? '5:45' : '7:15'}</p>
             <p className="home-reactions">
               <span>🔥 2</span>
             </p>
@@ -132,17 +137,17 @@ function ActivityScreen() {
         <li>
           <Face name="Jay" />
           <div>
-            <b>Jay</b> added <b>Raku</b>
-            <p>if the market&apos;s closed?</p>
+            <b>Jay</b> added <b>{look ? "Pete's Tavern" : 'Raku'}</b>
+            <p>{look ? 'to warm up after?' : "if the market's closed?"}</p>
             <p className="home-reactions">
-              <span>🍜 4</span>
+              <span>{look ? '🍻 4' : '🍜 4'}</span>
             </p>
           </div>
         </li>
         <li>
           <Face name="Sam" />
           <div>
-            <b>Sam</b> voted <b>Raku</b>
+            <b>Sam</b> voted <b>{look ? "Pete's Tavern" : 'Raku'}</b>
             <p className="home-reactions">
               <span>👍 2</span>
             </p>
@@ -154,7 +159,7 @@ function ActivityScreen() {
 }
 
 /** Two phone screens that show the product, on small screens only. */
-export function HomePhones({ start }: { start: string }) {
+export function HomePhones({ start, look }: { start: string; look: Look | null }) {
   const t = useMessages(storyMessages);
   const mapRef = useScrollProgress<HTMLDivElement>(risingProgress);
   const feedRef = useScrollProgress<HTMLDivElement>(risingProgress);
@@ -162,14 +167,14 @@ export function HomePhones({ start }: { start: string }) {
     <section className="home-phones">
       <div ref={mapRef}>
         <div aria-hidden="true">
-          <MapScreen />
+          <MapScreen look={look} />
         </div>
         <h2>{t.dropTitle}</h2>
         <p>{t.dropText}</p>
       </div>
       <div ref={feedRef}>
         <div aria-hidden="true">
-          <ActivityScreen />
+          <ActivityScreen look={look} />
         </div>
         <h2>{t.pickTitle}</h2>
         <p>{t.pickText}</p>

@@ -17,7 +17,10 @@ export const FONTS: Record<FontId, { family: string; weight: number }> = {
 export const TITLE_FONTS = ['classic', 'serif', 'bold', 'fun', 'fancy'] as const;
 export type TitleFont = (typeof TITLE_FONTS)[number];
 
-export type PosterArt = 'bowl' | 'moon' | 'grid' | 'route' | 'confetti' | 'dice';
+/** Drawn in christmas-art.tsx. */
+export type ChristmasArt = 'tree' | 'gift' | 'skate' | 'cookie' | 'sweater' | 'cocoa' | 'disco';
+
+export type PosterArt = 'bowl' | 'moon' | 'grid' | 'route' | 'confetti' | 'dice' | ChristmasArt;
 
 interface PosterBase {
   id: string;
@@ -47,6 +50,87 @@ export interface DrawnPoster extends PosterBase {
 export type Poster = PhotoPoster | DrawnPoster;
 
 const POSTER_LIST = [
+  {
+    id: 'tree',
+    kind: 'drawn',
+    name: 'Tree lighting',
+    font: 'fancy',
+    size: 14,
+    color: '#ffe9b8',
+    background: '#17305f',
+    art: 'tree',
+    wash: '#cfdcf7',
+  },
+  {
+    id: 'santa',
+    kind: 'drawn',
+    name: 'Secret Santa',
+    font: 'fun',
+    size: 15.5,
+    color: '#a8172f',
+    background: '#f9bcc6',
+    art: 'gift',
+    wash: '#fbd3da',
+  },
+  {
+    id: 'skate',
+    kind: 'drawn',
+    name: 'Ice skating',
+    font: 'bold',
+    size: 18,
+    textCase: 'uppercase',
+    color: '#16356b',
+    background: '#bfe3f5',
+    art: 'skate',
+    wash: '#cfe9f7',
+  },
+  {
+    id: 'cookies',
+    kind: 'drawn',
+    name: 'Cookie swap',
+    font: 'soft',
+    size: 16,
+    textCase: 'lowercase',
+    color: '#fff3dc',
+    background: '#17594a',
+    art: 'cookie',
+    wash: '#cbe6da',
+  },
+  {
+    id: 'sweater',
+    kind: 'drawn',
+    name: 'Ugly sweater party',
+    font: 'block',
+    size: 10.5,
+    textCase: 'uppercase',
+    color: '#fff3dc',
+    background: '#c3263a',
+    art: 'sweater',
+    wash: '#fbd0cb',
+  },
+  {
+    id: 'cocoa',
+    kind: 'drawn',
+    name: 'Hot cocoa',
+    font: 'serif',
+    size: 21,
+    color: '#5a2316',
+    background: '#f6b545',
+    art: 'cocoa',
+    wash: '#fde2ae',
+  },
+  {
+    id: 'nye',
+    kind: 'drawn',
+    name: "New Year's Eve",
+    font: 'bold',
+    size: 15.5,
+    textCase: 'uppercase',
+    color: '#ffd76a',
+    background: '#231744',
+    art: 'disco',
+    wash: '#dcd2f5',
+  },
   {
     id: 'ramen',
     kind: 'drawn',
