@@ -57,7 +57,6 @@ const messages = defineMessages({
     pickAddress: 'Pick an address from the suggestions, or clear it to add it later.',
     start: 'Start and share the link',
     starting: 'Starting…',
-    together: 'You’ll pick the place together.',
     failed: "We couldn't create your meetup. Check your connection and try again.",
     mapData: 'Map data',
   },
@@ -75,7 +74,6 @@ const messages = defineMessages({
     pickAddress: '请从建议里选一个地址，或者先清空，之后再添加。',
     start: '开始并分享链接',
     starting: '正在创建…',
-    together: '到时候大家一起选地方。',
     failed: '没能创建见面。请检查网络后重试。',
     mapData: '地图数据',
   },
@@ -243,7 +241,6 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
             <button type="submit" className="create-start" disabled={busy}>
               {busy ? t.starting : t.start}
             </button>
-            <p className="create-together">{t.together}</p>
           </form>
         </main>
         <p className="create-credit">

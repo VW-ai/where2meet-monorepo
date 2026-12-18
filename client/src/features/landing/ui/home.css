@@ -38,14 +38,6 @@
   display: block;
   color: #d63d47;
 }
-.home-pitch p {
-  max-width: 30rem;
-  margin: 20px auto 0;
-  color: #5f646c;
-  font-size: 19px;
-  line-height: 28px;
-  text-wrap: balance;
-}
 .home-cta {
   display: inline-flex;
   align-items: center;
@@ -529,12 +521,6 @@
     background-clip: text;
     padding: 0 4px 0.12em;
     color: transparent;
-  }
-  .home-pitch p {
-    max-width: 20rem;
-    margin-top: 12px;
-    font-size: 17px;
-    line-height: 26px;
   }
   .home-fan {
     position: relative;

@@ -290,11 +290,6 @@
   cursor: default;
   opacity: 0.7;
 }
-.create-together {
-  margin-top: 12px;
-  font-size: 15px;
-  text-align: center;
-}
 .create-credit {
   position: absolute;
   right: 12px;
@@ -325,9 +320,6 @@
   .create form {
     border-radius: 28px;
     padding-inline: 12px;
-  }
-  .create-together {
-    display: none;
   }
   .create .create-title {
     font-size: calc(33px * var(--fit, 0.79));
