@@ -71,10 +71,13 @@ export function AppointmentPicker({
   }, [date]);
 
   // The list runs 6:00 to 23:30, so an evening time sits below the fold when the picker reopens.
-  const revealSelected = useCallback(
-    (slot: HTMLButtonElement | null) => slot?.scrollIntoView({ block: 'center' }),
-    []
-  );
+  const revealSelected = useCallback((slot: HTMLButtonElement | null) => {
+    // Scroll only the list, not the page around it.
+    const list = slot?.closest<HTMLElement>('[data-radix-scroll-area-viewport]');
+    if (!slot || !list) return;
+    const offset = slot.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    list.scrollTop += offset - (list.clientHeight - slot.offsetHeight) / 2;
+  }, []);
 
   // A day counts as soon as it is picked, at the time already chosen or 7 PM, so the field fills
   // in right away. People tapped a day again and again when nothing seemed to happen.

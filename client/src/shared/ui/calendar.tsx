@@ -29,7 +29,7 @@ function Calendar({
       'flex size-10 items-center justify-center rounded-full text-[#6f6972] hover:bg-[#f4f2ee] hover:text-[#1a161b] focus-visible:outline-2 focus-visible:outline-[#1a161b]',
     weekday: 'size-10 p-0 text-xs font-medium text-[#8a848c]',
     day_button:
-      'relative flex size-10 items-center justify-center rounded-full p-0 text-[#1a161b] transition-colors hover:bg-[#f4f2ee] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a161b] group-data-[disabled]:pointer-events-none group-data-[disabled]:text-[#cbc6cc] group-data-[selected]:bg-[#1a161b] group-data-[selected]:text-white group-data-[selected]:hover:bg-[#1a161b]',
+      'relative flex size-10 items-center justify-center rounded-full p-0 text-[#1a161b] transition-colors hover:bg-[#f4f2ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a161b] group-data-[disabled]:pointer-events-none group-data-[disabled]:text-[#cbc6cc] group-data-[selected]:bg-[#1a161b] group-data-[selected]:text-white group-data-[selected]:hover:bg-[#1a161b]',
     day: 'group size-10 px-0 text-[15px]',
     range_start: 'range-start',
     range_end: 'range-end',
