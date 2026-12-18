@@ -15,14 +15,14 @@ const messages = defineMessages({
   en: {
     placeholder: 'Pick a date and time',
     dialog: 'Choose a date and time',
-    chosen: "PPP 'at' p",
+    chosen: "EEE, MMM d '·' p",
     dayHeading: 'EEEE, d',
     slot: 'p',
   },
   zh: {
     placeholder: '选择日期和时间',
     dialog: '选择日期和时间',
-    chosen: 'PPP p',
+    chosen: 'M月d日 EEEE HH:mm',
     dayHeading: 'M月d日 EEEE',
     slot: 'HH:mm',
   },
@@ -72,7 +72,7 @@ export function AppointmentPicker({
 
   // The list runs 6:00 to 23:30, so an evening time sits below the fold when the picker reopens.
   const revealSelected = useCallback(
-    (slot: HTMLButtonElement | null) => slot?.scrollIntoView({ block: 'nearest' }),
+    (slot: HTMLButtonElement | null) => slot?.scrollIntoView({ block: 'center' }),
     []
   );
 
@@ -114,46 +114,45 @@ export function AppointmentPicker({
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-auto overflow-hidden rounded-2xl p-0"
+          className="w-auto overflow-hidden rounded-[28px] border-0 bg-white p-0 shadow-[0_2px_6px_rgb(40_34_24/0.08),0_24px_60px_rgb(40_34_24/0.22)]"
           align="start"
+          sideOffset={10}
           aria-label={t.dialog}
         >
-          <div className="rounded-lg border border-gray-200 overflow-hidden bg-white">
-            <div className="flex max-sm:flex-col">
-              <Calendar
-                mode="single"
-                selected={selectedDate}
-                onSelect={handleDateSelect}
-                className="p-3 sm:pe-5 bg-white"
-                disabled={[{ before: today }]}
-              />
-              <div className="relative w-full max-sm:h-64 sm:w-56">
-                <div className="absolute inset-0 py-4 border-l border-gray-200 max-sm:border-l-0 max-sm:border-t">
-                  <ScrollArea className="h-full">
-                    <div className="space-y-3">
-                      <div className="flex h-5 shrink-0 items-center px-5">
-                        <p className="text-sm font-medium text-gray-700">
-                          {format(selectedDate, t.dayHeading, { locale: dateLocale })}
-                        </p>
-                      </div>
-                      <div className="grid gap-2 px-5 max-sm:grid-cols-2">
-                        {MEETING_TIMES.map((timeSlot) => (
-                          <Button
-                            key={timeSlot}
-                            variant={selectedTime === timeSlot ? 'default' : 'outline'}
-                            size="sm"
-                            className="w-full"
-                            aria-pressed={selectedTime === timeSlot}
-                            ref={selectedTime === timeSlot ? revealSelected : undefined}
-                            onClick={() => handleTimeSelect(timeSlot)}
-                          >
-                            {format(atTime(selectedDate, timeSlot), t.slot, { locale: dateLocale })}
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-                  </ScrollArea>
-                </div>
+          <div className="flex max-sm:flex-col">
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              onSelect={handleDateSelect}
+              className="p-4 sm:p-5"
+              disabled={[{ before: today }]}
+            />
+            <div className="relative w-full max-sm:h-60 sm:w-52">
+              <div className="absolute inset-0 pt-5 sm:pt-6">
+                <ScrollArea className="h-full">
+                  <p className="px-5 pb-3 text-[15px] font-semibold text-[#1a161b] sm:ps-1">
+                    {format(selectedDate, t.dayHeading, { locale: dateLocale })}
+                  </p>
+                  <div className="grid gap-2 px-5 pb-5 max-sm:grid-cols-3 sm:ps-1">
+                    {MEETING_TIMES.map((timeSlot) => (
+                      <button
+                        key={timeSlot}
+                        type="button"
+                        className={cn(
+                          'h-10 rounded-full text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a161b]',
+                          selectedTime === timeSlot
+                            ? 'bg-[#1a161b] text-white'
+                            : 'bg-[#f4f2ee] text-[#1a161b] hover:bg-[#ebe8e3]'
+                        )}
+                        aria-pressed={selectedTime === timeSlot}
+                        ref={selectedTime === timeSlot ? revealSelected : undefined}
+                        onClick={() => handleTimeSelect(timeSlot)}
+                      >
+                        {format(atTime(selectedDate, timeSlot), t.slot, { locale: dateLocale })}
+                      </button>
+                    ))}
+                  </div>
+                </ScrollArea>
               </div>
             </div>
           </div>
