@@ -9,7 +9,7 @@ export const metadata: Metadata = createMetadata({
   robots: { index: false, follow: true },
 });
 
-/** Rebuilt hourly, so the holiday posters come and go without a deploy. */
+/** Rebuilt hourly, so the holiday cats come and go without a deploy. */
 export const revalidate = 3600;
 
 export default function CreatePage() {

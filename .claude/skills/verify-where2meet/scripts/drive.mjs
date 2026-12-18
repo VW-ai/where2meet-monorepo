@@ -54,7 +54,7 @@ async function capture(page, name) {
 }
 
 async function pickFutureTime(page) {
-  await page.getByRole('button', { name: 'Set a date, or decide later' }).click();
+  await page.getByRole('button', { name: 'Pick a date, or decide later' }).click();
   const dialog = page.getByRole('dialog', { name: 'Choose a date and time' });
   await dialog.getByRole('button', { name: 'Go to the Next Month' }).click();
   await dialog.getByRole('gridcell').getByRole('button').and(page.locator(':not([disabled])')).first().click();
@@ -67,8 +67,6 @@ async function createEvent(page, title) {
   await page.getByRole('link', { name: 'Plan a meetup', exact: true }).first().click();
   await page.waitForURL(/\/create$/);
   await page.getByRole('textbox', { name: 'Meetup name' }).fill(title);
-  await page.getByRole('button', { name: 'Book club' }).click();
-  await page.getByRole('button', { name: 'Fancy' }).click();
   // The phone run leaves the time empty, so both paths are covered.
   if (!phone) await pickFutureTime(page);
   await page.getByRole('textbox', { name: 'Your name' }).fill('Verifier Host');
@@ -92,7 +90,8 @@ async function inviteLink(page) {
   return (await link.textContent()).trim();
 }
 
-const title = `Verify ${stamp.slice(5, 19)}`;
+// The word ramen decides the poster.
+const title = `Ramen ${stamp.slice(5, 19)}`;
 
 const flows = {
   async 'create-event'(browser) {

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { PosterArt } from '../model/posters';
+import { catDrawing } from './cat-art';
 import { CHRISTMAS_DRAWINGS } from './christmas-art';
 
 /* Each drawing keeps the top 45% calm, because the title sits there. */
@@ -171,4 +172,14 @@ export const DRAWINGS: Record<PosterArt, ReactNode> = {
       <circle cx="89" cy="82" r="5.5" fill="#35c48d" />
     </g>
   ),
+  'cat-party': catDrawing('party'),
+  'cat-ramen': catDrawing('ramen'),
+  'cat-drinks': catDrawing('drinks'),
+  'cat-hoops': catDrawing('hoops'),
+  'cat-book': catDrawing('book'),
+  'cat-coffee': catDrawing('coffee'),
+  'cat-picnic': catDrawing('picnic'),
+  'cat-santa': catDrawing('santa'),
+  'cat-gift': catDrawing('gift'),
+  'cat-tree': catDrawing('tree'),
 };

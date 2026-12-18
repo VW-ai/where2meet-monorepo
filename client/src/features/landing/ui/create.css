@@ -1,24 +1,125 @@
 .create {
+  /* The cat takes the height the form leaves. */
+  --cat: clamp(190px, calc((100svh - 490px) * 1.05), 440px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
   min-height: 100svh;
-  overflow-x: clip;
-  background: radial-gradient(90% 70% at 72% 8%, rgb(255 255 255 / 0.7), transparent) var(--wash);
-  color: #131517;
+  overflow: clip;
+  background: #efede7;
+  color: #1a161b;
   font-family: Inter, 'PingFang SC', system-ui, sans-serif;
-  transition: background-color 0.4s;
 }
 .create .site-nav-account {
   background: #fff;
 }
 .create main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-  align-content: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   align-items: center;
-  gap: 72px;
-  max-width: 1080px;
-  min-height: calc(100svh - 66px);
-  margin: 0 auto;
-  padding: 8px 24px 56px;
+  justify-content: center;
+  padding: 0 16px 34px;
+}
+
+/* The same map, at the same size, as on the home page. */
+.create-map {
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  left: calc(50% - 80px);
+  width: max(1640px, 115vw);
+  aspect-ratio: 1640 / 1260;
+  background: url('/home/map-usq.svg') 0 0 / 100% 100%;
+  translate: -50% -50%;
+}
+.create-map > svg {
+  overflow: visible;
+}
+.create-map [data-phone] {
+  display: none;
+}
+.create-friend {
+  animation: create-appear 0.6s;
+}
+.create-friend > path {
+  stroke-width: 5px;
+  opacity: 0.45;
+}
+.create-friend text {
+  fill: #3a3d42;
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.create-friend .create-initial {
+  fill: #fff;
+  font-size: 11px;
+}
+.create-pin {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: create-pin 0.5s cubic-bezier(0.3, 1.45, 0.5, 1) backwards;
+}
+@keyframes create-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes create-pin {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.7);
+  }
+}
+
+/* The body goes on below the drawing, so cut it where the card starts. */
+.create-cat {
+  flex: none;
+  width: var(--cat);
+  clip-path: inset(-200px -100px 0);
+}
+.create-cat svg {
+  display: block;
+  overflow: visible;
+}
+.create-pupil {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 0.22s ease-out;
+}
+.create-lid {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: top;
+}
+.create-prop[data-drop] {
+  animation: create-drop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes create-drop {
+  from {
+    transform: translateY(-260px) rotate(-8deg);
+  }
+}
+.create-paws {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--cat);
+  overflow: visible;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.create form {
+  position: relative;
+  width: min(520px, 100%);
+  border-radius: 32px;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgb(40 34 24 / 0.08),
+    0 18px 50px rgb(40 34 24 / 0.16);
+  padding: calc(var(--cat) * 0.14 + 10px) 20px 18px;
 }
 .create input {
   width: 100%;
@@ -27,275 +128,229 @@
   background: none;
 }
 .create input::placeholder {
-  color: #666b73;
+  color: #6f6972;
   opacity: 1;
 }
 .create .create-title {
-  height: 84px;
-  font-size: calc(60px * var(--fit));
-  line-height: 84px;
+  height: 64px;
+  border-radius: 16px;
+  padding: 0 12px;
+  font-size: calc(38px * var(--fit, 0.79));
+  font-weight: 600;
+  line-height: 64px;
   letter-spacing: -0.01em;
+  font-synthesis: none;
 }
-.create .create-title::placeholder {
-  color: rgb(19 21 23 / 0.36);
-}
-.create-fonts {
-  display: flex;
-  gap: 8px;
-  margin: 8px 0 28px;
-}
-.create-fonts button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.6);
-  font-size: 17px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.15s;
-}
-.create-fonts button:hover {
-  background: #fff;
-}
-.create-fonts button[aria-pressed='true'] {
-  background: #131517;
-  color: #fff;
-}
-.create button:focus-visible {
-  outline: 2px solid #131517;
-  outline-offset: 2px;
-}
-.create-rows {
-  border-radius: 24px;
-  background: #fff;
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.04),
-    0 18px 44px rgb(0 0 0 / 0.07);
-}
+/* Each field is an icon and a line of text. It only gets a background while it is in use. */
 .create-row {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 64px;
-  padding: 0 20px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 22px;
+  height: 52px;
+  border-radius: 16px;
+  padding: 0 12px;
+  font-size: 17px;
+  transition: background-color 0.15s;
 }
-.create-row > svg {
+.create-row svg {
   flex: none;
-  width: 20px;
-  height: 20px;
-  color: #43474e;
+  width: 22px;
+  height: 22px;
+  color: #6f6972;
+  stroke-width: 1.75;
 }
-.create-row small {
-  display: block;
-  color: #666b73;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 18px;
+.create-title:hover,
+.create-row:hover {
+  background: #f7f5f2;
 }
-.create-row + .create-row,
-.create-from {
-  position: relative;
+.create-title:focus,
+.create-row:focus-within,
+.create-row:has([data-state='open']) {
+  background: #f1eeea;
 }
-/* The line starts at the text, not at the icon. */
-.create-row + .create-row::before,
-.create-from::before {
-  content: '';
-  position: absolute;
-  inset: 0 20px auto 54px;
-  height: 1px;
-  background: #ececee;
+.create-row:focus-within > svg,
+.create-row:has([data-state='open']) > svg,
+.create-from input:focus ~ svg {
+  color: #1a161b;
 }
 .create-host {
   cursor: text;
 }
-.create-host input {
-  height: 64px;
+.create-host > span {
+  display: none;
+  flex: none;
+  margin-right: -8px;
+  color: #6f6972;
 }
-.create-rows:has(input:focus-visible) {
-  box-shadow: 0 0 0 2px #131517;
+.create-host:is(:focus-within, [data-filled]) > span {
+  display: block;
+}
+.create-host:focus-within input::placeholder {
+  color: transparent;
+}
+.create-host input {
+  height: 52px;
 }
 .create-date button {
   justify-content: flex-start;
-  height: 64px;
+  height: 52px;
   border: 0;
   border-radius: 0;
   background: none;
   padding: 0;
-  color: #131517;
-  font-size: 16px;
-  font-weight: 500;
-  white-space: normal;
+  color: #1a161b;
+  font-size: 17px;
+  font-weight: 400;
+  white-space: nowrap;
   box-shadow: none;
+}
+.create-date button:has(> span) {
+  color: #6f6972;
 }
 .create-date button:focus-visible {
   outline: none;
-  box-shadow: inset 0 -2px 0 #131517;
+  box-shadow: inset 0 -2px 0 #1a161b;
 }
 .create-date button > svg {
   display: none;
 }
 .create-date .create-clear {
+  display: grid;
   flex: none;
-  color: #666b73;
-  font-size: 14px;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border-radius: 50%;
+  color: #6f6972;
   cursor: pointer;
 }
 .create-date .create-clear:hover {
-  color: #131517;
+  color: #1a161b;
+}
+.create-date .create-clear svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+.create-from {
+  padding: 0;
 }
 .create-from input {
-  height: 64px;
-  border-radius: 0 0 24px 24px;
+  height: 52px;
   box-shadow: none;
-  padding: 0 56px 0 54px;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 0 48px;
+  font-size: 17px;
   backdrop-filter: none;
 }
 .create-from input ~ svg {
-  left: 20px;
-  width: 20px;
-  height: 20px;
-  color: #43474e;
+  left: 12px;
+  width: 22px;
+  height: 22px;
+  color: #6f6972;
+}
+/* Suggestions open upward: a phone's keyboard covers what is below the field. */
+.create-from div:has(> [role='listbox']) {
+  bottom: calc(100% + 6px);
+  margin: 0;
+  background: #fff;
 }
 .create-error {
-  margin-top: 12px;
-  border-radius: 14px;
-  background: #fff;
-  padding: 10px 16px;
+  padding: 6px 12px 0;
   color: #b3261e;
   font-size: 14px;
   font-weight: 500;
 }
 .create-start {
   width: 100%;
-  height: 56px;
-  margin-top: 16px;
+  height: 58px;
+  margin-top: 14px;
   border-radius: 99px;
-  background: #131517;
+  background: #1a161b;
   color: #fff;
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s;
+  transition:
+    background-color 0.15s,
+    scale 0.15s;
 }
 .create-start:hover {
-  background: #33363b;
+  background: #39333b;
+}
+.create-start:active {
+  scale: 0.985;
+}
+.create-start:focus-visible {
+  outline: 2px solid #1a161b;
+  outline-offset: 3px;
 }
 .create-start:disabled {
   cursor: default;
   opacity: 0.7;
 }
-/* The same white frame the posters have on the home page. */
-.create-poster {
-  border-radius: 32px;
-  background: #fff;
-  box-shadow:
-    0 2px 4px rgb(0 0 0 / 0.04),
-    0 28px 64px rgb(0 0 0 / 0.16);
-  padding: 10px;
-}
-.create-poster .poster {
-  border-radius: 23px;
-}
-.create-pick {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 20px;
-}
-.create-pick button {
-  overflow: hidden;
-  border-radius: 16px;
-  cursor: pointer;
-  transition: scale 0.15s;
-}
-.create-pick button:hover {
-  scale: 1.04;
-}
-.create-pick button[aria-pressed='true'] {
-  box-shadow:
-    0 0 0 3px var(--wash),
-    0 0 0 5px #131517;
+.create-together {
+  margin-top: 12px;
+  font-size: 15px;
+  text-align: center;
 }
 .create-credit {
-  margin-top: 12px;
-  color: #5f646c;
-  font-size: 12px;
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  color: #5f5a61;
+  font-size: 11px;
 }
-@media (min-width: 768px) and (max-width: 1023px) {
+
+@media (max-width: 767px) {
+  .create {
+    --cat: clamp(180px, calc((100svh - 480px) * 1.05), 72vw);
+  }
   .create main {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 32px;
+    justify-content: flex-end;
+    padding: 0 12px calc(30px + env(safe-area-inset-bottom));
+  }
+  /* Hung from the top, so the strip above the cat shows the same streets on every phone. */
+  .create-map {
+    top: 0;
+    translate: -50% -158px;
+  }
+  .create-map g:not([data-phone]):has(> .create-pin) {
+    display: none;
+  }
+  .create-map [data-phone] {
+    display: block;
+  }
+  .create form {
+    border-radius: 28px;
+    padding-inline: 12px;
   }
   .create .create-title {
-    font-size: calc(42px * var(--fit));
-  }
-}
-@media (max-width: 767px) {
-  .create main {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 16px;
-    padding: 4px 16px calc(96px + env(safe-area-inset-bottom));
-  }
-  .create aside {
-    order: -1;
-    min-width: 0;
-  }
-  .create-poster {
-    width: min(232px, 60vw);
-    margin: 0 auto;
-    border-radius: 26px;
-    padding: 8px;
-  }
-  .create-poster .poster {
-    border-radius: 19px;
-  }
-  .create-pick {
-    display: flex;
-    margin: 12px -16px 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 6px 16px;
-  }
-  .create-pick button {
-    flex: none;
-    width: 56px;
+    font-size: calc(33px * var(--fit, 0.79));
   }
   .create-credit {
-    margin-top: 6px;
+    right: 0;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    left: 0;
     text-align: center;
   }
-  .create .create-title {
-    height: 60px;
-    font-size: calc(42px * var(--fit));
-    line-height: 60px;
-    text-align: center;
+}
+@media (max-width: 359px) {
+  .create-row,
+  .create-date button,
+  .create-from input {
+    font-size: 16px;
+    letter-spacing: -0.02em;
   }
-  .create-fonts {
-    justify-content: center;
-    margin: 4px 0 20px;
-  }
-  .create-start {
-    position: fixed;
-    z-index: 30;
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    left: 16px;
-    width: auto;
-    margin: 0;
-    box-shadow: 0 10px 28px rgb(0 0 0 / 0.25);
+  .create-from input {
+    padding-right: 40px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .create,
-  .create-pick button {
+  .create *,
+  .create-prop[data-drop] {
+    animation: none;
     transition: none;
   }
 }
