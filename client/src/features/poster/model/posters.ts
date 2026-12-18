@@ -17,10 +17,32 @@ export const FONTS: Record<FontId, { family: string; weight: number }> = {
 export const TITLE_FONTS = ['classic', 'serif', 'bold', 'fun', 'fancy'] as const;
 export type TitleFont = (typeof TITLE_FONTS)[number];
 
-/** What the cat carries on its head. */
-export type CatProp = 'party' | 'ramen' | 'drinks' | 'hoops' | 'book' | 'coffee' | 'picnic';
+/** Drawn in christmas-art.tsx. */
+export type ChristmasArt = 'tree' | 'gift' | 'skate' | 'cookie' | 'sweater' | 'cocoa' | 'disco';
 
-export type PosterArt = 'bowl' | 'moon' | 'grid' | 'route' | 'confetti' | 'dice' | `cat-${CatProp}`;
+/** What the cat carries on its head. */
+export type CatProp =
+  | 'party'
+  | 'ramen'
+  | 'drinks'
+  | 'hoops'
+  | 'book'
+  | 'coffee'
+  | 'picnic'
+  | ChristmasProp;
+
+/** Only offered from December 1 to January 1, but saved plans keep them. */
+export type ChristmasProp = 'santa' | 'gift' | 'tree';
+
+export type PosterArt =
+  | 'bowl'
+  | 'moon'
+  | 'grid'
+  | 'route'
+  | 'confetti'
+  | 'dice'
+  | ChristmasArt
+  | `cat-${CatProp}`;
 
 interface PosterBase {
   id: string;
@@ -48,6 +70,91 @@ export interface DrawnPoster extends PosterBase {
 }
 
 export type Poster = PhotoPoster | DrawnPoster;
+
+/** Offered only in the season. Plans keep theirs after it, so don't delete one. */
+const CHRISTMAS_POSTER_LIST = [
+  {
+    id: 'tree',
+    kind: 'drawn',
+    name: 'Tree lighting',
+    font: 'fancy',
+    size: 14,
+    color: '#ffe9b8',
+    background: '#17305f',
+    art: 'tree',
+    wash: '#cfdcf7',
+  },
+  {
+    id: 'santa',
+    kind: 'drawn',
+    name: 'Secret Santa',
+    font: 'fun',
+    size: 15.5,
+    color: '#a8172f',
+    background: '#f9bcc6',
+    art: 'gift',
+    wash: '#fbd3da',
+  },
+  {
+    id: 'skate',
+    kind: 'drawn',
+    name: 'Ice skating',
+    font: 'bold',
+    size: 18,
+    textCase: 'uppercase',
+    color: '#16356b',
+    background: '#bfe3f5',
+    art: 'skate',
+    wash: '#cfe9f7',
+  },
+  {
+    id: 'cookies',
+    kind: 'drawn',
+    name: 'Cookie swap',
+    font: 'soft',
+    size: 16,
+    textCase: 'lowercase',
+    color: '#fff3dc',
+    background: '#17594a',
+    art: 'cookie',
+    wash: '#cbe6da',
+  },
+  {
+    id: 'sweater',
+    kind: 'drawn',
+    name: 'Ugly sweater party',
+    font: 'block',
+    size: 10.5,
+    textCase: 'uppercase',
+    color: '#fff3dc',
+    background: '#c3263a',
+    art: 'sweater',
+    wash: '#fbd0cb',
+  },
+  {
+    id: 'cocoa',
+    kind: 'drawn',
+    name: 'Hot cocoa',
+    font: 'serif',
+    size: 21,
+    color: '#5a2316',
+    background: '#f6b545',
+    art: 'cocoa',
+    wash: '#fde2ae',
+  },
+  {
+    id: 'nye',
+    kind: 'drawn',
+    name: "New Year's Eve",
+    font: 'bold',
+    size: 15.5,
+    textCase: 'uppercase',
+    color: '#ffd76a',
+    background: '#231744',
+    art: 'disco',
+    wash: '#dcd2f5',
+  },
+] as const satisfies readonly Poster[];
 
 const POSTER_LIST = [
   {
@@ -189,9 +296,10 @@ const POSTER_LIST = [
   },
 ] as const satisfies readonly Poster[];
 
-export type PosterId = (typeof POSTER_LIST)[number]['id'];
+export type PosterId = (typeof POSTER_LIST | typeof CHRISTMAS_POSTER_LIST)[number]['id'];
 
-export const POSTERS: readonly (Poster & { id: PosterId })[] = POSTER_LIST;
+/** Drawn posters. The home page shows them; the create page now gives plans a cat instead. */
+const POSTERS: readonly (Poster & { id: PosterId })[] = [...CHRISTMAS_POSTER_LIST, ...POSTER_LIST];
 
 export interface CatPoster extends DrawnPoster {
   prop: CatProp;
@@ -233,6 +341,22 @@ export const CAT_POSTERS: readonly CatPoster[] = [
   catPoster('picnic', 'Picnic in the park', 'fun', 14, '#93d17c', '#dbf0d3'),
 ];
 
+const SANTA = catPoster('santa', 'Holiday party', 'fancy', 14, '#e64553', '#ffd6da');
+
+/** The cats the create page gives from December 1 to January 1. */
+export const CHRISTMAS_CAT_POSTERS: readonly CatPoster[] = [
+  SANTA,
+  catPoster('gift', 'Secret Santa', 'fancy', 14, '#ff9fb2', '#ffe1e7'),
+  catPoster('tree', 'Tree lighting', 'fancy', 14, '#8fd3a8', '#d9f2e2'),
+];
+
+/** Checked before the everyday words, so a Christmas dinner gets the Santa hat. */
+const CHRISTMAS_WORDS: readonly [CatProp, RegExp][] = [
+  ['gift', /\b(secret santa|gifts?|presents?|white elephant|swap|exchange)\b|礼物|交换/i],
+  ['tree', /\b(tree|lights|lighting|rockefeller)\b|圣诞树|灯/i],
+  ['santa', /\b(christmas|xmas|x-mas|holidays?|santa|new year'?s?|nye|festive)\b|圣诞|跨年|新年/i],
+];
+
 /** Checked in this order, so a birthday dinner is a birthday. */
 const PLAN_WORDS: readonly [CatProp, RegExp][] = [
   ['party', /\b(birthday|bday|b-day|party)\b|生日|派对/i],
@@ -250,15 +374,21 @@ const PLAN_WORDS: readonly [CatProp, RegExp][] = [
   ['picnic', /\b(picnic|park|beach|hike|hiking)\b|野餐|公园|海边|爬山/i],
 ];
 
-/** The cat that suits a plan's title. A title that says nothing special gets the party hat. */
-export function catPosterFor(title: string): CatPoster {
-  const prop = PLAN_WORDS.find(([, words]) => words.test(title))?.[0];
-  return CAT_POSTERS.find((poster) => poster.prop === prop) ?? PARTY;
+const ALL_CATS = [...CAT_POSTERS, ...CHRISTMAS_CAT_POSTERS];
+
+/**
+ * The cat that suits a plan's title. A title that says nothing special gets the party hat, or
+ * the Santa hat at Christmas.
+ */
+export function catPosterFor(title: string, christmas = false): CatPoster {
+  const words = christmas ? [...CHRISTMAS_WORDS, ...PLAN_WORDS] : PLAN_WORDS;
+  const prop = words.find(([, pattern]) => pattern.test(title))?.[0];
+  return ALL_CATS.find((poster) => poster.prop === prop) ?? (christmas ? SANTA : PARTY);
 }
 
 /** The poster with this ID, or undefined for one this build doesn't have. */
 export function findPoster(id: string | null | undefined): Poster | undefined {
-  return [...POSTERS, ...CAT_POSTERS].find((poster) => poster.id === id);
+  return [...POSTERS, ...ALL_CATS].find((poster) => poster.id === id);
 }
 
 export function parseTitleFont(value: string | null | undefined): TitleFont | null {

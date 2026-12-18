@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CreateView } from '@/features/landing/ui/create-view';
+import { isChristmas } from '@/features/landing/model/season';
 import { createMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = createMetadata({
@@ -8,6 +9,9 @@ export const metadata: Metadata = createMetadata({
   robots: { index: false, follow: true },
 });
 
+/** Rebuilt hourly, so the holiday cats come and go without a deploy. */
+export const revalidate = 3600;
+
 export default function CreatePage() {
-  return <CreateView />;
+  return <CreateView christmas={isChristmas(new Date())} />;
 }

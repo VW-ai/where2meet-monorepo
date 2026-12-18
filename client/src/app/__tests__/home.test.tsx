@@ -61,10 +61,12 @@ function cityPost(city: string, slug: string, occasion: string): FixtureFile {
 }
 
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-01T16:00:00Z') });
   disk.files = [...FIXTURE_FILES, cityFile('boston', 'Boston')];
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   disk.files = [];
 });
 
@@ -120,6 +122,18 @@ describe('the homepage', () => {
     expect(new Set(values('title').map(decodeURIComponent))).toEqual(
       new Set(['Birthday dinner', 'After work', 'Pickup game'])
     );
+  });
+
+  it('shows holiday plans in December and the usual ones after New Year', async () => {
+    const titles = async () =>
+      [...(await renderMain()).matchAll(/href="\/create\?title=([^"]+)"/g)].map((m) =>
+        decodeURIComponent(m[1])
+      );
+
+    vi.setSystemTime(new Date('2026-12-24T17:00:00Z'));
+    expect(await titles()).toContain('Christmas Eve');
+    vi.setSystemTime(new Date('2027-01-02T17:00:00Z'));
+    expect(await titles()).not.toContain('Christmas Eve');
   });
 
   it("links each city that has guides, with its photo and its guides' occasions", async () => {

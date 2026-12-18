@@ -101,6 +101,65 @@ export const CAT_PROPS: Record<CatProp, ReactNode> = {
       {line('M440 142v14M512 142v14M584 142v14M476 182v14M548 182v14', 13)}
     </g>
   ),
+  santa: (
+    <g>
+      {solid(
+        'M394 230C404 124 470 48 556 42C618 38 664 66 680 124L650 134C640 102 614 90 592 98C614 136 628 184 632 230Z'
+      )}
+      <circle cx="668" cy="140" r="34" fill="#fff" stroke={CAT_INK} strokeWidth="12" />
+      <rect
+        x="366"
+        y="212"
+        width="292"
+        height="76"
+        rx="38"
+        fill="#fff"
+        stroke={CAT_INK}
+        strokeWidth="12"
+      />
+      <path
+        d="M404 250h4M450 240h4M500 258h4M548 242h4M598 254h4M630 238h4"
+        stroke={CAT_INK}
+        strokeWidth="12"
+      />
+    </g>
+  ),
+  gift: (
+    <g>
+      {solid('M512 98C474 30 404 26 416 70C424 98 470 102 512 98Z')}
+      {solid('M512 98C550 30 620 26 608 70C600 98 554 102 512 98Z')}
+      {line('M512 98C484 58 446 48 440 66M512 98C540 58 578 48 584 66', 9)}
+      {solid('M384 146h256v128c0 9-7 16-16 16H400c-9 0-16-7-16-16Z')}
+      {solid(
+        'M368 98h288c8 0 14 6 14 14v28c0 8-6 14-14 14H368c-8 0-14-6-14-14v-28c0-8 6-14 14-14Z'
+      )}
+      <path d="M498 98h28v192h-28Z" fill="#fff" />
+      {line('M384 154h256', 9)}
+    </g>
+  ),
+  tree: (
+    <g>
+      {solid('M512-26 586 70H552L628 166H586L668 262H356L438 166H396L472 70H438Z')}
+      {solid('M490 262h44v28h-44Z')}
+      {line('M462 110c34 16 68 16 102-6M428 206c56 26 118 26 174-10', 9)}
+      {[
+        [496, 92],
+        [560, 132],
+        [448, 176],
+        [530, 226],
+        [610, 236],
+        [414, 240],
+      ].map(([cx, cy]) => (
+        <circle key={cx} cx={cx} cy={cy} r="13" fill="#fff" />
+      ))}
+      <path
+        d="M512-70l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3Z"
+        fill="#fff"
+        stroke={CAT_INK}
+        strokeWidth="9"
+      />
+    </g>
+  ),
 };
 
 /** A poster's drawing: the cat peeks over the bottom edge, under the title. */

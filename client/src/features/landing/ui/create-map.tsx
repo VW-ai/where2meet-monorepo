@@ -227,7 +227,7 @@ export function CreateMap({
   return (
     <div className="create-map" data-leave="0" aria-hidden="true">
       <svg viewBox="0 0 1640 1260" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {poster.prop !== 'party' && (
+        {poster.prop !== 'party' && poster.prop !== 'santa' && (
           <g key={poster.id}>
             {PINS.map(({ x, y, phone }, index) => (
               <g key={x + y} transform={`translate(${x} ${y})`} data-phone={phone}>
