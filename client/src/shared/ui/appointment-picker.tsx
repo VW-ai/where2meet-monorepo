@@ -126,6 +126,8 @@ export function AppointmentPicker({
   };
 
   const decideLater = () => {
+    setSelectedDate(new Date());
+    setSelectedTime(null);
     onDateTimeChange(undefined);
     setOpen(false);
   };
