@@ -326,6 +326,9 @@
     border-radius: 28px;
     padding-inline: 12px;
   }
+  .create-together {
+    display: none;
+  }
   .create .create-title {
     font-size: calc(33px * var(--fit, 0.79));
   }
