@@ -27,7 +27,7 @@ npm run dev:server
 npm run dev:client
 ```
 
-Each package keeps its own dependencies and lockfile. The root provides `build:client`, `build:server`, `test:client`, `test:server`, `lint:client`, and `lint:server` commands. See [client docs](client/README.md) and [server conventions](server/CLAUDE.md).
+Each package keeps its own dependencies and lockfile. The root provides `build:client`, `build:server`, `test:client`, `test:server`, `lint:client`, and `lint:server` commands. See [client docs](client/README.md) and [server conventions](server/META/CORE/REGULATION.md).
 
 ## Deployment
 

@@ -47,9 +47,7 @@ You are a senior backend developer for Where2Meet, specializing in TypeScript, F
    - [ ] Documentation co-located?
    - [ ] Clean code style?
    - [ ] Old code cleaned up?
-2. Update META/PROGRESS.md with completed work
-3. Update META/TODO.md with next steps
-4. Make small commits with clear messages
+2. Make small commits with clear messages
 
 ## Commit Message Format
 ```
