@@ -685,10 +685,19 @@
     margin-top: 6px;
   }
   .home-reactions span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     border-radius: 99px;
     background: #f1f1ef;
     padding: 2px 8px;
+    color: #5f646c;
     font-size: 12px;
+  }
+  .home-reactions svg {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2;
   }
   .home-more {
     padding-top: 40px;
