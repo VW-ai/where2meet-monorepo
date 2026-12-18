@@ -6,6 +6,7 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import './site-nav.css';
 import './home.css';
+import './christmas.css';
 import type { CSSProperties, ReactNode } from 'react';
 import Link from 'next/link';
 import { CreditLine } from '@/features/blog/ui/photo-figure';
@@ -23,6 +24,7 @@ import {
   useMessages,
 } from '@/shared/lib/i18n';
 import { HomePhones, PEOPLE_COLORS, storyMessages } from './home-phones';
+import { ChristmasTree, SnowBank, Snowfall } from './christmas';
 import { HomeTicket, TICKETS, type TicketId } from './home-ticket';
 import { NycEntry } from './nyc-entry';
 import { OpenInvitation } from './open-invitation';
@@ -34,6 +36,8 @@ const messages = defineMessages({
     headline: 'Plan it together.',
     headlineAccent: 'Find the spot.',
     sub: "Everyone drops where they're coming from on one shared map. Then you pick the place together.",
+    xmasSub:
+      "Holiday drinks, a gift swap, a skate. Everyone drops where they're coming from, then you pick the place together.",
     start: 'Plan a meetup',
     guides: 'Explore NYC guides',
     plan: (name: string) => `Plan: ${name}`,
@@ -43,6 +47,7 @@ const messages = defineMessages({
     headline: '一起计划，',
     headlineAccent: '一起找地方。',
     sub: '每个人在同一张地图上标出自己从哪里出发，再一起选地方。',
+    xmasSub: '圣诞聚餐、交换礼物、一起滑冰。每个人标出自己从哪里出发，再一起选地方。',
     start: '计划一次见面',
     guides: '看看纽约指南',
     plan: (name: string) => `计划：${name}`,
@@ -67,6 +72,19 @@ const FLOATS: readonly [PosterId | TicketId, number, number, number][] = [
   ['coffee', 66, 84, 150],
 ];
 
+const XMAS_FLOATS: typeof FLOATS = [
+  ['eve', 15, 10, 176],
+  ['sweater', 32, -3, 170],
+  ['skate', 4, 40, 118],
+  ['snowday', 14.5, 56, 176],
+  ['cocoa', 28, 86, 140],
+  ['santa', 67, -1, 150],
+  ['nye', 83, 8, 140],
+  ['cookies', 75, 38, 128],
+  ['tavern', 82, 59, 176],
+  ['tree', 66, 84, 150],
+];
+
 /** The fan under the phone headline: offset from the middle and width in px, tilt in degrees. */
 const FAN: readonly [PosterId | TicketId, number, number, number][] = [
   ['date', -225, 112, -9],
@@ -74,6 +92,14 @@ const FAN: readonly [PosterId | TicketId, number, number, number][] = [
   ['ramen', -62, 124, 0],
   ['hoops', 9, 124, 4],
   ['games', 111, 112, 9],
+];
+
+const XMAS_FAN: typeof FAN = [
+  ['skate', -225, 112, -9],
+  ['tavern', -133, 124, -4],
+  ['tree', -62, 124, 0],
+  ['snowday', 9, 124, 4],
+  ['santa', 111, 112, 9],
 ];
 
 /** Friends on the hero map: name, minutes away, left and top in %. Right-half labels face left. */
@@ -174,6 +200,11 @@ function Cursor({ name, color, className }: { name: string; color: string; class
 /** Where the friends end up, in % of the hero. It sits on Union Square on the map. */
 const SPOT = { x: 50, y: 62 };
 
+/** A route hangs a little, like a string of lights. */
+function wire(x: number, y: number) {
+  return `M${x} ${y}Q${(x + SPOT.x) / 2} ${(y + SPOT.y) / 2 + 7} ${SPOT.x} ${SPOT.y}`;
+}
+
 function Pin({ x, y, className = '' }: { x: number; y: number; className?: string }) {
   return (
     <svg
@@ -191,7 +222,7 @@ function Pin({ x, y, className = '' }: { x: number; y: number; className?: strin
  * The map behind the headline on a wide screen. As the page scrolls, each friend's route
  * draws itself to one spot, and then the friends walk there.
  */
-function HeroMap() {
+function HeroMap({ christmas }: { christmas: boolean }) {
   return (
     <div className="home-canvas" aria-hidden="true">
       <div className="home-map" />
@@ -199,19 +230,33 @@ function HeroMap() {
         {PEOPLE.map(([name, , x, y]) => (
           <g key={name} style={{ transformOrigin: `${SPOT.x}px ${SPOT.y}px` }}>
             <path
-              d={`M${x} ${y}L${SPOT.x} ${SPOT.y}`}
+              d={christmas ? wire(x, y) : `M${x} ${y}L${SPOT.x} ${SPOT.y}`}
               stroke={PEOPLE_COLORS[name]}
               style={{ transformOrigin: `${x}px ${y}px` }}
             />
+            {christmas &&
+              ['glow', 'bulb', 'bulb-gold'].map((part) => (
+                <path
+                  key={part}
+                  className={`xmas-${part}`}
+                  d={wire(x, y)}
+                  stroke={part === 'bulb-gold' ? '#ffc94d' : PEOPLE_COLORS[name]}
+                  style={{ transformOrigin: `${x}px ${y}px` }}
+                />
+              ))}
           </g>
         ))}
       </svg>
       {PINS.map(([x, y]) => (
         <Pin key={x} x={x} y={y} />
       ))}
-      <Pin {...SPOT} className="home-spot" />
+      {christmas ? (
+        <ChristmasTree x={SPOT.x} y={SPOT.y} />
+      ) : (
+        <Pin {...SPOT} className="home-spot" />
+      )}
       <div className="home-result" style={{ left: `${SPOT.x}%`, top: `${SPOT.y}%` }}>
-        <HomeTicket id="picnic" width={200} colors={PEOPLE_COLORS} />
+        <HomeTicket id={christmas ? 'market' : 'picnic'} width={200} colors={PEOPLE_COLORS} />
       </div>
       {PEOPLE.map(([name, minutes, x, y], index) => (
         <div
@@ -240,27 +285,34 @@ function HeroMap() {
   );
 }
 
-/** The home page. `children` are the city guides, rendered on the server. */
-export function HomeView({ children }: { children: ReactNode }) {
+/** The home page, in its holiday look with `christmas`. `children` are the city guides, rendered on the server. */
+export function HomeView({
+  children,
+  christmas = false,
+}: {
+  children: ReactNode;
+  christmas?: boolean;
+}) {
   const locale = localeFor(useHomeMapProvider());
   const t = messages[locale];
   const story = storyMessages[locale];
   const storyRef = useScrollProgress<HTMLDivElement>(pinnedProgress);
   return (
     <LocaleProvider locale={locale}>
-      <div className="home" lang={LANGUAGE_TAGS[locale]}>
+      <div className="home" data-christmas={christmas || undefined} lang={LANGUAGE_TAGS[locale]}>
         <header>
-          <SiteNav />
+          <SiteNav hat={christmas} />
         </header>
         <main>
           <div ref={storyRef} className="home-story">
             <section className="home-hero">
-              <HeroMap />
+              <HeroMap christmas={christmas} />
+              {christmas && <Snowfall />}
               <div className="home-pitch">
                 <h1>
                   {t.headline} <span>{t.headlineAccent}</span>
                 </h1>
-                <p>{t.sub}</p>
+                <p>{christmas ? t.xmasSub : t.sub}</p>
                 <Link href={CREATE_PATH} className="home-cta">
                   {t.start}
                 </Link>
@@ -269,7 +321,7 @@ export function HomeView({ children }: { children: ReactNode }) {
                 </Link>
               </div>
               <div className="home-floats">
-                {FLOATS.map(([id, left, top, width]) => (
+                {(christmas ? XMAS_FLOATS : FLOATS).map(([id, left, top, width]) => (
                   <PlanCard
                     key={id}
                     id={id}
@@ -286,7 +338,7 @@ export function HomeView({ children }: { children: ReactNode }) {
                 ))}
               </div>
               <div className="home-fan">
-                {FAN.map(([id, offset, width, tilt]) => (
+                {(christmas ? XMAS_FAN : FAN).map(([id, offset, width, tilt]) => (
                   <PlanCard
                     key={id}
                     id={id}
@@ -313,7 +365,8 @@ export function HomeView({ children }: { children: ReactNode }) {
             </section>
           </div>
 
-          <HomePhones start={t.start} />
+          {christmas && <SnowBank />}
+          <HomePhones start={t.start} christmas={christmas} />
 
           <div className="home-more">
             <RecentPlans className="lg:max-w-md" />
@@ -326,8 +379,8 @@ export function HomeView({ children }: { children: ReactNode }) {
         <p className="home-credits">
           {t.mapData} ©{' '}
           <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.{' '}
-          {PHOTO_CREDITS.map(({ name, credit }) => (
-            <span key={name}>
+          {PHOTO_CREDITS.map(({ name, credit }, index) => (
+            <span key={index}>
               {name}: <CreditLine credit={credit} />.{' '}
             </span>
           ))}

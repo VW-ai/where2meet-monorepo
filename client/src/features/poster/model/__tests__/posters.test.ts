@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CAT_POSTERS, catPosterFor, findPoster } from '../posters';
+import { CAT_POSTERS, CHRISTMAS_CAT_POSTERS, catPosterFor, findPoster } from '../posters';
 
 describe('catPosterFor', () => {
   it.each([
@@ -28,4 +28,26 @@ describe('catPosterFor', () => {
 
 it('finds every cat poster by the ID an event saves', () => {
   for (const poster of CAT_POSTERS) expect(findPoster(poster.id)).toBe(poster);
+});
+
+describe('catPosterFor at Christmas', () => {
+  it.each([
+    ['Secret Santa', 'gift'],
+    ['Christmas dinner', 'santa'],
+    ['跨年', 'santa'],
+    ['Tree lighting', 'tree'],
+    ['Friday drinks', 'drinks'],
+    ['Board games', 'santa'],
+  ])('%s gets %s', (title, prop) => {
+    expect(catPosterFor(title, true).prop).toBe(prop);
+  });
+
+  it('keeps the everyday cats the rest of the year', () => {
+    expect(catPosterFor('Christmas dinner').prop).toBe('ramen');
+    expect(catPosterFor('Secret Santa').prop).toBe('party');
+  });
+});
+
+it('finds every holiday cat, so plans keep theirs after the season', () => {
+  for (const poster of CHRISTMAS_CAT_POSTERS) expect(findPoster(poster.id)).toBe(poster);
 });

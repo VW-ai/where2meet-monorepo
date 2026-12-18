@@ -5,6 +5,7 @@ import '@fontsource/inter/latin-500.css';
 import '@/features/poster/ui/fonts';
 import './site-nav.css';
 import './create.css';
+import './christmas.css';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { CalendarDays, UserRound, X } from 'lucide-react';
 import { useAuthStore } from '@/features/auth/model/auth-store';
@@ -23,6 +24,7 @@ import { defineMessages, LANGUAGE_TAGS, localeFor, LocaleProvider } from '@/shar
 import { browserTimeZone } from '@/shared/lib/meeting-times';
 import { AppointmentPicker } from '@/shared/ui/appointment-picker';
 import { LocationField } from '@/shared/ui/location-field';
+import { Snowfall } from './christmas';
 import { CreateCat, CreatePaws } from './create-cat';
 import { CreateMap } from './create-map';
 import { SiteNav } from './site-nav';
@@ -80,7 +82,7 @@ const messages = defineMessages({
 });
 
 /** The cat holds the form. What it carries follows the title, and so does the invite's poster. */
-export function CreateView() {
+export function CreateView({ christmas = false }: { christmas?: boolean }) {
   const mapProvider = useHomeMapProvider();
   const locale = localeFor(mapProvider);
   const t = messages[locale];
@@ -116,7 +118,7 @@ export function CreateView() {
     }
   }, [user]);
 
-  const poster = catPosterFor(title);
+  const poster = catPosterFor(title, christmas);
   const { family, weight } = FONTS[poster.font];
 
   const submit = (event: FormEvent) => {
@@ -144,10 +146,16 @@ export function CreateView() {
       <div
         className="create"
         lang={LANGUAGE_TAGS[locale]}
+        data-christmas={christmas || undefined}
         data-portal-leaving={leaving || undefined}
       >
         <CreateMap poster={poster} walkerRef={walkerRef} />
-        <SiteNav />
+        {christmas && (
+          <div className="create-snow" aria-hidden="true">
+            <Snowfall />
+          </div>
+        )}
+        <SiteNav hat={christmas} />
         <main>
           <h1 className="sr-only">{t.heading}</h1>
           <CreateCat catRef={catRef} prop={poster.prop} dropIn={typed} walkerRef={walkerRef} />
