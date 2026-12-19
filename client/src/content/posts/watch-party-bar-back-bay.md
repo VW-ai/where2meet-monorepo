@@ -68,7 +68,7 @@ images:
 
 If you need a watch party bar in Back Bay, start with the bars within a 6-minute walk of Hynes Convention Center station, on the Green Line's B, C and D branches. Five of the seven picks below are there, and two more sit by Copley and Back Bay stations. Your friends are coming from Allston, Cambridge and Jamaica Plain, the game starts at 8, and someone has to hold a table.
 
-This post lists seven bars that show sports, then covers which ones book tables, what changes when the Red Sox play at home and how to get home after a late finish. It's part of our guide to [Back Bay](/blog/boston/back-bay). For bars near TD Garden and downtown, see [where to watch the game in Boston with friends](/blog/boston/where-to-watch-the-game-boston).
+This post lists seven bars that show sports, then covers which ones book tables, what changes when the Red Sox play at home and how to get home after a late finish. It's part of our guide to [Back Bay](/blog/boston/back-bay).
 
 ## Where is the best watch party bar in Back Bay?
 
@@ -102,7 +102,7 @@ None of the seven opens before 11 a.m., so a morning match from Europe needs ano
 
 ![](hynes-convention-center-station-outbound-platform.jpg)
 
-For a night with no screens, see [game night spots in Back Bay](/blog/boston/back-bay/game-night-spots-back-bay) or [things to do with friends in Back Bay](/blog/boston/back-bay/things-to-do-with-friends-back-bay).
+For a night with no screens, see [board game bars in Boston](/blog/boston/board-game-bar-boston) or [things to do with friends in Back Bay](/blog/boston/back-bay/things-to-do-with-friends-back-bay).
 
 ## How to do it in Where2Meet
 
