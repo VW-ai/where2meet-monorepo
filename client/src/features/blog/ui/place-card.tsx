@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
-import { MapPin, Star } from 'lucide-react';
-import { formatRating, type Credit, type PlaceSummary } from '@/features/blog/lib/places';
+import { MapPin } from 'lucide-react';
+import { type Credit, type PlaceSummary } from '@/features/blog/lib/places';
 
 export const focusRing =
   'focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b73540]';
@@ -93,18 +93,11 @@ export function PlaceCard({
   );
 }
 
-/** Google's type, rating and short address for a place. */
+/** Google's type and short address for a place. */
 export function PlaceFacts({ place }: { place: PlaceSummary }) {
   return (
     <>
       {place.type && <p className="truncate text-[13px] leading-5 text-[#666b73]">{place.type}</p>}
-      {place.rating && (
-        <p className="flex items-center gap-1 text-[13px] font-medium leading-5 text-[#3a3f46]">
-          <Star size={13} aria-hidden="true" className="fill-[#e8a13a] text-[#e8a13a]" />
-          <span className="sr-only">Rated </span>
-          {formatRating(place.rating)}
-        </p>
-      )}
       {place.address && (
         <p className="truncate text-[13px] leading-5 text-[#666b73]">{place.address}</p>
       )}

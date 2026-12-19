@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dataProviders, formatRating, shortAddress, type PlaceSummary } from '../places';
+import { dataProviders, shortAddress, type PlaceSummary } from '../places';
 
 function place(
   id: string,
@@ -12,18 +12,10 @@ function place(
     mapsUrl: `https://maps.google.com/?cid=${id}`,
     type: null,
     address: null,
-    rating: null,
     photo: hasPhoto ? { url: `https://example.com/${id}.jpg`, credits: [] } : null,
     providers,
   };
 }
-
-describe('formatRating', () => {
-  it('shows one decimal and a grouped review count', () => {
-    expect(formatRating({ value: 4.6, count: 1203 })).toBe('4.6 (1,203)');
-    expect(formatRating({ value: 4, count: 7 })).toBe('4.0 (7)');
-  });
-});
 
 describe('shortAddress', () => {
   it.each([

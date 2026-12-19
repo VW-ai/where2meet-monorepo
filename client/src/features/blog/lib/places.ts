@@ -11,17 +11,9 @@ export interface PlaceSummary {
   mapsUrl: string;
   type: string | null;
   address: string | null;
-  rating: { value: number; count: number } | null;
   photo: { url: string; credits: Credit[] } | null;
   /** Third parties Google got some of this place's details from. */
   providers: Credit[];
-}
-
-const countFormat = new Intl.NumberFormat('en-US');
-
-/** `4.6 (1,203)` */
-export function formatRating({ value, count }: { value: number; count: number }): string {
-  return `${value.toFixed(1)} (${countFormat.format(count)})`;
 }
 
 /** Drops the country and keeps the first two parts, usually the street and the city. */
