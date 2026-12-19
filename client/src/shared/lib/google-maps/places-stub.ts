@@ -31,7 +31,6 @@ export function stubSummary(id: string): PlaceSummary {
     mapsUrl: `https://www.google.com/maps/place/?q=place_id:${id}`,
     type: 'Test place',
     address: '1 Test St, New York',
-    rating: { value: 4.5, count: 100 },
     photo: null,
     providers: [],
   };
