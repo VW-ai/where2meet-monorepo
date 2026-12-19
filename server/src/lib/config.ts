@@ -55,6 +55,7 @@ const envSchema = z.object({
   // Google Places
   PLACES_SEARCH_CACHE_TTL_SECONDS: stringToNumber(3600).pipe(z.number().min(0)), // 1 hour
   PLACES_DETAILS_CACHE_TTL_SECONDS: stringToNumber(86400).pipe(z.number().min(0)), // 24 hours
+  PLACES_PHOTO_CACHE_TTL_SECONDS: stringToNumber(86400).pipe(z.number().min(0)), // 24 hours
   PLACES_TIMEOUT_MS: stringToNumber(5000).pipe(z.number().min(100).max(30000)),
 
   // Google Directions
