@@ -40,12 +40,3 @@ export const RemoveVoteSchema = z.object({
   participantId: z.uuid("Invalid participant ID format"),
   venueId: z.string().min(1, "Venue ID is required"),
 });
-
-/** Inferred type for cast vote request */
-export type CastVoteInput = z.infer<typeof CastVoteSchema>;
-
-/** Inferred type for remove vote request */
-export type RemoveVoteInput = z.infer<typeof RemoveVoteSchema>;
-
-/** Inferred type for venue data */
-export type VenueDataInput = z.infer<typeof VenueDataSchema>;

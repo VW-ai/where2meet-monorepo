@@ -207,6 +207,18 @@ describe("Publish Endpoints", () => {
       expect(response.json()).toHaveProperty("error.code", "VALIDATION_ERROR");
     });
 
+    it("returns 400 for a venue from another map provider (#240)", async () => {
+      const response = await server.inject({
+        method: "POST",
+        url: `/api/events/${testEventId}/publish`,
+        headers: { Authorization: `Bearer ${testOrganizerParticipantToken}` },
+        payload: { venueId: "amap:B0FFTEST01" },
+      });
+
+      expect(response.statusCode).toBe(400);
+      expect(mockGetPlaceDetails).not.toHaveBeenCalled();
+    });
+
     it("publishes event with valid organizer token", async () => {
       mockGetPlaceDetails.mockResolvedValue(createMockPlaceDetails({ placeId: testVenueId }));
 

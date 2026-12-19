@@ -31,7 +31,8 @@ export class AppError extends Error {
 
     // Maintains proper stack trace for where error was thrown
     Error.captureStackTrace(this, this.constructor);
-    Object.setPrototypeOf(this, AppError.prototype);
+    // new.target keeps subclasses (e.g. AddressNotFoundError) matchable with instanceof.
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 
@@ -90,16 +91,6 @@ export class ForbiddenError extends AppError {
 export class ConflictError extends AppError {
   constructor(message: string) {
     super(message, 409, "CONFLICT");
-  }
-}
-
-/**
- * Error for unexpected server failures (HTTP 500).
- * Marked as non-operational since these typically indicate bugs.
- */
-export class InternalError extends AppError {
-  constructor(message = "Internal server error") {
-    super(message, 500, "INTERNAL_ERROR", false);
   }
 }
 

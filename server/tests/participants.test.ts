@@ -99,6 +99,21 @@ describe("Participant Endpoints", () => {
       expect(body).toHaveProperty("fuzzyLocation", false);
     });
 
+    it("should assign different colors to people who join at the same moment (#240)", async () => {
+      const responses = await Promise.all(
+        ["Ana", "Ben", "Cy", "Dee", "Eli"].map((name) =>
+          server.inject({
+            method: "POST",
+            url: `/api/events/${testEventId}/participants`,
+            payload: { name, address: "1 Main St" },
+          })
+        )
+      );
+
+      const colors = responses.map((r) => r.json<{ color: string }>().color);
+      expect(new Set(colors).size).toBe(colors.length);
+    });
+
     it("should assign different colors to multiple participants", async () => {
       // Add first participant
       const response1 = await server.inject({

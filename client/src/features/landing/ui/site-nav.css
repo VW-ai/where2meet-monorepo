@@ -1,0 +1,33 @@
+.site-nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 66px;
+  padding: max(14px, env(safe-area-inset-top)) 20px 14px;
+}
+.site-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.site-nav-account {
+  border-radius: 99px;
+  background: #f2f2f3;
+  padding: 7px 14px;
+  color: #43474e;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.site-nav-account:hover {
+  background: #e7e7e9;
+}
+.site-nav a:focus-visible {
+  border-radius: 99px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

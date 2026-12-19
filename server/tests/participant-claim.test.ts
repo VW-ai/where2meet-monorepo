@@ -5,6 +5,8 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vitest";
 import { randomUUID } from "node:crypto";
 import { buildServer } from "../src/server.js";
+import { createVoteService } from "../src/services/vote.js";
+import { hashToken } from "../src/utils/token.js";
 import type { FastifyInstance } from "fastify";
 
 vi.mock("../src/lib/maps.js", () => ({
@@ -234,6 +236,31 @@ describe("Claiming a participant", () => {
       expect(await claimableInEvent(addedId)).toBe(true);
       expect(await server.db.vote.count({ where: { participantId: addedId } })).toBe(0);
       expect((await setMode(addedId, token, "walking")).statusCode).toBe(403);
+    });
+
+    it("refuses a vote that passed the token check before the unclaim (#240)", async () => {
+      await unclaim(addedId, token);
+
+      const lateVote = createVoteService(server.db).castVote(
+        eventId,
+        addedId,
+        "ChIJ_late_vote",
+        {
+          id: "ChIJ_late_vote",
+          name: "Cafe",
+          address: null,
+          lat: 1,
+          lng: 2,
+          category: null,
+          rating: null,
+          priceLevel: null,
+          photoUrl: null,
+        },
+        hashToken(token)
+      );
+
+      await expect(lateVote).rejects.toThrow();
+      expect(await server.db.vote.count({ where: { participantId: addedId } })).toBe(0);
     });
 
     it("keeps the mode and hands it back to the organizer", async () => {

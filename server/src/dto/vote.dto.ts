@@ -79,5 +79,3 @@ export const VoteStatisticsSnapshotResponseSchema = z.object({
   totalVotes: z.number(),
   updatedAt: z.string(),
 });
-
-export type VoteStatisticsSnapshotResponse = z.infer<typeof VoteStatisticsSnapshotResponseSchema>;

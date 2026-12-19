@@ -21,12 +21,14 @@ import {
   type Post,
   type Term,
 } from '@/features/blog/lib/catalog';
+import { offersFor } from '@/features/blog/lib/affiliate';
 import { occasionIcon } from '@/features/blog/lib/occasion-icon';
 import {
   generateBlogPostingSchema,
   generateBreadcrumbSchema,
   generateCollectionPageSchema,
 } from '@/lib/seo/structured-data';
+import { AffiliatePicks } from './affiliate-picks';
 import { CONTENT_WIDTH_SIZES, PhotoFigure } from './photo-figure';
 import { PlanCta, PlanLink } from './plan-cta';
 import { Byline } from './post-card';
@@ -112,6 +114,8 @@ function PostView({ post, catalog }: { post: Post; catalog: Catalog }) {
           )}
         </div>
       </article>
+
+      <AffiliatePicks post={post.slug} offers={offersFor(post.slug)} />
 
       <PlanCta
         heading={`Plan your ${post.occasion.label.toLowerCase()} on Where2Meet`}

@@ -11,7 +11,6 @@ import {
   initials,
   type PlanKind,
 } from '@/features/meeting/lib/phone-plan';
-import { CAT_HEAD_PATH } from '@/features/meeting/lib/cat-head';
 import { useToastStore } from '@/features/meeting/model/toast-store';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 
@@ -105,14 +104,6 @@ export function AvatarStack({
         <Avatar key={person.id} person={person} size={size} isYou={person.id === myId} />
       ))}
     </span>
-  );
-}
-
-export function CatMark({ size, color = '#21252B' }: { size: number; color?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
-      <path d={CAT_HEAD_PATH} fill={color} />
-    </svg>
   );
 }
 

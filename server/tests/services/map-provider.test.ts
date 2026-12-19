@@ -84,7 +84,10 @@ function amapPlace() {
 }
 
 function createMockPrisma() {
-  return {
+  const mock = {
+    $queryRaw: vi.fn(),
+    // Interactive transactions run against the same mock.
+    $transaction: vi.fn((fn: (tx: unknown) => unknown) => fn(mock)),
     event: { findUnique: vi.fn() },
     venue: { findUnique: vi.fn(), upsert: vi.fn().mockResolvedValue({}) },
     participant: {
@@ -92,6 +95,7 @@ function createMockPrisma() {
       findMany: vi.fn().mockResolvedValue([]),
     },
   } as unknown as PrismaClient;
+  return mock;
 }
 
 describe("map provider selection", () => {

@@ -63,9 +63,7 @@ const SERVER_HEX_COLORS: Record<string, string> = {
 export function nextParticipantColor(participants: ReadonlyArray<{ color: string }>): string {
   const palette = Object.keys(SERVER_HEX_COLORS);
   const used = new Set(participants.map((person) => person.color));
-  return (
-    palette.find((color) => !used.has(color)) ?? palette[participants.length % palette.length]
-  );
+  return palette.find((color) => !used.has(color)) ?? palette[participants.length % palette.length];
 }
 
 /**
@@ -118,24 +116,6 @@ export function personColor(color: string | undefined): string {
   return useUiVersionStore.getState().version === 'v2'
     ? getMutedHexColor(color)
     : getHexColor(color);
-}
-
-/**
- * Get a deterministic color based on participant ID
- * @param id Participant ID
- * @returns Tailwind color class
- */
-export function getColorForId(id: string): string {
-  const index = id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  return PARTICIPANT_COLORS[index % PARTICIPANT_COLORS.length];
-}
-
-/**
- * Get a random color from the palette
- * @returns Tailwind color class
- */
-export function getRandomColor(): string {
-  return PARTICIPANT_COLORS[Math.floor(Math.random() * PARTICIPANT_COLORS.length)];
 }
 
 /**

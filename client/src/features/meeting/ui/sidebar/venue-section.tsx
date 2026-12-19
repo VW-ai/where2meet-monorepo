@@ -14,6 +14,8 @@ import type { Venue } from '@/entities';
 import type { PlacePrediction } from '@/shared/lib/google-maps/places-autocomplete';
 import { VenueCard, type VenueCardProps } from './venue-card';
 import { VenueCardV2 } from './venue-card-v2';
+import { PickAndSend } from './pick-and-send';
+import { topLikedVenueId } from '@/features/meeting/lib/venue-list';
 import { TravelTypeFilter } from './travel-type-filter';
 import { SearchPillBar } from './search-pill-bar';
 import { LikedFilterButton } from '@/features/voting/ui/liked-filter-button';
@@ -463,14 +465,22 @@ export function VenueSection() {
               return null; // No results state handled above
             }
 
+            const topId = topLikedVenueId(voteStatsByVenueId);
+            const leading = displayVenues.find((venue) => venue.id === topId) ?? displayVenues[0];
+            const offerPick = isOrganizerMode && !isPublished && version === 'v2';
+            const ordered = offerPick
+              ? [leading, ...displayVenues.filter((venue) => venue.id !== leading.id)]
+              : displayVenues;
             return (
               <div className={listClassName}>
-                {displayVenues.map((venue) => (
-                  <Card
-                    key={venue.id}
-                    venue={venue}
-                    isPublishedVenue={venue.id === currentEvent?.publishedVenueId}
-                  />
+                {ordered.map((venue) => (
+                  <div key={venue.id}>
+                    <Card
+                      venue={venue}
+                      isPublishedVenue={venue.id === currentEvent?.publishedVenueId}
+                    />
+                    {offerPick && venue.id === leading.id && <PickAndSend venue={venue} />}
+                  </div>
                 ))}
               </div>
             );

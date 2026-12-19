@@ -54,27 +54,23 @@ async function capture(page, name) {
 }
 
 async function pickFutureTime(page) {
-  await page.getByRole('button', { name: 'Pick a date and time' }).click();
+  await page.getByRole('button', { name: 'Pick a date, or decide later' }).click();
   const dialog = page.getByRole('dialog', { name: 'Choose a date and time' });
   await dialog.getByRole('button', { name: 'Go to the Next Month' }).click();
   await dialog.getByRole('gridcell').getByRole('button').and(page.locator(':not([disabled])')).first().click();
-  await dialog.getByRole('button', { name: '18:00', exact: true }).click();
+  await dialog.getByRole('button', { name: '6:00 PM', exact: true }).click();
   await page.keyboard.press('Escape');
 }
 
 async function createEvent(page, title) {
   await page.goto(`${web}/`, { waitUntil: 'networkidle' });
-  if (phone) {
-    const name = page.getByRole('textbox', { name: 'Event name' });
-    await name.fill(title);
-    await name.press('Enter');
-    await page.getByRole('button', { name: 'Start planning' }).click();
-  } else {
-    await page.getByRole('textbox', { name: 'Occasion' }).fill(title);
-    await pickFutureTime(page);
-    await page.getByRole('textbox', { name: 'Your name' }).fill('Verifier Host');
-    await page.getByRole('button', { name: 'Create Meeting' }).click();
-  }
+  await page.getByRole('link', { name: 'Plan a meetup', exact: true }).first().click();
+  await page.waitForURL(/\/create$/);
+  await page.getByRole('textbox', { name: 'Meetup name' }).fill(title);
+  // The phone run leaves the time empty, so both paths are covered.
+  if (!phone) await pickFutureTime(page);
+  await page.getByRole('textbox', { name: 'Your name' }).fill('Verifier Host');
+  await page.getByRole('button', { name: 'Start and share the link' }).click();
   await page.waitForURL(/\/meet\/evt_/);
   await page.getByText('Opening the map').waitFor({ state: 'hidden' });
   await page.waitForFunction((t) => document.title.startsWith(t), title);
@@ -94,7 +90,8 @@ async function inviteLink(page) {
   return (await link.textContent()).trim();
 }
 
-const title = `Verify ${stamp.slice(5, 19)}`;
+// The word ramen decides the poster.
+const title = `Ramen ${stamp.slice(5, 19)}`;
 
 const flows = {
   async 'create-event'(browser) {
@@ -102,6 +99,11 @@ const flows = {
     const eventId = await createEvent(page, title);
     const invite = await inviteLink(page);
     await capture(page, 'event');
+    const guest = await newPage(browser);
+    await guest.goto(invite, { waitUntil: 'networkidle' });
+    await guest.getByRole('dialog').getByRole('button', { name: 'Join this plan' }).waitFor();
+    await guest.locator('.poster-title').waitFor();
+    await capture(guest, 'invite');
     return { title, eventId, invite };
   },
 

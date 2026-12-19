@@ -36,6 +36,7 @@ const login: InjectOptions = { method: "POST", url: "/api/auth/login", payload: 
 const register: InjectOptions = { method: "POST", url: "/api/auth/register", payload: {} };
 const freeEvents: InjectOptions = { method: "GET", url: "/api/free-events?kind=party" };
 const createEvent: InjectOptions = { method: "POST", url: "/api/events", payload: {} };
+const mcp: InjectOptions = { method: "POST", url: "/mcp", payload: {} };
 
 describe("per-route rate limits", () => {
   it("limits a map route after 60 requests", async () => {
@@ -68,6 +69,11 @@ describe("per-route rate limits", () => {
   it("limits event creation after 30 requests", async () => {
     const server = await limitedServer();
     expect(firstLimited(await statuses(server, createEvent, 31))).toBe(31);
+  });
+
+  it("limits the MCP endpoint after 60 requests", async () => {
+    const server = await limitedServer();
+    expect(firstLimited(await statuses(server, mcp, 61))).toBe(61);
   });
 
   it("never limits routes outside those classes", async () => {

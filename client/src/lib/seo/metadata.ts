@@ -283,20 +283,3 @@ export function createArticleMetadata(options: {
     },
   });
 }
-
-/**
- * Metadata preset for feature/landing pages
- */
-export function createFeaturePageMetadata(options: {
-  title: string;
-  description: string;
-  canonical?: string;
-}): Metadata {
-  return createMetadata({
-    ...options,
-    robots: {
-      index: true,
-      follow: true,
-    },
-  });
-}

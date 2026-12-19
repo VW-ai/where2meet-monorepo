@@ -1,8 +1,10 @@
 /**
- * Password Recovery Request API Route
- * POST /api/auth/recovery/request - Request password reset email
+ * POST /api/auth/recovery/request - Email a password reset link
  */
 
-import { handleRecoveryRequest } from '@/features/auth/api/handlers/recovery-request';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleRecoveryRequest as POST };
+export function POST(request: NextRequest) {
+  return proxyToBackend(request, '/api/auth/recovery/request');
+}

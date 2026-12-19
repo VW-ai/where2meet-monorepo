@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuthStore } from '@/features/auth/model/auth-store';
-import { NUDGE_ACTIVE_SECONDS, useSignInNudge } from '@/features/auth/model/sign-in-nudge';
+import { noteMeetingVisit, useSignInNudge } from '@/features/auth/model/sign-in-nudge';
 import {
   GoogleSignInButton,
   isGoogleSignInEnabled,
@@ -20,12 +20,17 @@ const messages = defineMessages({
   en: {
     title: 'Save this plan',
     body: 'Sign in to keep this meeting on your account and come back to it from any device.',
+    returnTitle: 'Welcome back to this plan',
+    returnBody:
+      'Sign in and it stays on your account, so you can open it from any device without the link.',
     email: 'Use email instead',
     later: 'Not now',
   },
   zh: {
     title: '保存这个计划',
     body: '登录后，这个见面会保存在你的账号里，换台设备也能找回。',
+    returnTitle: '又回到这个计划了',
+    returnBody: '登录后它会保存在你的账号里，换台设备不用链接也能打开。',
     email: '用邮箱注册',
     later: '以后再说',
   },
@@ -52,24 +57,13 @@ export function SignInNudge({ eventId }: { eventId: string }) {
   const signedOut = isAuthInitialized && !isAuthenticated;
   const pageBusy = tutorialActive || modalOpen || portalRunning;
 
-  // With no key action, ask once after 30 seconds the tab was actually in view
   useEffect(() => {
-    if (!signedOut) return;
-    let seconds = 0;
-    const timer = setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
-      seconds += 1;
-      if (seconds >= NUDGE_ACTIVE_SECONDS) {
-        clearInterval(timer);
-        useSignInNudge.getState().request('time');
-      }
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [signedOut]);
+    noteMeetingVisit(eventId);
+  }, [eventId]);
 
   useEffect(() => {
     if (phase.status !== 'pending' || !signedOut || pageBusy) return;
-    const timer = setTimeout(show, phase.trigger === 'time' ? 0 : AFTER_ACTION_MS);
+    const timer = setTimeout(show, AFTER_ACTION_MS);
     return () => clearTimeout(timer);
   }, [phase, signedOut, pageBusy, show]);
 
@@ -85,6 +79,7 @@ export function SignInNudge({ eventId }: { eventId: string }) {
   }, [open, dismiss]);
 
   if (!open) return null;
+  const returning = phase.trigger === 'return';
 
   return (
     <div
@@ -103,9 +98,11 @@ export function SignInNudge({ eventId }: { eventId: string }) {
           id="sign-in-nudge-title"
           className="mt-3 text-[22px] font-bold leading-tight tracking-[-0.6px]"
         >
-          {t.title}
+          {returning ? t.returnTitle : t.title}
         </h2>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-[#666b73]">{t.body}</p>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-[#666b73]">
+          {returning ? t.returnBody : t.body}
+        </p>
 
         <div className="mt-5 space-y-3">
           {isGoogleSignInEnabled() && (

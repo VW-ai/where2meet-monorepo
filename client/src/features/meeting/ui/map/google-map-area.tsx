@@ -8,7 +8,7 @@ import { useVotingStore } from '@/features/voting/model/voting-store';
 import { useMapStore, type RouteInfo } from '@/features/meeting/model/map-store';
 import { useDraftPersonStore } from '@/features/meeting/model/draft-person-store';
 import { DRAFT_PERSON_ID } from '@/features/meeting/lib/add-person-form';
-import { loadGoogleMaps } from '@/shared/lib/google-maps/loader';
+import { loadGoogleMaps, loadGooglePlaces } from '@/shared/lib/google-maps/loader';
 import { calculateMEC, calculateSearchRadius } from '@/shared/lib/mec';
 import { getHexColor, personColor } from '@/features/meeting/lib/participant-colors';
 import { directionsClient } from '@/features/meeting/api';
@@ -225,6 +225,11 @@ export function GoogleMapArea() {
         });
 
         setMap(mapInstance);
+        // Address search needs Places. Fetch it once the map is drawn, so the first
+        // keystroke doesn't wait for it and the map didn't either.
+        maps.event.addListenerOnce(mapInstance, 'tilesloaded', () => {
+          loadGooglePlaces().catch(() => {});
+        });
       } catch (error) {
         console.error('Failed to load Google Maps:', error);
         setLoadError(error instanceof Error ? error.message : 'Failed to load map');

@@ -66,8 +66,18 @@ const envSchema = z.object({
   AMAP_WEB_SERVICE_KEY: z.string().default(""),
   AMAP_TIMEOUT_MS: stringToNumber(5000).pipe(z.number().min(100).max(30000)),
 
+  // Public origin of the web app, for links the MCP tools hand back.
+  PUBLIC_WEB_URL: z.url().default("https://www.where2meet.org"),
+
+  // Paid venue searches the public MCP endpoint may make per UTC day, across all callers.
+  // create_meetup calls take from the same budget, since they geocode every person.
+  MCP_DAILY_SEARCH_BUDGET: stringToNumber(200).pipe(z.number().int().min(0)),
+
   // Google sign-in. Empty disables POST /api/auth/google.
   GOOGLE_OAUTH_CLIENT_ID: z.string().default(""),
+
+  // Accounts that may review /nyc place suggestions, comma-separated emails.
+  ADMIN_EMAILS: z.string().default(""),
 
   // SSE (Server-Sent Events)
   SSE_HEARTBEAT_INTERVAL_MS: stringToNumber(30000).pipe(z.number().min(1000)), // 30 seconds
@@ -116,9 +126,6 @@ export const publicApiUrl = (
     ? `https://${config.RAILWAY_PUBLIC_DOMAIN}`
     : `http://localhost:${String(config.PORT)}`)
 ).replace(/\/+$/, "");
-
-/** True when NODE_ENV is "development" */
-export const isDevelopment = config.NODE_ENV === "development";
 
 /** True when NODE_ENV is "production" */
 export const isProduction = config.NODE_ENV === "production";

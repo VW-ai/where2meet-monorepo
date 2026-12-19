@@ -115,14 +115,6 @@ export function createVerifyToken(options: VerifyTokenOptions = {}) {
 }
 
 /**
- * Backwards compatibility alias for createVerifyToken({ requireOrganizer: true }).
- * @deprecated Use createVerifyToken({ requireOrganizer: true }) for new code
- */
-export function verifyOrganizerToken(options: { optional?: boolean } = {}) {
-  return createVerifyToken({ ...options, requireOrganizer: !options.optional });
-}
-
-/**
  * Options for participant access verification.
  */
 interface VerifyParticipantAccessOptions {
@@ -195,13 +187,6 @@ export function createVerifyParticipantAccess(options: VerifyParticipantAccessOp
     };
   };
 }
-
-/**
- * PreHandler hook that verifies either organizer or participant token.
- * This is the default hook where organizer has full access to any participant.
- * @deprecated Use createVerifyParticipantAccess() for new code
- */
-export const verifyParticipantAccess = createVerifyParticipantAccess();
 
 /**
  * Creates a preHandler hook that verifies event-level access.

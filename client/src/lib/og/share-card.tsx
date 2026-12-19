@@ -4,7 +4,18 @@ import type { ReactElement } from 'react';
 import { ImageResponse } from 'next/og';
 import { Check, UserRound, type IconNode } from 'lucide';
 import { BigWord, Ticket, TicketBackdrop, ticketMessages } from '@/features/invitation/ui/ticket';
-import { VENUE_KINDS, type Invitation } from '@/features/invitation/model/invitation';
+import { VENUE_KINDS, whenOf, type Invitation } from '@/features/invitation/model/invitation';
+import { organizerDisplayName } from '@/features/meeting/lib/venue-footer';
+import type { Event } from '@/entities';
+import { DRAWINGS } from '@/features/poster/ui/poster-art';
+import {
+  parseTitleFont,
+  titleScale,
+  type FontId,
+  type Poster,
+} from '@/features/poster/model/posters';
+import { defineMessages, localeFor } from '@/shared/lib/locale';
+import { showsCrop } from '@/features/blog/lib/photos';
 import { SHARE_IMAGE } from '@/lib/seo/metadata';
 
 export const INK = '#21252b';
@@ -96,7 +107,7 @@ const glows = [
   { color: '#6BCB77', x: 560, y: 760 },
 ];
 
-/** The landing backdrop: faint city blocks under three participant-colored glows. */
+/** The card backdrop: faint city blocks under three participant-colored glows. */
 const backdrop = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 <defs>
 <pattern id="tiles" width="288" height="288" x="-60" y="-40" patternUnits="userSpaceOnUse">
@@ -321,7 +332,7 @@ export async function renderArticleCover({
 }
 
 /**
- * Draws a 1200x630 share card: the landing backdrop, the cat logo above `text`
+ * Draws a 1200x630 share card: the backdrop, the cat logo above `text`
  * on the left, and `card` on the right.
  */
 export async function renderShareCard({ text, card }: { text: ReactElement; card: ReactElement }) {
@@ -454,6 +465,205 @@ type Font = NonNullable<ConstructorParameters<typeof ImageResponse>[1]>['fonts']
   | undefined
   ? F
   : never;
+
+const posterMessages = defineMessages({
+  en: {
+    invited: "You're invited",
+    invitedBy: (name: string) => `${name} invited you`,
+    place: "Place: we're picking it together",
+    timeToBeSet: 'Time to be set',
+  },
+  zh: {
+    invited: '邀请你来',
+    invitedBy: (name: string) => `${name} 邀请你来`,
+    place: '地点：大家一起选',
+    timeToBeSet: '时间待定',
+  },
+});
+
+/** The WOFF of each poster font; satori cannot read the WOFF2 the browser gets. */
+const POSTER_FONT_FILES: Record<FontId, string> = {
+  classic: 'inter/files/inter-latin-600-normal',
+  serif: 'instrument-serif/files/instrument-serif-latin-400-normal',
+  bold: 'anton/files/anton-latin-400-normal',
+  fun: 'bagel-fat-one/files/bagel-fat-one-latin-400-normal',
+  fancy: 'shrikhand/files/shrikhand-latin-400-normal',
+  soft: 'fraunces/files/fraunces-latin-600-normal',
+  block: 'rubik-mono-one/files/rubik-mono-one-latin-400-normal',
+};
+
+const POSTER_SIZE = 490;
+
+/** The same poster as `features/poster/ui/poster.tsx`, in the CSS satori reads. */
+function PosterArtwork({ poster, title, font, photo }: PosterArtworkProps) {
+  const inset = POSTER_SIZE * 0.08;
+  const edge = poster.kind === 'drawn' ? { top: inset } : { bottom: inset };
+  const fill = { position: 'absolute', left: 0, top: 0 } as const;
+  return (
+    <div
+      style={{
+        position: 'relative',
+        display: 'flex',
+        width: POSTER_SIZE,
+        height: POSTER_SIZE,
+        borderRadius: 34,
+        overflow: 'hidden',
+        backgroundColor: poster.kind === 'drawn' ? poster.background : INK,
+      }}
+    >
+      {poster.kind === 'drawn' ? (
+        <svg
+          width={POSTER_SIZE}
+          height={POSTER_SIZE}
+          viewBox="0 0 100 100"
+          fill="none"
+          strokeLinecap="round"
+          style={fill}
+        >
+          {DRAWINGS[poster.art]}
+        </svg>
+      ) : (
+        <img
+          src={photo}
+          width={POSTER_SIZE}
+          height={POSTER_SIZE}
+          style={{ ...fill, objectFit: 'cover' }}
+          alt=""
+        />
+      )}
+      {poster.kind === 'photo' && (
+        <div
+          style={{
+            ...fill,
+            width: POSTER_SIZE,
+            height: POSTER_SIZE,
+            backgroundImage: 'linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0) 66%)',
+          }}
+        />
+      )}
+      <div
+        style={{
+          position: 'absolute',
+          left: inset,
+          width: POSTER_SIZE - 2 * inset,
+          ...edge,
+          display: 'block',
+          lineClamp: 4,
+          color: poster.color,
+          fontFamily: 'Poster, NotoSansSCDisplay',
+          fontSize: (POSTER_SIZE * poster.size * titleScale(title)) / 100,
+          lineHeight: 1,
+          textTransform: font ? 'none' : (poster.textCase ?? 'none'),
+          // Satori's balancing splits ordinary words when it may also break long ones.
+          ...(/\S{13}/.test(title) ? { wordBreak: 'break-word' } : { textWrap: 'balance' }),
+        }}
+      >
+        {title}
+      </div>
+    </div>
+  );
+}
+
+interface PosterArtworkProps {
+  poster: Poster;
+  title: string;
+  font: FontId | null;
+  /** A photo poster's data URI. */
+  photo?: string;
+}
+
+/** The link preview while the place is still open: the event's poster beside who, what and when. */
+export async function renderPosterInvitation({ event, poster }: { event: Event; poster: Poster }) {
+  const locale = localeFor(event.mapProvider);
+  const t = posterMessages[locale];
+  const font = parseTitleFont(event.titleFont);
+  const host = organizerDisplayName(event.participants);
+  const when = whenOf(event, locale);
+  const invited = host ? t.invitedBy(host) : t.invited;
+  const time = when ? `${when.date}, ${when.time}` : t.timeToBeSet;
+  const file = (name: string) => readClientFile(`node_modules/@fontsource/${name}.woff`);
+  const [logo, photo, regular, bold, display, cjk] = await Promise.all([
+    readClientFile('src/components/cat/logo.svg'),
+    poster.kind === 'photo' ? readClientFile(`public${poster.photo}`) : null,
+    file('inter/files/inter-latin-400-normal'),
+    file('inter/files/inter-latin-700-normal'),
+    file(POSTER_FONT_FILES[font ?? poster.font]),
+    cjkFonts([event.title, invited, time, t.place].join('')),
+  ]);
+  const credit = poster.kind === 'photo' ? poster.credit : null;
+
+  return new ImageResponse(
+    <div
+      lang={locale === 'zh' ? 'zh-CN' : 'en-US'}
+      style={{
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
+        width: SIZE.width,
+        height: SIZE.height,
+        padding: '0 60px 0 72px',
+        backgroundColor: poster.wash,
+        color: INK,
+        fontFamily: 'Inter, NotoSansSC',
+      }}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, paddingRight: 48 }}>
+        <div style={{ display: 'flex', alignItems: 'center', fontSize: 28, fontWeight: 700 }}>
+          <img src={svgDataUri(logo)} width={44} height={44} alt="" />
+          <div style={{ marginLeft: 12 }}>where2meet</div>
+        </div>
+        <div style={{ display: 'block', lineClamp: 1, marginTop: 56, fontSize: 30 }}>{invited}</div>
+        <div
+          style={{
+            display: 'block',
+            lineClamp: 3,
+            marginTop: 12,
+            fontSize: 60,
+            fontWeight: 700,
+            lineHeight: 1.08,
+            letterSpacing: -2,
+            wordBreak: 'break-word',
+          }}
+        >
+          {event.title}
+        </div>
+        <div style={{ marginTop: 28, fontSize: 28 }}>{time}</div>
+        <div style={{ marginTop: 8, fontSize: 28 }}>{t.place}</div>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexShrink: 0,
+          padding: 14,
+          borderRadius: 48,
+          backgroundColor: '#fff',
+          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.16)',
+        }}
+      >
+        <PosterArtwork
+          poster={poster}
+          title={event.title}
+          font={font}
+          photo={photo ? `data:image/jpeg;base64,${photo.toString('base64')}` : undefined}
+        />
+      </div>
+      {credit && (
+        <div style={{ position: 'absolute', right: 74, bottom: 18, fontSize: 16 }}>
+          {`Photo: ${credit.author}, ${credit.license}${showsCrop(credit) ? ', cropped' : ''}`}
+        </div>
+      )}
+    </div>,
+    {
+      ...SIZE,
+      fonts: [
+        { name: 'Inter', data: regular, weight: 400, style: 'normal' },
+        { name: 'Inter', data: bold, weight: 700, style: 'normal' },
+        { name: 'Poster', data: display, weight: 400, style: 'normal' },
+        ...cjk,
+      ],
+    }
+  );
+}
 
 async function invitationFonts(invitation: Invitation): Promise<Font[]> {
   const file = (name: string) => readClientFile(`node_modules/@fontsource/${name}.woff`);

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFooter } from '@/features/landing/ui/site-footer';
 import { SiteHeader } from '@/features/landing/ui/site-header';
+import { RecentPlans } from '@/features/meeting/ui/recent-plans';
 import { createMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = {
@@ -41,6 +42,8 @@ export default function NotFound() {
             </Link>
           </div>
         </div>
+        {/* Someone who mistyped a meeting link can still reach the ones they opened before */}
+        <RecentPlans className="mt-6" />
       </main>
       <SiteFooter className="mx-auto max-w-xl px-4 pb-8" />
     </div>

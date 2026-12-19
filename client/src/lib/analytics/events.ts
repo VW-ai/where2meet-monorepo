@@ -225,4 +225,16 @@ export const analyticsEvents = {
       event_category: 'engagement',
     });
   },
+
+  /**
+   * Track a click on a partner link under a blog post. `target` is the partner page it points at.
+   */
+  affiliateClick: (partner: string, post: string, target: string) => {
+    trackEvent('affiliate_click', {
+      partner,
+      post,
+      target,
+      event_category: 'conversion',
+    });
+  },
 };

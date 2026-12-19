@@ -19,6 +19,8 @@ import {
 } from "../mappers/vote.mapper.js";
 import { createVerifyParticipantAccess } from "../hooks/auth.js";
 import { ValidationError } from "../types/errors.js";
+import { requireBearerToken } from "../utils/auth.js";
+import { hashToken } from "../utils/token.js";
 import type { VoteChangedPayload } from "../types/sse.js";
 import { getCurrentSSESequence } from "../lib/redis.js";
 
@@ -129,7 +131,14 @@ export function voteRoutes(fastify: FastifyInstance): void {
       };
 
       // Cast vote (transactional: verify event → upsert venue → insert vote)
-      const vote = await voteService.castVote(eventId, participantId, venueId, completeVenueData);
+      const tokenHash = hashToken(requireBearerToken(request.headers.authorization));
+      const vote = await voteService.castVote(
+        eventId,
+        participantId,
+        venueId,
+        completeVenueData,
+        tokenHash
+      );
 
       const response = toVoteResponse(vote);
 

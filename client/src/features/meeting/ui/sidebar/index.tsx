@@ -6,6 +6,7 @@ import { useUiVersion } from '@/features/meeting/model/ui-version-store';
 import { ParticipantSection } from './participant-section';
 import { VenueSection } from './venue-section';
 import { PlanTicket } from './plan-ticket';
+import { EveryoneAgrees } from './everyone-agrees';
 import { cn } from '@/shared/lib/cn';
 
 export function Sidebar() {
@@ -53,6 +54,7 @@ export function Sidebar() {
     >
       <div className="p-4 md:p-5 lg:p-6 space-y-4 md:space-y-5 lg:space-y-6 relative">
         {version === 'v2' && <PlanTicket />}
+        {version === 'v2' && <EveryoneAgrees />}
 
         {/* Content based on active view with smooth cross-fade transitions */}
         <div

@@ -71,39 +71,6 @@ export function calculateNextReviewDate(
 }
 
 /**
- * Helper to determine if content needs review
- */
-export function needsReview(metadata: ContentMetadata): boolean {
-  const today = new Date();
-  const nextReview = new Date(metadata.nextReviewDate);
-  return today >= nextReview;
-}
-
-/**
- * Helper to determine if content is stale (>6 months old without update)
- */
-export function isStale(metadata: ContentMetadata): boolean {
-  const lastModified = new Date(metadata.lastModified);
-  const sixMonthsAgo = new Date();
-  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
-
-  return lastModified < sixMonthsAgo;
-}
-
-/**
- * Helper to get content status
- */
-export function getContentStatus(metadata: ContentMetadata): ContentStatus {
-  if (isStale(metadata)) {
-    return 'stale';
-  }
-  if (needsReview(metadata)) {
-    return 'needs_review';
-  }
-  return 'current';
-}
-
-/**
  * Helper to create initial content metadata
  */
 export function createContentMetadata(
@@ -122,51 +89,3 @@ export function createContentMetadata(
     status: 'current',
   };
 }
-
-/**
- * Helper to update content metadata after a review/update
- */
-export function updateContentMetadata(
-  metadata: ContentMetadata,
-  options: {
-    modified?: boolean;
-    reviewed?: boolean;
-    updatedBy?: string;
-    notes?: string;
-  } = {}
-): ContentMetadata {
-  const today = new Date().toISOString().split('T')[0];
-  const updated: ContentMetadata = { ...metadata };
-
-  if (options.modified) {
-    updated.lastModified = today;
-  }
-
-  if (options.reviewed) {
-    updated.lastReviewed = today;
-    updated.nextReviewDate = calculateNextReviewDate(today, metadata.updateFrequency);
-  }
-
-  if (options.updatedBy) {
-    updated.lastUpdatedBy = options.updatedBy;
-  }
-
-  if (options.notes) {
-    updated.updateNotes = options.notes;
-  }
-
-  updated.status = getContentStatus(updated);
-
-  return updated;
-}
-
-/**
- * Update frequency recommendations by content type
- */
-export const UPDATE_FREQUENCY_RECOMMENDATIONS: Record<ContentType, UpdateFrequency> = {
-  landing: 'monthly', // Homepage - update frequently
-  faq: 'monthly', // FAQ - add new questions regularly
-  feature: 'quarterly', // Feature pages - update when features change
-  article: 'quarterly', // Blog/article content - refresh periodically
-  scenario: 'quarterly', // Scenario pages - update examples and tips
-};

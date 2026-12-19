@@ -70,8 +70,8 @@ export class UserService {
    * Permanently deletes an account and the person's data in their meetings.
    *
    * A meeting they organized that nobody else joined is deleted. Any other
-   * meeting stays for the group, with their name, starting point, access token
-   * and usage history removed.
+   * meeting stays for the group, with their name, starting point, access token,
+   * votes and usage history removed.
    * @param userId - User ID
    */
   async deleteAccount(userId: string): Promise<void> {
@@ -91,8 +91,6 @@ export class UserService {
         if (role === "organizer" && !othersJoined) {
           await tx.event.delete({ where: { id: eventId } });
         } else if (participantId) {
-          await tx.meetingVisit.deleteMany({ where: { participantId } });
-          await tx.venueSearch.deleteMany({ where: { participantId } });
           await tx.participant.update({
             where: { id: participantId },
             data: {
@@ -104,6 +102,10 @@ export class UserService {
               tokenHash: null,
             },
           });
+          // The row is no longer anyone's, so its votes go too: a claimable row never carries votes.
+          await tx.vote.deleteMany({ where: { participantId } });
+          await tx.meetingVisit.deleteMany({ where: { participantId } });
+          await tx.venueSearch.deleteMany({ where: { participantId } });
         }
       }
 

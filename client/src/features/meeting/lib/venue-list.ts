@@ -58,3 +58,18 @@ export function venueLikes(
     total: eligible.length,
   };
 }
+
+/**
+ * The venue everyone has liked, once at least two people could like. Null while anyone is
+ * still out, or when nobody agrees.
+ */
+export function agreedVenueId(
+  stats: Record<string, { voterIds: readonly string[] }>,
+  participants: readonly Participant[]
+): string | null {
+  for (const [id, { voterIds }] of Object.entries(stats)) {
+    const { others, total } = venueLikes(voterIds, participants, null);
+    if (total >= 2 && others.length === 0) return id;
+  }
+  return null;
+}

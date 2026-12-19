@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { StructuredData } from '@/components/seo/structured-data';
+import { loadMapPlaces } from '@/features/nyc-map/lib/community-places';
 import { loadEventFeed } from '@/features/nyc-map/lib/free-events';
 import { themeItemList } from '@/features/nyc-map/lib/json-ld';
 import { loadLiveTheme, loadLiveThemes } from '@/features/nyc-map/lib/source';
@@ -32,10 +33,12 @@ export default async function NycThemePage({ params }: { params: Params }) {
   const themes = (await loadLiveThemes()).map(({ slug, name }) => ({ slug, name }));
   // An event theme's JSON-LD is one Event per listed event, in its List drawer.
   const feed = theme.events ? await loadEventFeed(theme.events) : null;
+  // Visitor suggestions show on the map but stay out of the JSON-LD, which vouches only for ours.
+  const places = theme.events ? [] : await loadMapPlaces(theme);
   return (
     <>
       {!feed && <StructuredData data={themeItemList(theme)} />}
-      <ThemeMap theme={theme} themes={themes} feed={feed} />
+      <ThemeMap theme={theme} themes={themes} places={places} feed={feed} />
     </>
   );
 }

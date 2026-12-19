@@ -31,8 +31,6 @@ export const PARTICIPANT_COLORS = [
   "cadetblue",
 ] as const;
 
-export type ParticipantColor = (typeof PARTICIPANT_COLORS)[number];
-
 /**
  * Assigns a color to a new participant.
  *
