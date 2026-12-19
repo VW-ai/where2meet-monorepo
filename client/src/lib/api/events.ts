@@ -60,6 +60,13 @@ export const eventsApi = {
    * Get the current participant's information for this event
    * Returns participant details with isOrganizer flag for role detection
    */
+  /** Spends a one-time organizer link (made by an AI agent) for a fresh organizer token. */
+  claimOrganizer: (id: string, code: string) =>
+    backendCall<{ participantToken: string; organizerParticipantId: string }>(
+      `/api/events/${id}/organizer-claim`,
+      { method: 'POST', body: JSON.stringify({ code }) }
+    ),
+
   getMe: (id: string, token: string) =>
     backendCall<ParticipantResponse>(`/api/events/${id}/me`, {
       headers: { Authorization: `Bearer ${token}` },

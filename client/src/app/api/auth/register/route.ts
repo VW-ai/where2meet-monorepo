@@ -1,8 +1,10 @@
 /**
- * Register API Route
- * POST /api/auth/register - Create new user account
+ * POST /api/auth/register - Create an account
  */
 
-import { handleRegister } from '@/features/auth/api/handlers/register';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleRegister as POST };
+export function POST(request: NextRequest) {
+  return proxyToBackend(request, '/api/auth/register');
+}

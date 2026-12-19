@@ -1,3 +1,4 @@
+import fc from 'fast-check';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Event, Venue } from '@/entities';
 import { eventClient } from '@/features/meeting/api';
@@ -81,6 +82,48 @@ describe('publishVenue', () => {
     expect(useMeetingStore.getState().currentEvent).toBeNull();
     expect(useUIStore.getState().activeView).toBe('participant');
     expect(useUIStore.getState().isShareModalOpen).toBe(false);
+  });
+
+  it('223e23a/334e4cb/16d7892: publishes once, after a vote only when not yet voted, whatever the vote does', async () => {
+    const voteOutcome = fc.oneof(
+      fc.constant(null),
+      fc.constant(new APIError(409, 'CONFLICT', 'already voted')),
+      fc
+        .integer({ min: 400, max: 599 })
+        .filter((status) => status !== 409)
+        .map((status) => new APIError(status, 'ERROR', 'vote failed')),
+      fc.constant(new TypeError('Failed to fetch'))
+    );
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await fc.assert(
+      fc.asyncProperty(
+        fc.boolean(),
+        voteOutcome,
+        fc.uuid(),
+        async (alreadyVoted, voteError, publishedId) => {
+          const calls: string[] = [];
+          const published = { id: publishedId, publishedVenueId: VENUE.id } as Event;
+          voteForVenue.mockReset().mockImplementation(async () => {
+            calls.push('vote');
+            if (voteError) throw voteError;
+          });
+          publish.mockReset().mockImplementation(async () => {
+            calls.push('publish');
+            return published;
+          });
+          useVotingStore.setState({ voteForVenue, hasVotedFor: () => alreadyVoted });
+          useMeetingStore.setState({ currentEvent: null });
+
+          await publishVenue('event-1', VENUE, 'token');
+
+          expect(calls).toEqual(alreadyVoted ? ['publish'] : ['vote', 'publish']);
+          expect(publish).toHaveBeenCalledTimes(1);
+          expect(useMeetingStore.getState().currentEvent).toBe(published);
+        }
+      )
+    );
+    logged.mockRestore();
   });
 });
 

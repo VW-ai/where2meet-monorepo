@@ -4,12 +4,22 @@
  * Tests CreateEventSchema, UpdateEventSchema, and EventIdSchema.
  */
 
+import fc from "fast-check";
 import { describe, it, expect } from "vitest";
 import {
   CreateEventSchema,
   UpdateEventSchema,
   EventIdSchema,
 } from "../../src/schemas/event.js";
+
+const IANA_ZONES = Intl.supportedValuesOf("timeZone");
+const meetingTimes = fc
+  .date({
+    min: new Date("1970-01-01T00:00:00Z"),
+    max: new Date("2100-12-31T23:59:59Z"),
+    noInvalidDate: true,
+  })
+  .map((date) => date.toISOString());
 
 describe("Event Schemas", () => {
   describe("CreateEventSchema mapProvider", () => {
@@ -29,6 +39,17 @@ describe("Event Schemas", () => {
       expect(CreateEventSchema.safeParse({ title: "Dinner", mapProvider: "baidu" }).success).toBe(
         false
       );
+    });
+  });
+
+  describe("CreateEventSchema poster and titleFont", () => {
+    it("rejects anything but a short lowercase name", () => {
+      for (const name of ["", "Ramen", "../ramen", "https://evil.test/x.png", "x".repeat(33)]) {
+        expect(CreateEventSchema.safeParse({ title: "Dinner", poster: name }).success).toBe(false);
+        expect(CreateEventSchema.safeParse({ title: "Dinner", titleFont: name }).success).toBe(
+          false
+        );
+      }
     });
   });
 
@@ -439,5 +460,32 @@ describe("Event Schemas", () => {
 
       expect(result.success).toBe(false);
     });
+  });
+
+  it("#71: any IANA zone is kept when sent with a meeting time and rejected without one", () => {
+    fc.assert(
+      fc.property(fc.constantFrom(...IANA_ZONES), meetingTimes, (meetingTimeZone, meetingTime) => {
+        const created = CreateEventSchema.safeParse({
+          title: "Dinner",
+          meetingTime,
+          meetingTimeZone,
+        });
+        const updated = UpdateEventSchema.safeParse({ meetingTime, meetingTimeZone });
+        expect(created.success && created.data.meetingTimeZone).toBe(meetingTimeZone);
+        expect(updated.success && updated.data.meetingTimeZone).toBe(meetingTimeZone);
+      })
+    );
+
+    const zones = fc.oneof(fc.constantFrom(...IANA_ZONES), fc.string());
+    fc.assert(
+      fc.property(zones, (meetingTimeZone) => {
+        expect(CreateEventSchema.safeParse({ title: "Dinner", meetingTimeZone }).success).toBe(
+          false
+        );
+        expect(UpdateEventSchema.safeParse({ title: "Dinner", meetingTimeZone }).success).toBe(
+          false
+        );
+      })
+    );
   });
 });

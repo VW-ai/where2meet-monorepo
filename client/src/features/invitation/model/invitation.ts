@@ -51,13 +51,20 @@ export interface Invitation {
   issued: string;
 }
 
+export function whenOf(event: Event, locale: Locale): Invitation['when'] {
+  if (!event.meetingTime) return null;
+  return {
+    startsAt: event.meetingTime,
+    ...dateAndTime(event.meetingTime, event.meetingTimeZone ?? 'UTC', locale),
+  };
+}
+
 export function invitationFor(
   event: PublishedEvent,
   venue: Venue | null,
   origin: string
 ): Invitation {
   const locale = localeFor(event.mapProvider);
-  const zone = event.meetingTimeZone ?? 'UTC';
   return {
     locale,
     title: event.title,
@@ -65,15 +72,13 @@ export function invitationFor(
     url: meetingShareUrl(origin, event.id),
     code: invitationCode(event.id),
     kind: (venue && KIND_BY_CATEGORY[getVenueCategory(venue.types)]) ?? 'place',
-    when: event.meetingTime
-      ? { startsAt: event.meetingTime, ...dateAndTime(event.meetingTime, zone, locale) }
-      : null,
+    when: whenOf(event, locale),
     venue: venue && { name: venue.name, address: venue.address, photoUrl: venue.photoUrl },
     going: event.participants.map((p) => ({
       initial: Array.from(p.name.trim())[0]?.toUpperCase() ?? '?',
       color: getMutedHexColor(p.color),
     })),
-    issued: stamp(event.publishedAt, zone, locale),
+    issued: stamp(event.publishedAt, event.meetingTimeZone ?? 'UTC', locale),
   };
 }
 

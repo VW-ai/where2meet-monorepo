@@ -91,6 +91,21 @@ describe("Event Endpoints", () => {
       expect(body.meetingTime).toBeNull();
     });
 
+    it("should give guests the poster and title font the host chose", async () => {
+      const response = await server.inject({
+        method: "POST",
+        url: "/api/events",
+        payload: { title: "Ramen night", poster: "ramen", titleFont: "fancy" },
+      });
+
+      expect(response.statusCode).toBe(201);
+      const fetched = await server.inject({
+        method: "GET",
+        url: `/api/events/${response.json().id}`,
+      });
+      expect(fetched.json()).toMatchObject({ poster: "ramen", titleFont: "fancy" });
+    });
+
     it("should store the organizer's time zone with the meeting time", async () => {
       const response = await server.inject({
         method: "POST",
