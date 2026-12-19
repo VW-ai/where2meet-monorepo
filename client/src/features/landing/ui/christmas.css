@@ -118,7 +118,7 @@
 .home[data-christmas] .home-pitch h1 span {
   color: #ffd06a;
 }
-.home[data-christmas] :is(.home-pitch p, .home-scene-text p, .home-alt) {
+.home[data-christmas] :is(.home-scene-text p, .home-alt) {
   color: #c3d2e2;
 }
 .home[data-christmas] .home-alt:hover {

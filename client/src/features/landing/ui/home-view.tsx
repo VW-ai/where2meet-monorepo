@@ -35,9 +35,6 @@ const messages = defineMessages({
   en: {
     headline: 'Plan it together.',
     headlineAccent: 'Find the spot.',
-    sub: "Everyone drops where they're coming from on one shared map. Then you pick the place together.",
-    xmasSub:
-      "Holiday drinks, a gift swap, a skate. Everyone drops where they're coming from, then you pick the place together.",
     start: 'Plan a meetup',
     guides: 'Explore NYC guides',
     plan: (name: string) => `Plan: ${name}`,
@@ -46,8 +43,6 @@ const messages = defineMessages({
   zh: {
     headline: '一起计划，',
     headlineAccent: '一起找地方。',
-    sub: '每个人在同一张地图上标出自己从哪里出发，再一起选地方。',
-    xmasSub: '圣诞聚餐、交换礼物、一起滑冰。每个人标出自己从哪里出发，再一起选地方。',
     start: '计划一次见面',
     guides: '看看纽约指南',
     plan: (name: string) => `计划：${name}`,
@@ -312,7 +307,6 @@ export function HomeView({
                 <h1>
                   {t.headline} <span>{t.headlineAccent}</span>
                 </h1>
-                <p>{christmas ? t.xmasSub : t.sub}</p>
                 <Link href={CREATE_PATH} className="home-cta">
                   {t.start}
                 </Link>

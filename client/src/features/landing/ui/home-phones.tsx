@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Beer, Flame, Heart, Leaf, Soup, ThumbsUp, TreePine, type LucideIcon } from 'lucide-react';
 import { risingProgress, useScrollProgress } from '@/features/landing/hooks/use-scroll-progress';
 import { CREATE_PATH } from '@/features/landing/model/plan-seed';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
@@ -107,6 +108,15 @@ function MapScreen({ christmas }: { christmas: boolean }) {
   );
 }
 
+function Reaction({ icon: Icon, count }: { icon: LucideIcon; count: number }) {
+  return (
+    <span>
+      <Icon aria-hidden="true" />
+      {count}
+    </span>
+  );
+}
+
 function ActivityScreen({ christmas }: { christmas: boolean }) {
   return (
     <div className="home-phone">
@@ -119,8 +129,12 @@ function ActivityScreen({ christmas }: { christmas: boolean }) {
           <div>
             <b>Mia</b> voted <b>{christmas ? 'Union Sq Holiday Market' : 'Union Sq Greenmarket'}</b>
             <p className="home-reactions">
-              <span>🙌 3</span>
-              <span>{christmas ? '🎄 4' : '🥬 1'}</span>
+              <Reaction icon={Heart} count={3} />
+              {christmas ? (
+                <Reaction icon={TreePine} count={4} />
+              ) : (
+                <Reaction icon={Leaf} count={1} />
+              )}
             </p>
           </div>
         </li>
@@ -130,7 +144,7 @@ function ActivityScreen({ christmas }: { christmas: boolean }) {
             <b>Leo</b> is in
             <p>I can be there by {christmas ? '5:45' : '7:15'}</p>
             <p className="home-reactions">
-              <span>🔥 2</span>
+              <Reaction icon={Flame} count={2} />
             </p>
           </div>
         </li>
@@ -140,7 +154,7 @@ function ActivityScreen({ christmas }: { christmas: boolean }) {
             <b>Jay</b> added <b>{christmas ? "Pete's Tavern" : 'Raku'}</b>
             <p>{christmas ? 'to warm up after?' : "if the market's closed?"}</p>
             <p className="home-reactions">
-              <span>{christmas ? '🍻 4' : '🍜 4'}</span>
+              <Reaction icon={christmas ? Beer : Soup} count={4} />
             </p>
           </div>
         </li>
@@ -149,7 +163,7 @@ function ActivityScreen({ christmas }: { christmas: boolean }) {
           <div>
             <b>Sam</b> voted <b>{christmas ? "Pete's Tavern" : 'Raku'}</b>
             <p className="home-reactions">
-              <span>👍 2</span>
+              <Reaction icon={ThumbsUp} count={2} />
             </p>
           </div>
         </li>
