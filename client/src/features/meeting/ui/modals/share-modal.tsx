@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { X, Copy, Check, Link } from 'lucide-react';
+import dynamic from 'next/dynamic';
+import { CreditLine } from '@/features/blog/ui/photo-figure';
+import { findPoster, parseTitleFont } from '@/features/poster/model/posters';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { invitationFor, isPublished } from '@/features/invitation/model/invitation';
@@ -9,6 +12,9 @@ import { InvitationScreen } from '@/features/invitation/ui/invitation-screen';
 import { analyticsEvents } from '@/lib/analytics/events';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import { meetingShareUrl } from '@/shared/lib/meeting-link';
+
+// Its fonts load only for a plan that has a poster.
+const Poster = dynamic(() => import('@/features/poster/ui/poster').then((m) => m.Poster));
 
 const messages = defineMessages({
   en: {
@@ -62,6 +68,7 @@ function LinkShareModal() {
   const { isShareModalOpen, closeShareModal } = useUIStore();
   const { currentEvent } = useMeetingStore();
 
+  const poster = findPoster(currentEvent?.poster);
   const [copied, setCopied] = useState(false);
 
   // Reset copied state when modal opens
@@ -148,11 +155,28 @@ function LinkShareModal() {
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">{t.description}</p>
 
-          {/* Event Title */}
-          {currentEvent?.title && (
-            <div className="p-3 bg-coral-50 rounded-xl border border-coral-100">
-              <p className="text-sm font-medium text-coral-700">{currentEvent.title}</p>
+          {/* The poster, like the link's preview, or the title of a plan without one */}
+          {currentEvent && poster ? (
+            <div>
+              <div className="mx-auto w-52 overflow-hidden rounded-[22px] shadow-[0_12px_32px_rgba(23,37,45,0.22)]">
+                <Poster
+                  poster={poster}
+                  title={currentEvent.title}
+                  font={parseTitleFont(currentEvent.titleFont)}
+                />
+              </div>
+              {poster.kind === 'photo' && (
+                <p className="mt-3 text-center text-xs text-muted-foreground">
+                  <CreditLine credit={poster.credit} />
+                </p>
+              )}
             </div>
+          ) : (
+            currentEvent?.title && (
+              <div className="p-3 bg-coral-50 rounded-xl border border-coral-100">
+                <p className="text-sm font-medium text-coral-700">{currentEvent.title}</p>
+              </div>
+            )
           )}
 
           {/* Share Link */}

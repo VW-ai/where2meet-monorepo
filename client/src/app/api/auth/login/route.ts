@@ -1,8 +1,10 @@
 /**
- * Login API Route
- * POST /api/auth/login - Authenticate user and create session
+ * POST /api/auth/login - Sign in with email and password
  */
 
-import { handleLogin } from '@/features/auth/api/handlers/login';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleLogin as POST };
+export function POST(request: NextRequest) {
+  return proxyToBackend(request, '/api/auth/login');
+}

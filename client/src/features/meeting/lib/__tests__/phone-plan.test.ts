@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  fitSearchArea,
-  fittedWordSize,
-  initials,
-  offsetPoint,
-  pickerDays,
-  planKind,
-} from '../phone-plan';
+import { fitSearchArea, fittedWordSize, initials, offsetPoint, planKind } from '../phone-plan';
 
 const SIZES = [84, 62, 38, 26];
 const halfEm = (text: string, size: number) => text.length * size * 0.5;
@@ -65,16 +58,6 @@ describe('offsetPoint', () => {
 
   it('moves south for a point lower on screen', () => {
     expect(offsetPoint({ lat: 40.7, lng: -74 }, 14, 0, 100).lat).toBeLessThan(40.7);
-  });
-});
-
-describe('pickerDays', () => {
-  it('offers fourteen days from today', () => {
-    const now = new Date(2026, 10, 7, 12);
-    const days = pickerDays(now);
-    expect(days).toHaveLength(14);
-    expect(days[0].getDate()).toBe(7);
-    expect(days[13].getDate()).toBe(20);
   });
 });
 

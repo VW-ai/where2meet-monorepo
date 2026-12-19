@@ -1048,3 +1048,24 @@ The one source is NYC Parks Public Events, Upcoming 14 Days (NYC Open Data `w3wp
 
 #### Test Summary
 - New: `tests/services/nyu-events.test.ts` (11), `tests/migrations/add-free-event-audience.test.ts` (3); `tests/free-events.test.ts` gained the audience filter cases.
+
+---
+
+## 2026-12-08
+
+### Public MCP endpoint for AI agents (issue #257, PR 1 of 3)
+`POST /mcp` serves the Model Context Protocol (stateless Streamable HTTP, `@modelcontextprotocol/server` v2) so Claude, ChatGPT and coding agents can call Where2Meet. One tool so far: `find_meeting_spot` takes 2-10 origins (address or lat/lng) and what kind of place, geocodes them, searches around their minimum enclosing circle, and ranks venues so the person who travels furthest travels least. No login. Spend is bounded by a per-IP route limit (60/min) and a global daily budget in Redis (`MCP_DAILY_SEARCH_BUDGET`, default 200 searches, fails closed when Redis is down). GET and DELETE answer 405. Code lives in `src/mcp/`.
+
+#### Test Summary
+- New: `tests/mcp.test.ts` (5) drives the endpoint with the real MCP client over HTTP; `tests/rate-limits.test.ts` gained the `/mcp` limit.
+
+### MCP create_meetup and one-time organizer links (issue #257, PR 2 of 3)
+`create_meetup` makes a meeting for 2-10 people (title, optional time and IANA zone), adds them, and returns `shareUrl` (`/m/<code>`) plus `organizerUrl` (`/meet/<id>/claim#<code>`). The organizer token only lives in the creating browser, so the agent gets no token; instead `organizer_claim` (migration `20261208120000_add_organizer_claim`) keeps the SHA-256 of a 192-bit single-use code that expires in 7 days. `POST /api/events/:id/organizer-claim {code}` spends it and rotates the organizer participant's token. If an address cannot be found, the half-made meeting is deleted. Both MCP tools share the daily budget. `PUBLIC_WEB_URL` (default https://www.where2meet.org) builds the links.
+
+`AppError` now sets the prototype from `new.target`; it used `AppError.prototype`, so `instanceof AddressNotFoundError` (and every other subclass) was always false.
+
+#### Test Summary
+- `tests/mcp.test.ts` (+2): the meeting opens from the share link with everyone in it, the organizer link works once and gives an organizer token; a bad address leaves no meeting behind.
+
+### MCP at www.where2meet.org/mcp (issue #257, PR 3 of 3)
+The web app proxies `/mcp` to this API (client `src/app/mcp/route.ts`), forwarding the caller's IP with the shared proxy secret so the per-IP limit still sees each caller. The transport now answers plain JSON (`enableJsonResponse`) so replies pass through the proxy and Cloudflare without SSE. Tool copy follows the site's positioning rule (no "fair", no "meet in the middle").

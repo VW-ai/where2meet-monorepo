@@ -1,8 +1,10 @@
 /**
- * Google Sign-In API Route
  * POST /api/auth/google - Exchange a Google ID token for a session
  */
 
-import { handleGoogle } from '@/features/auth/api/handlers/google';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleGoogle as POST };
+export function POST(request: NextRequest) {
+  return proxyToBackend(request, '/api/auth/google');
+}

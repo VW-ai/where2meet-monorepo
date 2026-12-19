@@ -135,7 +135,20 @@ describe('GET /meet/[id]/invite.png', { timeout: 30_000 }, () => {
     expect(await pngSize(await invite())).toEqual([1200, 630]);
   });
 
-  it('answers 404 for a draft event and for an unknown one', async () => {
+  it("draws the poster of a draft, in its title's font and without a venue lookup", async () => {
+    const draft = { ...published, publishedAt: null, publishedVenueId: null };
+    for (const look of [
+      { poster: 'ramen' },
+      { poster: 'coffee', titleFont: 'fancy' },
+      { poster: 'cat-picnic' },
+    ]) {
+      vi.mocked(eventClient.get).mockResolvedValueOnce({ ...draft, ...look });
+      expect(await pngSize(await invite())).toEqual([1200, 630]);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('answers 404 for a draft event with no poster and for an unknown one', async () => {
     vi.mocked(eventClient.get).mockResolvedValueOnce({
       ...published,
       publishedAt: null,

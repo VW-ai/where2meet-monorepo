@@ -1,8 +1,10 @@
 /**
- * Password Recovery Reset API Route
- * POST /api/auth/recovery/reset - Reset password with token
+ * POST /api/auth/recovery/reset - Set a new password
  */
 
-import { handleRecoveryReset } from '@/features/auth/api/handlers/recovery-reset';
+import type { NextRequest } from 'next/server';
+import { proxyToBackend } from '@/lib/api/auth-user-router';
 
-export { handleRecoveryReset as POST };
+export function POST(request: NextRequest) {
+  return proxyToBackend(request, '/api/auth/recovery/reset');
+}

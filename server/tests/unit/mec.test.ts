@@ -345,6 +345,34 @@ describe("MEC Module", () => {
       });
     });
 
+    describe("across the antimeridian (#240)", () => {
+      const fiji: GeoPoint[] = [
+        { lat: -17.7, lng: 178.4 },
+        { lat: -18.1, lng: -179.9 },
+        { lat: -17.6, lng: 179.5 },
+      ];
+
+      it("contains every point in a small circle near 180°", () => {
+        const result = calculateMEC(fiji);
+
+        expect(result?.radiusMeters).toBeLessThan(150_000);
+        for (const point of fiji) {
+          expect(haversineDistance(result!.center, point)).toBeLessThanOrEqual(
+            result!.radiusMeters * 1.01
+          );
+        }
+      });
+
+      it("returns longitudes in [-180, 180]", () => {
+        const center = calculateMEC(fiji)!.center;
+        const midpoint = geographicMidpoint({ lat: 0, lng: -179 }, { lat: 0, lng: 178 });
+
+        expect(Math.abs(center.lng)).toBeLessThanOrEqual(180);
+        expect(Math.abs(midpoint.lng)).toBeLessThanOrEqual(180);
+        expect(Math.abs(midpoint.lng)).toBeGreaterThan(179);
+      });
+    });
+
     describe("determinism", () => {
       it("produces consistent results for same input", () => {
         const points: GeoPoint[] = [

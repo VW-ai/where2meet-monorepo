@@ -6,6 +6,7 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vites
 import { buildServer } from "../src/server.js";
 import type { FastifyInstance } from "fastify";
 import type { PrismaClient } from "@prisma/client";
+import fc from "fast-check";
 
 // Mock the geocode function
 vi.mock("../src/lib/maps.js", () => ({
@@ -1194,4 +1195,101 @@ describe("Vote Endpoints", () => {
       expect(await db.vote.count({ where: { eventId: testEventId, venueId } })).toBe(1);
     });
   });
+});
+
+describe("Vote properties", () => {
+  let server: FastifyInstance;
+
+  beforeAll(async () => {
+    server = await buildServer();
+  });
+
+  afterAll(async () => {
+    await server.close();
+  });
+
+  const venueIds = ["ChIJpropVenueA0001", "ChIJpropVenueB0002", "ChIJpropVenueC0003"];
+  const voteOp = fc.record({
+    kind: fc.constantFrom("cast" as const, "remove" as const),
+    voter: fc.nat({ max: 2 }),
+    venue: fc.nat({ max: venueIds.length - 1 }),
+  });
+
+  // Casting a vote twice used to hit the unique constraint, which aborted the transaction.
+  it("8441c97: any cast/remove sequence answers as the model predicts and leaves its statistics", async () => {
+    await fc.assert(
+      fc.asyncProperty(fc.array(voteOp, { minLength: 1, maxLength: 12 }), async (ops) => {
+        const event = (
+          await server.inject({ method: "POST", url: "/api/events", payload: { title: "Votes" } })
+        ).json();
+        try {
+          const voters: { id: string; participantToken: string }[] = [];
+          for (const name of ["Ann", "Ben", "Cat"]) {
+            const joined = await server.inject({
+              method: "POST",
+              url: `/api/events/${event.id}/participants`,
+              payload: { name, address: "123 Main St" },
+            });
+            voters.push(joined.json());
+          }
+
+          // Model: voteId per (voter, venue) for every vote that exists.
+          const model = new Map<string, string>();
+          for (const op of ops) {
+            const voter = voters[op.voter];
+            const venueId = venueIds[op.venue];
+            const key = `${voter.id}|${venueId}`;
+            if (op.kind === "cast") {
+              const response = await server.inject({
+                method: "POST",
+                url: `/api/events/${event.id}/participants/${voter.id}/votes`,
+                headers: { authorization: `Bearer ${voter.participantToken}` },
+                payload: { venueId, venueData: { name: "Cafe", lat: 40.7484, lng: -73.9857 } },
+              });
+              expect(response.statusCode).toBe(201);
+              const { voteId } = response.json();
+              expect(voteId).toBe(model.get(key) ?? voteId);
+              model.set(key, voteId);
+            } else {
+              const response = await server.inject({
+                method: "DELETE",
+                url: `/api/events/${event.id}/participants/${voter.id}/votes/${venueId}`,
+                headers: { authorization: `Bearer ${voter.participantToken}` },
+              });
+              expect(response.statusCode).toBe(200);
+              expect(response.json().deleted).toBe(model.has(key));
+              model.delete(key);
+            }
+          }
+
+          const expected = new Map<string, string[]>();
+          for (const key of model.keys()) {
+            const [voterId, venueId] = key.split("|");
+            expected.set(venueId, [...(expected.get(venueId) ?? []), voterId]);
+          }
+          const stats = (
+            await server.inject({ method: "GET", url: `/api/events/${event.id}/votes/statistics` })
+          ).json();
+          const actual = stats.venues
+            .map((v: { venueId: string; voteCount: number; voterIds: string[] }) => ({
+              venueId: v.venueId,
+              voteCount: v.voteCount,
+              voterIds: [...v.voterIds].sort(),
+            }))
+            .sort((a: { venueId: string }, b: { venueId: string }) =>
+              a.venueId.localeCompare(b.venueId)
+            );
+          expect(actual).toEqual(
+            [...expected.entries()]
+              .map(([venueId, ids]) => ({ venueId, voteCount: ids.length, voterIds: ids.sort() }))
+              .sort((a, b) => a.venueId.localeCompare(b.venueId))
+          );
+          expect(stats.totalVotes).toBe(model.size);
+        } finally {
+          await server.db.event.delete({ where: { id: event.id } });
+        }
+      }),
+      { numRuns: 10 }
+    );
+  }, 60000);
 });

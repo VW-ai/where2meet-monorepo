@@ -71,6 +71,8 @@ export class EventRepository {
             meetingTime: data.meetingTime ? new Date(data.meetingTime) : null,
             meetingTimeZone: data.meetingTimeZone ?? null,
             mapProvider: data.mapProvider,
+            poster: data.poster ?? null,
+            titleFont: data.titleFont ?? null,
           },
           include: {
             participants: true,
@@ -274,6 +276,8 @@ export class EventRepository {
               meetingTime: eventData.meetingTime ? new Date(eventData.meetingTime) : null,
               meetingTimeZone: eventData.meetingTimeZone ?? null,
               mapProvider: eventData.mapProvider,
+              poster: eventData.poster ?? null,
+              titleFont: eventData.titleFont ?? null,
             },
           });
 
