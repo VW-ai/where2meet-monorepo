@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buildServer } from "../src/server.js";
 import type { FastifyInstance } from "fastify";
+import fc from "fast-check";
 
 describe("Authentication Endpoints", () => {
   let server: FastifyInstance;
@@ -125,6 +126,47 @@ describe("Authentication Endpoints", () => {
       const body = response.json();
       expect(body.error.code).toBe("EMAIL_EXISTS");
     });
+  });
+
+  describe("POST /api/auth/register - concurrent signups", () => {
+    const caseVariant = (email: string, upper: boolean[]) =>
+      [...email].map((ch, i) => (upper[i % upper.length] ? ch.toUpperCase() : ch)).join("");
+
+    it("4554ef1: any 2-4 concurrent signups with case variants of one email: one wins, the rest get EMAIL_EXISTS", async () => {
+      const scenario = fc.record({
+        local: fc.stringMatching(/^[a-z][a-z0-9]{2,11}$/),
+        variants: fc.array(fc.array(fc.boolean(), { minLength: 1, maxLength: 8 }), {
+          minLength: 2,
+          maxLength: 4,
+        }),
+      });
+
+      await fc.assert(
+        fc.asyncProperty(scenario, async ({ local, variants }) => {
+          const email = `${local}-race@example.com`;
+          try {
+            const responses = await Promise.all(
+              variants.map((upper) =>
+                server.inject({
+                  method: "POST",
+                  url: "/api/auth/register",
+                  payload: { email: caseVariant(email, upper), password: "password123" },
+                })
+              )
+            );
+            const winners = responses.filter((r) => r.statusCode === 201);
+            const losers = responses.filter((r) => r.statusCode !== 201);
+            expect(winners).toHaveLength(1);
+            for (const loser of losers) {
+              expect([loser.statusCode, loser.json().error.code]).toEqual([409, "EMAIL_EXISTS"]);
+            }
+          } finally {
+            await server.db.user.deleteMany({ where: { email } });
+          }
+        }),
+        { numRuns: 10 }
+      );
+    }, 60000);
   });
 
   describe("POST /api/auth/login", () => {

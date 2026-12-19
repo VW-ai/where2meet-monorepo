@@ -6,7 +6,6 @@ import { DayPicker } from 'react-day-picker';
 
 import { cn } from '@/shared/lib/cn';
 import { DATE_FNS_LOCALES, useLocale } from '@/shared/lib/i18n';
-import { buttonVariants } from '@/shared/ui/button';
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
@@ -21,29 +20,25 @@ function Calendar({
   const defaultClassNames = {
     months: 'relative flex flex-col sm:flex-row gap-4',
     month: 'w-full',
-    month_caption: 'relative mx-10 mb-1 flex h-9 items-center justify-center z-20',
-    caption_label: 'text-sm font-medium',
+    month_caption: 'relative mx-11 mb-2 flex h-10 items-center justify-center z-20',
+    caption_label: 'text-[15px] font-semibold text-[#1a161b]',
     nav: 'absolute top-0 flex w-full justify-between z-10',
-    button_previous: cn(
-      buttonVariants({ variant: 'ghost' }),
-      'size-9 text-gray-500 hover:text-gray-900 p-0'
-    ),
-    button_next: cn(
-      buttonVariants({ variant: 'ghost' }),
-      'size-9 text-gray-500 hover:text-gray-900 p-0'
-    ),
-    weekday: 'size-9 p-0 text-xs font-medium text-gray-500',
+    button_previous:
+      'flex size-10 items-center justify-center rounded-full text-[#6f6972] hover:bg-[#f4f2ee] hover:text-[#1a161b] focus-visible:outline-2 focus-visible:outline-[#1a161b]',
+    button_next:
+      'flex size-10 items-center justify-center rounded-full text-[#6f6972] hover:bg-[#f4f2ee] hover:text-[#1a161b] focus-visible:outline-2 focus-visible:outline-[#1a161b]',
+    weekday: 'size-10 p-0 text-xs font-medium text-[#8a848c]',
     day_button:
-      'relative flex size-9 items-center justify-center whitespace-nowrap rounded-lg p-0 text-gray-900 outline-offset-2 group-[[data-selected]:not(.range-middle)]:[transition-property:color,background-color,border-radius,box-shadow] group-[[data-selected]:not(.range-middle)]:duration-150 focus:outline-none group-data-[disabled]:pointer-events-none focus-visible:z-10 hover:bg-gray-100 group-data-[selected]:bg-coral-500 hover:text-gray-900 group-data-[selected]:text-white group-data-[disabled]:text-gray-300 group-data-[disabled]:line-through group-data-[outside]:text-gray-300 group-data-[outside]:group-data-[selected]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral-500/70 group-[.range-start:not(.range-end)]:rounded-e-none group-[.range-end:not(.range-start)]:rounded-s-none group-[.range-middle]:rounded-none group-data-[selected]:group-[.range-middle]:bg-coral-100 group-data-[selected]:group-[.range-middle]:text-gray-900',
-    day: 'group size-9 px-0 text-sm',
+      'relative flex size-10 items-center justify-center rounded-full p-0 text-[#1a161b] transition-colors hover:bg-[#f4f2ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a161b] group-data-[disabled]:pointer-events-none group-data-[disabled]:text-[#cbc6cc] group-data-[selected]:bg-[#1a161b] group-data-[selected]:text-white group-data-[selected]:hover:bg-[#1a161b]',
+    day: 'group size-10 px-0 text-[15px]',
     range_start: 'range-start',
     range_end: 'range-end',
     range_middle: 'range-middle',
-    today:
-      '*:after:pointer-events-none *:after:absolute *:after:bottom-1 *:after:start-1/2 *:after:z-10 *:after:size-[3px] *:after:-translate-x-1/2 *:after:rounded-full *:after:bg-coral-500 [&[data-selected]:not(.range-middle)>*]:after:bg-white [&[data-disabled]>*]:after:bg-gray-300 *:after:transition-colors',
-    outside: 'text-gray-400 data-selected:bg-coral-100/50 data-selected:text-gray-900',
+    // A thin ring, so today stays findable without competing with the chosen day.
+    today: '[&:not([data-selected])>*]:shadow-[inset_0_0_0_1.5px_#1a161b]',
+    outside: 'invisible',
     hidden: 'invisible',
-    week_number: 'size-9 p-0 text-xs font-medium text-gray-500',
+    week_number: 'size-10 p-0 text-xs font-medium text-[#8a848c]',
   };
 
   const mergedClassNames: typeof defaultClassNames = Object.keys(defaultClassNames).reduce(
@@ -62,9 +57,9 @@ function Calendar({
   const defaultComponents = {
     Chevron: (props: { orientation?: string }) => {
       if (props.orientation === 'left') {
-        return <ChevronLeft size={16} strokeWidth={2} {...props} aria-hidden="true" />;
+        return <ChevronLeft size={18} strokeWidth={1.75} {...props} aria-hidden="true" />;
       }
-      return <ChevronRight size={16} strokeWidth={2} {...props} aria-hidden="true" />;
+      return <ChevronRight size={18} strokeWidth={1.75} {...props} aria-hidden="true" />;
     },
   };
 

@@ -388,3 +388,20 @@ input[type='time']::-webkit-calendar-picker-indicator:hover {
     transform: none;
   }
 }
+
+/* The phone date picker's sheet and shade fade in (shared/ui/appointment-picker.tsx). */
+@keyframes date-sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .date-sheet[data-state='open'],
+  .date-sheet-shade[data-state='open'] {
+    animation: date-sheet-fade 0.2s ease-out;
+  }
+  .date-sheet[data-state='closed'],
+  .date-sheet-shade[data-state='closed'] {
+    animation: date-sheet-fade 0.15s ease-in reverse forwards;
+  }
+}

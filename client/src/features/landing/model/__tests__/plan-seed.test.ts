@@ -17,7 +17,7 @@ describe('plan seed', () => {
       time: '2026-12-01T18:30:00.000Z',
     };
     expect(read(planHref(seed))).toEqual(seed);
-    expect(planHref({})).toBe('/');
+    expect(planHref({})).toBe('/create');
   });
 
   it('cuts an over-long title to 100 characters', () => {
@@ -25,7 +25,7 @@ describe('plan seed', () => {
   });
 
   it('drops a malformed place id and keeps the rest', () => {
-    expect(read('/?place=not-a-place-id&title=x')).toEqual({ title: 'x' });
+    expect(read('/create?place=not-a-place-id&title=x')).toEqual({ title: 'x' });
   });
 
   it('drops a time that has passed', () => {

@@ -95,7 +95,7 @@ export function geographicMidpoint(p1: GeoPoint, p2: GeoPoint): GeoPoint {
 
   return {
     lat: lat3 * RAD_TO_DEG,
-    lng: lng3 * RAD_TO_DEG,
+    lng: wrapLongitude(lng3 * RAD_TO_DEG),
   };
 }
 
@@ -152,6 +152,16 @@ export function geographicCentroid(points: GeoPoint[]): GeoPoint {
 }
 
 /**
+ * Wraps a longitude, or a difference of two, into [-180, 180). Without it,
+ * points on both sides of 180° land a whole Earth apart in the plane.
+ * @param degrees - Longitude in degrees
+ * @returns The same direction in [-180, 180)
+ */
+function wrapLongitude(degrees: number): number {
+  return ((((degrees + 180) % 360) + 360) % 360) - 180;
+}
+
+/**
  * Projects geographic points to a local Cartesian plane.
  *
  * Uses equirectangular approximation centered on the centroid.
@@ -165,7 +175,8 @@ function projectToCartesian(points: GeoPoint[], center: GeoPoint): CartesianPoin
 
   return points.map((p) => ({
     // x = longitude difference * Earth radius * cos(center latitude)
-    x: (p.lng - center.lng) * DEG_TO_RAD * EARTH_RADIUS_METERS * Math.cos(centerLatRad),
+    x:
+      wrapLongitude(p.lng - center.lng) * DEG_TO_RAD * EARTH_RADIUS_METERS * Math.cos(centerLatRad),
     // y = latitude difference * Earth radius
     y: (p.lat - center.lat) * DEG_TO_RAD * EARTH_RADIUS_METERS,
   }));
@@ -182,7 +193,9 @@ function projectToGeographic(point: CartesianPoint, center: GeoPoint): GeoPoint 
 
   return {
     lat: center.lat + (point.y / EARTH_RADIUS_METERS) * RAD_TO_DEG,
-    lng: center.lng + (point.x / (EARTH_RADIUS_METERS * Math.cos(centerLatRad))) * RAD_TO_DEG,
+    lng: wrapLongitude(
+      center.lng + (point.x / (EARTH_RADIUS_METERS * Math.cos(centerLatRad))) * RAD_TO_DEG
+    ),
   };
 }
 

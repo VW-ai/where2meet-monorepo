@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { Writable } from "node:stream";
 import pino from "pino";
@@ -75,5 +76,42 @@ describe("log redaction", () => {
 
     expect(lines.join("")).toContain("WRONGPASS");
     expect(lines.join("")).not.toContain(PASSWORD);
+  });
+
+  it("#3: no URL password or Redis command argument survives scrubbing or error serialization", () => {
+    const scheme = fc.stringMatching(/^[a-z][a-z0-9+.-]{0,9}$/);
+    const user = fc.stringMatching(/^[A-Za-z0-9_-]{0,12}$/);
+    const password = fc.stringMatching(/^[A-Za-z0-9!$%^&*()_+=~.:;-]{12,32}$/);
+    const host = fc.domain();
+    const text = fc.string({ maxLength: 40 });
+
+    fc.assert(
+      fc.property(scheme, user, password, host, text, text, (s, u, pw, h, before, after) => {
+        fc.pre(!before.includes(pw) && !after.includes(pw) && !h.includes(pw));
+        const scrubbed = scrubCredentials(`${before} ${s}://${u}:${pw}@${h}:6379 ${after}`);
+        expect(scrubbed).not.toContain(pw);
+        expect(scrubbed).toContain(`@${h}:6379`);
+      })
+    );
+
+    const arg = fc.stringMatching(/^[A-Za-z0-9]{12,24}$/);
+    const command = fc.record({
+      name: fc.constantFrom("auth", "get", "set", "setex", "publish", "hset"),
+      args: fc.array(arg, { minLength: 1, maxLength: 4 }),
+    });
+    fc.assert(
+      fc.property(command, command, password, host, (outer, inner, pw, h) => {
+        const cause = Object.assign(new ReplyError(`connect to redis://default:${pw}@${h}`), {
+          command: inner,
+        });
+        const err = Object.assign(new Error("Redis error", { cause }), { command: outer });
+        const serialized = serializeError(err) as { command?: { name?: string } };
+        const json = JSON.stringify(serialized);
+        for (const secret of [...outer.args, ...inner.args, pw]) {
+          expect(json).not.toContain(secret);
+        }
+        expect(serialized.command?.name).toBe(outer.name);
+      })
+    );
   });
 });
