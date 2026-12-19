@@ -87,9 +87,19 @@ echo "up: writing blog photos"
 (cd "$REPO/client" && npm run --silent blog-photos >"$LOGS/blog-photos-$API_PORT.log" 2>&1) ||
   fail "npm run blog-photos failed, see $LOGS/blog-photos-$API_PORT.log"
 
+# Blog cards and /nyc pins bill one Google Place Details call each per page view, so test
+# runs get made-up places unless W2M_LIVE_PLACES=1.
+places_stub=1
+if [ "${W2M_LIVE_PLACES:-0}" = 1 ]; then
+  places_stub=0
+  echo "up: W2M_LIVE_PLACES=1, blog cards and /nyc pins call Google Places and are billed"
+else
+  echo "up: blog cards and /nyc pins use made-up places. Set W2M_LIVE_PLACES=1 for real ones."
+fi
+
 echo "up: starting the client on $WEB_PORT"
 start client "$REPO/client" env NEXT_PUBLIC_MOCK_MODE=off NEXT_PUBLIC_BACKEND_URL="$API_URL" \
-  NEXT_PUBLIC_API_URL="$API_URL" BACKEND_URL="$API_URL" NEXT_PUBLIC_APP_URL="$WEB_URL" \
+  NEXT_PUBLIC_API_URL="$API_URL" BACKEND_URL="$API_URL" NEXT_PUBLIC_APP_URL="$WEB_URL" NEXT_PUBLIC_PLACES_STUB="$places_stub" \
   ${secrets[@]+"${secrets[@]}"} \
   sh -c 'NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="${GOOGLE_MAPS_WEB_API_KEY:-}" exec node_modules/.bin/next dev -p "$0"' "$WEB_PORT"
 
