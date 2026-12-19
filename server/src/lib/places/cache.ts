@@ -11,6 +11,7 @@ import { describeError } from "../log-redaction.js";
 /** Cache key prefixes */
 const PLACES_SEARCH_CACHE_PREFIX = "places:search:";
 const PLACES_DETAILS_CACHE_PREFIX = "places:details:";
+const PLACES_PHOTO_CACHE_PREFIX = "places:photo:";
 
 /**
  * Places caching is optional. Skip reconnecting Redis and bound each operation
@@ -125,6 +126,45 @@ export async function cacheDetails(placeId: string, details: PlaceDetails): Prom
         JSON.stringify(details),
         "EX",
         config.PLACES_DETAILS_CACHE_TTL_SECONDS
+      )
+    );
+  } catch (error) {
+    console.warn("[Places] Cache write error:", describeError(error));
+  }
+}
+
+function getPhotoCacheKey(photoReference: string, maxWidth: number): string {
+  return `${PLACES_PHOTO_CACHE_PREFIX}${String(maxWidth)}:${photoReference}`;
+}
+
+/**
+ * Where Google said a photo lives. Each lookup is a billed Google call, and the
+ * same photo is asked for by every guest and by PostHog's replay image fetcher.
+ */
+export async function getCachedPhotoLocation(
+  photoReference: string,
+  maxWidth: number
+): Promise<string | null> {
+  try {
+    return await withCacheDeadline(() => redis.get(getPhotoCacheKey(photoReference, maxWidth)));
+  } catch (error) {
+    console.warn("[Places] Cache read error:", describeError(error));
+  }
+  return null;
+}
+
+export async function cachePhotoLocation(
+  photoReference: string,
+  maxWidth: number,
+  location: string
+): Promise<void> {
+  try {
+    await withCacheDeadline(() =>
+      redis.set(
+        getPhotoCacheKey(photoReference, maxWidth),
+        location,
+        "EX",
+        config.PLACES_PHOTO_CACHE_TTL_SECONDS
       )
     );
   } catch (error) {
