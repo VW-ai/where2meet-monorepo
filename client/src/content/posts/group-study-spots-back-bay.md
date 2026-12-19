@@ -106,7 +106,7 @@ Check the MBTA's [Green Line alerts](https://www.mbta.com/schedules/Green/alerts
 
 ![](hynes-convention-center-station-outbound-b-train.jpg)
 
-If your group reads for discussion, see [book club meeting place picks in Back Bay](/blog/boston/back-bay/book-club-meeting-place-back-bay). For Manhattan, see [where to study with friends in New York](/blog/new-york/where-to-study-with-friends-new-york).
+If your group reads for discussion, see [where to host a book club in Boston](/blog/boston/where-to-host-book-club-boston). For Manhattan, see [where to study with friends in New York](/blog/new-york/where-to-study-with-friends-new-york).
 
 ## How to do it in Where2Meet
 

@@ -105,7 +105,7 @@ Hold it at a restaurant. Carr, WeWork and CANOPY close on Saturday and Sunday, a
 
 Terrene and Wayfare Tavern open every day, and Barcha serves Saturday dinner only. BART opens later on weekends, at 6 a.m. on Saturdays and 8 a.m. on Sundays, so an early Sunday start won't work for BART riders.
 
-Other cities have their own guides, such as [where to have a team meeting in Downtown LA](/blog/los-angeles/downtown/where-to-have-team-meeting-downtown-la) and [team meeting spots in Downtown Boston](/blog/boston/downtown/team-meeting-spots-downtown-boston).
+Other cities have their own guides, such as [where to have a team meeting in Downtown LA](/blog/los-angeles/downtown/where-to-have-team-meeting-downtown-la) and [where to meet for a team meeting in Boston](/blog/boston/where-to-meet-team-meeting-boston).
 
 ## How to do it in Where2Meet
 

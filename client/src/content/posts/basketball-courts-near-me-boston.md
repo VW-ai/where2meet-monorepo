@@ -123,7 +123,7 @@ Take the T. The [MBTA subway guide](https://www.mbta.com/guides/subway-guide) li
 
 ![](jfk-umass-red-line-platforms-dorchester.jpg)
 
-From Moakley Park, check which Red Line branch you need before you walk to Andrew. The Ashmont and Braintree trains split at JFK/UMass. Check the [MBTA subway alerts](https://www.mbta.com/alerts/subway) the day of the game, too. If the group wants a game on TV after playing, see [where to watch the game in Boston](/blog/boston/where-to-watch-the-game-boston).
+From Moakley Park, check which Red Line branch you need before you walk to Andrew. The Ashmont and Braintree trains split at JFK/UMass. Check the [MBTA subway alerts](https://www.mbta.com/alerts/subway) the day of the game, too. If the group wants a game on TV after playing, see [watch party bars in Back Bay](/blog/boston/back-bay/watch-party-bar-back-bay).
 
 ## How to do it in Where2Meet
 

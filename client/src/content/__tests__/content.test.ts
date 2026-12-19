@@ -1,5 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { coverPath, listPages, pagePath, relatedPosts } from '@/features/blog/lib/catalog';
+import {
+  BLOG_PATH,
+  coverPath,
+  listPages,
+  pagePath,
+  relatedPosts,
+} from '@/features/blog/lib/catalog';
 import {
   checkContent,
   formatProblem,
@@ -156,5 +162,24 @@ describe('redirects into /blog', () => {
       .map(({ destination }) => destination);
     expect(destinations).not.toEqual([]);
     expect(destinations.filter((destination) => !published.has(destination))).toEqual([]);
+  });
+
+  it('never hide a page the repo publishes', async () => {
+    const published = new Set(listPages(catalog).map(pagePath));
+    const sources = (await nextConfig.redirects()).map(({ source }) => source);
+    expect(sources.filter((source) => published.has(source))).toEqual([]);
+  });
+});
+
+describe('links between posts', () => {
+  it('point at pages the repo publishes', () => {
+    const published = new Set([BLOG_PATH, ...listPages(catalog).map(pagePath)]);
+    const broken = catalog.posts.flatMap(({ slug, markdown }) =>
+      [...markdown.matchAll(/\]\((\/blog[^)#\s]*)/g)]
+        .map(([, path]) => path)
+        .filter((path) => !published.has(path))
+        .map((path) => `${slug} -> ${path}`)
+    );
+    expect(broken).toEqual([]);
   });
 });
