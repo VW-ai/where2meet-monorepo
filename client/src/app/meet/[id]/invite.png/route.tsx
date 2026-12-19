@@ -1,14 +1,18 @@
 import { invitationFor, isPublished } from '@/features/invitation/model/invitation';
 import { eventClient, venueClient } from '@/features/meeting/api';
 import { isMissingEvent } from '@/features/meeting/lib/is-missing-event';
+import { findPoster } from '@/features/poster/model/posters';
 import { fetchJpeg } from '@/lib/og/photo';
-import { renderInvitation } from '@/lib/og/share-card';
+import { renderInvitation, renderPosterInvitation } from '@/lib/og/share-card';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
 import { forwardedClientHeaders } from '@/lib/api/forwarded-client';
 
 export const dynamic = 'force-dynamic';
 
-/** `?format=portrait` is the 1080x1350 image people copy, save and share; the default is the link preview. */
+/**
+ * The event's poster until the place is set, then its ticket; a draft with no poster has none.
+ * `?format=portrait` is the 1080x1350 image people copy, save and share; the default is the link preview.
+ */
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const init = { headers: forwardedClientHeaders(request.headers) };
@@ -16,6 +20,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     if (isMissingEvent(error)) return null;
     throw error;
   });
+  const poster = findPoster(event?.poster);
+  if (event && !isPublished(event) && poster) {
+    return cached(await renderPosterInvitation({ event, poster }));
+  }
   if (!event || !isPublished(event)) {
     return new Response('Not found', { status: 404 });
   }
@@ -29,6 +37,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     format,
     photo,
   });
+  return cached(image);
+}
+
+function cached(image: Response) {
   image.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
   return image;
 }

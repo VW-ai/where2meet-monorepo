@@ -30,4 +30,9 @@ export const RATE_LIMITS = {
    * signed-in account is also capped per day, so this only stops a script cycling accounts.
    */
   suggestions: { rateLimit: { max: 20, timeWindow: "1 hour" } },
+  /**
+   * The public MCP endpoint for AI agents. One tool call is one request, plus a few
+   * for listing tools. Spend is bounded by the daily budget in mcp/budget.ts, not this.
+   */
+  mcp: { rateLimit: { max: 60, timeWindow: "1 minute" } },
 } as const;

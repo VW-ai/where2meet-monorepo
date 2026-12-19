@@ -146,6 +146,13 @@ const nextConfig = {
         destination: `${CANONICAL_ORIGIN}/:path*`,
         permanent: true,
       })),
+      // Plans start on /create now; links that carry a draft to the old home page form still exist.
+      ...['title', 'place', 'time'].map((key) => ({
+        source: '/',
+        has: [{ type: 'query', key }],
+        destination: '/create',
+        permanent: false,
+      })),
       // Pages retired by the visual-story landing. The blog replaced the scenario pages.
       { source: '/how-it-works', destination: '/', permanent: true },
       { source: '/scenarios', destination: '/blog', permanent: true },
@@ -178,12 +185,15 @@ const nextConfig = {
   // Only the build reads the blog photos, to prerender the force-static cover.png routes, so no
   // server function needs the JPEGs that tracing public/ would bundle into each one.
   outputFileTracingExcludes: { '/**': ['public/blog/images/**'] },
-  // The invitation image reads its fonts from disk at request time, where the trace can't see them.
+  // The invitation image reads its fonts and poster photos from disk at request time, where the trace can't see them.
   outputFileTracingIncludes: {
     '/meet/*/invite.png': [
       './node_modules/@fontsource/inter/files/inter-latin-{400,600,700,800}-normal.woff',
       './node_modules/@fontsource/anton/files/anton-latin-400-normal.woff',
       './node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff',
+      './node_modules/@fontsource/{bagel-fat-one,instrument-serif,rubik-mono-one,shrikhand}/files/*-latin-400-normal.woff',
+      './node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff',
+      './public/home/{book-club,coffee,karaoke,pickup-game}.jpg',
     ],
   },
   reactStrictMode: true,

@@ -75,6 +75,8 @@ export class EventService {
         meetingTime: input.meetingTime,
         meetingTimeZone: input.meetingTimeZone,
         mapProvider: input.mapProvider,
+        poster: input.poster,
+        titleFont: input.titleFont,
       },
       {
         name: "Organizer",

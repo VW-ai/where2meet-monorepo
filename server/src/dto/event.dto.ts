@@ -48,6 +48,8 @@ export const EventResponseSchema = z.object({
   meetingTime: z.string().nullable(),
   meetingTimeZone: z.string().nullable(),
   mapProvider: z.enum(["google", "amap"]),
+  poster: z.string().nullable(),
+  titleFont: z.string().nullable(),
   participants: z.array(ParticipantResponseSchema),
   mec: MECResponseSchema.nullable(),
   publishedVenueId: z.string().nullable(),

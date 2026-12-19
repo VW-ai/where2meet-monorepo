@@ -14,4 +14,5 @@ export const eventClient = {
   publish: eventsApi.publish,
   unpublish: eventsApi.unpublish,
   getMe: eventsApi.getMe,
+  claimOrganizer: eventsApi.claimOrganizer,
 };

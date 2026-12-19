@@ -5,6 +5,7 @@ import { cache } from 'react';
 import type { Event, Venue } from '@/entities';
 import { createMeetingPageMetadata, SITE_CONFIG } from '@/lib/seo/metadata';
 import { invitationFor, isPublished, shareText } from '@/features/invitation/model/invitation';
+import { findPoster } from '@/features/poster/model/posters';
 import { eventClient, venueClient } from '@/features/meeting/api';
 import { isMissingEvent } from '@/features/meeting/lib/is-missing-event';
 import { meetingWhen } from '@/shared/lib/meeting-times';
@@ -81,9 +82,10 @@ export async function generateMetadata({
       ? shareText(invitation)
       : `Join the meeting "${event.title}"${when ? ` on ${when}` : ''}. Add your location and vote on the best venue.`,
     canonical: `/meet/${id}`,
-    image: invitation
-      ? { url: `/meet/${id}/invite.png`, alt: `Invitation for ${event.title}` }
-      : undefined,
+    image:
+      invitation || findPoster(event.poster)
+        ? { url: `/meet/${id}/invite.png`, alt: `Invitation for ${event.title}` }
+        : undefined,
   });
 }
 
