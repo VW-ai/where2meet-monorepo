@@ -102,7 +102,7 @@ The last D Line trains leave Koreatown a little after midnight, well before the 
 
 ![](b-line-train-wilshire-vermont-platform.jpg)
 
-For a meal before a show across town, see our [group dinner before a show in Hollywood](/blog/los-angeles/hollywood/group-dinner-before-show-hollywood). For a late night out in another city, read [places to hang out late in Downtown Boston](/blog/boston/downtown/places-to-hang-out-downtown-boston).
+For a meal before a show across town, see our [group dinner before a show in Hollywood](/blog/los-angeles/hollywood/group-dinner-before-show-hollywood). For a late night out in another city, read [where to hang out with friends in Boston](/blog/boston/where-to-hang-out-with-friends-boston).
 
 ## How to do it in Where2Meet
 

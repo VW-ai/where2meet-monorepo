@@ -89,7 +89,7 @@ Ask what the minimum covers, how the count changes by format and where guests go
 
 ![](lenox-hotel-boylston-exeter-back-bay.jpg)
 
-If the group shrinks to one long table, see [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay). For a working session before the party, see [team meeting venue ideas in Back Bay](/blog/boston/back-bay/team-meeting-venue-back-bay).
+If the group shrinks to one long table, see [where to have a group dinner in Back Bay](/blog/boston/back-bay/where-to-have-group-dinner-back-bay). For a working session before the party, see [where to host a networking event in Back Bay](/blog/boston/back-bay/where-to-host-networking-event-back-bay).
 
 ## When do coworkers need to leave to get home?
 
