@@ -13,6 +13,7 @@ import { useCreateMeetup } from '@/features/landing/hooks/use-create-meetup';
 import { useHomeMapProvider } from '@/features/landing/hooks/use-home-map-provider';
 import { readPlanSeed, type PlanSeed } from '@/features/landing/model/plan-seed';
 import { usePortalStore } from '@/features/portal/model/portal-store';
+import { analyticsEvents } from '@/lib/analytics/events';
 import {
   catPosterFor,
   findPoster,
@@ -124,6 +125,7 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
     const address = from.address.trim();
     if (address && !from.placeId) {
       setFromError(t.pickAddress);
+      analyticsEvents.createBlocked('address_not_picked');
       return;
     }
     void create(
@@ -231,6 +233,8 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
                 invalid={!!fromError}
                 placeholder={t.from}
                 provider={mapProvider}
+                onLookup={analyticsEvents.addressLookup}
+                onLocated={analyticsEvents.locateMe}
               />
             </div>
             {(fromError || failed) && (

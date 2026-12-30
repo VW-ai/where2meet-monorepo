@@ -1,3 +1,5 @@
+import type { AddressLookup } from '@/shared/ui/address-autocomplete';
+import type { LocateResult } from '@/shared/ui/location-field';
 import { captureEvent } from './posthog';
 
 /**
@@ -31,6 +33,8 @@ export function trackEvent(eventName: string, parameters?: Record<string, unknow
 /** Where a share started, when it was one of the invite nudges. */
 export type ShareSource = 'prompt' | 'tutorial';
 
+export type CreateBlockedReason = 'address_not_picked';
+
 const sharePromptsSeen = new Set<string>();
 
 /**
@@ -38,19 +42,41 @@ const sharePromptsSeen = new Set<string>();
  */
 export const analyticsEvents = {
   /**
-   * Track when a user creates a new event. `src` names the page that started it, and
-   * `seededPlace` says whether the place that page handed over made it into the event.
+   * Track when a user creates a new event, as soon as the server returns it. `src` names the
+   * page that started it.
    */
-  createEvent: (
-    eventId: string,
-    { src, seededPlace }: { src?: string; seededPlace?: boolean } = {}
-  ) => {
+  createEvent: (eventId: string, { src }: { src?: string } = {}) => {
     trackEvent('create_event', {
       event_id: eventId,
       event_category: 'engagement',
       ...(src && { src }),
-      ...(seededPlace !== undefined && { seededPlace }),
     });
+  },
+
+  /** Whether the place a link handed to the create page made it into the new event. */
+  seedPlaceAdded: (eventId: string, added: boolean) => {
+    trackEvent('seed_place_added', { event_id: eventId, added, event_category: 'engagement' });
+  },
+
+  /** Start was pressed but the create page stopped it before asking the server. */
+  createBlocked: (reason: CreateBlockedReason) => {
+    trackEvent('create_blocked', { reason, event_category: 'engagement' });
+  },
+
+  /** The server did not create the event. */
+  createFailed: () => {
+    trackEvent('create_failed', { event_category: 'engagement' });
+  },
+
+  /** An address search came back: how many suggestions showed, or that it failed. */
+  addressLookup: (result: AddressLookup) => {
+    if ('failed' in result) trackEvent('address_lookup_failed', { event_category: 'engagement' });
+    else trackEvent('address_suggestions', { count: result.count, event_category: 'engagement' });
+  },
+
+  /** How "use my current location" ended. */
+  locateMe: (result: LocateResult) => {
+    trackEvent('locate_me', { result, event_category: 'engagement' });
   },
 
   /**

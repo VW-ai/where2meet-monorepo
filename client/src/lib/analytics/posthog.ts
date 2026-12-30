@@ -61,19 +61,11 @@ export async function loadPostHog() {
     defaults: '2026-08-30',
     disable_surveys: true,
     capture_dead_clicks: false,
-    // scopeReplayTo() turns replay on for meeting pages.
-    disable_session_recording: true,
+    // Replay records every page from here, so a visit can be watched from the page it landed on.
   });
   const { landing, calls } = state;
   state = { status: 'ready', posthog };
   // posthog-js sends a pageview for the current URL only, so a landing page left before init needs its own.
   if (landing.pathname !== window.location.pathname) send(posthog, landing, '$pageview');
   calls.forEach((call) => call(posthog));
-}
-
-export function scopeReplayTo(pathname: string) {
-  withPostHog((posthog) => {
-    if (pathname.startsWith('/meet/')) posthog.startSessionRecording();
-    else posthog.stopSessionRecording();
-  });
 }

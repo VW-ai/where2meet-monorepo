@@ -1,10 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { AddressAutocomplete } from '@/shared/ui/address-autocomplete';
+import { AddressAutocomplete, type AddressLookup } from '@/shared/ui/address-autocomplete';
 import { reverseGeocodePoint } from '@/shared/lib/map-provider';
 import type { MapProvider } from '@/shared/types/map';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
+
+export type LocateResult = 'ok' | 'denied' | 'unavailable' | 'timeout' | 'unsupported' | 'failed';
+
+const GEOLOCATION_RESULTS: Record<number, LocateResult> = {
+  1: 'denied',
+  2: 'unavailable',
+  3: 'timeout',
+};
 
 const messages = defineMessages({
   en: {
@@ -41,6 +49,9 @@ interface LocationFieldProps {
   className?: string;
   /** The meeting's map provider; AMap for meetings in mainland China */
   provider?: MapProvider;
+  onLookup?: (result: AddressLookup) => void;
+  /** Called when "use my current location" ends */
+  onLocated?: (result: LocateResult) => void;
 }
 
 /**
@@ -58,6 +69,8 @@ export function LocationField({
   placeholder,
   className,
   provider = 'google',
+  onLookup,
+  onLocated,
 }: LocationFieldProps) {
   const t = useMessages(messages);
   const [isLocating, setIsLocating] = useState(false);
@@ -65,6 +78,7 @@ export function LocationField({
   const handleLocate = async () => {
     if (!navigator.geolocation) {
       onError(t.noGeolocation);
+      onLocated?.('unsupported');
       return;
     }
 
@@ -80,11 +94,12 @@ export function LocationField({
       const { latitude, longitude } = position.coords;
       const result = await reverseGeocodePoint(provider, { lat: latitude, lng: longitude });
       onChange(result.address, result.placeId);
+      onLocated?.('ok');
     } catch (error) {
       console.error('Error getting location:', error);
-      onError(
-        error instanceof GeolocationPositionError ? t.locateErrors[error.code] : t.locateFailed
-      );
+      const denied = error instanceof GeolocationPositionError;
+      onError(denied ? t.locateErrors[error.code] : t.locateFailed);
+      onLocated?.(denied ? (GEOLOCATION_RESULTS[error.code] ?? 'failed') : 'failed');
     } finally {
       setIsLocating(false);
     }
@@ -103,6 +118,7 @@ export function LocationField({
       invalid={invalid}
       className={className}
       provider={provider}
+      onLookup={onLookup}
     />
   );
 }

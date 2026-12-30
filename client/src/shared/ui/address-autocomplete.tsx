@@ -9,6 +9,9 @@ import type { MapProvider } from '@/shared/types/map';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import { CatLoader } from '@/components/cat/cat-loader';
 
+/** How an address search came back: how many suggestions it found, or that it failed */
+export type AddressLookup = { count: number } | { failed: true };
+
 const messages = defineMessages({
   en: {
     placeholder: 'Enter address...',
@@ -35,6 +38,7 @@ interface AddressAutocompleteProps {
   invalid?: boolean;
   /** Where suggestions come from; the meeting's map provider */
   provider?: MapProvider;
+  onLookup?: (result: AddressLookup) => void;
 }
 
 export function AddressAutocomplete({
@@ -49,6 +53,7 @@ export function AddressAutocomplete({
   id,
   invalid = false,
   provider = 'google',
+  onLookup,
 }: AddressAutocompleteProps) {
   const t = useMessages(messages);
   const [predictions, setPredictions] = useState<PlacePrediction[]>([]);
@@ -60,6 +65,9 @@ export function AddressAutocomplete({
   // Value that came from picking a suggestion (or was prefilled) - no need to search it again
   const settledValueRef = useRef(value);
   const listboxId = `${id ?? 'address'}-suggestions`;
+  // Read through a ref so a new callback each render doesn't restart the debounced search.
+  const onLookupRef = useRef(onLookup);
+  onLookupRef.current = onLookup;
 
   // Debounced search
   useEffect(() => {
@@ -74,12 +82,14 @@ export function AddressAutocomplete({
       try {
         const results = await searchPlaceSuggestions(provider, value);
         setPredictions(results);
+        onLookupRef.current?.({ count: results.length });
         // Only pop the list open while the user is still in the field
         setIsOpen(results.length > 0 && document.activeElement === inputRef.current);
         setSelectedIndex(-1);
       } catch (error) {
         console.error('Error fetching autocomplete results:', error);
         setPredictions([]);
+        onLookupRef.current?.({ failed: true });
       } finally {
         setIsLoading(false);
       }
