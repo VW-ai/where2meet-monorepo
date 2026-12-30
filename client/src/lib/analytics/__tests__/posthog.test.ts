@@ -21,6 +21,9 @@ function fakePostHogModule() {
       startSessionRecording: (override?: unknown) => {
         sdk.replay = override;
       },
+      stopSessionRecording: () => {
+        sdk.replay = 'stopped';
+      },
     },
   };
 }
@@ -81,6 +84,7 @@ describe('PostHog loading', () => {
       await import('@/instrumentation-client');
       await import('@/lib/analytics/events');
       await import('@/features/auth/ui/session-provider');
+      await import('@/components/analytics/session-replay-scope');
       const afterImport = sdk.evaluated;
       browser.load();
       const afterLoad = sdk.evaluated;
@@ -178,13 +182,27 @@ describe('PostHog loading', () => {
     expect({ importAttempts, unhandled }).toEqual({ importAttempts: 1, unhandled: [] });
   });
 
-  it('records replay on every page, including a visit that never clicks or scrolls', async () => {
+  it('records replay from the home page through create to a meeting, including visits that never click', async () => {
     vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_test');
-    const browser = stubBrowser('/');
+    const browser = stubBrowser();
     await import('@/instrumentation-client');
+    const { scopeReplayTo } = await import('@/lib/analytics/posthog');
+
+    scopeReplayTo('/');
     browser.load();
     await browser.idle();
+    const replay = [sdk.replay];
+    for (const pathname of [
+      '/blog/new-york/midtown',
+      '/create',
+      '/dashboard',
+      '/meet/evt_2',
+      '/meetings',
+    ]) {
+      scopeReplayTo(pathname);
+      replay.push(sdk.replay);
+    }
 
-    expect(sdk.replay).toBe(true);
+    expect(replay).toEqual([true, 'stopped', true, 'stopped', true, 'stopped']);
   });
 });

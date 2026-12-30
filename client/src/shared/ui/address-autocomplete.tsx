@@ -68,6 +68,8 @@ export function AddressAutocomplete({
   // Read through a ref so a new callback each render doesn't restart the debounced search.
   const onLookupRef = useRef(onLookup);
   onLookupRef.current = onLookup;
+  // Only searches for what the visitor typed are reported, not a prefill or a located address.
+  const typedRef = useRef(false);
 
   // Debounced search
   useEffect(() => {
@@ -82,14 +84,14 @@ export function AddressAutocomplete({
       try {
         const results = await searchPlaceSuggestions(provider, value);
         setPredictions(results);
-        onLookupRef.current?.({ count: results.length });
+        if (typedRef.current) onLookupRef.current?.({ count: results.length });
         // Only pop the list open while the user is still in the field
         setIsOpen(results.length > 0 && document.activeElement === inputRef.current);
         setSelectedIndex(-1);
       } catch (error) {
         console.error('Error fetching autocomplete results:', error);
         setPredictions([]);
-        onLookupRef.current?.({ failed: true });
+        if (typedRef.current) onLookupRef.current?.({ failed: true });
       } finally {
         setIsLoading(false);
       }
@@ -143,6 +145,7 @@ export function AddressAutocomplete({
   };
 
   const handleSelect = (prediction: PlacePrediction) => {
+    typedRef.current = false;
     settledValueRef.current = prediction.full_address;
     onChange(prediction.full_address);
     onSelect(prediction);
@@ -153,6 +156,7 @@ export function AddressAutocomplete({
   };
 
   const handleInputChange = (newValue: string) => {
+    typedRef.current = true;
     onChange(newValue);
     setSelectedIndex(-1);
   };
@@ -229,7 +233,7 @@ export function AddressAutocomplete({
       {isOpen && (
         <div className="absolute z-50 w-full mt-2 bg-white/95 backdrop-blur-md rounded-xl shadow-xl max-h-60 overflow-y-auto">
           {predictions.length > 0 ? (
-            <ul id={listboxId} role="listbox" className="py-2">
+            <ul id={listboxId} role="listbox" className="ph-mask py-2">
               {predictions.map((prediction, index) => (
                 <li
                   key={prediction.place_id}

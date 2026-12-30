@@ -97,9 +97,9 @@ export function LocationField({
       onLocated?.('ok');
     } catch (error) {
       console.error('Error getting location:', error);
-      const denied = error instanceof GeolocationPositionError;
-      onError(denied ? t.locateErrors[error.code] : t.locateFailed);
-      onLocated?.(denied ? (GEOLOCATION_RESULTS[error.code] ?? 'failed') : 'failed');
+      const geolocationError = error instanceof GeolocationPositionError;
+      onError(geolocationError ? t.locateErrors[error.code] : t.locateFailed);
+      onLocated?.(geolocationError ? (GEOLOCATION_RESULTS[error.code] ?? 'failed') : 'failed');
     } finally {
       setIsLocating(false);
     }
