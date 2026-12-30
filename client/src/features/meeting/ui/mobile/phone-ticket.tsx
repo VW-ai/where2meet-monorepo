@@ -81,11 +81,7 @@ export function PhoneTicket() {
   const portrait = useRef<Promise<Blob> | null>(null);
   const [wordRef, wordSize] = useFittedWord<HTMLHeadingElement>(event?.title ?? '', WORD_SIZES);
 
-  const close = () => {
-    usePhonePlanStore.setState({ ticketShown: false });
-    // The page mounts twice while it loads, so ?ticket= stays until the ticket has been seen
-    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
-  };
+  const close = () => usePhonePlanStore.setState({ ticketShown: false });
   const eventId = event?.id;
   const imageUrl = `/meet/${eventId}/invite.png?format=portrait`;
 

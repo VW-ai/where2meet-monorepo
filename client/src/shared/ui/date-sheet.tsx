@@ -87,6 +87,7 @@ export function DateSheet({
           <Calendar
             mode="single"
             selected={day}
+            defaultMonth={day}
             onSelect={(picked) => picked && onDateTimeChange(atTime(picked, time ?? DEFAULT_TIME))}
             className="w-full [&_table]:w-full"
             classNames={{ month_caption: 'mx-11 mb-1', day: 'w-auto', weekday: 'w-auto' }}

@@ -48,6 +48,15 @@ export function rememberPlan(
   }
 }
 
+export function forgetPlan(id: string) {
+  try {
+    const plans = readRecentPlans().filter((plan) => plan.id !== id);
+    window.localStorage.setItem(KEY, JSON.stringify(plans));
+  } catch {
+    // Storage refused: the list keeps a meeting that no longer opens
+  }
+}
+
 function isRecentPlan(value: unknown): value is RecentPlan {
   if (typeof value !== 'object' || value === null) return false;
   const plan = value as Record<string, unknown>;

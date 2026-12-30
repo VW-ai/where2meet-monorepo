@@ -53,6 +53,11 @@ export function SignInNudge({ eventId }: { eventId: string }) {
     return () => useSignInNudge.setState({ nudge: null });
   }, []);
 
+  // The session check can finish while this is up, and what follows must still run
+  useEffect(() => {
+    if (nudge && isAuthenticated) signedIn();
+  }, [nudge, isAuthenticated, signedIn]);
+
   useEffect(() => {
     if (!visible) return;
     openedAt.current = Date.now();
@@ -107,6 +112,8 @@ export function SignInNudge({ eventId }: { eventId: string }) {
           )}
           <Link
             href={`/auth/signup?next=${encodeURIComponent(next)}`}
+            // Coming back without signing up goes on to the ticket too
+            onClick={() => window.history.replaceState(window.history.state, '', next)}
             className={`w-full ${s.secondaryButton}`}
           >
             {t.email}

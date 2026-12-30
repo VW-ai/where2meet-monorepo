@@ -8,7 +8,7 @@ import { nextParticipantColor } from '@/features/meeting/lib/participant-colors'
 import catLogo from '@/components/cat/logo.svg';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { offsetPoint, avatarTint, whenShort } from '@/features/meeting/lib/phone-plan';
-import { usePlacesHistory } from '@/features/meeting/hooks/usePlacesHistory';
+import { usePhoneHistory } from '@/features/meeting/hooks/usePhoneHistory';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import {
   draftAsksName,
@@ -242,7 +242,6 @@ export function PhonePlan() {
   const ticketShown = usePhonePlanStore((state) => state.ticketShown);
   const timeSheet = usePhonePlanStore((state) => state.timeSheet);
   const detent = usePhonePlanStore((state) => state.detent);
-  const section = usePhonePlanStore((state) => state.section);
   const pendingLike = usePhonePlanStore((state) => state.pendingLike);
   const myId = useAuthStore((state) => state.organizerParticipantId || state.currentParticipantId);
   const menuOpen = usePhonePlanStore((state) => state.menuOpen);
@@ -271,7 +270,7 @@ export function PhonePlan() {
     }
   }, [eventId, authReady]);
 
-  usePlacesHistory(section === 'places' && !event?.publishedAt);
+  usePhoneHistory(!!eventId && authReady);
 
   useEffect(() => {
     if (!pendingLike || !myId) return;
