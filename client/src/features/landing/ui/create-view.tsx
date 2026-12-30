@@ -32,6 +32,7 @@ import { CreateMap } from './create-map';
 import { SiteNav } from './site-nav';
 
 const TITLE_MAX = 100;
+const NAME_MAX = 50;
 
 /** Size of the name field's text per font, so a wide font fits as many letters as a narrow one. */
 const FIELD_WIDTH: Record<FontId, number> = {
@@ -110,7 +111,7 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
   useEffect(() => {
     if (!user) return;
     const { name: userName, defaultAddress: address, defaultPlaceId: placeId } = user;
-    if (userName) setName((current) => current || userName);
+    if (userName) setName((current) => current || userName.slice(0, NAME_MAX));
     if (address && placeId) {
       setFrom((current) => (current.address ? current : { address, placeId }));
     }
@@ -212,7 +213,7 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
                 value={name}
                 aria-label={t.host}
                 placeholder={t.hostedByYou}
-                maxLength={50}
+                maxLength={NAME_MAX}
                 autoComplete="given-name"
                 onChange={(event) => setName(event.target.value)}
               />

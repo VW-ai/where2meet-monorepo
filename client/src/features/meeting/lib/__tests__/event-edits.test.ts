@@ -49,4 +49,16 @@ describe('eventEdits from the edit form in New York', () => {
       ).title
     ).toBe('Deb’s meetup · Fri, Jun 25');
   });
+
+  it("saves the new time and keeps the title when the browser doesn't know the stored zone", () => {
+    const opened = toLocalFields(STORED_WITH_SECONDS);
+    const edited = { date: '2026-10-20', time: '19:00' };
+    expect(
+      eventEdits('Friday dinner', opened, edited, 'America/New_York', 'Mars/Olympus_Mons')
+    ).toEqual({
+      title: 'Friday dinner',
+      meetingTime: '2026-10-20T23:00:00.000Z',
+      meetingTimeZone: 'America/New_York',
+    });
+  });
 });
