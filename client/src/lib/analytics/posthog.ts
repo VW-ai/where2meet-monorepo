@@ -61,8 +61,11 @@ export async function loadPostHog() {
     defaults: '2026-08-30',
     disable_surveys: true,
     capture_dead_clicks: false,
-    // Replay records every page from here, so a visit can be watched from the page it landed on.
   });
+  // Record every page from here, so a visit can be watched from the page it landed on. `true`
+  // also uploads a visit with no click, scroll or key press, which replay otherwise holds back:
+  // most home page visitors leave without touching anything.
+  posthog.startSessionRecording(true);
   const { landing, calls } = state;
   state = { status: 'ready', posthog };
   // posthog-js sends a pageview for the current URL only, so a landing page left before init needs its own.
