@@ -90,7 +90,8 @@ export function useCreateMeetup() {
         if (auth.isAuthenticated) await claimForAccount(event, token);
       }
       portal.created(event.id, hasPin);
-      router.push(`/meet/${event.id}`);
+      // Replaces the create page, so Back never lands on an empty form
+      router.replace(`/meet/${event.id}`);
     } catch (error) {
       console.error('[CreateMeetup] Could not create the event:', error);
       portal.fail();

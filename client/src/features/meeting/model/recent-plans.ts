@@ -22,6 +22,14 @@ export function readRecentPlans(): RecentPlan[] {
   }
 }
 
+const JUST_NOW_MS = 24 * 60 * 60 * 1000;
+
+/** The meeting someone had open in the last day, which they may be looking for. */
+export function lastPlan(now = Date.now()): RecentPlan | null {
+  const [plan] = readRecentPlans();
+  return plan && now - plan.openedAt < JUST_NOW_MS ? plan : null;
+}
+
 export function rememberPlan(
   event: { id: string; title: string; meetingTime?: string | null },
   now = Date.now()
