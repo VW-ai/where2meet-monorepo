@@ -10,7 +10,13 @@ import assert from 'node:assert/strict';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.W2M_PLAYWRIGHT ?? '/tmp/verify-where2meet/tools/node_modules/playwright');
 const web = `http://localhost:${process.env.W2M_WEB_PORT ?? 3001}`;
-const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+// posthog-js sends nothing from a browser that says it is automated, which is right for real bots.
+// The test browser presents itself as an ordinary Chrome so the page behaves as it does for a person.
+const desktopUA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
+const phoneUA = desktopUA.replace('Macintosh; Intel Mac OS X 10_15_7', 'iPhone; CPU iPhone OS 18_0 like Mac OS X');
+const desktop = { viewport: { width: 1280, height: 900 }, userAgent: desktopUA };
+const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: phoneUA };
 
 function decode(request) {
   let body = request.postDataBuffer();
@@ -26,15 +32,19 @@ function decode(request) {
 /** Answers every PostHog call locally and keeps what the page sent. */
 async function capturePostHog(context) {
   const sent = { events: [], snapshots: [] };
+  await context.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
+    Object.defineProperty(Navigator.prototype, 'userAgentData', { get: () => undefined });
+  });
   await context.route('**/ingest/**', async (route) => {
     const request = route.request();
     const url = new URL(request.url());
-    if (url.pathname.startsWith('/ingest/static/')) return route.continue();
-    if (url.pathname.includes('/config') || url.pathname.startsWith('/ingest/flags')) {
-      return route.fulfill({
-        json: { sessionRecording: { endpoint: '/s/' }, supportedCompression: ['gzip-js'], featureFlags: {}, flags: {} },
-      });
+    // Scripts and the project's remote config load as they do in production, so replay starts
+    // the way it does for a real visitor. Flags are answered empty.
+    if (url.pathname.startsWith('/ingest/static/') || url.pathname.startsWith('/ingest/array/')) {
+      return route.continue();
     }
+    if (url.pathname.startsWith('/ingest/flags')) return route.fulfill({ json: { featureFlags: {}, flags: {} } });
     if (request.method() === 'POST') {
       for (const item of decode(request)) {
         if (item.event === '$snapshot') sent.snapshots.push(item);
@@ -66,15 +76,19 @@ try {
     const sent = await capturePostHog(context);
     const page = await context.newPage();
     await page.goto(`${web}/`, { waitUntil: 'load' });
-    const snapshot = await until(() => sent.snapshots[0], 'a replay snapshot from the home page');
-    assert.equal(new URL(snapshot.properties.$current_url ?? `${web}/`).pathname, '/', 'replay starts on the home page');
+    // rrweb's Meta event (type 4) carries the address of the page the recording started on.
+    const meta = await until(
+      () => sent.snapshots.flatMap((s) => s.properties.$snapshot_data ?? []).find((e) => e.type === 4),
+      'a replay snapshot from the home page'
+    );
+    assert.equal(new URL(meta.data.href).pathname, '/', 'replay starts on the home page');
     await context.close();
   }
 
   // The create page reports suggestions shown, a Start blocked by an unpicked address, a refused
   // "use my current location", a failed create, and a created meetup.
   {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await browser.newContext(desktop);
     const sent = await capturePostHog(context);
     const page = await context.newPage();
     await page.goto(`${web}/create`, { waitUntil: 'load' });
