@@ -1,108 +1,94 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, type MouseEvent } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuthStore } from '@/features/auth/model/auth-store';
-import { noteMeetingVisit, useSignInNudge } from '@/features/auth/model/sign-in-nudge';
+import { usePhotoGate } from '@/features/auth/model/photo-gate';
+import { useSignInNudge } from '@/features/auth/model/sign-in-nudge';
 import {
   GoogleSignInButton,
   isGoogleSignInEnabled,
 } from '@/features/auth/ui/google-sign-in-button';
 import { accountStyles as s } from '@/features/auth/ui/account-shell';
-import { useUIStore } from '@/features/meeting/model/ui-store';
-import { useTutorialStore } from '@/features/tutorial/model/tutorial-store';
-import { usePortalStore } from '@/features/portal/model/portal-store';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import catLogo from '@/components/cat/logo.svg';
 
 const messages = defineMessages({
   en: {
-    title: 'Save this plan',
-    body: 'Sign in to keep this meeting on your account and come back to it from any device.',
-    returnTitle: 'Welcome back to this plan',
-    returnBody:
-      'Sign in and it stays on your account, so you can open it from any device without the link.',
+    title: 'Sign in to keep looking',
     email: 'Use email instead',
     later: 'Not now',
   },
   zh: {
-    title: '保存这个计划',
-    body: '登录后，这个见面会保存在你的账号里，换台设备也能找回。',
-    returnTitle: '又回到这个计划了',
-    returnBody: '登录后它会保存在你的账号里，换台设备不用链接也能打开。',
+    title: '登录后继续看',
     email: '用邮箱注册',
     later: '以后再说',
   },
 });
 
-// Gives a key action a moment to land on screen before the prompt covers it
-const AFTER_ACTION_MS = 1500;
+// The second tap of a double-tap on a photo must not land on the dialog that just opened
+const DOUBLE_TAP_MS = 400;
 
 export function SignInNudge({ eventId }: { eventId: string }) {
   const t = useMessages(messages);
-  const { isAuthenticated, isAuthInitialized } = useAuthStore();
-  const phase = useSignInNudge((state) => state.phase);
-  const { show, dismiss, signedIn } = useSignInNudge.getState();
-  const tutorialActive = useTutorialStore((state) => state.isTutorialActive);
-  const modalOpen = useUIStore(
-    (state) =>
-      state.isShareModalOpen ||
-      state.isEditEventModalOpen ||
-      state.isDeleteConfirmationOpen ||
-      state.isPublishModalOpen ||
-      state.isInviteOpen
-  );
-  const portalRunning = usePortalStore((state) => state.status !== 'idle');
-  const signedOut = isAuthInitialized && !isAuthenticated;
-  const pageBusy = tutorialActive || modalOpen || portalRunning;
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isOpen = useSignInNudge((state) => state.isOpen);
+  const { dismiss, signedIn } = useSignInNudge.getState();
+  const visible = isOpen && !isAuthenticated;
+  const dialog = useRef<HTMLDivElement>(null);
+  const openedAt = useRef(0);
 
   useEffect(() => {
-    noteMeetingVisit(eventId);
-  }, [eventId]);
+    usePhotoGate.getState().load();
+    // Leaving for the email form keeps the store alive, so coming back must not reopen it
+    return () => useSignInNudge.setState({ isOpen: false });
+  }, []);
 
   useEffect(() => {
-    if (phase.status !== 'pending' || !signedOut || pageBusy) return;
-    const timer = setTimeout(show, AFTER_ACTION_MS);
-    return () => clearTimeout(timer);
-  }, [phase, signedOut, pageBusy, show]);
-
-  const open = phase.status === 'open' && signedOut;
-
-  useEffect(() => {
-    if (!open) return;
+    if (!visible) return;
+    openedAt.current = Date.now();
+    dialog.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') dismiss();
+      if (event.key !== 'Escape') return;
+      // Escape closes this dialog, not the place panel under it
+      event.stopPropagation();
+      dismiss();
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, dismiss]);
+    document.addEventListener('keydown', onKey, true);
+    return () => document.removeEventListener('keydown', onKey, true);
+  }, [visible, dismiss]);
 
-  if (!open) return null;
-  const returning = phase.trigger === 'return';
+  if (!visible) return null;
+
+  const ignoreDoubleTap = (event: MouseEvent) => {
+    if (Date.now() - openedAt.current >= DOUBLE_TAP_MS) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
 
   return (
     <div
       className="fixed inset-0 z-[80] flex items-end justify-center bg-[rgba(23,37,45,0.35)] md:items-center"
+      onClickCapture={ignoreDoubleTap}
       onClick={dismiss}
     >
       <div
+        ref={dialog}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="sign-in-nudge-title"
         onClick={(event) => event.stopPropagation()}
-        className="w-full rounded-t-[28px] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-[#21252b] shadow-[0_-8px_32px_rgba(23,37,45,0.18)] md:max-w-sm md:rounded-[28px] md:pb-6 md:shadow-[0_8px_32px_rgba(23,37,45,0.22)]"
+        className="w-full outline-none rounded-t-[28px] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-[#21252b] shadow-[0_-8px_32px_rgba(23,37,45,0.18)] md:max-w-sm md:rounded-[28px] md:pb-6 md:shadow-[0_8px_32px_rgba(23,37,45,0.22)]"
       >
         <Image src={catLogo} alt="" width={44} height={44} className="h-11 w-11" />
         <h2
           id="sign-in-nudge-title"
           className="mt-3 text-[22px] font-bold leading-tight tracking-[-0.6px]"
         >
-          {returning ? t.returnTitle : t.title}
+          {t.title}
         </h2>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-[#666b73]">
-          {returning ? t.returnBody : t.body}
-        </p>
 
         <div className="mt-5 space-y-3">
           {isGoogleSignInEnabled() && (

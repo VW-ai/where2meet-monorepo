@@ -6,18 +6,26 @@ import { accountStyles as s } from '@/features/auth/ui/account-shell';
 import { CatLoader } from '@/components/cat/cat-loader';
 
 // Meetings opened in this browser before signing in, not yet on the account
-export function ClaimEventsBanner({ onClaimed }: { onClaimed?: () => void }) {
-  const { unclaimedEvents, isScanning, claimAllEvents } = useTokenClaimer();
+export function ClaimEventsBanner({
+  savedEventIds,
+  onClaimed,
+}: {
+  savedEventIds: string[];
+  onClaimed?: () => void;
+}) {
+  const { unclaimedEvents, isScanning, claimEvents } = useTokenClaimer();
+  // Plans saved before this browser kept a note of it
+  const unsaved = unclaimedEvents.filter(({ eventId }) => !savedEventIds.includes(eventId));
   const [isClaiming, setIsClaiming] = useState(false);
 
-  if (isScanning || unclaimedEvents.length === 0) {
+  if (isScanning || unsaved.length === 0) {
     return null;
   }
 
   const handleClaimAll = async () => {
     setIsClaiming(true);
     try {
-      await claimAllEvents();
+      await claimEvents(unsaved);
       onClaimed?.();
     } catch (error) {
       console.error('Error claiming events:', error);
@@ -26,7 +34,7 @@ export function ClaimEventsBanner({ onClaimed }: { onClaimed?: () => void }) {
     }
   };
 
-  const count = unclaimedEvents.length;
+  const count = unsaved.length;
   const noun = count === 1 ? 'meeting' : 'meetings';
 
   return (

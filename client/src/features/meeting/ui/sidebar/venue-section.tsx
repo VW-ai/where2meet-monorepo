@@ -6,6 +6,7 @@ import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { useVotingStore } from '@/features/voting/model/voting-store';
 import { useMapStore } from '@/features/meeting/model/map-store';
 import { useAuthStore } from '@/features/auth/model/auth-store';
+import { usePhotoGate } from '@/features/auth/model/photo-gate';
 import { venueClient } from '@/features/meeting/api';
 import { venueSearchFilters } from '@/features/meeting/lib/venue-search-filters';
 import { sidebarVenues } from '@/features/meeting/lib/venue-list';
@@ -149,9 +150,14 @@ export function VenueSection() {
     }
   }, [searchExecutionTrigger, searchQuery, setExecutedSearchQuery, isPublished]);
 
+  useEffect(() => {
+    usePhotoGate.getState().noteSearch(executedSearchQuery);
+  }, [executedSearchQuery]);
+
   // A specific place was picked from the suggestions: put exactly that place at the top
   // of the list and select it, instead of running a broad search on its name
   const handlePlaceSelect = async (prediction: PlacePrediction) => {
+    usePhotoGate.getState().noteSearch(prediction.main_text);
     setError(null);
     setLoading(true);
     try {

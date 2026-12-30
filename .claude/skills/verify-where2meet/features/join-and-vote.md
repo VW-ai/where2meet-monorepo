@@ -23,7 +23,7 @@ Preconditions:
 - The Maps key can call the Places Nearby Search API from the server.
 
 - **Run.** Run `node .claude/skills/verify-where2meet/scripts/drive.mjs join-and-vote`. The flow creates an event in one browser context and reads its invite link.
-- **Join.** A second context opens the invite link, chooses `Join this plan` in the dialog, then `Not now`. It fills textbox `Your name` with `Verifier Guest`, types `Times Square, New York` in combobox `Where are you coming from?`, picks the first option, and chooses `Join plan`. `joined.png` shows the guest in the participant list.
+- **Join.** A second context opens the invite link, chooses `Join this plan` in the dialog. It fills textbox `Your name` with `Verifier Guest`, types `Times Square, New York` in combobox `Where are you coming from?`, picks the first option, and chooses `Join plan`. `joined.png` shows the guest in the participant list.
 - **Vote.** The guest chooses the banner button `Cafe` and then the first `Vote for venue`. The button changes to `Remove vote`. `vote.png` shows it.
 - **Proof.** Run `.claude/skills/verify-where2meet/scripts/sql.sh "select p.name, v.venue_id from vote v join participant p on p.id = v.participant_id order by v.created_at desc limit 1"`. The row names `Verifier Guest`.
 

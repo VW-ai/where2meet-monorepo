@@ -78,7 +78,12 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      <ClaimEventsBanner onClaimed={loadEvents} />
+      {state.status === 'ready' && (
+        <ClaimEventsBanner
+          savedEventIds={state.userEvents.map(({ event }) => event.id)}
+          onClaimed={loadEvents}
+        />
+      )}
 
       {state.status === 'loading' && (
         <div className="grid gap-4 sm:grid-cols-2" aria-label="Loading meetings">

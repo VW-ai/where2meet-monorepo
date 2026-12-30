@@ -7,6 +7,7 @@ import { voteForSeedPlace } from '@/features/landing/model/seed-vote';
 import { eventClient, participantClient } from '@/features/meeting/api';
 import { usePortalStore } from '@/features/portal/model/portal-store';
 import { analyticsEvents } from '@/lib/analytics/events';
+import { claimPlan } from '@/lib/utils/token-claimer';
 
 interface Organizer {
   name: string;
@@ -43,8 +44,7 @@ async function saveOrganizer(
 
 async function claimForAccount(event: Event, token: string) {
   try {
-    const { userClient } = await import('@/features/user/api');
-    await userClient.claimEvent({ eventId: event.id, participantToken: token });
+    await claimPlan({ eventId: event.id, token });
   } catch (error) {
     // The meeting exists either way; it only misses from the account's list.
     console.error('[CreateMeetup] Could not claim the event:', error);
