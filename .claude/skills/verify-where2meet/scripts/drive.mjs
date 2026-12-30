@@ -74,13 +74,7 @@ async function createEvent(page, title) {
   await page.waitForURL(/\/meet\/evt_/);
   await page.getByText('Opening the map').waitFor({ state: 'hidden' });
   await page.waitForFunction((t) => document.title.startsWith(t), title);
-  await dismiss(page, 'Not now');
   return page.url().split('/meet/')[1].split(/[?#]/)[0];
-}
-
-async function dismiss(page, name) {
-  const button = page.getByRole('button', { name, exact: true });
-  await button.waitFor({ timeout: 3_000 }).then(() => button.click(), () => {});
 }
 
 async function inviteLink(page) {
@@ -114,7 +108,6 @@ const flows = {
     const guest = await newPage(browser);
     await guest.goto(invite, { waitUntil: 'networkidle' });
     await guest.getByRole('dialog').getByRole('button', { name: 'Join this plan' }).click();
-    await dismiss(guest, 'Not now');
     const form = guest.getByRole('form', { name: 'Join the plan' });
     await form.getByRole('textbox', { name: 'Your name' }).fill('Verifier Guest');
     await form.getByRole('combobox', { name: 'Where are you coming from?' }).fill('Times Square, New York');

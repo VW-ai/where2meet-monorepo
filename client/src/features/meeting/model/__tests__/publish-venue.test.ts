@@ -5,7 +5,6 @@ import { eventClient } from '@/features/meeting/api';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useVotingStore } from '@/features/voting/model/voting-store';
-import { useSignInNudge } from '@/features/auth/model/sign-in-nudge';
 import { analyticsEvents } from '@/lib/analytics/events';
 import { APIError } from '@/lib/api/client';
 import { publishErrorMessage, publishVenue } from '../publish-venue';
@@ -35,7 +34,6 @@ describe('publishVenue', () => {
     useVotingStore.setState({ voteForVenue, hasVotedFor: () => false });
     useUIStore.setState({ activeView: 'participant', isShareModalOpen: false });
     useMeetingStore.setState({ currentEvent: null });
-    useSignInNudge.setState({ phase: { status: 'idle' } });
     tracked.mockReset();
   });
 
@@ -57,8 +55,6 @@ describe('publishVenue', () => {
     expect(useUIStore.getState().activeView).toBe('venue');
     expect(useUIStore.getState().isShareModalOpen).toBe(true);
     expect(tracked).toHaveBeenCalledWith('event-1', 'venue-1');
-    // Picking is a moment worth saving, so it asks a signed-out organizer once the card closes
-    expect(useSignInNudge.getState().phase).toEqual({ status: 'pending', trigger: 'pick' });
   });
 
   it('does not vote twice', async () => {

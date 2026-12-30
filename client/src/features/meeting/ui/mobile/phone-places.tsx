@@ -6,6 +6,7 @@ import { Check, Coffee, Heart, Navigation, Search, Utensils, Wine, X } from 'luc
 import type { Participant, Venue } from '@/entities';
 import catLogo from '@/components/cat/logo.svg';
 import { useAuthStore } from '@/features/auth/model/auth-store';
+import { usePhotoGate } from '@/features/auth/model/photo-gate';
 import { useVenueTrips } from '@/features/meeting/hooks/useVenueTrips';
 import { formatTripTime, tripClaim } from '@/features/meeting/lib/route-summary';
 import { slideLocks, slideOffset } from '@/features/meeting/lib/slide-to-lock';
@@ -17,6 +18,7 @@ import {
 } from '@/features/meeting/lib/phone-plan';
 import { useMapStore } from '@/features/meeting/model/map-store';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
+import { VenueImage } from '@/features/meeting/ui/venue-image';
 import { phonePlan, usePhonePlanStore } from '@/features/meeting/model/phone-plan-store';
 import { useVotingStore } from '@/features/voting/model/voting-store';
 import { cn } from '@/shared/lib/cn';
@@ -156,7 +158,7 @@ function useLikers(venueId: string) {
 export function VenueTile({ venue, size }: { venue: Venue; size: number }) {
   return (
     <span className="pp-tile" style={{ width: size, height: size }}>
-      {venue.photoUrl && <img src={venue.photoUrl} alt="" loading="lazy" />}
+      {venue.photoUrl && <VenueImage src={venue.photoUrl} alt="" />}
     </span>
   );
 }
@@ -590,6 +592,7 @@ export function PlacesPanel({ lockable }: { lockable: boolean }) {
           onSubmit={(event) => {
             event.preventDefault();
             inputRef.current?.blur();
+            usePhotoGate.getState().noteSearch(placeQuery);
             void phonePlan.search(placeQuery || CATEGORY_QUERY[category]);
           }}
         >

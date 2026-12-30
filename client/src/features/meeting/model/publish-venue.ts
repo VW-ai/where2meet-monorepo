@@ -1,5 +1,4 @@
 import type { Venue } from '@/entities';
-import { requestSignInNudge } from '@/features/auth/model/sign-in-nudge';
 import { eventClient } from '@/features/meeting/api';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
@@ -63,8 +62,6 @@ export async function publishVenue(eventId: string, venue: Venue, organizerToken
   useUIStore.getState().setActiveView('venue');
   // Picking is for telling the group, so the invitation card opens straight away
   useUIStore.getState().openShareModal();
-  // Waits for the card to close: the prompt never covers an open modal
-  requestSignInNudge('pick');
 }
 
 export async function unpublishVenue(eventId: string, organizerToken: string) {
