@@ -23,6 +23,7 @@ import {
 } from '@/features/poster/model/posters';
 import { defineMessages, LANGUAGE_TAGS, localeFor, LocaleProvider } from '@/shared/lib/i18n';
 import { browserTimeZone } from '@/shared/lib/meeting-times';
+import { defaultTitle } from '@/shared/lib/meetup-title';
 import { AppointmentPicker } from '@/shared/ui/appointment-picker';
 import { LocationField } from '@/shared/ui/location-field';
 import { Snowfall } from './christmas';
@@ -48,7 +49,6 @@ const messages = defineMessages({
     heading: 'Plan a meetup',
     title: 'Meetup name',
     titlePlaceholder: 'What’s the plan?',
-    untitled: 'Let’s meet up',
     date: 'Pick a date, or decide later',
     clearDate: 'Decide later',
     host: 'Your name',
@@ -65,7 +65,6 @@ const messages = defineMessages({
     heading: '计划一次见面',
     title: '见面名称',
     titlePlaceholder: '这次见面做什么？',
-    untitled: '见个面吧',
     date: '选个日期，或者之后再定',
     clearDate: '之后再定',
     host: '你的名字',
@@ -130,7 +129,7 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
     }
     void create(
       {
-        title: title.trim() || t.untitled,
+        title: title.trim() || defaultTitle(name.trim(), when, locale),
         ...(when && { meetingTime: when.toISOString(), meetingTimeZone: browserTimeZone() }),
         mapProvider,
         poster: poster.id,

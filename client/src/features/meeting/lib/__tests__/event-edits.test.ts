@@ -24,4 +24,14 @@ describe('eventEdits from the edit form in New York', () => {
       meetingTimeZone: 'America/New_York',
     });
   });
+
+  it.each([
+    ['Deb’s meetup · Fri, Oct 16', 'Deb’s meetup · Tue, Oct 20'],
+    ['小明发起的见面 · 10月16日周五', '小明发起的见面 · 10月20日周二'],
+    ['Friday dinner', 'Friday dinner'],
+  ])('moves the date %s ends in when the day changes', (title, expected) => {
+    const opened = toLocalFields(STORED_WITH_SECONDS);
+    const edited = { ...opened, date: '2026-10-20' };
+    expect(eventEdits(title, opened, edited, 'America/New_York').title).toBe(expected);
+  });
 });

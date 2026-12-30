@@ -1,0 +1,31 @@
+import { LANGUAGE_TAGS, type Locale } from '@/shared/lib/locale';
+
+const TITLES: Record<Locale, { hosted: (host: string) => string; untitled: string }> = {
+  en: { hosted: (host) => `${host}’s meetup`, untitled: 'Let’s meet up' },
+  zh: { hosted: (host) => `${host}发起的见面`, untitled: '见个面吧' },
+};
+
+/** The end of a name that carries its date: ` · Sat, Jun 12`, in the browser's time zone. */
+function daySuffix(when: Date, locale: Locale): string {
+  const day = new Intl.DateTimeFormat(LANGUAGE_TAGS[locale], {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  }).format(when);
+  return ` · ${day}`;
+}
+
+/** What to call a meetup its organizer left unnamed, from what they did fill in. */
+export function defaultTitle(host: string, when: Date | undefined, locale: Locale): string {
+  const { hosted, untitled } = TITLES[locale];
+  return (host ? hosted(host) : untitled) + (when ? daySuffix(when, locale) : '');
+}
+
+/** `title` with the date it ends in moved to the new day. A title without that date is unchanged. */
+export function redateTitle(title: string, from: Date, to: Date): string {
+  for (const locale of ['en', 'zh'] as const) {
+    const suffix = daySuffix(from, locale);
+    if (title.endsWith(suffix)) return title.slice(0, -suffix.length) + daySuffix(to, locale);
+  }
+  return title;
+}
