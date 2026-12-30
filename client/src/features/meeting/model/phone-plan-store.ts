@@ -3,8 +3,9 @@
 import { create } from 'zustand';
 import type { Event, Participant, Venue } from '@/entities';
 import { useAuthStore } from '@/features/auth/model/auth-store';
+import { useSignInNudge } from '@/features/auth/model/sign-in-nudge';
 import { usePhotoGate } from '@/features/auth/model/photo-gate';
-import { participantClient, venueClient } from '@/features/meeting/api';
+import { eventClient, participantClient, venueClient } from '@/features/meeting/api';
 import {
   putInEvent,
   patchParticipant,
@@ -24,6 +25,7 @@ import { venueSearchFilters } from '@/features/meeting/lib/venue-search-filters'
 import { analyticsEvents } from '@/lib/analytics/events';
 import { reverseGeocodePoint } from '@/shared/lib/map-provider';
 import { localeFor } from '@/shared/lib/locale';
+import { browserTimeZone } from '@/shared/lib/meeting-times';
 import type { Location, TravelMode } from '@/shared/types/map';
 import { useVotingStore } from '@/features/voting/model/voting-store';
 import { venueVoteData } from '@/features/voting/model/venue-vote-data';
@@ -114,6 +116,12 @@ interface PhonePlanState {
   expandedVenueId: string | null;
   invited: boolean;
   ticketShown: boolean;
+  /** Open while asking when the meeting is. With a venue, answering goes on to lock it. */
+  timeSheet: { lock: Venue | null } | null;
+  timeSkipped: boolean;
+  locking: boolean;
+  /** A heart tapped before joining. It counts once the viewer is someone in the meeting. */
+  pendingLike: Venue | null;
   menuOpen: boolean;
   satellite: boolean;
   userMovedMap: boolean;
@@ -138,6 +146,10 @@ const initial = {
   expandedVenueId: null,
   invited: false,
   ticketShown: false,
+  timeSheet: null,
+  timeSkipped: false,
+  locking: false,
+  pendingLike: null,
   menuOpen: false,
   userMovedMap: false,
   searching: false,
@@ -273,7 +285,7 @@ export const phonePlan = {
     const draft = newDraft({ type: token() ? 'other' : 'join' }, 'name');
     // A signed-in person joining starts with their profile name
     if (draft.kind.type === 'join') draft.name = useAuthStore.getState().user?.name ?? '';
-    flow.setState({ draft, detent: 'full' });
+    flow.setState({ draft, detent: 'full', pendingLike: null });
   },
 
   editStart(person: Participant) {
@@ -287,7 +299,18 @@ export const phonePlan = {
 
   cancelDraft() {
     const { section } = flow.getState();
-    flow.setState({ draft: null, detent: section === 'places' ? 'small' : 'mid' });
+    flow.setState({
+      draft: null,
+      pendingLike: null,
+      detent: section === 'places' ? 'small' : 'mid',
+    });
+  },
+
+  /** Taking a row from the list closes the form, and a waiting like still counts. */
+  claimed() {
+    const { pendingLike } = flow.getState();
+    phonePlan.cancelDraft();
+    flow.setState({ pendingLike });
   },
 
   /** A start was picked: it commits when the name is there too, otherwise the name is asked for. */
@@ -315,7 +338,11 @@ export const phonePlan = {
     const eventId = useMeetingStore.getState().currentEvent?.id;
     if (!eventId) return;
     const address = draft.chosen.address;
-    flow.setState({ draft: null, section: 'people', detent: 'mid' });
+    flow.setState(
+      flow.getState().pendingLike
+        ? { draft: null, section: 'places', detent: 'small' }
+        : { draft: null, section: 'people', detent: 'mid' }
+    );
     try {
       switch (draft.kind.type) {
         case 'me':
@@ -328,7 +355,8 @@ export const phonePlan = {
             await participantClient.update(
               eventId,
               person.id,
-              { address, travelMode: draft.travelMode },
+              // An edit saves its travel mode by itself, on the tap
+              draft.kind.type === 'edit' ? { address } : { address, travelMode: draft.travelMode },
               auth
             )
           );
@@ -513,11 +541,12 @@ export const phonePlan = {
     }
   },
 
-  async toggleLike(venue: Venue, needStart: string) {
+  async toggleLike(venue: Venue) {
     const event = useMeetingStore.getState().currentEvent;
     if (!event) return;
     if (!myId()) {
-      useToastStore.getState().showToast({ message: needStart });
+      phonePlan.addSomeone();
+      flow.setState({ pendingLike: venue });
       return;
     }
     const voting = useVotingStore.getState();
@@ -531,11 +560,70 @@ export const phonePlan = {
 
   async lockIn(venue: Venue): Promise<boolean> {
     const event = useMeetingStore.getState().currentEvent;
+    const { timeSkipped, locking } = flow.getState();
+    if (!event || locking) return false;
+    if (!event.meetingTime && !timeSkipped) {
+      flow.setState({ timeSheet: { lock: venue } });
+      return false;
+    }
+    return phonePlan.publish(venue);
+  },
+
+  openTimeSheet: () => flow.setState({ timeSheet: { lock: null } }),
+
+  closeTimeSheet: () => flow.setState({ timeSheet: null }),
+
+  /** Null is "decide later". It is asked once, so locking again goes straight through. */
+  async finishTimeSheet(when: Date | null) {
+    const { timeSheet } = flow.getState();
+    const event = useMeetingStore.getState().currentEvent;
     const auth = useAuthStore.getState().organizerToken;
-    if (!event || !auth) return false;
+    if (!timeSheet || !event || !auth) return;
+    const { lock } = timeSheet;
+    flow.setState({ timeSheet: null, locking: !!lock });
+    if (when) {
+      try {
+        useMeetingStore
+          .getState()
+          .setCurrentEvent(
+            await eventClient.update(
+              event.id,
+              { meetingTime: when.toISOString(), meetingTimeZone: browserTimeZone() },
+              auth
+            )
+          );
+      } catch (error) {
+        console.error('Failed to save the time:', error);
+        flow.setState({ locking: false });
+        useToastStore.getState().showToast({
+          message:
+            localeFor(event.mapProvider) === 'zh'
+              ? '没能保存时间，请重试。'
+              : "Couldn't save the time. Try again.",
+        });
+        return;
+      }
+    } else if (lock) {
+      flow.setState({ timeSkipped: true });
+    }
+    if (lock) await phonePlan.publish(lock);
+  },
+
+  /** The place locks before anything is asked about signing in, and every answer ends at the ticket. */
+  async publish(venue: Venue): Promise<boolean> {
+    const event = useMeetingStore.getState().currentEvent;
+    const { organizerToken, isAuthenticated } = useAuthStore.getState();
+    if (!event || !organizerToken) {
+      flow.setState({ locking: false });
+      return false;
+    }
+    flow.setState({ locking: true });
     try {
-      await publishVenue(event.id, venue, auth);
-      flow.setState({ detent: 'small', ticketShown: true });
+      await publishVenue(event.id, venue, organizerToken, { openCard: false });
+      flow.setState({ detent: 'small' });
+      const showTicket = () => flow.setState({ ticketShown: true });
+      if (isAuthenticated) showTicket();
+      else useSignInNudge.getState().open('lock_in', showTicket);
       return true;
     } catch (error) {
       console.error('Failed to lock in:', error);
@@ -543,6 +631,8 @@ export const phonePlan = {
         message: publishErrorMessage(error, localeFor(event.mapProvider)),
       });
       return false;
+    } finally {
+      flow.setState({ locking: false });
     }
   },
 
@@ -552,7 +642,7 @@ export const phonePlan = {
     if (!meeting.currentEvent || !auth) return;
     const name = meeting.selectedVenue?.name ?? '';
     await unpublishVenue(meeting.currentEvent.id, auth);
-    flow.setState({ section: 'places', detent: 'small' });
+    phonePlan.seePlaces();
     useToastStore.getState().showToast({ message: toast(name) });
   },
 

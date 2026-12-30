@@ -5,6 +5,7 @@ import { Link2, LocateFixed, MapPin, Navigation, Plus, UserRound, X } from 'luci
 import type { Participant } from '@/entities';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { hasStartingPoint } from '@/features/meeting/lib/person-routes';
+import { useChangeParticipantMode } from '@/features/meeting/hooks/useParticipantActions';
 import { shouldPromptInvite } from '@/features/meeting/lib/participant-rights';
 import { analyticsEvents, type ShareSource } from '@/lib/analytics/events';
 import { nextParticipantColor } from '@/features/meeting/lib/participant-colors';
@@ -55,6 +56,7 @@ const messages = defineMessages({
     whereStart: 'Where are you starting?',
     change: (name: string) => `Change ${name}'s start`,
     cancel: 'Cancel',
+    done: 'Done',
     name: 'Name',
     startingFrom: 'Starting from',
     addNamed: (name: string) => `Add “${name}”`,
@@ -97,6 +99,7 @@ const messages = defineMessages({
     whereStart: '你从哪里出发？',
     change: (name: string) => `修改${name}的出发地`,
     cancel: '取消',
+    done: '完成',
     name: '名字',
     startingFrom: '出发地',
     addNamed: (name: string) => `添加“${name}”`,
@@ -401,6 +404,10 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
   const [locationFailed, setLocationFailed] = useState(false);
   const { kind } = draft;
   const editing = kind.type === 'edit' ? kind.person : null;
+  // The draft's copy is from when the form opened, and a mode saves while it is open
+  const live = event?.participants.find((person) => person.id === editing?.id) ?? editing;
+  const changeMode = useChangeParticipantMode();
+  const travelMode = live?.travelMode ?? draft.travelMode;
   const suggestions = useSuggestions(draft.chosen ? '' : draft.startText, draft.focus === 'start');
   const recents = asksName && kind.type === 'other' ? readRecents() : [];
   const name = draft.name.trim();
@@ -451,7 +458,7 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
         <h2>{title}</h2>
         {kind.type !== 'me' && (
           <button type="button" className="pp-text-btn" onClick={phonePlan.cancelDraft}>
-            {t.cancel}
+            {editing && !draft.startText ? t.done : t.cancel}
           </button>
         )}
       </div>
@@ -523,8 +530,10 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
             <button
               key={mode}
               type="button"
-              aria-pressed={draft.travelMode === mode}
-              onClick={() => phonePlan.updateDraft({ travelMode: mode })}
+              aria-pressed={travelMode === mode}
+              onClick={() =>
+                live ? void changeMode(live, mode) : phonePlan.updateDraft({ travelMode: mode })
+              }
             >
               <Icon aria-hidden="true" />
               {modes[ui]}
@@ -605,7 +614,7 @@ export function RouteCard({ draft }: { draft: PersonDraft }) {
           {kind.type === 'join' && !name && !draft.startText && (
             <ClaimList
               people={(event?.participants ?? []).filter((person) => person.claimable)}
-              onClaimed={phonePlan.cancelDraft}
+              onClaimed={phonePlan.claimed}
             />
           )}
         </div>

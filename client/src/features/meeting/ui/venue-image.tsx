@@ -34,7 +34,7 @@ export function VenueImage({ src, alt, large = false, insideButton = false }: Ve
     'data-photo-locked': true,
     onClick: (event: MouseEvent) => {
       event.stopPropagation();
-      useSignInNudge.getState().open();
+      useSignInNudge.getState().open('photos');
     },
   };
   const content = (

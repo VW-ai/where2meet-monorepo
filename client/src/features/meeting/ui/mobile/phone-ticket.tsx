@@ -17,6 +17,7 @@ const messages = defineMessages({
   en: {
     invited: "You're invited",
     when: 'WHEN',
+    noTime: 'To be decided',
     going: 'GOING',
     hostedByYou: 'Hosted by you',
     together: 'Together',
@@ -33,6 +34,7 @@ const messages = defineMessages({
   zh: {
     invited: '邀请你来',
     when: '时间',
+    noTime: '待定',
     going: '人数',
     hostedByYou: '由你发起',
     together: '一起去',
@@ -79,7 +81,11 @@ export function PhoneTicket() {
   const portrait = useRef<Promise<Blob> | null>(null);
   const [wordRef, wordSize] = useFittedWord<HTMLHeadingElement>(event?.title ?? '', WORD_SIZES);
 
-  const close = () => usePhonePlanStore.setState({ ticketShown: false });
+  const close = () => {
+    usePhonePlanStore.setState({ ticketShown: false });
+    // The page mounts twice while it loads, so ?ticket= stays until the ticket has been seen
+    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+  };
   const eventId = event?.id;
   const imageUrl = `/meet/${eventId}/invite.png?format=portrait`;
 
@@ -250,11 +256,13 @@ export function PhoneTicket() {
           <div className="pp-ticket-stats">
             <div>
               <small>{t.when}</small>
-              {when && (
+              {when ? (
                 <>
                   <b className="pp-stamp pp-stamp-date">{whenText.stamp(when, locale, zone)}</b>
                   <span>{whenText.time(when, locale, zone)}</span>
                 </>
+              ) : (
+                <span>{t.noTime}</span>
               )}
             </div>
             <div>
