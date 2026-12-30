@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const SITE = 'https://www.where2meet.org';
 const at = (second: number) => new Date(Date.UTC(2026, 9, 25, 16, 0, second));
-const sdk = { evaluated: false, calls: [] as unknown[][], recording: false };
+const sdk = { evaluated: false, calls: [] as unknown[][], replay: undefined as unknown };
 
 function fakePostHogModule() {
   sdk.evaluated = true;
@@ -18,11 +18,11 @@ function fakePostHogModule() {
         record('capture', event, properties, ...(options ? [options] : [])),
       identify: (id: string, properties?: unknown) => record('identify', id, properties),
       reset: () => record('reset'),
-      startSessionRecording: () => {
-        sdk.recording = true;
+      startSessionRecording: (override?: unknown) => {
+        sdk.replay = override;
       },
       stopSessionRecording: () => {
-        sdk.recording = false;
+        sdk.replay = 'stopped';
       },
     },
   };
@@ -61,7 +61,7 @@ beforeEach(() => {
   vi.doMock('posthog-js', fakePostHogModule);
   sdk.evaluated = false;
   sdk.calls = [];
-  sdk.recording = false;
+  sdk.replay = undefined;
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(at(0));
 });
@@ -182,21 +182,27 @@ describe('PostHog loading', () => {
     expect({ importAttempts, unhandled }).toEqual({ importAttempts: 1, unhandled: [] });
   });
 
-  it('records replay on meeting pages only, and stops after the visitor leaves one', async () => {
+  it('records replay from the home page through create to a meeting, including visits that never click', async () => {
     vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_test');
     const browser = stubBrowser();
     await import('@/instrumentation-client');
     const { scopeReplayTo } = await import('@/lib/analytics/posthog');
 
-    scopeReplayTo('/meet/evt_1');
+    scopeReplayTo('/');
     browser.load();
     await browser.idle();
-    const recording = [sdk.recording];
-    for (const pathname of ['/blog/new-york/midtown', '/meet/evt_2', '/', '/meet', '/meetings']) {
+    const replay = [sdk.replay];
+    for (const pathname of [
+      '/blog/new-york/midtown',
+      '/create',
+      '/dashboard',
+      '/meet/evt_2',
+      '/meetings',
+    ]) {
       scopeReplayTo(pathname);
-      recording.push(sdk.recording);
+      replay.push(sdk.replay);
     }
 
-    expect(recording).toEqual([true, false, true, false, false, false]);
+    expect(replay).toEqual([true, 'stopped', true, 'stopped', true, 'stopped']);
   });
 });

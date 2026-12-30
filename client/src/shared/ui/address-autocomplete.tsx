@@ -9,6 +9,9 @@ import type { MapProvider } from '@/shared/types/map';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
 import { CatLoader } from '@/components/cat/cat-loader';
 
+/** How an address search came back: how many suggestions it found, or that it failed */
+export type AddressLookup = { count: number } | { failed: true };
+
 const messages = defineMessages({
   en: {
     placeholder: 'Enter address...',
@@ -35,6 +38,7 @@ interface AddressAutocompleteProps {
   invalid?: boolean;
   /** Where suggestions come from; the meeting's map provider */
   provider?: MapProvider;
+  onLookup?: (result: AddressLookup) => void;
 }
 
 export function AddressAutocomplete({
@@ -49,6 +53,7 @@ export function AddressAutocomplete({
   id,
   invalid = false,
   provider = 'google',
+  onLookup,
 }: AddressAutocompleteProps) {
   const t = useMessages(messages);
   const [predictions, setPredictions] = useState<PlacePrediction[]>([]);
@@ -60,6 +65,11 @@ export function AddressAutocomplete({
   // Value that came from picking a suggestion (or was prefilled) - no need to search it again
   const settledValueRef = useRef(value);
   const listboxId = `${id ?? 'address'}-suggestions`;
+  // Read through a ref so a new callback each render doesn't restart the debounced search.
+  const onLookupRef = useRef(onLookup);
+  onLookupRef.current = onLookup;
+  // Only searches for what the visitor typed are reported, not a prefill or a located address.
+  const typedRef = useRef(false);
 
   // Debounced search
   useEffect(() => {
@@ -74,12 +84,14 @@ export function AddressAutocomplete({
       try {
         const results = await searchPlaceSuggestions(provider, value);
         setPredictions(results);
+        if (typedRef.current) onLookupRef.current?.({ count: results.length });
         // Only pop the list open while the user is still in the field
         setIsOpen(results.length > 0 && document.activeElement === inputRef.current);
         setSelectedIndex(-1);
       } catch (error) {
         console.error('Error fetching autocomplete results:', error);
         setPredictions([]);
+        if (typedRef.current) onLookupRef.current?.({ failed: true });
       } finally {
         setIsLoading(false);
       }
@@ -133,6 +145,7 @@ export function AddressAutocomplete({
   };
 
   const handleSelect = (prediction: PlacePrediction) => {
+    typedRef.current = false;
     settledValueRef.current = prediction.full_address;
     onChange(prediction.full_address);
     onSelect(prediction);
@@ -143,6 +156,7 @@ export function AddressAutocomplete({
   };
 
   const handleInputChange = (newValue: string) => {
+    typedRef.current = true;
     onChange(newValue);
     setSelectedIndex(-1);
   };
@@ -219,7 +233,7 @@ export function AddressAutocomplete({
       {isOpen && (
         <div className="absolute z-50 w-full mt-2 bg-white/95 backdrop-blur-md rounded-xl shadow-xl max-h-60 overflow-y-auto">
           {predictions.length > 0 ? (
-            <ul id={listboxId} role="listbox" className="py-2">
+            <ul id={listboxId} role="listbox" className="ph-mask py-2">
               {predictions.map((prediction, index) => (
                 <li
                   key={prediction.place_id}

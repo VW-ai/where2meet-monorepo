@@ -71,26 +71,31 @@ export function useCreateMeetup() {
     portal.start(
       from ? { left: from.left, top: from.top, width: from.width, height: from.height } : null
     );
+    let created = false;
     try {
       const event = await eventClient.create(draft);
+      created = true;
+      // Sent before the follow-up calls, so a visitor who leaves during them is still counted.
+      analyticsEvents.createEvent(event.id, { src: seed.src });
       const { participantToken: token, organizerParticipantId: participantId } = event;
       let hasPin = false;
-      let seededPlace: boolean | undefined;
       if (token && participantId) {
         const auth = useAuthStore.getState();
         auth.setOrganizerInfo(event.id, token, participantId);
         hasPin = await saveOrganizer(event.id, participantId, token, organizer);
         if (seed.placeId) {
-          seededPlace = await voteForSeedPlace(event.id, participantId, token, seed.placeId);
+          const added = await voteForSeedPlace(event.id, participantId, token, seed.placeId);
+          analyticsEvents.seedPlaceAdded(event.id, added);
         }
         if (auth.isAuthenticated) await claimForAccount(event, token);
       }
-      analyticsEvents.createEvent(event.id, { src: seed.src, seededPlace });
       portal.created(event.id, hasPin);
       router.push(`/meet/${event.id}`);
     } catch (error) {
       console.error('[CreateMeetup] Could not create the event:', error);
       portal.fail();
+      // Only a create the server refused counts; a later step failing leaves the event in place.
+      if (!created) analyticsEvents.createFailed();
       setFailed(true);
     } finally {
       setBusy(false);
