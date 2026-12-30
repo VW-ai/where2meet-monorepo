@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
+import { VenueImage } from '@/features/meeting/ui/venue-image';
 import { useMapStore } from '@/features/meeting/model/map-store';
 import { useVotingStore } from '@/features/voting/model/voting-store';
 import { venueVoteData } from '@/features/voting/model/venue-vote-data';
@@ -251,7 +252,7 @@ export function VenueInfo() {
           {/* Header Image with Title Overlay */}
           <div className="relative h-64 bg-gradient-to-br from-sky-100 via-coral-50 to-mint-50">
             {venue.photoUrl ? (
-              <img src={venue.photoUrl} alt={venue.name} className="w-full h-full object-cover" />
+              <VenueImage src={venue.photoUrl} alt={venue.name} large />
             ) : (
               <div className="flex items-center justify-center h-full">
                 <MapPin className="w-16 h-16 text-coral-300" />
@@ -259,7 +260,7 @@ export function VenueInfo() {
             )}
 
             {/* Gradient Overlay for better text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
             {/* Close Button */}
             <button

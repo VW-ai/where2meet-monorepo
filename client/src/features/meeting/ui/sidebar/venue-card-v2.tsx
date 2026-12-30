@@ -6,6 +6,7 @@ import { topLikedVenueId, venueLikes } from '@/features/meeting/lib/venue-list';
 import { useMapStore } from '@/features/meeting/model/map-store';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import { useUIStore } from '@/features/meeting/model/ui-store';
+import { VenueImage } from '@/features/meeting/ui/venue-image';
 import { useVotingStore } from '@/features/voting/model/voting-store';
 import { cn } from '@/shared/lib/cn';
 import { defineMessages, useMessages } from '@/shared/lib/i18n';
@@ -85,7 +86,7 @@ export function VenueCardV2({ venue, isPublishedVenue = false }: VenueCardProps)
     >
       <span className="grid size-12 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#b07a4a] to-[#6b3a2a] text-white">
         {venue.photoUrl ? (
-          <img src={venue.photoUrl} alt="" className="block size-full object-cover" />
+          <VenueImage src={venue.photoUrl} alt="" insideButton />
         ) : (
           <VenueIcon className="size-5" aria-hidden="true" />
         )}

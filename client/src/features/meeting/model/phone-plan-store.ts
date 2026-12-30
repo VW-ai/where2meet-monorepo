@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 import type { Event, Participant, Venue } from '@/entities';
 import { useAuthStore } from '@/features/auth/model/auth-store';
+import { usePhotoGate } from '@/features/auth/model/photo-gate';
 import { participantClient, venueClient } from '@/features/meeting/api';
 import {
   putInEvent,
@@ -463,11 +464,13 @@ export const phonePlan = {
 
   chooseCategory(category: PlaceCategory) {
     flow.setState({ category, placeQuery: '' });
+    usePhotoGate.getState().noteSearch(CATEGORY_QUERY[category]);
     void phonePlan.search(CATEGORY_QUERY[category]);
   },
 
   searchThisArea() {
     const { placeQuery, category } = flow.getState();
+    usePhotoGate.getState().noteSearch(placeQuery);
     void phonePlan.search(placeQuery || CATEGORY_QUERY[category]);
   },
 

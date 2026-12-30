@@ -1,4 +1,5 @@
 import { userClient } from '@/features/user/api';
+import { APIError } from '@/lib/api/client';
 
 export interface UnclaimedToken {
   eventId: string;
@@ -13,12 +14,38 @@ export interface ClaimResult {
   errors: Array<{ eventId: string; error: string }>;
 }
 
+// Holds the token there is nothing left to save for. The token itself stays, because this browser
+// still needs it to act as that person on the meeting page.
+const claimedKey = (eventId: string) => `claimed_token_${eventId}`;
+
+function markClaimed(eventId: string, token: string) {
+  localStorage.setItem(claimedKey(eventId), token);
+}
+
+// The plan is gone (404), the person was removed from it (403), or another account already saved
+// them (409). Trying again cannot work.
+const isFinal = (error: unknown) =>
+  error instanceof APIError && [403, 404, 409].includes(error.status);
+
+/** Saves one plan to the signed-in account. */
+export async function claimPlan({ eventId, token }: Pick<UnclaimedToken, 'eventId' | 'token'>) {
+  try {
+    await userClient.claimEvent({ eventId, participantToken: token });
+  } catch (error) {
+    if (isFinal(error)) markClaimed(eventId, token);
+    throw error;
+  }
+  markClaimed(eventId, token);
+}
+
+const TOKEN_KEYS = [
+  { prefix: 'organizer_token_', tokenType: 'organizer' },
+  { prefix: 'participant_token_', tokenType: 'participant' },
+] as const;
+
 /**
- * Scans localStorage for unclaimed event tokens
- * Returns array of tokens that need to be claimed
- *
- * NOTE: Only returns pt_ tokens (current backend format)
- * Obsolete ot_ tokens from old backend versions are ignored
+ * Finds plans this browser can act in that no account has saved yet, one token per plan.
+ * An account links to a plan once, so an organizer's token wins over a participant's.
  */
 export function scanLocalStorageForTokens(): UnclaimedToken[] {
   // SSR check
@@ -26,35 +53,30 @@ export function scanLocalStorageForTokens(): UnclaimedToken[] {
     return [];
   }
 
-  const unclaimed: UnclaimedToken[] = [];
+  const found = new Map<string, UnclaimedToken>();
 
   try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key) continue;
-
-      // Only scan for participant_token_ keys
-      // Backend only accepts pt_ tokens (participant tokens for everyone, including organizers)
-      if (key.startsWith('participant_token_')) {
-        const eventId = key.replace('participant_token_', '');
+    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '');
+    for (const { prefix, tokenType } of TOKEN_KEYS) {
+      for (const key of keys) {
+        if (!key.startsWith(prefix)) continue;
+        const eventId = key.slice(prefix.length);
         const token = localStorage.getItem(key);
-
-        // Validate token format: must start with pt_ and be 67 chars total
-        if (token && token.startsWith('pt_') && token.length === 67) {
-          unclaimed.push({ eventId, tokenType: 'participant', token });
-        } else {
+        // The backend takes pt_ tokens, 67 characters long, from organizers and participants
+        if (!token || !token.startsWith('pt_') || token.length !== 67) {
           console.warn(`[Token Scanner] Invalid token format for ${eventId}, skipping`);
+          continue;
         }
+        if (!found.has(eventId)) found.set(eventId, { eventId, tokenType, token });
       }
-
-      // Skip organizer_token_ keys - these are from old backend version (ot_ prefix)
-      // Current backend only uses pt_ tokens for everyone
     }
+    return [...found.values()].filter(
+      ({ eventId, token }) => localStorage.getItem(claimedKey(eventId)) !== token
+    );
   } catch (error) {
     console.error('Error scanning localStorage for tokens:', error);
+    return [];
   }
-
-  return unclaimed;
 }
 
 /**
@@ -107,7 +129,7 @@ export function cleanupObsoleteTokens(): number {
 }
 
 /**
- * Claims all provided tokens and cleans up localStorage
+ * Claims all provided tokens and marks them as saved
  * Handles partial failures gracefully
  */
 export async function claimAllTokens(tokens: UnclaimedToken[]): Promise<ClaimResult> {
@@ -118,19 +140,7 @@ export async function claimAllTokens(tokens: UnclaimedToken[]): Promise<ClaimRes
   const results = await Promise.allSettled(
     tokens.map(async (token) => {
       try {
-        // Call API to claim token
-        await userClient.claimEvent({
-          eventId: token.eventId,
-          participantToken: token.token,
-        });
-
-        // Clean up localStorage on success
-        localStorage.removeItem(`${token.tokenType}_token_${token.eventId}`);
-        if (token.tokenType === 'organizer') {
-          localStorage.removeItem(`organizer_participant_id_${token.eventId}`);
-        } else {
-          localStorage.removeItem(`participant_id_${token.eventId}`);
-        }
+        await claimPlan(token);
 
         return { success: true, eventId: token.eventId };
       } catch (error) {

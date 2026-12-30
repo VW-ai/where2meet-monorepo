@@ -31,4 +31,3 @@ Preconditions:
 - `/create` reads its query after hydration. Wait for network idle before typing.
 - Days before today are disabled in the calendar, so the flow picks a day in the next month.
 - A typed address with no suggestion chosen blocks the form. Suggestions need a Maps key.
-- A `Save this plan` sign-in dialog can open on the event page. The flow chooses `Not now`.

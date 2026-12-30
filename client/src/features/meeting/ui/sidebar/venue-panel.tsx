@@ -34,6 +34,7 @@ import { useMapStore, type UITravelMode } from '@/features/meeting/model/map-sto
 import { useChangeParticipantMode } from '@/features/meeting/hooks/useParticipantActions';
 import { hasStartingPoint } from '@/features/meeting/lib/person-routes';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
+import { VenueImage } from '@/features/meeting/ui/venue-image';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useVotingStore } from '@/features/voting/model/voting-store';
 import { cn } from '@/shared/lib/cn';
@@ -178,7 +179,7 @@ function VenuePhoto({ venue, isTheSpot }: { venue: Venue; isTheSpot: boolean }) 
   return (
     <div className="relative grid h-[120px] flex-none place-items-center overflow-hidden rounded-t-[20px] bg-gradient-to-br from-[#b07a4a] to-[#6b3a2a] text-white/85 md:h-[168px]">
       {venue.photoUrl ? (
-        <img src={venue.photoUrl} alt={venue.name} className="size-full object-cover" />
+        <VenueImage src={venue.photoUrl} alt={venue.name} large />
       ) : (
         <Icon className="size-[34px]" />
       )}

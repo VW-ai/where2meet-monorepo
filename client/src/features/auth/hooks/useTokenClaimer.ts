@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '@/features/auth/model/auth-store';
-import { userClient } from '@/features/user/api';
 import {
   scanLocalStorageForTokens,
   cleanupObsoleteTokens,
+  claimPlan,
   UnclaimedToken,
 } from '@/lib/utils/token-claimer';
 
@@ -40,18 +40,7 @@ export function useTokenClaimer() {
     }
 
     try {
-      await userClient.claimEvent({
-        eventId,
-        participantToken: eventToClaim.token,
-      });
-
-      // Remove from localStorage
-      localStorage.removeItem(`${tokenType}_token_${eventId}`);
-      if (tokenType === 'organizer') {
-        localStorage.removeItem(`organizer_participant_id_${eventId}`);
-      } else {
-        localStorage.removeItem(`participant_id_${eventId}`);
-      }
+      await claimPlan(eventToClaim);
 
       // Update state
       setUnclaimedEvents((prev) =>
@@ -63,8 +52,8 @@ export function useTokenClaimer() {
     }
   };
 
-  const claimAllEvents = async () => {
-    const claimPromises = unclaimedEvents.map((event) =>
+  const claimEvents = async (events: UnclaimedEvent[]) => {
+    const claimPromises = events.map((event) =>
       claimEvent(event.eventId, event.tokenType).catch((error) => {
         console.error(`Failed to claim event ${event.eventId}:`, error);
         return null;
@@ -78,6 +67,6 @@ export function useTokenClaimer() {
     unclaimedEvents,
     isScanning,
     claimEvent,
-    claimAllEvents,
+    claimEvents,
   };
 }
