@@ -6,7 +6,8 @@ export function eventEdits(
   title: string,
   opened: LocalFields,
   edited: LocalFields,
-  timeZone: string | undefined
+  timeZone: string | undefined,
+  openedTimeZone?: string | null
 ): UpdateEventDTO {
   const rescheduled =
     edited.date !== '' && (edited.date !== opened.date || edited.time !== opened.time);
@@ -16,8 +17,11 @@ export function eventEdits(
     title: opened.date
       ? redateTitle(
           title,
-          new Date(fromLocalFields(opened.date, opened.time)),
-          new Date(meetingTime)
+          {
+            at: new Date(fromLocalFields(opened.date, opened.time)),
+            timeZone: openedTimeZone ?? timeZone,
+          },
+          { at: new Date(meetingTime), timeZone }
         )
       : title,
     meetingTime,
