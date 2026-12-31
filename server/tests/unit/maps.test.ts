@@ -90,6 +90,33 @@ describe("Maps Module", () => {
       expect(fetch).toHaveBeenCalledTimes(1);
     });
 
+    it("names the area without the street", async () => {
+      mockRedis.get.mockResolvedValue(null);
+      mockRedis.set.mockResolvedValue("OK");
+      const part = (long_name: string, ...types: string[]) => ({ long_name, types });
+      vi.mocked(fetch).mockResolvedValue({
+        ok: true,
+        json: () =>
+          Promise.resolve({
+            status: "OK",
+            results: [
+              {
+                ...validApiResponse.results[0],
+                address_components: [
+                  part("350", "street_number"),
+                  part("5th Avenue", "route"),
+                  part("Midtown", "neighborhood", "political"),
+                  part("Manhattan", "political", "sublocality", "sublocality_level_1"),
+                  part("New York", "locality", "political"),
+                ],
+              },
+            ],
+          }),
+      } as Response);
+
+      expect((await geocode("350 5th Ave")).area).toBe("Midtown, Manhattan");
+    });
+
     it("caches successful API response", async () => {
       mockRedis.get.mockResolvedValue(null);
       mockRedis.set.mockResolvedValue("OK");

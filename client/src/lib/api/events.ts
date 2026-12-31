@@ -20,6 +20,14 @@ export const eventsApi = {
   get: (id: string, init?: RequestInit) =>
     backendCall<Event>(`/api/events/${id}`, init).then(parseEventParticipants),
 
+  /** The event as this browser may see it: full starting points only for people who joined. */
+  getAsViewer: (id: string) => {
+    const token =
+      localStorage.getItem(`organizer_token_${id}`) ??
+      localStorage.getItem(`participant_token_${id}`);
+    return eventsApi.get(id, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined);
+  },
+
   resolveShortCode: (code: string, init?: RequestInit) =>
     backendCall<{ id: string }>(`/api/events/short/${code}`, init).then(({ id }) => id),
 

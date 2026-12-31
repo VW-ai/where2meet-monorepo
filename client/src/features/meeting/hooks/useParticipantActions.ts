@@ -76,7 +76,7 @@ export function removeFromEvent(id: string) {
 // A visitor has no stream, so their list is as old as the page
 async function refreshEvent(eventId: string) {
   try {
-    useMeetingStore.getState().setCurrentEvent(await eventClient.get(eventId));
+    useMeetingStore.getState().setCurrentEvent(await eventClient.getAsViewer(eventId));
   } catch (error) {
     console.error('Error refreshing the event:', error);
   }
@@ -89,6 +89,8 @@ export function signInAsParticipant(
 ): Participant {
   if (participantToken) {
     useAuthStore.getState().setParticipantInfo(eventId, participant.id, participantToken);
+    // Everyone's full starting point is only for people who joined
+    void refreshEvent(eventId);
   }
   return participant;
 }
@@ -179,7 +181,6 @@ export function useClaimParticipant() {
         const response = await participantClient.claim(eventId, person.id);
         patchParticipant(person.id, signInAsParticipant(eventId, response));
         useMapStore.getState().setSelectedParticipantId(person.id);
-        void refreshEvent(eventId);
         analyticsEvents.joinEvent(eventId, person.id);
         showToast({
           message: t.claimed(person.name),

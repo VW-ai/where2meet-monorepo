@@ -482,7 +482,9 @@ interface EventResponse {
 interface ParticipantResponse {
   id: string;                      // UUID
   name: string;
-  address: string | null;          // Original user input; null without a starting point
+  address: string | null;          // Original user input; null without a starting point.
+                                   // GET /api/events/:id without a participant token gives the area
+                                   // instead (null if unknown), and location snapped to about 1 km
   location: {
     lat: number;
     lng: number;

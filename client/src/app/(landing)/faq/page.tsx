@@ -41,7 +41,7 @@ const faqs: FAQItem[] = [
   {
     question: 'Do I have to share my exact address?',
     answer:
-      "No. You can enter a nearby cross street, station or neighborhood instead of your home address. Everyone in the group sees the starting point you enter, so pick one you're comfortable sharing.",
+      "No. You can enter a nearby cross street, station or neighborhood instead of your home address. Everyone who joins sees the starting point you enter, and people who only have the link see the area, so pick one you're comfortable sharing.",
   },
   {
     question: 'What kinds of places can we search for?',

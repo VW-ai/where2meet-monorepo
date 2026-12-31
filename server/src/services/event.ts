@@ -27,6 +27,7 @@ import { createVenueRepository, type VenueRepository } from "../repositories/ven
 import { createLogger } from "../lib/logger.js";
 import { generateParticipantToken } from "../utils/token.js";
 import { PARTICIPANT_COLORS } from "../utils/colors.js";
+import { hideStartingPoints } from "../utils/hideStartingPoints.js";
 import { calculateMEC, type GeoPoint, type MECResult } from "../utils/mec.js";
 
 const logger = createLogger("EventService");
@@ -144,15 +145,13 @@ export class EventService {
    * if they have a location; when organizer lat/lng are null they are naturally
    * excluded.
    * @param eventId - Event ID
+   * @param joined - False computes from areas, as one person's circle is centered on them
    * @returns MEC result with center and radius, or null values if no participants have locations
    * @throws EventNotFoundError if event doesn't exist
    */
-  async getMEC(eventId: string): Promise<MECResult | null> {
-    const event = await this.repository.findById(eventId);
-
-    if (!event) {
-      throw new EventNotFoundError(eventId);
-    }
+  async getMEC(eventId: string, joined: boolean): Promise<MECResult | null> {
+    const found = await this.getEvent(eventId);
+    const event = joined ? found : hideStartingPoints(found);
 
     // Filter participants with valid coordinates. Organizer is included only if
     // they have non-null lat/lng (initially organizer has no location).

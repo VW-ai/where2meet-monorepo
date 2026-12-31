@@ -148,6 +148,7 @@ describe("ParticipantService", () => {
               name: "Alice",
               address: "123 Main St",
               formattedAddress: "123 Main Street, New York, NY 10001",
+              area: undefined,
               lat: 40.7128,
               lng: -74.006,
               color: "coral",

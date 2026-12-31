@@ -43,6 +43,7 @@ const messages = defineMessages({
     you: 'You',
     addYourStart: 'Add your start',
     noStart: 'No start yet',
+    startHidden: 'Join to see where from',
     seePlaces: 'See places near everyone',
     backToPlaces: 'Back to places',
     oneMore: 'Add one more to see places',
@@ -85,6 +86,7 @@ const messages = defineMessages({
     you: '我',
     addYourStart: '填写你的出发地',
     noStart: '还没有出发地',
+    startHidden: '加入后可见出发地',
     seePlaces: '看看大家附近的地点',
     backToPlaces: '回到地点',
     oneMore: '再加一个人就能看地点',
@@ -291,7 +293,8 @@ function PersonRow({
     });
   };
 
-  const address = person.address || (isMe ? t.addYourStart : t.noStart);
+  const address =
+    person.address || (isMe ? t.addYourStart : person.location ? t.startHidden : t.noStart);
   const ModeIcon = pickerMode(person.travelMode).icon;
   return (
     <div className="pp-row-wrap" ref={rowRef}>

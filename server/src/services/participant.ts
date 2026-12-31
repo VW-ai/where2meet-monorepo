@@ -25,7 +25,7 @@ import {
   ParticipantNotClaimableError,
   ValidationError,
 } from "../types/errors.js";
-import { AddressNotFoundError, GeocodingApiError } from "../lib/maps.js";
+import { AddressNotFoundError, GeocodingApiError, type GeocodeResult } from "../lib/maps.js";
 import { providerFor } from "../lib/providers/index.js";
 import { createLogger } from "../lib/logger.js";
 import { generateParticipantToken, verifyToken, hashToken } from "../utils/token.js";
@@ -55,7 +55,7 @@ const HIDE_ADDRESS_UNAVAILABLE =
 export async function geocodeWithBusinessErrors(
   mapProvider: MapProvider,
   address: string
-): Promise<{ lat: number; lng: number; formattedAddress: string }> {
+): Promise<GeocodeResult> {
   const provider = providerFor(mapProvider);
   try {
     return await provider.geocode(address);
@@ -136,7 +136,7 @@ export class ParticipantService {
       throw new ValidationError(HIDE_ADDRESS_UNAVAILABLE);
     }
 
-    const { lat, lng, formattedAddress } = await geocodeWithBusinessErrors(
+    const { lat, lng, formattedAddress, area } = await geocodeWithBusinessErrors(
       mapProvider,
       input.address
     );
@@ -156,6 +156,7 @@ export class ParticipantService {
       name: input.name,
       address: input.address,
       formattedAddress,
+      area,
       lat,
       lng,
       tokenHash,
@@ -221,11 +222,18 @@ export class ParticipantService {
       input.address !== undefined && input.address !== current.address ? input.address : undefined;
     const updateData: UpdateParticipantData = { name: input.name, travelMode: input.travelMode };
     if (newAddress !== undefined) {
-      const { lat, lng, formattedAddress } = await geocodeWithBusinessErrors(
+      const { lat, lng, formattedAddress, area } = await geocodeWithBusinessErrors(
         mapProvider,
         newAddress
       );
-      updateData.startingPoint = { address: newAddress, formattedAddress, lat, lng };
+      // A new start without an area must not keep the old one
+      updateData.startingPoint = {
+        address: newAddress,
+        formattedAddress,
+        area: area ?? null,
+        lat,
+        lng,
+      };
     }
 
     const updated = await this.participantRepo.update(participantId, updateData);

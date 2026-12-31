@@ -12,6 +12,7 @@ const messages = defineMessages({
     you: 'You',
     addLocation: 'Add starting location',
     noLocation: 'No starting location yet',
+    startHidden: 'Join to see where from',
     editLabel: (name: string) => `Edit ${name}`,
     editTitle: 'Edit participant',
     removeLabel: (name: string) => `Remove ${name}`,
@@ -21,6 +22,7 @@ const messages = defineMessages({
     you: '我',
     addLocation: '添加出发地点',
     noLocation: '还没有出发地点',
+    startHidden: '加入后可见出发地',
     editLabel: (name: string) => `编辑${name}`,
     editTitle: '编辑参与者',
     removeLabel: (name: string) => `移除${name}`,
@@ -144,7 +146,9 @@ export function ParticipantPill({
               ) : (
                 <div className="flex items-center gap-1.5 text-xs italic text-muted-foreground min-w-0">
                   <MapPin className="w-3 h-3 flex-shrink-0" />
-                  <span className="truncate">{t.noLocation}</span>
+                  <span className="truncate">
+                    {participant.location ? t.startHidden : t.noLocation}
+                  </span>
                 </div>
               )}
             </div>

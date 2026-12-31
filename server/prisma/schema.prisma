@@ -78,6 +78,7 @@ model Participant {
   name             String     @db.VarChar(50)
   address          String?    @db.VarChar(255) // Nullable for organizer participant
   formattedAddress String?    @map("formatted_address") @db.VarChar(255)
+  area             String?    @db.VarChar(255) // Neighborhood and city, shown to people who have not joined
   lat              Decimal?   @db.Decimal(10, 7) // Nullable for organizer participant
   lng              Decimal?   @db.Decimal(10, 7) // Nullable for organizer participant
   color            String     @db.VarChar(20)

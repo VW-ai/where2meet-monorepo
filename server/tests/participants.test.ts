@@ -597,7 +597,11 @@ describe("Participant Endpoints", () => {
       });
 
     const meetingPeople = async () => {
-      const response = await server.inject({ method: "GET", url: `/api/events/${testEventId}` });
+      const response = await server.inject({
+        method: "GET",
+        url: `/api/events/${testEventId}`,
+        headers: { authorization: `Bearer ${testParticipantToken}` },
+      });
       return response
         .json()
         .participants.filter((p: { isOrganizer: boolean }) => !p.isOrganizer)
