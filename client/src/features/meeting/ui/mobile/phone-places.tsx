@@ -54,10 +54,9 @@ const messages = defineMessages({
     retry: 'Try again',
     like: (name: string) => `Like ${name}`,
     unlike: (name: string) => `Remove like from ${name}`,
-    needStart: 'Add your start first, then you can like places.',
     seeOnMap: 'See on map',
     directions: 'Directions',
-    slide: (name: string) => `Slide to pick ${name} and send it`,
+    slide: 'Slide to pick',
     lock: (name: string) => `Lock in ${name}`,
     lockedFor: (when: string) => `Locked in for ${when}`,
     lockedIn: 'Locked in',
@@ -92,10 +91,9 @@ const messages = defineMessages({
     retry: '重试',
     like: (name: string) => `喜欢${name}`,
     unlike: (name: string) => `取消喜欢${name}`,
-    needStart: '先填写你的出发地，才能喜欢地点。',
     seeOnMap: '在地图上看',
     directions: '导航',
-    slide: (name: string) => `滑动定下${name}，发给大家`,
+    slide: '滑动定下',
     lock: (name: string) => `就定${name}，发给大家`,
     lockedFor: (when: string) => `已定：${when}`,
     lockedIn: '已确定',
@@ -176,7 +174,7 @@ function LikeButton({ venue, size }: { venue: Venue; size: number }) {
       style={{ width: size, height: size }}
       onClick={(event) => {
         event.stopPropagation();
-        void phonePlan.toggleLike(venue, t.needStart);
+        void phonePlan.toggleLike(venue);
       }}
     >
       <Heart aria-hidden="true" fill={liked ? 'currentColor' : 'none'} />
@@ -242,7 +240,6 @@ function TripChips({ venue }: { venue: Venue }) {
 }
 
 function VenueCard({ venue, current }: { venue: Venue; current: boolean }) {
-  const t = useMessages(messages);
   const lastTap = useRef(0);
   const [burst, setBurst] = useState(false);
   const liked = useVotingStore((state) => state.hasVotedFor(venue.id));
@@ -254,7 +251,7 @@ function VenueCard({ venue, current }: { venue: Venue; current: boolean }) {
       lastTap.current = 0;
       setBurst(true);
       setTimeout(() => setBurst(false), 700);
-      if (!liked) void phonePlan.toggleLike(venue, t.needStart);
+      if (!liked) void phonePlan.toggleLike(venue);
       return;
     }
     lastTap.current = now;
@@ -485,18 +482,17 @@ function SlideToLock({ venue }: { venue: Venue }) {
   } | null>(null);
   const [offset, setOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [locking, setLocking] = useState(false);
+  const locking = usePhonePlanStore((state) => state.locking);
   const span = () => (track.current?.clientWidth ?? 0) - THUMB - INSET * 2;
 
   useEffect(() => setOffset(0), [venue.id]);
+  // Answering the time sheet locks from there, so the thumb goes to the end again
+  useEffect(() => setOffset(locking ? span() : 0), [locking]);
 
   const lock = async () => {
     if (locking) return;
     setOffset(span());
-    setLocking(true);
-    const locked = await phonePlan.lockIn(venue);
-    setLocking(false);
-    if (!locked) setOffset(0);
+    if (!(await phonePlan.lockIn(venue))) setOffset(0);
   };
   const down = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (locking) return;
@@ -538,7 +534,7 @@ function SlideToLock({ venue }: { venue: Venue }) {
     <div className="pp-slide" ref={track} data-pp-own-gesture data-dragging={dragging || undefined}>
       <span className="pp-slide-fill" style={{ width: offset + THUMB + INSET * 2 }} />
       <span className="pp-slide-text" style={{ opacity: 1 - offset / Math.max(1, span()) }}>
-        {t.slide(venue.name)}
+        {t.slide}
       </span>
       <button
         type="button"
