@@ -32,8 +32,19 @@ vi.mock("../src/lib/maps.js", () => ({
   },
 }));
 
+// One server for the file. Casting a vote counts votes in the background, and closing the server
+// between suites while a count runs leaves the shared Prisma client unable to connect again.
+let server: FastifyInstance;
+
+beforeAll(async () => {
+  server = await buildServer();
+});
+
+afterAll(async () => {
+  await server.close();
+});
+
 describe("Vote Endpoints", () => {
-  let server: FastifyInstance;
   let db: PrismaClient;
   let testEventId: string;
   let testOrganizerParticipantToken: string;
@@ -42,13 +53,8 @@ describe("Vote Endpoints", () => {
   let testParticipantToken: string;
   let secondParticipantId: string;
 
-  beforeAll(async () => {
-    server = await buildServer();
+  beforeAll(() => {
     db = server.db;
-  });
-
-  afterAll(async () => {
-    await server.close();
   });
 
   beforeEach(async () => {
@@ -1198,16 +1204,6 @@ describe("Vote Endpoints", () => {
 });
 
 describe("Vote properties", () => {
-  let server: FastifyInstance;
-
-  beforeAll(async () => {
-    server = await buildServer();
-  });
-
-  afterAll(async () => {
-    await server.close();
-  });
-
   const venueIds = ["ChIJpropVenueA0001", "ChIJpropVenueB0002", "ChIJpropVenueC0003"];
   const voteOp = fc.record({
     kind: fc.constantFrom("cast" as const, "remove" as const),
