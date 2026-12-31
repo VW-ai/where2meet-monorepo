@@ -3,11 +3,12 @@
 import './phone-plan.css';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { LocateFixed, MapPin, Share } from 'lucide-react';
+import { LocateFixed, MapPin, Share, Users } from 'lucide-react';
 import { nextParticipantColor } from '@/features/meeting/lib/participant-colors';
 import catLogo from '@/components/cat/logo.svg';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { offsetPoint, avatarTint, whenShort } from '@/features/meeting/lib/phone-plan';
+import { usePhoneHistory } from '@/features/meeting/hooks/usePhoneHistory';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
 import {
   draftAsksName,
@@ -23,12 +24,14 @@ import { AvatarStack, PhoneToast } from './phone-parts';
 import { PhoneMenu } from './phone-menu';
 import { PhoneSheet } from './phone-sheet';
 import { PhoneTicket } from './phone-ticket';
+import { PhoneTimeSheet } from './phone-time-sheet';
 import { CatLoader } from '@/components/cat/cat-loader';
 
 const messages = defineMessages({
   en: {
     menu: 'Meeting menu',
     people: 'People',
+    addTime: 'Add a time',
     share: 'Share',
     ticket: 'Show the ticket',
     lockedIn: (name: string) => `Locked in · ${name}`,
@@ -40,6 +43,7 @@ const messages = defineMessages({
   zh: {
     menu: '见面菜单',
     people: '参与的人',
+    addTime: '添加时间',
     share: '分享',
     ticket: '查看票面',
     lockedIn: (name: string) => `已确定 · ${name}`,
@@ -74,6 +78,7 @@ function TopBar() {
       : null
   );
   const myId = useAuthStore((state) => state.organizerParticipantId || state.currentParticipantId);
+  const isOrganizer = useAuthStore((state) => !!state.organizerParticipantId);
   if (!event) return null;
   const locked = !!event.publishedAt;
   const subtitle = locked
@@ -81,6 +86,8 @@ function TopBar() {
     : event.meetingTime
       ? whenShort(new Date(event.meetingTime), new Date(), locale)
       : '';
+  const asksTime = isOrganizer && !locked && !event.meetingTime;
+  const people = <AvatarStack people={event.participants} size={26} max={4} myId={myId} />;
   return (
     <header className="pp-topbar">
       <button
@@ -91,18 +98,37 @@ function TopBar() {
       >
         <Image src={catLogo} alt="" width={32} height={32} className="portal-logo" />
       </button>
-      <button
-        type="button"
-        className="pp-topbar-main"
-        aria-label={t.people}
-        onClick={phonePlan.showPeople}
-      >
-        <span className="pp-topbar-title">
-          <b>{event.title}</b>
-          <small data-locked={locked || undefined}>{subtitle}</small>
-        </span>
-        <AvatarStack people={event.participants} size={26} max={4} myId={myId} />
-      </button>
+      {asksTime ? (
+        <>
+          <button type="button" className="pp-topbar-main" onClick={phonePlan.openTimeSheet}>
+            <span className="pp-topbar-title">
+              <b>{event.title}</b>
+              <small data-ask>{t.addTime}</small>
+            </span>
+          </button>
+          <button
+            type="button"
+            className="pp-topbar-people"
+            aria-label={t.people}
+            onClick={phonePlan.showPeople}
+          >
+            {people}
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="pp-topbar-main"
+          aria-label={t.people}
+          onClick={phonePlan.showPeople}
+        >
+          <span className="pp-topbar-title">
+            <b>{event.title}</b>
+            <small data-locked={locked || undefined}>{subtitle}</small>
+          </span>
+          {people}
+        </button>
+      )}
       <button
         type="button"
         className="pp-topbar-share"
@@ -214,6 +240,10 @@ export function PhonePlan() {
   const mode = usePanelMode();
   const draft = usePhonePlanStore((state) => state.draft);
   const ticketShown = usePhonePlanStore((state) => state.ticketShown);
+  const timeSheet = usePhonePlanStore((state) => state.timeSheet);
+  const detent = usePhonePlanStore((state) => state.detent);
+  const pendingLike = usePhonePlanStore((state) => state.pendingLike);
+  const myId = useAuthStore((state) => state.organizerParticipantId || state.currentParticipantId);
   const menuOpen = usePhonePlanStore((state) => state.menuOpen);
   const userMoved = usePhonePlanStore((state) => state.userMovedMap);
   const searching = usePhonePlanStore((state) => state.searching);
@@ -234,7 +264,19 @@ export function PhonePlan() {
     if (!eventId || !authReady || started.current === eventId) return;
     started.current = eventId;
     phonePlan.meetingChanged();
+    // Back from signing up after locking a place: the ticket they were on the way to
+    if (new URLSearchParams(window.location.search).has('ticket')) {
+      usePhonePlanStore.setState({ ticketShown: true });
+    }
   }, [eventId, authReady]);
+
+  usePhoneHistory(!!eventId && authReady);
+
+  useEffect(() => {
+    if (!pendingLike || !myId) return;
+    usePhonePlanStore.setState({ pendingLike: null });
+    void phonePlan.toggleLike(pendingLike);
+  }, [pendingLike, myId]);
 
   useEffect(() => {
     if (!publishedId) return;
@@ -268,6 +310,17 @@ export function PhonePlan() {
           {searching ? t.finding : t.searchArea}
         </button>
       )}
+      {mode === 'places' && detent !== 'full' && (
+        <button
+          type="button"
+          className="pp-people-pill"
+          style={{ bottom: panelHeight + 12 }}
+          onClick={phonePlan.showPeople}
+        >
+          <Users size={18} aria-hidden="true" />
+          {t.people}
+        </button>
+      )}
       {userMoved && mode !== 'aim' && (
         <button
           type="button"
@@ -299,6 +352,7 @@ export function PhonePlan() {
       </PhoneSheet>
       {menuOpen && <PhoneMenu />}
       {ticketShown && <PhoneTicket />}
+      {timeSheet && <PhoneTimeSheet />}
       <PhoneToast />
     </div>
   );
