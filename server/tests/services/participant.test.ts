@@ -283,6 +283,24 @@ describe("ParticipantService", () => {
       expect(mockGeocode).not.toHaveBeenCalled();
     });
 
+    it("keeps the start when an app sends back the area it was shown", async () => {
+      vi.mocked(mockPrisma.event.findUnique).mockResolvedValue(createMockEvent());
+      vi.mocked(mockPrisma.participant.count).mockResolvedValue(1);
+      vi.mocked(mockPrisma.participant.findUnique).mockResolvedValue(
+        createMockParticipant({ area: "Midtown, Manhattan" })
+      );
+      vi.mocked(mockPrisma.participant.update).mockResolvedValue(createMockParticipant());
+
+      await service.updateParticipant(
+        TEST_EVENT_ID,
+        TEST_PARTICIPANT_ID,
+        { name: "Alicia", address: "Midtown, Manhattan" },
+        SELF
+      );
+
+      expect(mockGeocode).not.toHaveBeenCalled();
+    });
+
     it("should re-geocode when address changes", async () => {
       vi.mocked(mockPrisma.event.findUnique).mockResolvedValue(createMockEvent());
       vi.mocked(mockPrisma.participant.count).mockResolvedValue(1);

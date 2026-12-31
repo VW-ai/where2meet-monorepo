@@ -9,6 +9,7 @@ import {
   putInEvent,
   patchParticipant,
   removeFromEvent,
+  refreshEvent,
   signInAsParticipant,
 } from '@/features/meeting/hooks/useParticipantActions';
 import {
@@ -568,7 +569,10 @@ export const phonePlan = {
     try {
       await participantClient.remove(event.id, person.id, auth);
       removeFromEvent(person.id);
-      if (mine) useAuthStore.getState().clearParticipantInfo(event.id);
+      if (mine) {
+        useAuthStore.getState().clearParticipantInfo(event.id);
+        void refreshEvent(event.id);
+      }
       const message = mine ? messages.yours : messages.removed(person.name);
       if (mine || !person.address) {
         showToast({ message });

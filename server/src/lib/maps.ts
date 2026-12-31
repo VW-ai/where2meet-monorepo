@@ -121,7 +121,7 @@ async function fetchFromGoogleApi(address: string): Promise<GoogleGeocodeRespons
 
 const AREA_TYPES = [
   "neighborhood",
-  "sublocality",
+  "sublocality_level_1", // Deeper levels name a street or a block in Seoul and Tokyo
   "locality",
   "postal_town",
   "administrative_area_level_1",

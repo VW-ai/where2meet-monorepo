@@ -218,8 +218,9 @@ export class ParticipantService {
       throw new ForbiddenError("This person chooses their own travel mode");
     }
 
-    const newAddress =
-      input.address !== undefined && input.address !== current.address ? input.address : undefined;
+    // The area is what someone without a token is shown, so an app sending it back kept the start
+    const unchanged = input.address === current.address || input.address === current.area;
+    const newAddress = unchanged ? undefined : input.address;
     const updateData: UpdateParticipantData = { name: input.name, travelMode: input.travelMode };
     if (newAddress !== undefined) {
       const { lat, lng, formattedAddress, area } = await geocodeWithBusinessErrors(

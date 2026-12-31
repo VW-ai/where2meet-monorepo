@@ -105,6 +105,7 @@ describe("Maps Module", () => {
                 address_components: [
                   part("350", "street_number"),
                   part("5th Avenue", "route"),
+                  part("Block 12", "political", "sublocality", "sublocality_level_4"),
                   part("Midtown", "neighborhood", "political"),
                   part("Manhattan", "political", "sublocality", "sublocality_level_1"),
                   part("New York", "locality", "political"),

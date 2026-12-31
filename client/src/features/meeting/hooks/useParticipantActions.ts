@@ -74,9 +74,13 @@ export function removeFromEvent(id: string) {
 }
 
 // A visitor has no stream, so their list is as old as the page
-async function refreshEvent(eventId: string) {
+export async function refreshEvent(eventId: string) {
+  const asked = eventClient.viewerToken(eventId);
   try {
-    useMeetingStore.getState().setCurrentEvent(await eventClient.getAsViewer(eventId));
+    const event = await eventClient.getAsViewer(eventId);
+    // Joining or leaving meanwhile started a newer refresh, with other rights
+    if (eventClient.viewerToken(eventId) === asked)
+      useMeetingStore.getState().setCurrentEvent(event);
   } catch (error) {
     console.error('Error refreshing the event:', error);
   }
