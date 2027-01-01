@@ -40,11 +40,11 @@ export function assertIsoDate<T extends string>(value: T, label: string): T {
 // the sitemap dates it later when it starts linking a city (`homeUpdatedAt` in app/sitemap.ts).
 const pages: StaticPageEntry[] = [
   { path: '/', lastModified: '2026-12-16', changeFrequency: 'weekly', priority: 1.0 },
-  { path: '/faq', lastModified: '2026-10-19', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/faq', lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/about', lastModified: '2026-11-16', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/contact', lastModified: '2026-10-21', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/developers', lastModified: '2026-12-08', changeFrequency: 'monthly', priority: 0.4 },
-  { path: '/privacy', lastModified: '2026-11-05', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/privacy', lastModified: '2026-12-30', changeFrequency: 'yearly', priority: 0.3 },
 ];
 
 /**

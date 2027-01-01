@@ -147,7 +147,7 @@ export default function MeetPage() {
       try {
         setLoadingEvent(true);
         setEventError(null);
-        const event = await eventClient.get(eventId);
+        const event = await eventClient.getAsViewer(eventId);
         setCurrentEvent(event);
         rememberPlan(event);
       } catch (error) {

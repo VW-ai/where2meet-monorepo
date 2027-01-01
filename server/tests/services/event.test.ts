@@ -33,9 +33,11 @@ function createMockPrisma() {
   };
 
   // Make $transaction execute the callback with the mock prisma as argument
-  mockPrisma.$transaction.mockImplementation(async (callback: (tx: typeof mockPrisma) => Promise<unknown>) => {
-    return callback(mockPrisma);
-  });
+  mockPrisma.$transaction.mockImplementation(
+    async (callback: (tx: typeof mockPrisma) => Promise<unknown>) => {
+      return callback(mockPrisma);
+    }
+  );
 
   return mockPrisma as unknown as PrismaClient;
 }
@@ -362,7 +364,7 @@ describe("EventService", () => {
             participants,
           } as never);
 
-          const result = await service.getMEC(TEST_EVENT_ID);
+          const result = await service.getMEC(TEST_EVENT_ID, true);
 
           const points = people
             .filter((loc): loc is { lat: number; lng: number } => loc !== null)

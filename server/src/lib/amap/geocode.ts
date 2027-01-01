@@ -43,7 +43,11 @@ async function findPoiByName(address: string): Promise<GeocodeResult | null> {
     return null;
   }
   const area = `${poi.cityname ?? ""}${poi.adname ?? ""}${poi.address ?? ""}`;
-  return { ...location, formattedAddress: area ? `${area} ${poi.name}` : poi.name };
+  return {
+    ...location,
+    formattedAddress: area ? `${area} ${poi.name}` : poi.name,
+    area: `${poi.cityname ?? ""}${poi.adname ?? ""}` || undefined,
+  };
 }
 
 /** Resolves an address with the geocoder, falling back to a POI search. */
@@ -57,7 +61,11 @@ async function resolveAddress(address: string): Promise<GeocodeResult> {
   const location = best ? fromAmapLocation(best.location) : null;
   const geocoded =
     best && location
-      ? { ...location, formattedAddress: text(best.formatted_address) || address }
+      ? {
+          ...location,
+          formattedAddress: text(best.formatted_address) || address,
+          area: `${text(best.city) || text(best.province)}${text(best.district)}` || undefined,
+        }
       : null;
 
   if (geocoded && best && !COARSE_LEVELS.has(text(best.level))) {

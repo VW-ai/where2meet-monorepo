@@ -20,6 +20,8 @@ export interface GeocodeResult {
   lat: number;
   lng: number;
   formattedAddress: string;
+  /** Neighborhood and city, without the street. Missing when the provider names neither. */
+  area?: string;
 }
 
 /**
@@ -50,6 +52,7 @@ export class GeocodingApiError extends Error {
  */
 interface GoogleGeocodeApiResult {
   formatted_address: string;
+  address_components?: { long_name: string; types: string[] }[];
   geometry: {
     location: {
       lat: number;
@@ -116,6 +119,22 @@ async function fetchFromGoogleApi(address: string): Promise<GoogleGeocodeRespons
   }
 }
 
+const AREA_TYPES = [
+  "neighborhood",
+  "sublocality_level_1", // Deeper levels name a street or a block in Seoul and Tokyo
+  "locality",
+  "postal_town",
+  "administrative_area_level_1",
+] as const;
+
+/** The two smallest named areas around a result, such as "Midtown, Manhattan". */
+function areaOf(result: GoogleGeocodeApiResult): string | undefined {
+  const names = AREA_TYPES.flatMap(
+    (type) => result.address_components?.find((part) => part.types.includes(type))?.long_name ?? []
+  );
+  return [...new Set(names)].slice(0, 2).join(", ") || undefined;
+}
+
 /**
  * Parses Google API response into GeocodeResult.
  * @param response - Google API response
@@ -134,6 +153,7 @@ function parseGeocodeResponse(response: GoogleGeocodeResponse): GeocodeResult {
         lat: result.geometry.location.lat,
         lng: result.geometry.location.lng,
         formattedAddress: result.formatted_address,
+        area: areaOf(result),
       };
     }
     case "ZERO_RESULTS":

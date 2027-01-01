@@ -22,7 +22,7 @@ const sections = [
   {
     heading: 'Who can see a meeting',
     items: [
-      'Anyone with a meeting link can see that meeting, including the names and starting points in it. Only share a link with people you want to see those details.',
+      'Anyone with a meeting link can see that meeting and the names in it. Until they join, they see only the area each person starts from. Anyone with the link can join, and everyone who joins sees the full starting points, so only share a link with people you want to see those details.',
       'The Where2Meet team can see meeting details to run and improve the service.',
     ],
   },

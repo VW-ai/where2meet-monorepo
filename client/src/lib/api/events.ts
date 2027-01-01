@@ -10,6 +10,10 @@ import { ParticipantResponse } from '@/entities/participant/types';
 import { parseEventParticipants, parseParticipant } from '@/entities/participant/parse';
 import { backendCall } from './client';
 
+/** The token this browser holds for a meeting, or null for someone who has not joined. */
+export const viewerToken = (id: string) =>
+  localStorage.getItem(`organizer_token_${id}`) ?? localStorage.getItem(`participant_token_${id}`);
+
 export const eventsApi = {
   create: (data: CreateEventDTO) =>
     backendCall<Event>('/api/events', {
@@ -19,6 +23,12 @@ export const eventsApi = {
 
   get: (id: string, init?: RequestInit) =>
     backendCall<Event>(`/api/events/${id}`, init).then(parseEventParticipants),
+
+  /** The event as this browser may see it: full starting points only for people who joined. */
+  getAsViewer: (id: string) => {
+    const token = viewerToken(id);
+    return eventsApi.get(id, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined);
+  },
 
   resolveShortCode: (code: string, init?: RequestInit) =>
     backendCall<{ id: string }>(`/api/events/short/${code}`, init).then(({ id }) => id),
