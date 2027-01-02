@@ -72,7 +72,9 @@ export function PhoneMenu() {
           type="button"
           className="pp-menu-row"
           onClick={async () => {
-            if (event) useMeetingStore.getState().setCurrentEvent(await eventClient.get(event.id));
+            if (event) {
+              useMeetingStore.getState().setCurrentEvent(await eventClient.getAsViewer(event.id));
+            }
             close();
           }}
         >

@@ -22,6 +22,14 @@ export function readRecentPlans(): RecentPlan[] {
   }
 }
 
+const JUST_NOW_MS = 24 * 60 * 60 * 1000;
+
+/** The meeting someone had open in the last day, which they may be looking for. */
+export function lastPlan(now = Date.now()): RecentPlan | null {
+  const [plan] = readRecentPlans();
+  return plan && now - plan.openedAt < JUST_NOW_MS ? plan : null;
+}
+
 export function rememberPlan(
   event: { id: string; title: string; meetingTime?: string | null },
   now = Date.now()
@@ -37,6 +45,15 @@ export function rememberPlan(
     window.localStorage.setItem(KEY, JSON.stringify(plans.slice(0, MAX_RECENT_PLANS)));
   } catch {
     // Private mode or full storage: the plan is just not listed later
+  }
+}
+
+export function forgetPlan(id: string) {
+  try {
+    const plans = readRecentPlans().filter((plan) => plan.id !== id);
+    window.localStorage.setItem(KEY, JSON.stringify(plans));
+  } catch {
+    // Storage refused: the list keeps a meeting that no longer opens
   }
 }
 

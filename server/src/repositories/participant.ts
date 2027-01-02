@@ -22,6 +22,7 @@ export interface CreateParticipantData {
   name: string;
   address: string | null;
   formattedAddress: string | null;
+  area?: string;
   lat: number | null;
   lng: number | null;
   tokenHash?: string;
@@ -32,6 +33,7 @@ export interface CreateParticipantData {
 interface StartingPoint {
   address: string;
   formattedAddress: string;
+  area: string | null;
   lat: number;
   lng: number;
 }
@@ -71,6 +73,7 @@ export class ParticipantRepository {
           name: data.name,
           address: data.address,
           formattedAddress: data.formattedAddress,
+          area: data.area,
           lat: data.lat,
           lng: data.lng,
           color: assignColor(used.map((p) => p.color)),

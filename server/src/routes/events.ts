@@ -27,6 +27,8 @@ import {
 } from "../mappers/event.mapper.js";
 import { createDeleteSuccessResponse } from "../dto/index.js";
 import { createVerifyToken } from "../hooks/auth.js";
+import { extractBearerToken } from "../utils/auth.js";
+import { hideStartingPoints } from "../utils/hideStartingPoints.js";
 import { NotFoundError, ValidationError } from "../types/errors.js";
 import { SHORT_CODE_PATTERN } from "../utils/id.js";
 import { createEventRepository } from "../repositories/event.js";
@@ -57,6 +59,14 @@ type GetEventRequest = FastifyRequest<{ Params: EventIdParam }>;
 export function eventRoutes(fastify: FastifyInstance): void {
   const eventService = createEventService(fastify.db);
   const eventRepository = createEventRepository(fastify.db);
+  const participantService = createParticipantService(fastify.db);
+
+  /** A bad or old token is a visitor, not an error, so the shared link always opens. */
+  const hasJoined = async (request: GetEventRequest, eventId: string): Promise<boolean> => {
+    const token = extractBearerToken(request.headers.authorization);
+    if (!token) return false;
+    return (await participantService.findParticipantByToken(eventId, token)) !== null;
+  };
 
   /**
    * POST /api/events
@@ -84,6 +94,7 @@ export function eventRoutes(fastify: FastifyInstance): void {
   /**
    * GET /api/events/:id
    * Returns event details (tokens are never included in GET).
+   * Without a participant's token, starting points are reduced to their area.
    */
   fastify.get("/api/events/:id", async (request: GetEventRequest, reply: FastifyReply) => {
     // Validate params
@@ -93,7 +104,8 @@ export function eventRoutes(fastify: FastifyInstance): void {
     }
 
     const event = await eventService.getEvent(parseResult.data.id);
-    const response = toEventResponse(event);
+    const joined = await hasJoined(request, event.id);
+    const response = toEventResponse(joined ? event : hideStartingPoints(event));
 
     return reply.send(response);
   });
@@ -139,7 +151,6 @@ export function eventRoutes(fastify: FastifyInstance): void {
       const { participantId, isOrganizer } = participantAuth;
 
       // Get full participant details
-      const participantService = createParticipantService(fastify.db);
       const participant = await participantService.getParticipant(eventId, participantId);
       const { id, name, color, address, lat, lng } = toPublicParticipant(participant);
 
@@ -169,7 +180,10 @@ export function eventRoutes(fastify: FastifyInstance): void {
       throw new ValidationError("Invalid event ID format");
     }
 
-    const mecResult = await eventService.getMEC(parseResult.data.id);
+    const mecResult = await eventService.getMEC(
+      parseResult.data.id,
+      await hasJoined(request, parseResult.data.id)
+    );
     const response = toGetMECResponse(mecResult);
 
     return reply.send(response);

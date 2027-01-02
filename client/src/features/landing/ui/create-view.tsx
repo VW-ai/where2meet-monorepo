@@ -8,10 +8,12 @@ import './create.css';
 import './christmas.css';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { CalendarDays, UserRound, X } from 'lucide-react';
+import Link from 'next/link';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { useCreateMeetup } from '@/features/landing/hooks/use-create-meetup';
 import { useHomeMapProvider } from '@/features/landing/hooks/use-home-map-provider';
 import { readPlanSeed, type PlanSeed } from '@/features/landing/model/plan-seed';
+import { lastPlan, type RecentPlan } from '@/features/meeting/model/recent-plans';
 import { usePortalStore } from '@/features/portal/model/portal-store';
 import { analyticsEvents } from '@/lib/analytics/events';
 import {
@@ -59,6 +61,7 @@ const messages = defineMessages({
     pickAddress: 'Pick an address from the suggestions, or clear it to add it later.',
     start: 'Start and share the link',
     starting: 'Starting…',
+    resume: (title: string) => `Continue “${title}”`,
     failed: "We couldn't create your meetup. Check your connection and try again.",
     mapData: 'Map data',
   },
@@ -75,6 +78,7 @@ const messages = defineMessages({
     pickAddress: '请从建议里选一个地址，或者先清空，之后再添加。',
     start: '开始并分享链接',
     starting: '正在创建…',
+    resume: (title: string) => `继续“${title}”`,
     failed: '没能创建见面。请检查网络后重试。',
     mapData: '地图数据',
   },
@@ -98,6 +102,9 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
   const [name, setName] = useState('');
   const [from, setFrom] = useState({ address: '', placeId: '' });
   const [fromError, setFromError] = useState<string | null>(null);
+  const [last, setLast] = useState<RecentPlan | null>(null);
+
+  useEffect(() => setLast(lastPlan()), []);
 
   // Read after mount, because the page is prerendered without its query.
   useEffect(() => {
@@ -245,6 +252,11 @@ export function CreateView({ christmas = false }: { christmas?: boolean }) {
             <button type="submit" className="create-start" disabled={busy}>
               {busy ? t.starting : t.start}
             </button>
+            {last && (
+              <Link href={`/meet/${last.id}`} className="create-resume">
+                {t.resume(last.title)}
+              </Link>
+            )}
           </form>
         </main>
         <p className="create-credit">

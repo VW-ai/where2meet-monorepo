@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { X, AlertTriangle } from 'lucide-react';
 import { useMeetingStore } from '@/features/meeting/model/meeting-store';
+import { forgetPlan } from '@/features/meeting/model/recent-plans';
 import { useUIStore } from '@/features/meeting/model/ui-store';
 import { useAuthStore } from '@/features/auth/model/auth-store';
 import { eventClient } from '@/features/meeting/api';
@@ -89,6 +90,7 @@ export function DeleteEventModal() {
 
       // Clear local token from localStorage
       localStorage.removeItem(`organizer_token_${currentEvent.id}`);
+      forgetPlan(currentEvent.id);
 
       // Reset the store (clears current event)
       reset();

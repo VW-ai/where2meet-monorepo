@@ -97,6 +97,7 @@ export class UserService {
               name: DELETED_PARTICIPANT_NAME,
               address: null,
               formattedAddress: null,
+              area: null,
               lat: null,
               lng: null,
               tokenHash: null,

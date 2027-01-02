@@ -13,6 +13,7 @@ import {
 } from '@/features/meeting/lib/participant-rights';
 import { hasStartingPoint } from '@/features/meeting/lib/person-routes';
 import {
+  refreshEvent,
   signInAsParticipant,
   useRemoveAddedPerson,
 } from '@/features/meeting/hooks/useParticipantActions';
@@ -421,6 +422,7 @@ export function ParticipantSection() {
           participants: currentEvent.participants.filter((p) => p.id !== deletingParticipantId),
         });
       }
+      if (deletingParticipantId === currentParticipantId) void refreshEvent(currentEvent.id);
       setDeletingParticipantId(null);
     } catch (error) {
       console.error('Error deleting participant:', error);
