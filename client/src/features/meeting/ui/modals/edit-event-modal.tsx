@@ -96,7 +96,13 @@ export function EditEventModal() {
       // Call backend API with token
       const updatedEvent = await eventClient.update(
         currentEvent.id,
-        eventEdits(title.trim(), opened, { date, time }, browserTimeZone()),
+        eventEdits(
+          title.trim(),
+          opened,
+          { date, time },
+          browserTimeZone(),
+          currentEvent.meetingTimeZone
+        ),
         organizerToken
       );
 

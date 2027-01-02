@@ -160,6 +160,13 @@ describe('shareText', () => {
     );
   });
 
+  it('says the date once when the title ends in it', () => {
+    const named = event({ title: 'Deb’s meetup · Sat, Oct 17' });
+    expect(shareText(invitationFor(named, coffee, 'https://www.where2meet.org'))).toBe(
+      "You're invited: Deb’s meetup · Sat, Oct 17 · 11:00 AM EDT · 787 Coffee, 159 2nd Ave, New York"
+    );
+  });
+
   it('skips a missing time or place', () => {
     expect(
       shareText(invitationFor(event({ meetingTime: null }), null, 'https://www.where2meet.org'))

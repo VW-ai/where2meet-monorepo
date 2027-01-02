@@ -140,9 +140,11 @@ function stamp(iso: string, timeZone: string, locale: Locale): string {
 const INVITED: Record<Locale, string> = { en: "You're invited: ", zh: '邀请你来：' };
 
 export function shareText({ locale, title, when, venue }: Invitation): string {
+  // An unnamed meetup's title already ends in its date.
+  const dated = when && title.endsWith(` · ${when.date}`);
   return [
     `${INVITED[locale]}${title}`,
-    when && `${when.date}, ${when.time}`,
+    when && (dated ? when.time : `${when.date}, ${when.time}`),
     venue && `${venue.name}, ${venue.address}`,
   ]
     .filter(Boolean)
